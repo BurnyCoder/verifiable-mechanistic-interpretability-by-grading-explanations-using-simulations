@@ -53,12 +53,8 @@ flowchart TB
 
 ## Why these design choices
 
-- **Linear alignment for hidden states.** Unregularized regression absorbs an invertible predictor-coordinate change.
-  The implemented predictor ridge and pooling in response coordinates restrict this property. Whitening gives equal
-  weight to retained response directions. Its relative eigenvalue threshold can change which directions are retained.
-  Both variants estimate prediction on ordered rows of the fixed grid. [Grader](../src/vmi/grader/metrics.py) ·
-  [Kornblith et al.](https://proceedings.mlr.press/v97/kornblith19a.html). Further details are in
-  [the methods review](../reports/state-of-the-art-review.md). The GL(128) argument covers the residual sites only: at `mlp_post` the MLP's
+- **Linear alignment for hidden states.** Two networks can express the same residual-stream feature in different coordinates. The architecture has no LayerNorm, so an invertible change of residual basis can be absorbed by compensating changes to the weights. Completeness asks how well the replacement predicts the target’s states. Soundness asks the reverse, so extra unrelated activity in a replacement can lower its score. Unregularized regression can absorb an invertible predictor-coordinate change. The implemented ridge penalty restricts this property, and pooling squared errors weights response directions by their variance. The sensitivity check whitens the replacement’s response only for soundness. The eigenvalue cutoff determines which directions count. Both variants predict held-out ordered rows. [Grader](../src/vmi/grader/metrics.py) · [Whitening implementation](../src/vmi/sensitivity.py) · [Kornblith et al.](https://proceedings.mlr.press/v97/kornblith19a.html).
+  The residual-basis argument applies to the two residual sites. At `mlp_post` the MLP's
   symmetry is permutation and positive per-neuron scaling, so a linear map is wider than needed there, and the
   matched-neuron correlation is the group-matched secondary metric (audit 3, deviation 10).
 - **Float64 grading.** The grading and self-test paths both use double precision. Ties and roundoff can still affect which class has the largest logit.

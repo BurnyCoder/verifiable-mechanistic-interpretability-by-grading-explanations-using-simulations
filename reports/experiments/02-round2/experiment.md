@@ -59,15 +59,15 @@ Replications on the seed-sensitivity targets:
 | T-new | E3 0.910, E4 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper | E1 0.590, E3 0.940, E4 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
-H1 uses the available levels. The T0 row restricts the ladder to E2–E4 as a post-hoc comparison. Unmarked H1 cells miss the registered criterion. H2 uses the single displayed contrast on seed targets. The main T0 H2 verdict uses all four contrasts with Holm correction. T-paper is contamination-flagged.
+H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
 | T0 | agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 | interval passes, upper-bound reading passes |
-| T1 | agreement 0.854, KL 0.537 (true 0.001–0.498), HS 0.051 | interval fails, upper-bound reading fails |
+| T1 | agreement 0.854, KL 0.537 (true 0.001–0.498), HS 0.051 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3, E4). KL above observed maximum. |
 | T2 | agreement 0.999, KL 0.006 (true 3.41e-05–0.049), HS 0.098 | interval passes, upper-bound reading passes |
-| T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable) |
-| T-paper | agreement 0.998, KL 0.007 (true 0.141–0.413), HS 0.117 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable) |
+| T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum. |
+| T-paper | agreement 0.998, KL 0.007 (true 0.141–0.413), HS 0.117 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable). KL below observed minimum. |
 <!-- END replications -->
 
 **Reading.** With three runs per condition the preregistered tests support H1's HS part, H3, H4, H7 and H8; H2 is not supported by §5's criterion (its 3-vs-3 tests cannot reach α; "cannot tell at this N" under deviation 1's post-hoc rule), H1's KL part and H4b are not supported, and H5 and H6 are not evaluable. HS rises with true detail
@@ -253,7 +253,7 @@ above give the counts). Most E1 build scripts hard-code at least four of the pap
 `[14, 35, 41, 52, 73]`, 73 ≡ −40 mod 113), one picks frequencies by a random search, and the same weights score far
 higher against the published checkpoint than against T0 (target swap). With no explanation at all (E0) this happened in
 one run of three; the other two built blocks of consecutive frequencies and score near the random-initialisation floor.
-On the published checkpoint, scores of underspecified explanations measure memory, not the explanation.
+On the published checkpoint, scores for underspecified explanations can reflect frequency choices the agent supplied. Prior exposure is one explanation for those choices. The target swap measures their consequence for HS.
 
 ## Grader sensitivity (no new runs)
 

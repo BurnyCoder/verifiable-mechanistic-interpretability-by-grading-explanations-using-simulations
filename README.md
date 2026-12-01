@@ -5,11 +5,8 @@ Developed in a mechanistic interpretability hackathon on **automatically evaluat
 explanations**, which the authors co-organized in their mechanistic interpretability community and its Discord
 server, [mechinterp.com](https://mechinterp.com/).
 
-> **Status (2026-11-23): rounds 1 and 2 complete (N = 3 runs per condition); round 3 (N = 10) postponed to a later
-> day.** Results below are at N = 3 — not yet N = 10. Hypotheses, metrics and analyses were preregistered and pushed
-> before any result ([reports/preregistration.md](reports/preregistration.md)); every result number below is
-> regenerated from `results/` by `vmi analyse 2`. Paper draft: [reports/paper.pdf](reports/paper.pdf). Progress:
-> [reports/progress.md](reports/progress.md).
+> **Study status.** Rounds 1 and 2 are complete. The main explanation comparisons reached three builds per condition. The planned round with ten builds remains postponed (deviation 6).
+> The authors registered the hypotheses, metrics and primary analyses before the reported runs. Later analyses and protocol deviations are identified in the reports. `vmi analyse 2 --saved-only` rebuilds the cumulative tables from archived results. [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md).
 > **Interactive results explorer:** [burnycoder.github.io/…](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 > Round reviews, independent audits and a citation check: [reports/reviews/](reports/reviews/).
 > Replacement networks, agent transcripts and trained models: [Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation)
@@ -17,7 +14,7 @@ server, [mechinterp.com](https://mechinterp.com/).
 
 **Contents:** [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Visual overview](#visual-overview) · [In the agent's own words](#in-the-agents-own-words) · [Methodology](#methodology) · [Architecture](#architecture) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do)
 
-**Independent scientific audit · 26 November 2026.** The T0 hidden-state trend survives reconstruction from the saved grades. The output-KL trend fails, and the published checkpoint lacks a complete H3 replication. The report gives both rounds, each target, the post-hoc logit result, and the limits of the grading split. [Audit and claim ledger](reports/reviews/scientific-audit-2026-11-26.md) · [Reconstruction](results/scientific-audit/reconstruction.json).
+**Independent scientific audit · 26 November 2026.** The T0 hidden-state trend survives reconstruction from the saved grades. The output-KL trend fails, and the published checkpoint lacks a complete H3 replication. The report gives both rounds, each target, the post-hoc logit result, and the limits of the grading split. [Audit and claim ledger](reports/reviews/scientific-audit-2026-11-26.md) · [Reconstruction](results/scientific-audit/reconstruction.json) · [Review of what the edits removed and restored](reports/reviews/content-retention-2026-12-01.md).
 
 ## In one paragraph
 
@@ -68,9 +65,7 @@ accounting, and no-, wrong-explanation, wrong-target and planted-mechanism contr
 
 ## Highlights: what works and what doesn't
 
-Each row is one concrete comparison from the experiments, with its numbers read from `results/` (✅ the grader does
-what a valid grader should; ❌ it fails, or a trap the experiments exposed). HS = hidden-state similarity (0–1, higher
-= the rebuilt network computes the same intermediate quantities); KL = output divergence (lower = same answers).
+Each row compares a prediction with the saved results. ✅ marks an expected pattern and ❌ marks a failure or limitation. HS ranges from 0 to 1. A higher score means each network’s internal activity better predicts the other’s at the measured sites. Lower output KL means closer probabilities across all possible answers. [Grading formulas](src/vmi/grader/metrics.py).
 
 <!-- BEGIN highlights -->
 *Main simulator Claude Haiku 5.5, target T0 (main target network) unless stated; means over 3 run(s) per condition (round 2).*
@@ -111,7 +106,7 @@ Top: probability of the true answer on all 113 × 113 inputs (the target, left, 
 | **How output KL compares with internal similarity** | **Which frequencies each network built** |
 |---|---|
 | ![Output probabilities (output KL) against hidden-state similarity (HS)](reports/figures/kl_vs_hs_T0.png) | ![Frequencies built by each network](reports/figures/examples_T0.png) |
-| Lower KL indicates closer output distributions. The wrong-frequency builds and independent retrains can achieve small KL with low HS. HS is the average bidirectional predictability of three activation sites. | The bars show the Fourier spectrum of the neuron-to-logit map. The target frequencies are shaded. The illustrated E1 build used published frequencies that its explanation omitted. Both W-alg and the true explanations specify T0's frequencies. |
+| Each point is a main-simulator build or a no-agent reference. Marker shapes identify the conditions. Further left on the logarithmic KL axis means closer output probabilities. Higher up means better prediction between the networks’ internal states. Wrong-frequency builds, independent retrains and probability-distilled students sit low despite small KL. Pizza and redrawn-table builds overlap the detailed true explanations on HS. [Logit comparison in the paper](reports/paper/paper.md#42-output-kl-and-centred-logit-error-weight-discrepancies-differently). | The bars show the strength of each frequency in the neuron-to-logit map, scaled to the largest bar in that panel. Shading marks T0’s key frequencies. Peaks in E3 and E4 lie in the shaded bands. W-freq peaks at frequencies named by its wrong explanation. The illustrated E1 script listed the published checkpoint’s frequencies even though its prompt omitted them. [Frequency records](results/frequencies_round2.json). |
 
 The same results, explorable run by run (hover for each run's numbers; switch target, metric and simulator):
 [interactive results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
@@ -214,7 +209,7 @@ A script with weights access measures each target's mechanism (key frequencies, 
 per-neuron fits) and renders every explanation from one parameter dict. No number in an explanation is typed by hand,
 and each explanation's length is recorded.
 
-*Labels.* **T0**: the main target network (it differs from the published checkpoint; its weights and key frequencies were uploaded to Hugging Face on 2026-10-21, after the simulator's June 2026 training-data cutoff and its 2026-10-07 release, and the sandbox has no internet). **E0–E4**: true explanations with increasing detail (E0 task, architecture and training outline only, E1 algorithm only, E2 + the key frequencies, E3 + per-frequency quantities, E4 + a per-neuron table); "true" at the level of frequencies and component roles, except that T0's describe frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 uses only in its read-out, as used everywhere (paper §3.2). **W-freq, W-alg, W-role, W-scramble**: wrong explanations (wrong frequencies, the Pizza algorithm, wrong component roles, redrawn neuron frequencies and phases), length-matched except W-alg (about <!-- v:walg-shorter -->40<!-- /v --> % shorter). **HS**: hidden-state similarity, 0–1; 1 means each network's intermediate states are a linear function of the other's, and unrelated networks do not score 0 (random networks score above working networks that use other frequencies). **KL**: output divergence in nats, lower means the same answers with the same confidence. **Compiler**: our script that turns an explanation into weights without any AI.
+*Labels.* **T0**: the main target network (it differs from the published checkpoint; its weights and key frequencies were uploaded to Hugging Face on 2026-10-21, after the simulator's June 2026 training-data cutoff and its 2026-10-07 release, and the sandbox has no internet). **E0–E4**: true explanations with increasing detail (E0 task, architecture and training outline only, E1 algorithm only, E2 + the key frequencies, E3 + per-frequency quantities, E4 + a per-neuron table); "true" at the level of frequencies and component roles, except that T0's describe frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 uses only in its read-out, as used everywhere (paper §3.2). **W-freq, W-alg, W-role, W-scramble**: wrong explanations (wrong frequencies, the Pizza algorithm, wrong component roles, redrawn neuron frequencies and phases), length-matched except W-alg (about <!-- v:walg-shorter -->40<!-- /v --> % shorter). **HS** measures held-out linear prediction in both directions. The mean score of random networks exceeded that of the independent task-trained retrains on T0. **KL** measures divergence in nats between the full output distributions. **Compiler** means the deterministic script that writes a reference set of weights from the numerical specification.
 
 ### Simulator: how a replacement is built, without training
 
@@ -475,15 +470,10 @@ The labels used below (T0, E0–E4, W-*, HS, KL, compiler) are defined under
 <!-- END predictions-plain -->
 
 **In expert terms.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5 and H6 unresolved. H8 met its descriptive correlation criterion on a single training trajectory. [Independent verdicts and effect sizes](reports/reviews/scientific-audit-2026-11-26.md).
-interventions on the explanation with everything else fixed; H4 compares with explanation-free baselines; H7 and the
-memorisation target swap are counterfactual swaps of the target network; the format, self-test, effort and simulator
-variants are ablations; H8 is a correlation over training checkpoints. *Strength:* the supported hypotheses rest on three runs
-per condition (H1: a one-sided trend test; H4 and H7: one-sided rank tests at α = 0.05, Holm-corrected where
-preregistered; H3: a comparison of condition means; H8: descriptive); the wrong-frequency
-gap holds on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->; nothing here has reached the preregistered N = 10.
 
-Replications on the seed-sensitivity targets (preregistration §5: H1–H3 re-tested per target with the preregistered
-tests, which earlier versions only checked by direction; deviation 8):
+**What each comparison tests.** H1–H3 change the explanation given to the simulator. The descriptions vary in content and sometimes length. On T0, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v --> on the registered HS measure. Whitening the replacement’s activity in the reverse prediction brings the E2 and E3 means close together, and individual E3 and E4 scores overlap. The E3 mean exceeded the wrong-frequency mean on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->. H4 compares rebuilds with explanation-free baselines. H7 and the published-checkpoint swap keep a rebuild fixed and change its comparison target. The format, self-test, effort and simulator variants change how the rebuild is produced. H8 tracks association along one training run. The main T0 explanation comparisons used three simulator builds per condition. [Sensitivity measurements](results/sensitivity) · [Control measurements](results/controls).
+
+Across the three explanation levels that name the target frequencies (E2–E4), mean HS rose at each step on T0. On T1 it fell from E2 to E3, and on T2 it fell from E3 to E4. Neither seed target received the algorithm-only explanation (E1). The table gives the target-specific tests required by §5 of the preregistration. Earlier reports compared only the direction of the effects (deviation 8). [Saved target-specific results](results/hypotheses_round2.json) · [Frozen hypotheses](reports/preregistration.md#5-hypotheses-tests-and-falsification-criteria).
 
 <!-- BEGIN replications -->
 | Target | Mean HS (hidden-state similarity by linear prediction) by true level | H1 increasing HS (p, ρ) | H1 decreasing KL (p, ρ) | H2 E3 (+ per-frequency details) − W-freq (Δ HS, p) |
@@ -494,15 +484,15 @@ tests, which earlier versions only checked by direction; deviation 8):
 | T-new (target trained after the freeze) | E3 (+ per-frequency details) 0.910, E4 (+ per-neuron table) 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper (the published checkpoint) | E1 (algorithm only) 0.590, E3 (+ per-frequency details) 0.940, E4 (+ per-neuron table) 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
-H1 uses the available levels. The T0 (main target network) row restricts the ladder to E2–E4 as a post-hoc comparison. Unmarked H1 cells miss the registered criterion. H2 uses the single displayed contrast on seed targets. The main T0 H2 verdict uses all four contrasts with Holm correction. T-paper (the published checkpoint) is contamination-flagged.
+H1 uses the available levels. T0 (main target network) is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 (algorithm only) cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 (+ per-frequency details) versus W-freq (wrong frequencies). With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper (the published checkpoint) is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL (output divergence, 0 = identical class probabilities), HS (hidden-state similarity by linear prediction) | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
 | T0 (main target network) | agreement 1.000, KL (output divergence, 0 = identical class probabilities) 0.003 (true 2.12e-04–0.060), HS (hidden-state similarity by linear prediction) 0.070 | interval passes, upper-bound reading passes |
-| T1 (target from another seed) | agreement 0.854, KL (output divergence, 0 = identical class probabilities) 0.537 (true 0.001–0.498), HS (hidden-state similarity by linear prediction) 0.051 | interval fails, upper-bound reading fails |
+| T1 (target from another seed) | agreement 0.854, KL (output divergence, 0 = identical class probabilities) 0.537 (true 0.001–0.498), HS (hidden-state similarity by linear prediction) 0.051 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3 (+ per-frequency details), E4 (+ per-neuron table)). KL above observed maximum. |
 | T2 (target from another seed) | agreement 0.999, KL (output divergence, 0 = identical class probabilities) 0.006 (true 3.41e-05–0.049), HS (hidden-state similarity by linear prediction) 0.098 | interval passes, upper-bound reading passes |
-| T-new (target trained after the freeze) | agreement 0.907, KL (output divergence, 0 = identical class probabilities) 0.432 (true 0.012–0.328), HS (hidden-state similarity by linear prediction) 0.094 | interval fails, upper-bound reading fails (E2 (+ key frequencies) missing; full comparison unavailable) |
-| T-paper (the published checkpoint) | agreement 0.998, KL (output divergence, 0 = identical class probabilities) 0.007 (true 0.141–0.413), HS (hidden-state similarity by linear prediction) 0.117 | interval fails, upper-bound reading passes (E2 (+ key frequencies) missing; full comparison unavailable) |
+| T-new (target trained after the freeze) | agreement 0.907, KL (output divergence, 0 = identical class probabilities) 0.432 (true 0.012–0.328), HS (hidden-state similarity by linear prediction) 0.094 | interval fails, upper-bound reading fails (E2 (+ key frequencies) missing; full comparison unavailable). agreement below 0.99 (also E3 (+ per-frequency details)). KL above observed maximum. |
+| T-paper (the published checkpoint) | agreement 0.998, KL (output divergence, 0 = identical class probabilities) 0.007 (true 0.141–0.413), HS (hidden-state similarity by linear prediction) 0.117 | interval fails, upper-bound reading passes (E2 (+ key frequencies) missing; full comparison unavailable). KL below observed minimum. |
 <!-- END replications -->
 
 ### Better or worse than the baselines, controls and ablations, in plain words
@@ -615,8 +605,7 @@ The agent's own messages in these runs: [In the agent's own words](#in-the-agent
 
 **Output examples: which frequencies each network actually built** (the fourth figure of the [visual overview](#visual-overview)), against the target's own spectrum (the ground
 truth). The true-explanation replacement (E3 (+ per-frequency details)) builds the target's frequencies; the algorithm-only replacement (E1 (algorithm only))
-builds most of the *published paper's* frequencies despite their omission; the wrong-frequency replacement builds the wrong ones; the
-W-alg and the true explanations specify the same frequencies. Their registered HS comparison missed its criterion. The archived spectra show which frequencies each displayed build emphasized.
+builds most of the *published paper's* frequencies despite their omission. The wrong-frequency replacement builds the frequencies it was given. The Pizza and true explanations specify the same frequencies, and their builds overlap on HS. The illustrated independent retrain has peaks at other frequencies. The random network spreads activity across many frequencies. [Archived panels and selection rules](results/saved_report_inputs.json).
 
 ## Run matrix
 

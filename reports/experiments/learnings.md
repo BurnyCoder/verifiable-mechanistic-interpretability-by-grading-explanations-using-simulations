@@ -341,7 +341,7 @@ deviation 9).
   statistic cannot rank faithfulness. *Learning:* for "the
   score tracks X over training", compare with the end point itself, and ask whether the score adds anything beyond
   similarity to that end point.
-- **Coverage of small-sample intervals · corrected 26 November 2026.** With three iid continuous draws, the range covers the median with probability 3/4. Coverage of the mean depends on the distribution. Difference-of-means coverage depends on the laws in both groups. [Derivation and simulation](../reviews/scientific-audit-2026-11-26.md) · [Hesterberg](https://arxiv.org/pdf/1411.5279).
+- **Coverage of small-sample intervals · corrected 26 November 2026.** For three observations, the exact nominal 95% percentile bootstrap interval for their mean runs from the smallest observation to the largest. With independent draws from a continuous distribution this range covers the population median with probability 3/4. Coverage for the mean depends on the distribution, and coverage for a difference of means depends on both groups. The practical lesson was to calculate what the interval can cover at the actual sample size and state the sampling assumptions. [Derivation and simulation](../reviews/scientific-audit-2026-11-26.md) · [Hesterberg](https://arxiv.org/pdf/1411.5279).
 - **An independent re-implementation is cheap insurance.** A numpy forward pass and a scikit-learn ridge written from
   the preregistration reproduced every stored score (`results/audit4/regrade.json`), and enumeration-based exact tests
   reproduced every verdict. *Learning:* do this before reading any result, not after four audits.

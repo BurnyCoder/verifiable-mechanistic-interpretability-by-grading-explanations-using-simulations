@@ -1,10 +1,10 @@
 # Experiment 00 — Stage 0: tooling and smoke tests on the dev target
 
-*Development runs informed the tooling and choice of simulator. They are excluded from the reported agent cohort. The trained dev target itself is one of H7's fixed wrong-target comparators. [Protocol §§5, 9](../../preregistration.md) · [Wrong-target records](../../../results/controls/wrong_targets_T0.json).*
+*The development target was <!-- v:dev-target -->`wd1_s10` with key frequencies {19, 31, 45, 47}<!-- /v -->. Its builds informed the tooling and choice of simulator. The reported agent cohort excludes those builds. H7 uses the trained development network itself as a fixed wrong-target comparator. [Target selection](../../../results/targets_selection.json) · [Protocol §§5, 9](../../preregistration.md) · [Wrong-target records](../../../results/controls/wrong_targets_T0.json).*
 
 ## Goal
 
-Make every part of the pipeline work end to end on a target that is not reported: explainer, reference compiler,
+Exercise the full pipeline on the development target before collecting the reported builds, including the explainer, reference compiler,
 grader, sandbox isolation, local LLM throughput, and the simulator agent (planned: Qwen in OpenCode; used from round 1:
 Claude Haiku 5.5 in Claude Code).
 

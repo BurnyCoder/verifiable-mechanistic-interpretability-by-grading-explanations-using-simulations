@@ -1,13 +1,13 @@
 # Summary — grading mechanistic explanations by weights-blind simulation
 
-*Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en) — 2026-11-23.
+*Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en) — results from November 2026, text revised 2026-12-01.
 Developed in a mechanistic interpretability hackathon on automatically evaluating mechanistic interpretability
 explanations, co-organized by the authors in the [mechinterp.com](https://mechinterp.com/) community. Every result
 number below is generated from `results/` by `vmi analyse`.*
 
 ## Question
 
-Can an agent reconstruct a network's activity when given its explanation, architecture, task and self-test, with target weights withheld? We compared the replacement's output probabilities and hidden states with the target on the finite modular-addition grid.
+Can we grade an explanation automatically by asking a second agent to build the network it describes? For that grade to tell us about the explanation, adding correct details should help and supplying wrong details should hurt, even when both builds get the sums right. The agent got the explanation, architecture, task and self-test, with target weights withheld. We compared the two networks’ output probabilities and internal activity on the modular-addition grid. [Frozen predictions](preregistration.md#5-hypotheses-tests-and-falsification-criteria) · [Agent instructions](../sandbox_template/TASK.md).
 
 ## Setup in five lines
 
@@ -63,40 +63,32 @@ Replications on the seed-sensitivity targets (preregistration §5: H1–H3 re-te
 | T-new | E3 0.910, E4 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper | E1 0.590, E3 0.940, E4 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
-H1 uses the available levels. The T0 row restricts the ladder to E2–E4 as a post-hoc comparison. Unmarked H1 cells miss the registered criterion. H2 uses the single displayed contrast on seed targets. The main T0 H2 verdict uses all four contrasts with Holm correction. T-paper is contamination-flagged.
+H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
 | T0 | agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 | interval passes, upper-bound reading passes |
-| T1 | agreement 0.854, KL 0.537 (true 0.001–0.498), HS 0.051 | interval fails, upper-bound reading fails |
+| T1 | agreement 0.854, KL 0.537 (true 0.001–0.498), HS 0.051 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3, E4). KL above observed maximum. |
 | T2 | agreement 0.999, KL 0.006 (true 3.41e-05–0.049), HS 0.098 | interval passes, upper-bound reading passes |
-| T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable) |
-| T-paper | agreement 0.998, KL 0.007 (true 0.141–0.413), HS 0.117 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable) |
+| T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum. |
+| T-paper | agreement 0.998, KL 0.007 (true 0.141–0.413), HS 0.117 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable). KL below observed minimum. |
 <!-- END replications -->
 
 **Reading.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5 and H6 unresolved. H8 met its descriptive correlation criterion on a single training trajectory. The published checkpoint satisfies only the upper-bound H3 reading on observed levels. [Dated audit and target-level results](reviews/scientific-audit-2026-11-26.md).
 
 ## What this means
 
+The largest gain in internal similarity came when the description first named T0’s frequencies. Under the primary measure, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v -->. The difference between E2 and E3 was sensitive to how the grader weighted internal directions. Across the seed targets, E3 also scored higher than W-freq, although several targets lacked the algorithm-only condition that made the largest step testable on T0. The agent–compiler comparison was measurable even though the simulator-capability experiment stopped early. In the seed-target extension, the compiler scored below every agent build in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v -->. This comparison used three builds per condition. [Sensitivity and compiler comparisons](experiments/02-round2/experiment.md) · [Results behind the replications](../results/scientific-audit/reconstruction.json).
+
 - **Output and hidden-state metrics answered different questions.** On T0, students distilled with temperature-one KL attained small KL and low HS. Exact softmax probabilities determine centred logits. A squared-error comparison gives more weight to wrong-class logit discrepancies in this setting. All observed E3 builds had lower scale-adjusted logit error than W-alg (<!-- v:au-fvu -->E3 0.123–0.210, W-alg 0.232–0.232<!-- /v -->). This was a post-hoc comparison. [Hinton et al., §2](https://arxiv.org/pdf/1503.02531).
 - **H2 is not supported at N = 3 by its preregistered criterion** (3-vs-3 tests cannot reach α after Holm; a post-hoc
   rule reads "cannot tell at this N"), and **H4b is falsified** (HS fell as predicted; KL followed the planted model's
   dip and recovery in accuracy). Specificity (H7) was shown only against networks with other key frequencies.
-- **HS works at the level of frequencies, not below it, and there a weights-only spectrum comparison and a logit-level
-  output comparison do about as well.** At N = 3 it did not separate the agents' rebuilds of the
-  Clock and the Pizza algorithm with the same frequencies, nor of a correct neuron table and a scrambled one (a literal,
-  agent-free rebuild of the scrambled table does lose <!-- v:a5-scr-t0 -->0.09<!-- /v --> on T0, not on the other targets); a neuron-level or
-  causal second metric is needed for finer explanations. Post hoc, Zhong et al.'s Clock/Pizza diagnostic shows the blind spot inside the
-  true explanations too: T0 has Clock-typical distance irrelevance (<!-- v:cp-t0 -->0.75<!-- /v -->), its E1–E3 rebuilds are Pizza-like
-  (<!-- v:cp-e13 -->0.13–0.18<!-- /v -->), and HS still rates them high; the rebuilds that did land on the Clock side
-  (<!-- v:a9-cp-clock-builds -->two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66<!-- /v -->) score no higher
-  (<!-- v:a9-cp-clock-hs -->0.91–0.95<!-- /v --> vs <!-- v:a9-cp-pizza-hs -->0.89–0.97<!-- /v -->; post hoc, audit 9).
+- **The measured distinction depends on the unit being compared.** The embedding-spectrum check captures much of the frequency-level ordering without a forward pass. At the neuron level, a one-to-one correlation gave higher scores to rebuilds given the real neuron table than to those given the redrawn one. The primary whole-layer HS comparison was inconclusive. The literal compiler build lost <!-- v:a5-scr-t0 -->0.09<!-- /v --> HS on the redrawn table on T0. In the post-hoc output diagnostic, T0’s distance irrelevance was <!-- v:cp-t0 -->0.75<!-- /v -->. The E1–E3 rebuilds had Pizza-typical condition means (<!-- v:cp-e13 -->0.13–0.18<!-- /v -->), even though E2 and E3 scored highly on HS. Among frequency-matched builds, HS ranges overlapped for those with Clock-typical and Pizza-typical outputs (<!-- v:a9-cp-clock-hs -->0.91–0.95<!-- /v --> and <!-- v:a9-cp-pizza-hs -->0.89–0.97<!-- /v -->). The Clock-side builds included <!-- v:a9-cp-clock-builds -->two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66<!-- /v -->. [Saved diagnostic](../results/controls/clock_pizza.json) · [Zhong et al., §4](https://arxiv.org/html/2306.17844).
 - **The agent's repair is part of the score.** Every run checked task accuracy, through the self-test or its own code
   (<!-- v:any-label -->all 96<!-- /v -->); removing the self-test did not remove that feedback, so only the agent-free
   compiler measures an explanation without it.
-- **Grade on models whose mechanism the simulator cannot have seen.** The simulator fills gaps in an explanation with what it remembers of the published mechanism
-  (cued by the sandbox's description of the paper's exact architecture and, for the algorithm-only explanation, by the paper's own algorithm), which confounds scores of underspecified explanations on famous models (full explanations
-  still scored as expected on the published checkpoint).
+- **A published target can reward choices the explanation left open.** Some rebuilds used published frequencies that the prompt omitted. Holding the replacement weights fixed and changing the grading target raised mean HS on the published checkpoint. The architecture and algorithm descriptions are possible cues. The records do not identify how the agent chose those frequencies. [Build scripts and target swaps](../results/frequencies_round2.json).
 
 ## Status and next steps
 
