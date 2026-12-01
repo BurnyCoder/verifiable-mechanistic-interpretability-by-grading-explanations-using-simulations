@@ -21,7 +21,19 @@ server, [mechinterp.com](https://mechinterp.com/).
 
 ## In one paragraph
 
-**Plain language.** We gave a second AI agent a description of a modular-addition network, its architecture, task and arithmetic self-test. The agent could write and test its own replacement weights inside a sandbox. The target weights were withheld. We checked whether the replacement gave similar answers and whether its internal activity could predict the original's. The hidden-state score rose as descriptions supplied more detail on the main target. Giving the wrong frequencies could still produce accurate answers.
+**Plain language.** People (and now AI agents) write explanations of how neural networks work. How do we check an
+explanation automatically? We hand it to a second AI agent and ask it to build a replacement network from scratch.
+The agent gets the task, the network design and, in the main experiment, a way to test its answers. During the run
+it cannot inspect the original weights or search the web. There are many ways to get the right answers, so we also
+look inside. If the rebuild gives similar answers **and** we can predict each network’s internal activity from the
+other’s at corresponding layers, that is evidence the explanation captured part of how the original works. If only
+the answers match, the explanation may have missed a step, or the agent may have misread it. On our main addition
+network, the internal score rose as the algorithm descriptions became more detailed. Some rebuilds
+given the wrong frequencies (the repeating patterns used to represent numbers) got every sum right. Their internal
+scores were far lower than those of rebuilds given the correct frequencies.
+The *Clock* and *Pizza* explanations described different ways to use the same frequencies. Their rebuilds’ internal
+scores overlapped. [Agent instructions](sandbox_template/TASK.md) · [Measured comparisons](#highlights-what-works-and-what-doesnt) · [Clock and Pizza algorithms](https://arxiv.org/html/2306.17844).
+
 *Why it matters:* AI agents can now produce explanations far faster than people can check them, so the checking has to
 be automatic too, and an automatic check is only useful if it rewards true explanations and catches wrong ones. This
 project tests exactly that, on a small network whose mechanism is well understood.
