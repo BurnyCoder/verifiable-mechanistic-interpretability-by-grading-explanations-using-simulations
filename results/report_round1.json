@@ -21,5 +21,9 @@
     ]
   },
   "source": "saved measurements and archived examples",
-  "archived_figures": []
+  "archived_figures": [],
+  "historical_figure_manifests": {
+    "end_of_round": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e878585312f6e0c238173db4d81e650db461c32e/results/report_round1.json",
+    "later_illustrated_edition": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e8f076c82a45e2598a4d62d91a6c89594ce65972/results/report_round1.json"
+  }
 }

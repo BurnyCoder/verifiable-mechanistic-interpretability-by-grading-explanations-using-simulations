@@ -4,6 +4,7 @@ Global context: `vmi analyse` must regenerate every number in the documents from
 """
 
 import json
+import os
 
 from vmi.analysis import report, tables
 
@@ -23,8 +24,11 @@ def test_inject_all_is_idempotent(tmp_path):
     doc.write_text("<!-- BEGIN a -->\n<!-- END a -->\n", encoding="utf-8")
     report.inject_all(doc, {"a": "row"})
     once = doc.read_text(encoding="utf-8")
+    os.utime(doc, (1_000_000_000, 1_000_000_000))
+    modified = doc.stat().st_mtime_ns
     report.inject_all(doc, {"a": "row"})
     assert doc.read_text(encoding="utf-8") == once
+    assert doc.stat().st_mtime_ns == modified
 
 
 def test_inline_values_are_filled_in_place_without_breaking_the_sentence(tmp_path):

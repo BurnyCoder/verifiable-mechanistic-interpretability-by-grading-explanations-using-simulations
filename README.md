@@ -199,9 +199,7 @@ rules (§2); their key frequencies as measured by the explainer:
 
 ### Data
 
-The task is (a + b) mod 113. Every score uses all 113² = 12,769 input pairs, so no score depends on a sample of
-inputs. The targets were trained on a 30 % split of these pairs. The simulator gets the target only through the
-explanation: its `selftest.py` checks accuracy against the task labels, never against the target.
+The task is (a + b) mod 113. The two primary grades use the full grid of 113² = 12,769 ordered inputs. The target trained on a 30% split. The simulator gets target-specific details through the explanation. Its self-test compares answers with the task labels. The grader fits the hidden-state alignment on separate folds of the grid. For <!-- v:au-fold -->10,236 of 12,656 (80.9%)<!-- /v --> off-diagonal inputs, the fit saw the reversed pair. Performance on previously unseen *unordered* pairs remains an open question. [Grading folds and overlap](reports/reviews/scientific-audit-2026-11-26.md#metric-discrepancies-and-uncertainty).
 
 ### Explanations: what is varied
 
@@ -346,7 +344,7 @@ then builds the PDF). Progress, plan and learnings files are written by hand.
 | Calibration on a planted mechanism (H4b, falsified by its preregistered criterion): HS (hidden-state similarity, held-out bidirectional linear predictability) falls steadily as predicted; output KL (output divergence, 0 = identical class probabilities) follows the planted model's dip and recovery in accuracy instead of rising | Score against the target's training checkpoints (H8) |
 |---|---|
 | ![Planted-mechanism calibration](reports/figures/planted_T0.png) | ![Trajectory](reports/figures/trajectory_T0.png) |
-| **Score against explanation length:** the jump comes with the key frequencies (E2 (+ key frequencies)), not with length | **Simulator ablation (negative):** local Qwen models at chance, Haiku near the compiler |
+| **Score against explanation length.** HS rises when E2 names the frequencies. Length and content change together. | **Simulator ablation (negative):** local Qwen models at chance, Haiku near the compiler |
 | ![Length](reports/figures/length_T0.png) | ![Simulators](reports/figures/simulators_T0.png) |
 
 ### Eval scores: method, controls, baselines and ablations
@@ -430,6 +428,8 @@ about the grader). Whether stronger AIs do better (H5, H6) could not be tested, 
 a working network. "Direction matches" only says whether the numbers went the predicted way; the formal verdict adds
 the preregistered statistical test, which for H2 needs more than three runs per condition.
 
+With three builds in a condition, the exact 95% percentile bootstrap interval for its mean spans just the smallest to the largest observation. For independent draws from a continuous distribution, this range covers the population median 75% of the time. Coverage for the mean depends on the distribution. In the saved standard-normal simulation, coverage was <!-- v:au-coverage -->75.11% and 80.79%<!-- /v --> for a mean and a difference between two means, respectively. An interval crossing zero leaves the direction of the difference uncertain. [Coverage calculation](results/scientific-audit/reconstruction.json) · [Hesterberg](https://arxiv.org/pdf/1411.5279).
+
 **Changes after the protocol freeze.** Every change after the freeze is a dated deviation in the
 [preregistration](reports/preregistration.md) ("Post-freeze deviations"), and every one was made after some per-run
 scores had been seen.
@@ -471,7 +471,9 @@ The labels used below (T0, E0–E4, W-*, HS, KL, compiler) are defined under
 
 **In expert terms.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5 and H6 unresolved. H8 met its descriptive correlation criterion on a single training trajectory. [Independent verdicts and effect sizes](reports/reviews/scientific-audit-2026-11-26.md).
 
-**What each comparison tests.** H1–H3 change the explanation given to the simulator. The descriptions vary in content and sometimes length. On T0, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v --> on the registered HS measure. Whitening the replacement’s activity in the reverse prediction brings the E2 and E3 means close together, and individual E3 and E4 scores overlap. The E3 mean exceeded the wrong-frequency mean on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->. H4 compares rebuilds with explanation-free baselines. H7 and the published-checkpoint swap keep a rebuild fixed and change its comparison target. The format, self-test, effort and simulator variants change how the rebuild is produced. H8 tracks association along one training run. The main T0 explanation comparisons used three simulator builds per condition. [Sensitivity measurements](results/sensitivity) · [Control measurements](results/controls).
+**What each comparison tests.** H1–H3 change the explanation given to the simulator. The descriptions vary in content and sometimes length. On T0, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v --> on the registered HS measure. Whitening the replacement’s activity in the reverse prediction brings the E2 and E3 means close together, and individual E3 and E4 scores overlap. The E3 mean exceeded the wrong-frequency mean on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->. H4 compares rebuilds with explanation-free baselines. H7 and the published-checkpoint swap keep a rebuild fixed and change its comparison target. The format, self-test, effort and simulator variants change how the rebuild is produced. The main T0 explanation comparisons used three simulator builds per condition. [Sensitivity measurements](results/sensitivity) · [Control measurements](results/controls).
+
+H8 compares checkpoints from one training run. In a post-hoc check, the final target and the other networks sharing its frequencies also aligned more closely with later checkpoints during circuit formation. Small changes after the loss levelled off affected their whole-run rank correlations. Even the final target had a lower correlation than every E3/E4 rebuild. [Checkpoint controls](results/audit4/h8_positive_control.json) · [Paper §4.3](reports/paper/paper.md#43-calibration-specificity-and-training-dynamics).
 
 Across the three explanation levels that name the target frequencies (E2–E4), mean HS rose at each step on T0. On T1 it fell from E2 to E3, and on T2 it fell from E3 to E4. Neither seed target received the algorithm-only explanation (E1). The table gives the target-specific tests required by §5 of the preregistration. Earlier reports compared only the direction of the effects (deviation 8). [Saved target-specific results](results/hypotheses_round2.json) · [Frozen hypotheses](reports/preregistration.md#5-hypotheses-tests-and-falsification-criteria).
 
@@ -484,7 +486,7 @@ Across the three explanation levels that name the target frequencies (E2–E4), 
 | T-new (target trained after the freeze) | E3 (+ per-frequency details) 0.910, E4 (+ per-neuron table) 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper (the published checkpoint) | E1 (algorithm only) 0.590, E3 (+ per-frequency details) 0.940, E4 (+ per-neuron table) 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
-H1 uses the available levels. T0 (main target network) is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 (algorithm only) cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 (+ per-frequency details) versus W-freq (wrong frequencies). With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper (the published checkpoint) is contamination-flagged.
+H1 uses the available levels. T0 (main target network) is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 (algorithm only) cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 (+ per-frequency details) versus W-freq (wrong frequencies). With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. A two-level H1 trend with three builds per level has the same limit. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper (the published checkpoint) is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL (output divergence, 0 = identical class probabilities), HS (hidden-state similarity by linear prediction) | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
@@ -493,6 +495,8 @@ H1 uses the available levels. T0 (main target network) is restricted to E2–E4 
 | T2 (target from another seed) | agreement 0.999, KL (output divergence, 0 = identical class probabilities) 0.006 (true 3.41e-05–0.049), HS (hidden-state similarity by linear prediction) 0.098 | interval passes, upper-bound reading passes |
 | T-new (target trained after the freeze) | agreement 0.907, KL (output divergence, 0 = identical class probabilities) 0.432 (true 0.012–0.328), HS (hidden-state similarity by linear prediction) 0.094 | interval fails, upper-bound reading fails (E2 (+ key frequencies) missing; full comparison unavailable). agreement below 0.99 (also E3 (+ per-frequency details)). KL above observed maximum. |
 | T-paper (the published checkpoint) | agreement 0.998, KL (output divergence, 0 = identical class probabilities) 0.007 (true 0.141–0.413), HS (hidden-state similarity by linear prediction) 0.117 | interval fails, upper-bound reading passes (E2 (+ key frequencies) missing; full comparison unavailable). KL below observed minimum. |
+
+When both a true condition and the wrong-frequency condition miss the agreement threshold, that failure alone does not identify the wrong frequencies as its cause.
 <!-- END replications -->
 
 ### Better or worse than the baselines, controls and ablations, in plain words

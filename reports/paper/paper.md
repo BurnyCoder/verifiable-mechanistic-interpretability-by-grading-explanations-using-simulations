@@ -147,7 +147,7 @@ target (the first `wd1` seed whose key frequencies differ from the paper's; `wd1
 the other published `wd1` seeds T2 has the most key frequencies (<!-- v:a5-t2 -->six<!-- /v -->) and T1 the fewest (<!-- v:a5-t1 -->3, tied with `wd1_s9`<!-- /v -->; the preregistered rule took the lower seed; published key frequencies of every seed and the rules applied: `results/targets_selection.json`); T-new was trained after the
 protocol freeze, so no development choice could be tuned to it; T-paper is the paper's own checkpoint
 (contamination-flagged: its explanation is published); the dev target was used for all development, and no dev-target
-agent build enters the reported cohort. H7 uses the development network as one of its fixed comparison targets. Our literature review identified no paper analysing these particular T0–T2 checkpoints. Their weights and an automated analysis with their key frequencies (for example `wd1_s1/analysis/key_freqs.json`) were uploaded with the development target on 2026-10-21. This upload followed the provider’s stated June 2026 training-data cutoff and 2026-10-07 release. The sandbox prevented web searches during the run. The records cannot establish what the simulator learned about this task in pretraining. [Target repository history](https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/commits/98c61de0c6e6219be70bb7eef60390ab510164f2) · [Provider model overview](https://platform.claude.com/docs/en/models/overview) · [Provider release announcement](https://www.anthropic.com/claude-haiku-5-5). T-paper is the paper's checkpoint
+agent build enters the reported cohort. H7 uses the development network as one of its fixed comparison targets. Our literature review identified no paper analysing these particular T0–T2 checkpoints. Their weights and an automated analysis with their key frequencies (for example `wd1_s1/analysis/key_freqs.json`) were uploaded with the development target on 2026-10-21. The repository history dates the upload. The date it first became publicly visible is unknown. The upload followed the provider’s stated June 2026 training-data cutoff and 2026-10-07 release. The sandbox prevented web searches during the run. The records cannot establish what the simulator learned about this task in pretraining. [Target checkpoint collection](https://huggingface.co/BurnyCoder/grokking-modular-addition-runs) · [Upload history](https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/commits/98c61de0c6e6219be70bb7eef60390ab510164f2) · [T0 frequency file](https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/blob/98c61de0c6e6219be70bb7eef60390ab510164f2/wd1_s1/analysis/key_freqs.json) · [Provider model overview](https://platform.claude.com/docs/en/models/overview) · [Haiku cutoff and release date](https://platform.claude.com/docs/en/models/haiku-5-5/overview) · [Release announcement](https://www.anthropic.com/claude-haiku-5-5). T-paper is the paper's checkpoint
 ([callummcdougall/grokking_full_run_data](https://huggingface.co/callummcdougall/grokking_full_run_data)); T-new
 (`new_s11`) was trained by this project.
 
@@ -292,9 +292,11 @@ scrambled neuron table score like true explanations on HS; the matched-neuron co
 from E4, and so does HS for the compiler's literal builds on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower for the scrambled table; elsewhere the gap is <!-- v:a5-scr-other -->within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher<!-- /v -->; Appendix A). The compiler's E0 column is its own
 default build of the Clock algorithm text (Pizza-like by Zhong et al.'s diagnostic, §5): E0 states no algorithm, and the compiler then builds the same network as for E1.
 
+<a name="42-output-probabilities-are-not-mechanism-output-logits-partly-are"></a>
+
 ### 4.2 Output KL and centred-logit error weight discrepancies differently
 
-![Output KL against HS on T0 for agent runs and no-agent reference models.](../figures/kl_vs_hs_T0.png)
+![Output KL against HS on T0. Moving left means closer output probabilities. Moving up means the networks’ hidden states predict one another more closely. Each point is one agent build or one no-agent reference.](../figures/kl_vs_hs_T0.png)
 
 <!-- BEGIN baselines-T0 -->
 | Reference point | what it has | n | task accuracy | KL_out ↓ | HS ↑ |
@@ -388,12 +390,13 @@ quantities that trend with time, the same correlation was computed for replaceme
 (W-freq, E1, E0; post hoc negative controls, orange in the figure): their ρ is at most <!-- v:h8-ctrl-max -->+0.14<!-- /v --> and
 <!-- v:h8-ctrl-neg -->eight of nine<!-- /v --> are negative, so the rise is specific to replacements that carry T0's frequencies. *Reference networks (post hoc,
 audit 4; `scripts/audit4/h8_positive_control.py`).* The same correlation for networks that are not agent replacements
-shows what it can mean. During circuit formation (the <!-- v:h8-nform -->150<!-- /v --> checkpoints up to step <!-- v:h8-split -->14,900<!-- /v -->, after which the
-restricted loss stays within 20 % of its minimum) every network that carries T0's frequencies — final T0 itself, T0
-restricted to its key frequencies, the agent-free compiler's E3 build and all six replacements — rises in step with the
-restricted loss (ρ ≥ <!-- v:h8-form -->0.996<!-- /v -->), and an independent retrain falls (<!-- v:h8-form-retrain -->-1.00<!-- /v -->). In the <!-- v:h8-nplat -->251<!-- /v --> checkpoints after
-grokking the restricted loss creeps up (<!-- v:h8-rl-drift -->5.2e-08 to 5.7e-08<!-- /v -->), every replacement's HS drifts down (plateau ρ
-<!-- v:h8-plat-rep -->0.69<!-- /v -->) while final T0's drifts up (<!-- v:h8-plat-final -->-0.69<!-- /v -->), and this plateau sets the size of the whole-trajectory ρ: final T0
+shows what it can mean. The early segment includes the first checkpoint from which restricted loss stays within 20% of its minimum
+(step <!-- v:h8-split -->14,900<!-- /v -->, <!-- v:h8-nform -->150<!-- /v --> checkpoints through that step). During this phase, every tested network carrying
+T0's frequencies, including final T0, Fourier-restricted T0, the agent-free E3 compiler build and all six replacements, showed rising HS
+as restricted loss fell (ρ ≥ <!-- v:h8-form -->0.996<!-- /v -->). The independent retrain showed the opposite association (<!-- v:h8-form-retrain -->-1.00<!-- /v -->).
+Over the remaining <!-- v:h8-nplat -->251<!-- /v --> checkpoints, restricted loss reached its minimum and then increased slightly (minimum to final value
+<!-- v:h8-rl-drift -->5.2e-08 to 5.7e-08<!-- /v -->). Every replacement's HS drifted down (plateau ρ
+<!-- v:h8-plat-rep -->0.69<!-- /v -->) while final T0's drifted up (<!-- v:h8-plat-final -->-0.69<!-- /v -->), and this plateau sets the size of the whole-trajectory ρ: final T0
 itself gets <!-- v:h8-pos-final -->0.59<!-- /v -->, below every replacement, T0 restricted to its key frequencies <!-- v:h8-pos-fr -->0.99<!-- /v --> and the compiler's E3 build
 <!-- v:h8-pos-comp -->0.88<!-- /v -->. So H8 shows that the replacements share T0's frequency structure and therefore resemble T0's checkpoints
 once that structure has formed; it does not show a separate ability of HS to track circuit formation, and the size of
@@ -626,7 +629,7 @@ tests, which earlier versions only checked by direction; deviation 8):
 | T-new | E3 0.910, E4 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper | E1 0.590, E3 0.940, E4 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
-H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper is contamination-flagged.
+H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. A two-level H1 trend with three builds per level has the same limit. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
@@ -635,6 +638,8 @@ H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc co
 | T2 | agreement 0.999, KL 0.006 (true 3.41e-05–0.049), HS 0.098 | interval passes, upper-bound reading passes |
 | T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum. |
 | T-paper | agreement 0.998, KL 0.007 (true 0.141–0.413), HS 0.117 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable). KL below observed minimum. |
+
+When both a true condition and the wrong-frequency condition miss the agreement threshold, that failure alone does not identify the wrong frequencies as its cause.
 <!-- END replications -->
 
 **Reading.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5’s capability prediction and H6 unresolved. In H5’s separate T0 comparison the compiler score never fell below every agent replicate. On the additional seed targets this happened in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v --> (§4.5). H8 met its descriptive correlation criterion on a single training trajectory. On T-paper, wrong-frequency KL falls below the measured E3–E4 interval. It satisfies the separately worded upper-bound check on those levels. E2 is absent, leaving the full replication unresolved.
@@ -778,7 +783,7 @@ them and Haiku is not located.
   (deviation 6).
 - **One task, one architecture.** All targets are one-layer modular-addition transformers. Whether HS stays informative
   for deeper networks, where linear maps across layers are less constrained, is untested.
-- **One simulator family in the main arm, with possible prior exposure.** The published checkpoint’s frequencies appeared in <!-- v:e1-mem -->five of six<!-- /v --> E1 and <!-- v:e0-mem -->one of three<!-- /v --> E0 build scripts (§4.6). No sandbox instruction in these conditions named the frequencies or the paper. The architecture description matches the published model, E1 describes its algorithm and E0 outlines its training setup, including the split, optimiser and weight decay. These are potential cues. The records do not distinguish prior familiarity from other ways of choosing frequencies. On T-paper, an underspecified explanation can therefore receive credit for choices the agent supplied. T0–T2 use different checkpoints, and T-new was trained after the protocol freeze (§3.1).
+- **One simulator family in the main arm, with possible prior exposure.** The published checkpoint’s frequencies appeared in <!-- v:e1-mem -->five of six<!-- /v --> E1 and <!-- v:e0-mem -->one of three<!-- /v --> E0 build scripts (§4.6). No sandbox instruction in these conditions named the frequencies or the paper. The architecture description matches the published model and E1 describes its algorithm. Only E0’s explanation gives the training outline. It specifies a 30% split, cross-entropy, AdamW and weight decay. It omits the learning rate, the decay coefficient and the number of training steps. The architecture, algorithm and supplied training details are potential cues. [E0 prompt](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E0/EXPLANATION.md) · [E1 prompt](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E1/EXPLANATION.md). The records do not distinguish prior familiarity from other ways of choosing frequencies. On T-paper, an underspecified explanation can therefore receive credit for choices the agent supplied. T0–T2 use different checkpoints, and T-new was trained after the protocol freeze (§3.1).
 - **The agent repairs and tunes.** Agents adjust constants against task accuracy, and they turn a
   self-inconsistent explanation (W-role) into a working adder (Section 5); the static audit sees only the final build
   script and flags only gradient-descent and optimiser patterns, so it passed the <!-- v:a7-search -->7 of 96<!-- /v --> final scripts that

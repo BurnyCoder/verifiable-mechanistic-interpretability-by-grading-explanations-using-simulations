@@ -59,6 +59,17 @@ def test_published_top1_matches_primary_record():
     assert row["within_tolerance_of_max"] > row["accuracy"]
 
 
+def test_round_one_figure_provenance_survives_regeneration():
+    """The earlier seven-figure publication and the later illustrated edition are distinct sources."""
+    manifest = json.loads((REPO_ROOT / "results/report_round1.json").read_text(encoding="utf-8"))
+    report_text = (REPO_ROOT / "reports/experiments/01-round1/experiment.md").read_text(encoding="utf-8")
+    links = manifest["historical_figure_manifests"]
+    assert set(links) == {"end_of_round", "later_illustrated_edition"}
+    assert len(set(links.values())) == 2
+    for url in links.values():
+        assert url.endswith("/results/report_round1.json") and url in report_text
+
+
 @pytest.mark.parametrize("number", [1, 2])
 def test_independent_estimates_agree_with_reporting(number):
     """Compare two implementations, using run identities and numeric estimates before display rounding."""

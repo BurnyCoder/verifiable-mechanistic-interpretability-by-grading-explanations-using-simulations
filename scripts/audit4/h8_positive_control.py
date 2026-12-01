@@ -44,13 +44,13 @@ def phases(out: dict, traj: dict) -> dict:
     """Split the 401 checkpoints into circuit formation and the post-grokking plateau and recompute every ρ in each.
 
     Why: the whole-trajectory ρ turned out lower for final T0 itself than for the replacements, so its size cannot mean
-    "tracks circuit formation better". Rule (post hoc, stated before splitting): the plateau starts at the first
-    checkpoint after which the restricted loss never again exceeds PLATEAU_FACTOR × its minimum; formation = all
-    checkpoints before (and including) that step."""
+    "tracks circuit formation better". The post-hoc boundary is the first checkpoint from which restricted loss
+    stays within PLATEAU_FACTOR × its minimum. The reported early segment includes that boundary checkpoint.
+    The late segment contains all subsequent checkpoints."""
     steps, rl = np.array(traj["steps"]), np.array(traj["restricted_loss"])
     nl = -np.log(rl)
     above = np.nonzero(rl > PLATEAU_FACTOR * rl.min())[0]
-    start = int(above.max()) + 1  # first index of the plateau
+    start = int(above.max()) + 1  # first index within the threshold for good, included in the early segment
     form, plat = np.arange(len(steps)) <= start, np.arange(len(steps)) > start
     curves = {k: np.array(v) for k, v in out["hs"].items()}
     curves.update({r["run_id"]: np.array(r["hs"]) for r in traj["replacements"]})

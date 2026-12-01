@@ -1,5 +1,11 @@
 {
   "source_commit": "3281193efd1a45229fd6238830e3c12f911f2f2f",
+  "historical_figure_manifests": {
+    "1": {
+      "end_of_round": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e878585312f6e0c238173db4d81e650db461c32e/results/report_round1.json",
+      "later_illustrated_edition": "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e8f076c82a45e2598a4d62d91a6c89594ce65972/results/report_round1.json"
+    }
+  },
   "table_source": "README.md#outputs-T0, generated from seed-zero runs; only rounded per-input values were retained",
   "example_table": "| Input | True answer | target T0 | agent E3 | agent E4 | agent E1 | agent W-freq | agent W-alg | retrain (wd1_s2) | random init |\n|---|---|---|---|---|---|---|---|---|---|\n| 5 + 7 | 12 | 12 ✓ (1.00) | 12 ✓ (0.98) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 68 ✗ (0.01) |\n| 60 + 80 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 66 ✗ (0.02) |\n| 112 + 112 | 111 | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 66 ✗ (0.02) |\n| 4 + 90 | 94 | 94 ✓ (1.00) | 97 ✗ (0.49) | 94 ✓ (0.98) | 94 ✓ (1.00) | 94 ✓ (1.00) | 94 ✓ (0.83) | 94 ✓ (1.00) | 68 ✗ (0.02) |\n| 0 + 27 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 30 ✗ (0.73) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (0.83) | 27 ✓ (1.00) | 68 ✗ (0.02) |\n| **accuracy, all 12,769 inputs** | 1.000 | 1.000 | 1.000 | 0.979 | 1.000 | 1.000 | 1.000 | 1.000 | 0.010 |\n| **HS (insides vs. target)** | – | 1 (itself) | 0.94 | 0.91 | 0.05 | 0.06 | 0.89 | 0.18 | 0.23 |\n\n*Archived seed-zero top-1 answers and probabilities at the published precision. The last two rows summarize the full input grid.*",
   "archived_panels_sha256": {

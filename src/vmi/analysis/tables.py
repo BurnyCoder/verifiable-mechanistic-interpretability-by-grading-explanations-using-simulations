@@ -906,12 +906,15 @@ def replications_table(max_round: int) -> str:
             "A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. "
             "Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 "
             "versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol "
-            "requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build "
+            "requires p strictly below 0.05. A two-level H1 trend with three builds per level has the same limit. "
+            "The post-hoc rule calls this insufficient resolution. With one build "
             "per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. "
             "T-paper is contamination-flagged.",
             "", "| Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |",
             "|----------|------------------------------------|-------------------------------------------|"]
     out.extend(f"| {r['target_id']} | {r['h3_observed']} | {r['h3']} |" for r in rows)
+    out += ["", "When both a true condition and the wrong-frequency condition miss the agreement threshold, "
+            "that failure alone does not identify the wrong frequencies as its cause."]
     return "\n".join(out)
 
 
@@ -1134,6 +1137,8 @@ def inject(path: Path, name: str, text: str) -> None:
     """Replace the marked block `name` in a markdown file (markers must already exist)."""
     s = path.read_text(encoding="utf-8")
     pat = re.compile(rf"(<!-- BEGIN {re.escape(name)} -->).*?(<!-- END {re.escape(name)} -->)", re.S)
-    if not pat.search(s):
+    updated, count = pat.subn(lambda m: m.group(1) + "\n" + text.strip("\n") + "\n" + m.group(2), s)
+    if not count:
         raise KeyError(f"markers for {name} not found in {path}")
-    path.write_text(pat.sub(lambda m: m.group(1) + "\n" + text.strip("\n") + "\n" + m.group(2), s), encoding="utf-8", newline="\n")
+    if updated != s:
+        path.write_text(updated, encoding="utf-8", newline="\n")

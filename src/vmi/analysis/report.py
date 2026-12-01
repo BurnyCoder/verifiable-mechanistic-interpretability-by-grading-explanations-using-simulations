@@ -20,11 +20,17 @@ DOCS = ["README.md", "reports/summary.md", "reports/experiments/experiments.md",
 ROUND_DOCS = {1: "reports/experiments/01-round1/experiment.md", 2: "reports/experiments/02-round2/experiment.md",
               3: "reports/experiments/03-round3/experiment.md"}  # a round's own report only ever gets that round's numbers
 TARGETS = ["T0", "T1", "T2", "T-new", "T-paper", "dev"]
+SAVED_INPUTS = "results/saved_report_inputs.json"
+
+
+def saved_archive() -> dict:
+    """Read the recorded panels, transcript excerpts and pinned historical publication links offline."""
+    return json.loads((REPO_ROOT / SAVED_INPUTS).read_text(encoding="utf-8"))
 
 
 def saved_inputs(max_round: int) -> tuple[str, list[dict], list[str]]:
     """Read the archived example table and transcript excerpts, and authenticate the two static example figures."""
-    data = json.loads((REPO_ROOT / "results/saved_report_inputs.json").read_text(encoding="utf-8"))
+    data = saved_archive()
     panels = data["archived_panels_sha256"]
     for name, digest in panels.items():
         if hashlib.sha256((REPO_ROOT / name).read_bytes()).hexdigest() != digest:
@@ -129,6 +135,10 @@ def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
     if saved_only:
         summary["source"] = "saved measurements and archived examples"
         summary["archived_figures"] = saved_inputs(max_round)[2] if latest else []
+    if (REPO_ROOT / SAVED_INPUTS).is_file():
+        historical = saved_archive().get("historical_figure_manifests", {})
+        if str(max_round) in historical:
+            summary["historical_figure_manifests"] = historical[str(max_round)]
     (REPO_ROOT / "results" / f"report_round{max_round}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
     if latest and saved_only and max_round == 2:
         from vmi.analysis import claim_ledger

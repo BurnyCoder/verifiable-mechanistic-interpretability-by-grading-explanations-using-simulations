@@ -85,6 +85,8 @@ KEYS = [22, 31, 42, 52, 55]
 
 [Full transcript and weights](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0)
 
+<a name="-fills-gaps-from-memory--main__t0__e1__claudehaiku55-claudecode__tdef__s0"></a>
+
 ## ❌ uses published frequencies — `main__T0__E1__claudehaiku55-claudecode__tdef__s0`
 
 *Chosen by rule:* first replicate of the algorithm-only explanation E1 on T0.

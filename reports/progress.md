@@ -2,6 +2,8 @@
 
 ## 1 December 2026 · Context restored after comparing releases
 
+A second comparison recovered the caveat about H8’s late checkpoints, the details of the E0 training prompt and the later first-round figure edition. It also identified different KL averages on the website and in the paper. The site now plots the published arithmetic mean and retains the geometric mean in its tooltip. [Findings and verification](reviews/content-retention-2026-12-01.md#second-check-of-the-restored-publication).
+
 Reviewed the November audit and its subsequent README repair against the preceding publication. The README and paper again explain how to read the figures, why T0’s logits carry frequency information, what the compiler comparisons measure, and which replication conditions failed. The first-round report links its original figures and checkpoint rows. The comparison script checks the preserved grades, diagnostic values and transcript excerpts directly from Git. [Review and evidence](reviews/content-retention-2026-12-01.md).
 
 ## 26 November 2026 · Independent saved-results audit

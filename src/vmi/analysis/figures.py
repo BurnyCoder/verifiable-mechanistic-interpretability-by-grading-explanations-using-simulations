@@ -106,7 +106,7 @@ def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
 
 
 def fig_kl_vs_hs(max_round: int, target: str = "T0") -> Path | None:
-    """Behaviour vs mechanism: output KL (x, log) against HS (y) for runs and no-agent references.
+    """Output divergence (x, log) against held-out linear predictability (y) for runs and no-agent references.
 
     Audit 9: one marker shape per explanation, named in a legend outside the axes; the earlier per-condition text labels
     sat under the points in the crowded high-HS band and were hidden or clipped."""
@@ -130,8 +130,8 @@ def fig_kl_vs_hs(max_round: int, target: str = "T0") -> Path | None:
                                   linestyle="", label=f"{name} (no agent, n={len(rs)})"))
     ax.set_xscale("log")
     ax.set_ylim(-0.02, 1.02)
-    ax.set_xlabel("Output KL(M ‖ M̂), nats (log scale, floor 1e-9)")
-    ax.set_ylabel("HS (held-out linear predictability)")
+    ax.set_xlabel("← Closer output probabilities   ·   KL(M ‖ M̂), nats (log scale, floor 1e-9)")
+    ax.set_ylabel("HS  ·  higher = more predictable hidden states")
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7,
               title=f"{MAIN_MODEL} runs (blue/orange), no-agent networks (green)", title_fontsize=7)
     ax.set_title(f"Target {target}: output KL vs hidden-state similarity, round {max_round}", loc="left")
