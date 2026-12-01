@@ -1,10 +1,12 @@
 # Experiment 01 — Round 1 (N = 1 per condition)
 
-*Status: done (round 2, also done, is in [02-round2](../02-round2/experiment.md)). Every table below is generated from `results/` by `vmi analyse 1` and shows round 1 only; the embedded figures are regenerated with the latest round. With N = 1 there is no
+*Round 1 is complete. The [round-two report](../02-round2/experiment.md) contains the cumulative results. The tables here use the first-round agent cohort. The figures are the original end-of-round displays, pinned to the publication that contained those runs. With N = 1 there is no
 within-condition spread: verdicts rest on directions, on the trend across conditions and on the deterministic
 no-agent arms, and every verdict is labelled "at N=1 — not yet N=3 or N=10". Protocol: preregistration with
 amendments 1–2, frozen at tag `protocol-freeze`; post-freeze deviations are logged at the end of
 [the preregistration](../../preregistration.md).*
+
+The original publication preserves its figure list and the hypothesis file as read at the time. For H8 the selected E3 replacement was graded at every tenth saved checkpoint. Its archived rows include output KL, HS and restricted loss. The later full-trajectory calculation in the table below uses both first-round E3/E4 builds. [Original report manifest](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e878585312f6e0c238173db4d81e650db461c32e/results/report_round1.json) · [Original hypotheses](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/e878585312f6e0c238173db4d81e650db461c32e/results/hypotheses_round1.json) · [Historical H8 measurements](../../../results/controls/trajectory_T0_round1_historical.json).
 
 ## Setting
 
@@ -31,7 +33,7 @@ amendments 1–2, frozen at tag `protocol-freeze`; post-freeze deviations are lo
 | W-scramble | control: scrambled neurons | 51590 | 1 | 1.000 | 0.003 | 0.918 | 0.621 | 2.02e-05 | 0.859 |
 <!-- END scoreboard-T0 -->
 
-![Scores per explanation on T0](../../figures/ladder_T0.png)
+![Original first-round scores per explanation on T0](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/ladder_T0.png)
 
 **Reading.** The true ladder rises from E1 (no model-specific numbers) to E2–E4 on HS; E0 and E1 build working
 adders whose internals share almost nothing with T0, i.e. the simulator's priors give the right behaviour but not
@@ -49,7 +51,7 @@ it behaves like HS rather than like KL.
 
 ## Behaviour vs mechanism (H3)
 
-![KL vs HS on T0](../../figures/kl_vs_hs_T0.png)
+![Original first-round plot of output KL and hidden-state similarity on T0](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/kl_vs_hs_T0.png)
 
 Models that match T0's output probabilities almost perfectly — independent retrains, students distilled on those
 probabilities, the W-freq replacement — sit at the bottom of the HS axis. Output KL alone cannot tell them from the
@@ -72,9 +74,9 @@ tell them apart too; paper §4.2.)
 | E4 | 0.912 | T2 (0.226) | 0.685 |
 <!-- END controls-T0 -->
 
-![Planted-mechanism calibration](../../figures/planted_T0.png)
+![Original first-round planted-mechanism calibration](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/planted_T0.png)
 
-![Training trajectory](../../figures/trajectory_T0.png)
+![Original first-round trajectory for the selected E3 replacement](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/trajectory_T0.png)
 
 **Reading.** On the planted mechanism (a model whose mechanism is known because it was compiled from E3), HS starts
 at 1 and decreases monotonically as the model is trained away from it; output KL is not monotone (training first
@@ -227,15 +229,7 @@ each replacement built by the main simulator. Frequencies with small amplitude f
 
 **Reading.** With no frequencies in the explanation (E0, E1), Haiku builds four of the published paper's five
 frequencies (14, 35, 41, 52 by the key-frequency rule) into the replacement; the T0 E1 build script hard-codes the
-paper's set (`KEY_FREQS = [14, 35, 41, 42, 52]  # key frequencies (choice: not specified by EXPLANATION.md)`). On
-targets analysed in no paper that yields a working adder with the wrong mechanism and near-zero HS; on the
-published checkpoint (T-paper) the algorithm-only E1 scores like a full explanation. The last column is a target
-swap, the most direct test: the *same* T0 E0/E1 weights, graded against the published checkpoint instead of T0, score
-far higher there than against T0, so the simulator built the published mechanism, not the explained one. Scores on a published model
-therefore measure what the simulator remembers, not what the explanation says; the targets analysed in no
-paper (T0–T2, weights and key frequencies uploaded to Hugging Face on 2026-10-21 (when the repository became public is not recorded), after Claude Haiku 5.5's June 2026
-training-data cutoff, with no internet in the sandbox; T-new, trained after the freeze), which the preregistration introduced for exactly this risk, are what make the
-score interpretable. This is
+paper's set (`KEY_FREQS = [14, 35, 41, 42, 52]  # key frequencies (choice: not specified by EXPLANATION.md)`). Those builds solve the addition task and have low HS against T0. The last column changes only the grading target. The same T0 E0/E1 weights scored higher against the published checkpoint. That is evidence that choices omitted from an explanation can affect its grade. Possible prior exposure motivated the use of distinct seed targets and a target trained after the protocol freeze. The 2026-10-21 upload of the seed checkpoints and frequency lists followed the provider’s stated training cutoff, and the sandbox restricted web access during the run. The records do not establish which information reached pretraining. This is
 an existence proof at N = 1, consistent with [Haklay et al. 2026](https://arxiv.org/abs/2603.20101) (the LLM behind an interpretability agent, Claude Opus 4.1, listed the published IOI circuit from memory when asked
 directly; the authors add that memorisation alone does not explain all agent behaviour).
 
@@ -368,7 +362,7 @@ then stopped (deviation 5), so H5's capability trend and H6's cross-simulator ra
 | H3 | W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 1.000, KL 9.31e-04 (true 1.20e-05–0.087), HS 0.055 (true 0.899–0.939); HS − E2 -0.844, E3 -0.884, E4 -0.856 | yes | supported · at N=1 — not yet N=3 or N=10 |
 | H4 | E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction) | E3 0.939, E4 0.912; 9 retrains mean 0.119 (max 0.329); 3 students mean 0.233 (max 0.282); vs students, two-sided: E3 cannot tell at this N (protocol §6), E4 cannot tell at this N (protocol §6) | yes | E3: cannot tell at this N; E4: cannot tell at this N · at N=1 — not yet N=3 or N=10 |
 | H4b | planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 unrounded: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
-| H5 | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 agent minus compiler HS: E2 +0.005, E3 +0.013, E4 -0.040, W-freq -0.039. One run per condition; interval unavailable; 5 local runs, 0 above chance | partly (capability trend not testable) | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
+| H5 | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 agent minus compiler HS: E2 +0.005, E3 +0.013, E4 -0.040, W-freq -0.039. Seed-target extension: positive in five of eleven pairs (largest gap +0.161 (T2 E3)). T-paper gaps were E3 +0.077, E4 -0.054, W-freq -0.030. One build per condition; 5 local runs, 0 above chance | one build per arm leaves the interval unavailable and the capability comparison incomplete | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
 | H6 | the local simulators rank E2, E3, E4, W-freq the same way | 5 local runs, 0 above uniform-guess accuracy. The three-model ranking matrix is incomplete | not testable | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
 | H7 | a T0 replacement fits T0 better than any other trained or no-mechanism model (HS) | E3: HS 0.939 vs best other 0.274 (T2); E4: HS 0.912 vs best other 0.226 (T2) | yes | cannot tell at this N · 2 E3/E4 replacements (at N=1 — not yet N=3 or N=10) |
 | H8 | HS against T0's checkpoints rises as restricted loss falls (circuit formation) | Historical round 1: one selected replacement, 41 checkpoints, ρ 0.842. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.786, min 0.752 (2 E3/E4 replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 -0.83; W-freq -0.40; E1 -0.58 | yes | supported · 2 E3/E4 replacements × 401 checkpoints |
@@ -385,18 +379,18 @@ Replications on the seed-sensitivity targets (preregistration §5: H1–H3 re-te
 | T-new | E3 0.846, E4 0.984 | 0.500, +1.00 | 0.500, +1.00 | +0.759, cannot tell |
 | T-paper | E1 0.925, E3 0.944, E4 0.929 | 0.500, +0.50 | 0.500, +0.50 | +0.852, cannot tell |
 
-H1 uses the available levels. The T0 row restricts the ladder to E2–E4 as a post-hoc comparison. Unmarked H1 cells miss the registered criterion. H2 uses the single displayed contrast on seed targets. The main T0 H2 verdict uses all four contrasts with Holm correction. T-paper is contamination-flagged.
+H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. T-paper is contamination-flagged.
 
 | Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
 | T0 | agreement 1.000, KL 9.31e-04 (true 1.20e-05–0.087), HS 0.055 | interval passes, upper-bound reading passes |
-| T1 | agreement 0.806, KL 0.669 (true 0.003–0.773), HS 0.034 | interval fails, upper-bound reading fails |
+| T1 | agreement 0.806, KL 0.669 (true 0.003–0.773), HS 0.034 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3, E4). |
 | T2 | agreement 1.000, KL 0.005 (true 4.69e-05–0.112), HS 0.089 | interval passes, upper-bound reading passes |
-| T-new | agreement 0.897, KL 0.378 (true 2.15e-05–0.344), HS 0.087 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable) |
-| T-paper | agreement 1.000, KL 9.56e-05 (true 0.032–0.518), HS 0.091 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable) |
+| T-new | agreement 0.897, KL 0.378 (true 2.15e-05–0.344), HS 0.087 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum. |
+| T-paper | agreement 1.000, KL 9.56e-05 (true 0.032–0.518), HS 0.091 | interval fails, upper-bound reading passes (E2 missing; full comparison unavailable). KL below observed minimum. |
 <!-- END replications -->
 
-**Reading.** The single T0 run per condition gives directions only for H2, H4 and H7 under protocol §6. H3 passes on T0. On T-paper wrong-frequency KL falls below the observed true-explanation range and E2 is absent. H4b fails the joint monotonicity check. The local simulator matrix stopped early. H8 originally covered one selected replacement and a subset of checkpoints. The tables identify the retrospective calculation and its inputs.
+**Reading.** The single T0 run per condition gives directions only for H2, H4 and H7 under protocol §6. The T0 E3 build scored above W-freq, W-role and W-alg, while E4 scored below W-scramble. T0 HS rose from E1 through E3 and then dipped at E4. These are individual builds. H3 passes on T0. On T-paper wrong-frequency KL falls below the observed true-explanation range and E2 is absent. H4b fails the joint monotonicity check. The local simulator matrix stopped early. H8 originally covered one selected replacement and a subset of checkpoints. The tables identify the retrospective calculation and its inputs.
 
 Full statistics: `results/hypotheses_round1.json`.
 

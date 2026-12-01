@@ -213,12 +213,16 @@ def prediction_rows(max_round: int) -> list[dict]:
                f"0.01: {s5['small']}); "
                f"T-paper (memorisation-flagged, not counted): {s5['tpaper']}")
         local = [r for r in runs if r["model"] in LOCAL_MODELS]
+        match = _match({"T0: agent above compiler beyond its CI": not any(r["beyond"] for r in g5["T0"]),
+                        "seed targets: agent above compiler beyond its CI": not any(r["beyond"] for r in g5["seed"]),
+                        "capability trend not testable": False})
         if all(r["beyond"] is None for r in g5["T0"]):
-            obs = "T0 agent minus compiler HS: " + ", ".join(f"{r['level']} {r['gap']:+.3f}" for r in g5["T0"]) + ". One run per condition; interval unavailable"
+            gaps = ", ".join(f"{r['level']} {r['gap']:+.3f}" for r in g5["T0"])
+            obs = (f"T0 agent minus compiler HS: {gaps}. Seed-target extension: positive in {s5['seed-sign']} pairs "
+                   f"(largest gap {s5['max']}). T-paper gaps were {s5['tpaper']}. One build per condition")
+            match = "one build per arm leaves the interval unavailable and the capability comparison incomplete"
         add("H5", obs + f"; {len(local)} local runs, {sum(r['accuracy'] > 1 / 113 for r in local)} above chance",
-            _match({"T0: agent above compiler beyond its CI": not any(r["beyond"] for r in g5["T0"]),
-                    "seed targets: agent above compiler beyond its CI": not any(r["beyond"] for r in g5["seed"]),
-                    "capability trend not testable": False}))
+            match)
         add("H6", f"{len(local)} local runs, {sum(r['accuracy'] > 1 / 113 for r in local)} above uniform-guess accuracy. The three-model ranking matrix is incomplete",
             "not testable")
     if "H7" in H:
@@ -416,11 +420,23 @@ def replication_rows(max_round: int) -> list[dict]:
         post_hoc = st.verdict(mw["p"], up, st.min_p_mann_whitney(len(e3), len(wfv)))
         within = min(kl_true) <= w_kl <= max(kl_true)
         upper = w_kl <= max(kl_true)
-        other = w_agree >= 0.99 and all(w_hs < hs[lv] for lv in true_lv)
+        lower_hs = all(w_hs < hs[lv] for lv in true_lv)
+        other = w_agree >= 0.99 and lower_hs
         missing = [lv for lv in ("E2", "E3", "E4") if lv not in true_lv]
         coverage = f" ({', '.join(missing)} missing; full comparison unavailable)" if missing else ""
         h3 = (f"interval {'passes' if within and other else 'fails'}, "
               f"upper-bound reading {'passes' if upper and other else 'fails'}" + coverage)
+        reasons = []
+        if w_agree < 0.99:
+            low_true = [lv for lv in true_lv if
+                        np.mean([r["argmax_agreement"] for r in _select(runs, target=t, level=lv)]) < 0.99]
+            reasons.append("agreement below 0.99" + (f" (also {', '.join(low_true)})" if low_true else ""))
+        if not within:
+            reasons.append("KL above observed maximum" if not upper else "KL below observed minimum")
+        if not lower_hs:
+            reasons.append("HS reaches or exceeds a true-condition mean")
+        if reasons:
+            h3 += ". " + ". ".join(reasons) + "."
         hs_test = _trend_numbers([np.array([r["hs"] for r in _select(runs, target=t, level=lv)]) for lv in trend_lv])
         kl_test = _trend_numbers([-np.array([r["kl_out"] for r in _select(runs, target=t, level=lv)]) for lv in trend_lv])
         out.append({

@@ -354,6 +354,20 @@ def inline_values(max_round: int) -> dict[str, str]:
     from vmi.analysis.hypotheses import LOCAL_MODELS, MAIN_MODEL, _select, load_runs
     runs = load_runs(max_round)
     v: dict[str, str] = {}
+    selection_file = RES / "targets_selection.json"
+    if selection_file.is_file():
+        selection = json.loads(selection_file.read_text(encoding="utf-8"))
+        dev = selection["dev"]
+        keys = ", ".join(map(str, selection["key_freqs"][dev]))
+        v["dev-target"] = f"`{dev}` with key frequencies {{{keys}}}"
+    target_spec = RES / "explanations/T0/E3/spec.json"
+    if target_spec.is_file():
+        fit = json.loads(target_spec.read_text(encoding="utf-8"))["logit_fit_fve"]
+        v["target-logit-fve"] = f"{fit:.1%}"
+    reported_cost = cost_split(max_round).get("reported runs")
+    if reported_cost and reported_cost["runs"]:
+        cents = 100 * reported_cost["spend"] / reported_cost["runs"]
+        v["mean-api-cents"] = f"{cents:.1f} US cents"
     audit = RES / "scientific-audit/reconstruction.json"
     if max_round == 2 and audit.exists():
         data = json.loads(audit.read_text(encoding="utf-8"))
@@ -888,9 +902,13 @@ def replications_table(max_round: int) -> str:
         p = row["h2_p"]
         out.append(f"| {row['target_id']} | {row['hs_by_level']} | {trend('hs_test')} | {trend('kl_test')} | "
                    f"{row['h2_difference']:+.3f}, " + (_f(p) if p is not None else "cannot tell") + " |")
-    out += ["", "H1 uses the available levels. The T0 row restricts the ladder to E2–E4 as a post-hoc comparison. "
-            "Unmarked H1 cells miss the registered criterion. H2 uses the single displayed contrast on seed targets. "
-            "The main T0 H2 verdict uses all four contrasts with Holm correction. T-paper is contamination-flagged.",
+    out += ["", "H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc comparison. "
+            "A target missing E1 cannot test the step from naming the algorithm to naming its frequencies. "
+            "Unmarked H1 cells miss the registered criterion. H2 gives the raw one-sided Mann–Whitney p for E3 "
+            "versus W-freq. With three builds per arm its smallest possible untied p is 0.05, and the protocol "
+            "requires p strictly below 0.05. The post-hoc rule calls this insufficient resolution. With one build "
+            "per arm §6 already prescribes “cannot tell”. The main T0 verdict adjusts all four contrasts using Holm. "
+            "T-paper is contamination-flagged.",
             "", "| Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |",
             "|----------|------------------------------------|-------------------------------------------|"]
     out.extend(f"| {r['target_id']} | {r['h3_observed']} | {r['h3']} |" for r in rows)
@@ -991,7 +1009,7 @@ def clock_pizza_table() -> str:
     near = [f"{t} ({r[q]:.2f}; gradient symmetricity {r[g]:+.2f})" for t, r in S["targets"].items() if 0.4 <= r[q] < 0.6]
     note = ("*Zhong et al. (2023): distance irrelevance q (Def. 4.2) compares the spread of the correct-answer logit "
             "within one difference a − b with its spread over all inputs (§4.1.2: 0–0.4 typical of Pizza, 0.4–1 of Clock; "
-            "hybrid algorithms are also possible, §4.2). Gradient symmetricity (Def. 4.1) is the mean cosine of the logit's gradients with "
+            "hybrid algorithms are also possible, §4.2). When the two diagnostics disagree, the authors give distance irrelevance more weight for identifying Pizza (§4.1.3). Gradient symmetricity (Def. 4.1) is the mean cosine of the logit's gradients with "
             "respect to the input embeddings of a and b (their Pizza Model A: 0.994). Their Fig. 7 draws phase-transition lines "
             "against attention rate (and, in the bottom panel, width), fitted by logistic regression to two labels per run: gradient symmetricity "
             "> 98 % and q < 0.6"

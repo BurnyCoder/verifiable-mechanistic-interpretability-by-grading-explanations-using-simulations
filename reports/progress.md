@@ -1,5 +1,9 @@
 # Progress
 
+## 1 December 2026 · Context restored after comparing releases
+
+Reviewed the November audit and its subsequent README repair against the preceding publication. The README and paper again explain how to read the figures, why T0’s logits carry frequency information, what the compiler comparisons measure, and which replication conditions failed. The first-round report links its original figures and checkpoint rows. The comparison script checks the preserved grades, diagnostic values and transcript excerpts directly from Git. [Review and evidence](reviews/content-retention-2026-12-01.md).
+
 ## 26 November 2026 · Independent saved-results audit
 
 The T0 hidden-state trend survives. The output-KL trend fails. The published H3 replication, round-one labels, compiler accuracy, logit ordering and interval-coverage claims have dated corrections. The registered local capability comparisons remain incomplete. The reporting path rebuilds both cohorts from archived measurements. The original forward grades remain a boundary of verification. [Verdicts, counts and evidence](reviews/scientific-audit-2026-11-26.md) · [Passage ledger](reviews/claim-ledger.md).
