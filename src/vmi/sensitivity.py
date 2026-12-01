@@ -83,10 +83,13 @@ def cv_r2_whitened(X: torch.Tensor, Y: torch.Tensor, k: int = mt.N_FOLDS, seed: 
     `metrics.cv_r2` pools SSE/SST over Y's dimensions, so Y's high-variance directions dominate and the score changes
     under a non-orthogonal map of Y. Here, per fold, Y is centred with the training mean and projected on the
     eigenvectors of its training covariance whose eigenvalue exceeds rel_eig·max, each scaled to unit variance; then the
-    same ridge map as metrics.cv_r2 predicts the whitened held-out rows. The ideal full-rank, unregularized
-    version is related to mean squared canonical correlation. Here the relative cutoff can remove positive-variance
+    same ridge map as metrics.cv_r2 predicts the whitened held-out rows. For ordinary least squares evaluated
+    on the training rows, the fitted fraction of whitened response variance is sum(rho_i**2) / rank(Y):
+    it is the average squared projection of an orthonormal response basis onto the predictor space.
+    Here the relative cutoff can remove positive-variance
     directions and can change rank under invertible scaling. Predictor ridge is also basis-dependent.
-    See Kornblith et al., §4, https://proceedings.mlr.press/v97/kornblith19a.html."""
+    See Kornblith et al., §4 eq. 7, https://proceedings.mlr.press/v97/kornblith19a.html, and Raghu et al.
+    on dimension selection before CCA, https://arxiv.org/abs/1706.05806."""
     X, Y = X.double(), Y.double()
     sse = sst = 0.0
     for test_idx in mt.folds(X.shape[0], k, seed):

@@ -27,6 +27,12 @@ def test_replication_endpoints_and_published_checkpoint():
     assert "0.666" in paper["h1_kl"]
     assert not paper["h3_interval"] and paper["h3_upper"]
     assert "E2 missing" in paper["h3"]
+    assert "KL below observed minimum" in paper["h3"]
+    t1 = next(r for r in rows if r["target_id"] == "T1")
+    assert "agreement below 0.99 (also E3, E4)" in t1["h3"]
+    assert "KL above observed maximum" in t1["h3"]
+    first_t1 = next(r for r in predictions.replication_rows(1) if r["target_id"] == "T1")
+    assert "KL above observed maximum" not in first_t1["h3"]
     assert next(r for r in rows if r["target"] == "T2")["h3_interval"]
 
 
