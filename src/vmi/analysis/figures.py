@@ -5,7 +5,8 @@ Local explanation: each `fig_*` function reads results files, draws one matplotl
 orange = control (no or wrong explanation), aqua = no-agent reference points; marker shape separates agent runs
 (filled circle) from the agent-free reference compiler (open diamond), so identity never rests on colour alone.
 Two measures with different scales get two panels, never two y-axes. `fig_summary_card` draws the whole study as one
-16:9 image for a post on X; `anim_conditions` writes a GIF with one frame per condition (the README's video).
+16:9 image for a post on X; `fig_poster` draws it as a NeurIPS conference poster (140 × 90 cm, PDF and PNG) from the
+same panels at a larger scale; `anim_conditions` writes a GIF with one frame per condition (the README's video).
 Global context: `vmi report` calls `make_all`; README, paper, summary and site embed these PNGs.
 Palette: the validated default categorical palette (slots 1–3 pass the all-pairs colour-vision-deficiency check) of
 the dataviz guidance used for this project; matplotlib API: https://matplotlib.org/stable/api/
@@ -61,16 +62,17 @@ def _references(target: str) -> dict[str, list[dict]]:
                               ("logit-matched students (post hoc)", b.get("students_logit", []))) if v}
 
 
-def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float = 7) -> None:
+def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float = 7, k: float = 1.0) -> None:
     """Dashed green line at the mean of each no-agent reference (random init, retrains, students), labelled at x_label.
 
-    Lines closer than 12 px share one label, so labels never overprint or float between lines (set the y scale first)."""
+    Lines closer than 12 px (× k, the poster's scale) share one label, so labels never overprint or float between lines
+    (set the y scale first)."""
     refs = sorted(((float(np.mean([r[key] for r in rs])), f"{name} (n={len(rs)})") for name, rs in _references(target).items()))
     groups: list[list[tuple[float, str]]] = []
     for m, label in refs:
-        ax.axhline(m, color=REF, linewidth=1, linestyle=(0, (4, 3)), zorder=1)
+        ax.axhline(m, color=REF, linewidth=k, linestyle=(0, (4, 3)), zorder=1)
         px = ax.transData.transform((0, max(m, 1e-12)))[1]
-        if groups and px - ax.transData.transform((0, max(groups[-1][-1][0], 1e-12)))[1] < 12:
+        if groups and px - ax.transData.transform((0, max(groups[-1][-1][0], 1e-12)))[1] < 12 * k:
             groups[-1].append((m, label))
         else:
             groups.append([(m, label)])
@@ -114,6 +116,32 @@ def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
     return _save(fig, f"ladder_{target}")
 
 
+def _kl_hs_scatter(ax, runs: list[dict], target: str, k: float = 1.0) -> list:
+    """Output KL (x, log) against HS (y) for each explanation's runs (one marker shape per explanation; blue true, orange
+    control) and the no-agent networks (green); returns the legend handles. Marker areas scale with k², lines with k."""
+    shape = dict(zip(LADDER, ["P", "o", "s", "D", "^", "v", "<", ">", "X"]))  # explanation → marker
+    handles = []
+    for lv in LADDER:
+        col = TRUE if lv in IS_TRUE else CTRL
+        rs = _select(runs, target=target, level=lv)
+        if rs:
+            ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=42 * k * k, marker=shape[lv],
+                       color=col, alpha=0.85, edgecolor=INK, linewidth=0.4 * k, zorder=3)
+            handles.append(plt.Line2D([], [], marker=shape[lv], color=col, markeredgecolor=INK, markeredgewidth=0.4 * k,
+                                      linestyle="", label=f"{lv} ({'true' if lv in IS_TRUE else 'control'}, n={len(rs)})"))
+    ref_marker = {"random init": "*", "retrains": "p", "KL-distilled students": "d", "logit-matched students (post hoc)": "8"}
+    for name, rs in _references(target).items():
+        ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=46 * k * k, marker=ref_marker[name],
+                   color=REF, alpha=0.85, edgecolor=INK, linewidth=0.4 * k, zorder=2)
+        handles.append(plt.Line2D([], [], marker=ref_marker[name], color=REF, markeredgecolor=INK, markeredgewidth=0.4 * k,
+                                  linestyle="", label=f"{name} (no agent, n={len(rs)})"))
+    ax.set_xscale("log")
+    ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("← Closer output probabilities   ·   KL(M ‖ M̂), nats (log scale, floor 1e-9)")
+    ax.set_ylabel("HS  ·  higher = more predictable hidden states")
+    return handles
+
+
 def fig_kl_vs_hs(max_round: int, target: str = "T0") -> Path | None:
     """Output divergence (x, log) against held-out linear predictability (y) for runs and no-agent references.
 
@@ -121,26 +149,7 @@ def fig_kl_vs_hs(max_round: int, target: str = "T0") -> Path | None:
     sat under the points in the crowded high-HS band and were hidden or clipped."""
     runs = [r for r in load_runs(max_round) if not r.get("failed")]
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
-    shape = dict(zip(LADDER, ["P", "o", "s", "D", "^", "v", "<", ">", "X"]))  # explanation → marker
-    handles = []
-    for lv in LADDER:
-        col = TRUE if lv in IS_TRUE else CTRL
-        rs = _select(runs, target=target, level=lv)
-        if rs:
-            ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=42, marker=shape[lv], color=col,
-                       alpha=0.85, edgecolor=INK, linewidth=0.4, zorder=3)
-            handles.append(plt.Line2D([], [], marker=shape[lv], color=col, markeredgecolor=INK, markeredgewidth=0.4,
-                                      linestyle="", label=f"{lv} ({'true' if lv in IS_TRUE else 'control'}, n={len(rs)})"))
-    ref_marker = {"random init": "*", "retrains": "p", "KL-distilled students": "d", "logit-matched students (post hoc)": "8"}
-    for name, rs in _references(target).items():
-        ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=46, marker=ref_marker[name], color=REF,
-                   alpha=0.85, edgecolor=INK, linewidth=0.4, zorder=2)
-        handles.append(plt.Line2D([], [], marker=ref_marker[name], color=REF, markeredgecolor=INK, markeredgewidth=0.4,
-                                  linestyle="", label=f"{name} (no agent, n={len(rs)})"))
-    ax.set_xscale("log")
-    ax.set_ylim(-0.02, 1.02)
-    ax.set_xlabel("← Closer output probabilities   ·   KL(M ‖ M̂), nats (log scale, floor 1e-9)")
-    ax.set_ylabel("HS  ·  higher = more predictable hidden states")
+    handles = _kl_hs_scatter(ax, runs, target)
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7,
               title=f"{MAIN_MODEL} runs (blue/orange), no-agent networks (green)", title_fontsize=7)
     ax.set_title(f"Target {target}: output KL vs hidden-state similarity, round {max_round}", loc="left")
@@ -381,20 +390,22 @@ def fig_outputs(max_round: int, target: str = "T0", panels: list[dict] | None = 
     return _save(fig, f"outputs_{target}")
 
 
-def _box(ax, x, y, w, h, text, edge=INK2, dashed=False, size=7.5):
-    """Rounded box with centred text in data coordinates (diagram figures); matplotlib.patches.FancyBboxPatch."""
+def _box(ax, x, y, w, h, text, edge=INK2, dashed=False, size=7.5, k=1.0):
+    """Rounded box with centred text in data coordinates (diagram figures); matplotlib.patches.FancyBboxPatch.
+    k scales the outline width (the poster draws the same diagram k times larger)."""
     from matplotlib.patches import FancyBboxPatch
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", linewidth=1.3,
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", linewidth=1.3 * k,
                                 edgecolor=edge, facecolor=SURFACE, linestyle=(0, (4, 3)) if dashed else "solid"))
     ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size, color=INK, linespacing=1.3)
 
 
-def _arrow(ax, a, b, text="", color=INK2, dx=0.0, dy=1.2):
-    """Arrow from point a to point b with an optional label at its midpoint; matplotlib.patches.FancyArrowPatch."""
+def _arrow(ax, a, b, text="", color=INK2, dx=0.0, dy=1.2, k=1.0):
+    """Arrow from point a to point b with an optional label at its midpoint; matplotlib.patches.FancyArrowPatch.
+    k scales the head, line width and label size."""
     from matplotlib.patches import FancyArrowPatch
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=10, linewidth=1.2, color=color))
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=10 * k, linewidth=1.2 * k, color=color))
     if text:
-        ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, text, ha="center", fontsize=7, color=INK2)
+        ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, text, ha="center", fontsize=7 * k, color=INK2)
 
 
 def fig_architecture() -> Path:
@@ -537,6 +548,84 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
     return path
 
 
+def _write(fig, x: float, y: float, text: str, size: float, width: int | None = None, lead: float = 1.3,
+           gap: float = 0.45, **kw) -> float:
+    """Text with its top-left corner at figure fraction (x, y), each paragraph ("\\n") wrapped at `width` characters
+    (textwrap); returns the y just below it. Heights are counted in points (a line takes size × lead pt and the block
+    ends with gap × size pt), so the spacing follows the font size on any figure size (summary card and poster)."""
+    import textwrap
+    lines = [ln for part in text.split("\n") for ln in (textwrap.wrap(part, width) if width else [part])]
+    fig.text(x, y, "\n".join(lines), fontsize=size, va="top", linespacing=lead, **kw)
+    return y - (len(lines) * lead + gap) * size / (72 * fig.get_figheight())
+
+
+def _checklist(fig, x: float, y: float, items: list[dict], size: float, width: int, indent: float,
+               evidence: bool = False) -> float:
+    """✓/✗ list of highlight rows (`predictions.highlight_rows`) from figure fraction (x, y) down: the title, and with
+    evidence=True the numbers behind it in grey; returns the y below the list."""
+    for it in items:
+        fig.text(x, y, "✓" if it["ok"] else "✗", fontsize=size * 1.22, fontweight="bold", va="top",
+                 color=REF if it["ok"] else CTRL)
+        y = _write(fig, x + indent, y, it["title"], size, width, gap=0.2 if evidence else 0.45,
+                   fontweight="bold" if evidence else "normal")
+        if evidence:
+            y = _write(fig, x + indent, y, it["evidence"], size * 0.85, int(width / 0.85), color=INK2, gap=0.6)
+    return y
+
+
+def _flow(ax, model: str, k: float = 1.0) -> None:
+    """The method top to bottom in an axes with coordinates 0–100: target → explanation → agent → rebuilt network →
+    grade, with M passed to the grader only (summary card at k = 1, poster at its scale k)."""
+    from vmi.config import P
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-3, 103)  # room for the boxes' rounded padding at the top and bottom
+    ax.axis("off")
+    steps = [("Target network M\nmodular addition (a + b) mod " + f"{P}\none layer, trained with SGD", INK2),
+             ("Explanation of M\ntrue: E0–E4 (more detail)\nwrong: W-freq, W-alg, W-role, W-scramble", INK2),
+             (f"AI agent ({model})\noffline sandbox, no path to M\nwrites build_weights.py, no training", TRUE),
+             ("Rebuilt network M̂\n(weights.npz, same architecture)", TRUE),
+             (f"Grade M̂ against M on all {P * P:,} inputs\nKL: output divergence (0 = identical) ↓\n"
+              "HS: hidden-state similarity, held-out\nlinear prediction both ways (0–1) ↑", INK2)]
+    h, gap = 14.0, 6.0
+    for i, (text, edge) in enumerate(steps):
+        y = 100 - (i + 1) * h - i * gap
+        _box(ax, 6, y, 78, h, text, edge=edge, size=9 * k, k=k)
+        if i:
+            _arrow(ax, (45, y + h + gap - 0.5), (45, y + h + 0.6), k=k)
+    ax.plot([86, 96, 96, 86], [100 - h / 2, 100 - h / 2, h / 2 + 1, h / 2 + 1], color=INK2, linewidth=1.2 * k)
+    _arrow(ax, (90, h / 2 + 1), (85, h / 2 + 1), k=k)
+    ax.text(91, 50, "M goes to the grader only", rotation=90, ha="center", va="center", fontsize=8 * k, color=INK2)
+
+
+def _hs_dots(ax, c: dict, target: str, k: float = 1.0, title: bool = True) -> None:
+    """HS of every main-simulator run per explanation (dots), means as short bars, no-agent references as dashed lines
+    and the E1 → E2 jump annotated; `c` is `summary_card_content`. Sizes scale with k (marker areas with k²)."""
+    names = [lv["level"] for lv in c["levels"]]
+    for i, lv in enumerate(c["levels"]):
+        col = TRUE if lv["true"] else CTRL
+        ax.scatter(np.full(len(lv["hs"]), i) + np.linspace(-0.15, 0.15, len(lv["hs"])), lv["hs"], s=26 * k * k,
+                   color=col, alpha=0.85, edgecolor=col, linewidth=0.5 * k, zorder=3)
+        ax.plot([i - 0.3, i + 0.3], [lv["mean"]] * 2, color=col, linewidth=2.5 * k, zorder=4)
+    ax.set_ylim(-0.02, 1.02)
+    _reference_lines(ax, target, "hs", len(names) - 0.5, fontsize=7 * k, k=k)
+    ax.set_xticks(range(len(names)), names, rotation=35)
+    ax.set_ylabel("HS ↑ (1 = insides predictable from each other)")
+    if title:  # the poster names the panel in its section heading instead
+        ax.set_title(f"HS per explanation, target {target}", loc="left", fontsize=11 * k)
+    e1, e2 = c["jump"]
+    if e1 is not None and e2 is not None:
+        i1, i2 = names.index("E1"), names.index("E2")
+        ax.annotate("", (i2 - 0.1, e2 - 0.03), (i1 + 0.1, e1 + 0.03),
+                    arrowprops={"arrowstyle": "-|>", "color": INK, "linewidth": 1.2 * k})  # head size follows font.size
+        ax.text(i2 + 0.25, (e1 + e2) / 2, f"naming the key\nfrequencies (E1 → E2):\nHS {e1:.2f} → {e2:.2f}",
+                fontsize=8.5 * k, color=INK, va="center")
+    leg = [plt.Line2D([], [], marker="o", color=TRUE, linestyle="", label="true explanation"),
+           plt.Line2D([], [], marker="o", color=CTRL, linestyle="", label="no / wrong explanation"),
+           plt.Line2D([], [], color=REF, linestyle=(0, (4, 3)), linewidth=k, label="no-agent networks (mean)")]
+    ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=7.2 * k,
+              handletextpad=0.3, columnspacing=0.6)
+
+
 def summary_card_content(max_round: int, target: str = "T0") -> dict:
     """Everything the summary card states, read from results/: HS of every main-simulator run per explanation, the
     E1 → E2 jump, runs per condition, and the ✅/❌ titles of the README highlights table (`predictions.highlight_rows`)."""
@@ -558,9 +647,6 @@ def fig_summary_card(max_round: int, target: str = "T0") -> Path:
     """The whole study in one 16:9 image for a post on X (2400×1350 px): the method as a small flow diagram, HS per
     explanation with the no-agent references, and the README's ✅/❌ highlights. Every number comes from
     `summary_card_content` (results/); the layout is fixed, so the saved size is exact (no tight bounding box)."""
-    import textwrap  # wrap the highlight titles to the column width
-
-    from vmi.config import P
     from vmi.publish import GITHUB  # the repository's URL, defined once for the Hugging Face card
     c = summary_card_content(max_round, target)
     fig = plt.figure(figsize=(12, 6.75))
@@ -568,68 +654,12 @@ def fig_summary_card(max_round: int, target: str = "T0") -> Path:
              fontweight="bold", va="center")
     fig.text(0.02, 0.89, "Give an AI agent only an explanation of a network. Can it rebuild the network's weights? "
              "Grade the rebuild's outputs (KL) and its insides (HS).", fontsize=11.5, color=INK2, va="center")
-
-    # left: the method, top to bottom (coordinates 0–100 in both directions)
-    ax = fig.add_axes([0.015, 0.1, 0.30, 0.74])
-    ax.set_xlim(0, 100)
-    ax.set_ylim(-3, 103)  # room for the boxes' rounded padding at the top and bottom
-    ax.axis("off")
-    steps = [("Target network M\nmodular addition (a + b) mod " + f"{P}\none layer, trained with SGD", INK2),
-             ("Explanation of M\ntrue: E0–E4 (more detail)\nwrong: W-freq, W-alg, W-role, W-scramble", INK2),
-             (f"AI agent ({c['model']})\noffline sandbox, no path to M\nwrites build_weights.py, no training", TRUE),
-             ("Rebuilt network M̂\n(weights.npz, same architecture)", TRUE),
-             (f"Grade M̂ against M on all {P * P:,} inputs\nKL: output divergence (0 = identical) ↓\n"
-              "HS: hidden-state similarity, held-out\nlinear prediction both ways (0–1) ↑", INK2)]
-    h, gap = 14.0, 6.0
-    for i, (text, edge) in enumerate(steps):
-        y = 100 - (i + 1) * h - i * gap
-        _box(ax, 6, y, 78, h, text, edge=edge, size=9)
-        if i:
-            _arrow(ax, (45, y + h + gap - 0.5), (45, y + h + 0.6))
-    ax.plot([86, 96, 96, 86], [100 - h / 2, 100 - h / 2, h / 2 + 1, h / 2 + 1], color=INK2, linewidth=1.2)
-    _arrow(ax, (90, h / 2 + 1), (85, h / 2 + 1))
-    ax.text(91, 50, "M goes to the grader only", rotation=90, ha="center", va="center", fontsize=8, color=INK2)
-
-    # middle: HS of every run per explanation, means as short bars, no-agent references as dashed lines
-    ax = fig.add_axes([0.375, 0.21, 0.29, 0.6])
-    names = [lv["level"] for lv in c["levels"]]
-    for i, lv in enumerate(c["levels"]):
-        col = TRUE if lv["true"] else CTRL
-        ax.scatter(np.full(len(lv["hs"]), i) + np.linspace(-0.15, 0.15, len(lv["hs"])), lv["hs"], s=26, color=col,
-                   alpha=0.85, edgecolor=col, linewidth=0.5, zorder=3)
-        ax.plot([i - 0.3, i + 0.3], [lv["mean"]] * 2, color=col, linewidth=2.5, zorder=4)
-    ax.set_ylim(-0.02, 1.02)
-    _reference_lines(ax, target, "hs", len(names) - 0.5, fontsize=7)
-    ax.set_xticks(range(len(names)), names, rotation=35)
-    ax.set_ylabel("HS ↑ (1 = insides predictable from each other)")
-    ax.set_title(f"HS per explanation, target {target}", loc="left", fontsize=11)
-    e1, e2 = c["jump"]
-    if e1 is not None and e2 is not None:
-        i1, i2 = names.index("E1"), names.index("E2")
-        ax.annotate("", (i2 - 0.1, e2 - 0.03), (i1 + 0.1, e1 + 0.03),
-                    arrowprops={"arrowstyle": "-|>", "color": INK, "linewidth": 1.2})
-        ax.text(i2 + 0.25, (e1 + e2) / 2, f"naming the key\nfrequencies (E1 → E2):\nHS {e1:.2f} → {e2:.2f}", fontsize=8.5,
-                color=INK, va="center")
-    leg = [plt.Line2D([], [], marker="o", color=TRUE, linestyle="", label="true explanation"),
-           plt.Line2D([], [], marker="o", color=CTRL, linestyle="", label="no / wrong explanation"),
-           plt.Line2D([], [], color=REF, linestyle=(0, (4, 3)), linewidth=1, label="no-agent networks (mean)")]
-    ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=7.2, handletextpad=0.3,
-              columnspacing=0.6)
-
-    # right: the README's highlights, what works first
-    ax = fig.add_axes([0.695, 0.1, 0.295, 0.74])
-    ax.axis("off")
-    y = 1.0
+    _flow(fig.add_axes([0.015, 0.1, 0.30, 0.74]), c["model"])  # left: the method, top to bottom
+    _hs_dots(fig.add_axes([0.375, 0.21, 0.29, 0.6]), c, target)  # middle: HS of every run per explanation
+    y = 0.84  # right: the README's highlights, what works first
     for ok, head in ((True, "What works"), (False, "What doesn't")):
-        ax.text(0, y, head, fontsize=12, fontweight="bold", va="top", transform=ax.transAxes)
-        y -= 0.065
-        for hl in (h for h in c["highlights"] if h["ok"] == ok):
-            lines = textwrap.wrap(hl["title"], 48)
-            ax.text(0, y, "✓" if ok else "✗", fontsize=11, fontweight="bold", color=REF if ok else CTRL, va="top",
-                    transform=ax.transAxes)
-            ax.text(0.06, y, "\n".join(lines), fontsize=9, va="top", linespacing=1.25, transform=ax.transAxes)
-            y -= 0.036 * len(lines) + 0.015
-        y -= 0.025
+        y = _write(fig, 0.695, y, head, 12, fontweight="bold")
+        y = _checklist(fig, 0.695, y, [h for h in c["highlights"] if h["ok"] == ok], 9, 48, indent=0.0177) - 0.018
     fig.text(0.02, 0.045, f"Simulator {c['model']} in Claude Code · N = {c['n_per_condition']} runs per condition "
              f"(round {c['round']}) · {target} = main target network · every number read from results/", fontsize=8,
              color=INK2)
@@ -637,13 +667,211 @@ def fig_summary_card(max_round: int, target: str = "T0") -> Path:
     return _save(fig, "summary_card", tight=False)
 
 
+POSTER_CM = (140, 90)  # NeurIPS 2026 main-conference printed poster, landscape: https://neurips.cc/Conferences/2026/PosterInstructions
+ABLATIONS = (("self-test removed", "noselftest"), ("explanation as maths", "fmt-math"), ("explanation as code", "fmt-code"),
+             ("effort low", "effort-low"), ("effort high", "effort-high"))  # E3 variants, as in `tables.ablations_table`
+
+
+def poster_content(max_round: int, target: str = "T0") -> dict:
+    """What the poster states beyond the summary card, read from results/: one row per condition with its N and mean task
+    accuracy, output KL and HS. Rows use the README tables' selections: `tables.scoreboard` (the main simulator's runs,
+    registered failure grades included), `tables.baselines_table` (no-agent networks) and `tables.ablations_table`
+    (failed runs left out; the local simulators' runs are pooled into one row)."""
+    from vmi.analysis import predictions
+    runs = load_runs(max_round)
+    done = [r for r in runs if not r.get("failed")]
+
+    def row(name: str, group: str, rs: list[dict]) -> dict:
+        return {"name": name, "group": group, "n": len(rs), **{k: float(np.mean([r[k] for r in rs]))
+                                                               for k in ("accuracy", "kl_out", "hs")}}
+    rows = [row(lv, "method" if lv in IS_TRUE else "control", _select(runs, target=target, level=lv))
+            for lv in ("E1", "E2", "E3", "E4", "E0", "W-freq", "W-alg", "W-role", "W-scramble")
+            if _select(runs, target=target, level=lv)]
+    rows += [row(name, "baseline", rs) for name, rs in _references(target).items()]
+    rows += [row(name, "ablation", rs) for name, v in ABLATIONS
+             if (rs := _select(done, target=target, level="E3", variant=v))]
+    local = {m: [r for lv in ("E2", "E3", "E4", "W-freq") for r in _select(done, target=target, level=lv, model=m)]
+             for m in LOCAL_MODELS}
+    if any(local.values()):
+        rows.append(row(f"local: {', '.join(m for m, rs in local.items() if rs)}; E2–E4, W-freq", "ablation",
+                        [r for rs in local.values() for r in rs]))
+    return {"card": summary_card_content(max_round, target), "rows": rows,
+            "highlights": predictions.highlight_rows(max_round, target)}
+
+
+def _score_table(ax, rows: list[dict], k: float) -> None:
+    """Eval scores drawn as a table, rows grouped by role and coloured by the figure rule (blue true explanation, orange
+    control, green no agent, grey ablation): name, N, task accuracy, output KL and HS as a number and a 0–1 bar."""
+    from vmi.analysis.tables import _f  # the README tables' number format
+    groups = (("method", "Method: true explanations (agent)"), ("control", "Controls: no or wrong explanation (agent)"),
+              ("baseline", "Baselines: no agent, no explanation"), ("ablation", "Ablations (agent; E3 unless named)"))
+    colour = {"method": TRUE, "control": CTRL, "baseline": REF, "ablation": INK2}
+    lines = [("head", None)] + [x for g, title in groups for x in [("group", title)] + [("row", r) for r in rows
+                                                                                        if r["group"] == g]]
+    ax.set_xlim(0, 1)
+    ax.set_ylim(len(lines), 0)  # one unit per line, first line at the top
+    ax.axis("off")
+    cols = (0.0, 0.535, 0.59, 0.72, 0.85)  # left edges: name, N, accuracy, output KL, HS
+    for i, (kind, x) in enumerate(lines):
+        y = i + 0.5
+        if kind == "head":
+            for cx, t in zip(cols, ("condition", "N", "accuracy", "KL ↓", "HS ↑")):
+                ax.text(cx, y, t, fontsize=8 * k, fontweight="bold", va="center")
+            ax.axhline(i + 1, color=INK2, linewidth=0.8 * k)
+        elif kind == "group":
+            ax.text(0, y + 0.1, x, fontsize=7.5 * k, fontweight="bold", color=INK2, va="center")
+        else:
+            col = colour[x["group"]]
+            ax.text(0.015, y, x["name"], fontsize=8 * k, color=col, va="center")
+            for cx, t in zip(cols[1:], (str(x["n"]), f"{x['accuracy']:.3f}", _f(x["kl_out"]), f"{x['hs']:.2f}")):
+                ax.text(cx, y, t, fontsize=8 * k, va="center")
+            ax.barh(y, 0.09, left=0.91, height=0.5, color=GRID)  # the 0–1 range
+            ax.barh(y, 0.09 * x["hs"], left=0.91, height=0.5, color=col)
+
+
+def fig_poster(max_round: int, target: str = "T0") -> Path:
+    """The whole study as a NeurIPS 2026 main-conference poster: 140 × 90 cm landscape (`POSTER_CM`), drawn at its
+    printed size. Writes reports/figures/poster.pdf (vector, for printing) and poster.png (60 dpi, for the README).
+
+    Layout follows the usual conference poster: title banner with authors and a QR code to the repository, the main
+    finding in one sentence, then columns read left to right (question and method → main result → scores → findings),
+    with the concrete outputs as a strip. Font sizes follow poster guides (title ≥ 72 pt, body 24–32 pt, readable from
+    about 2 m: https://urc.ucdavis.edu/sites/g/files/dgvnsk3561/files/inline-files/General%20Poster%20Design%20Principles%20-%20Handout.pdf,
+    https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/); every chart is the summary
+    card's or the README's, drawn k times larger. Every number comes from `poster_content` (results/)."""
+    import segno  # QR code matrix (https://segno.readthedocs.io/)
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+
+    from vmi.config import P
+    from vmi.grader.activations import SITES
+    from vmi.grader.metrics import N_FOLDS
+    from vmi.publish import GITHUB, HF_REPO
+    W, H = POSTER_CM
+    k = 3.0  # poster scale: the summary card's 9 pt text becomes 27 pt
+    c = poster_content(max_round, target)
+    card, rows = c["card"], {r["name"]: r for r in c["rows"]}
+    owner, repo = GITHUB.rstrip("/").split("/")[-2:]
+    site = f"{owner.lower()}.github.io/{repo}"
+    rc = {"font.size": 9 * k, "axes.titlesize": 10 * k, "axes.linewidth": 0.8 * k, "grid.linewidth": 0.8 * k,
+          "lines.linewidth": 2 * k, "lines.markersize": 6 * k, "xtick.major.width": 0.8 * k, "ytick.major.width": 0.8 * k,
+          "xtick.major.size": 3.5 * k, "ytick.major.size": 3.5 * k, "legend.fontsize": 7 * k, "pdf.fonttype": 42}
+    with plt.rc_context(rc):  # saving inside the context too: tick labels are made at draw time from rcParams
+        fig = plt.figure(figsize=(W / 2.54, H / 2.54))
+
+        def at(x, y, w, h):  # a rectangle in cm from the poster's top-left corner → add_axes fractions
+            return [x / W, 1 - (y + h) / H, w / W, h / H]
+
+        def head(x, y, text):  # a section heading at (x, y) cm; returns the figure-fraction y below it
+            return _write(fig, x / W, 1 - y / H, text, 15 * k, fontweight="bold", gap=0.35)
+
+        def body(x, y_frac, text, width=60, size=9.5 * k, **kw):
+            return _write(fig, x / W, y_frac, text, size, width, **kw)
+
+        cm = lambda y_frac: (1 - y_frac) * H  # noqa: E731  figure-fraction y → cm from the top
+
+        # banner: title, authors, QR code to the repository (zorder −1: figure patches draw after axes at equal zorder)
+        fig.patches.append(Rectangle((0, 1 - 13 / H), 1, 13 / H, transform=fig.transFigure, color=GRID, zorder=-1))
+        fig.text(2 / W, 1 - 1.5 / H, "Grading mechanistic explanations by weights-blind simulation", fontsize=27 * k,
+                 fontweight="bold", va="top")
+        fig.text(2 / W, 1 - 5.5 / H, "A preregistered test on the modular-addition transformer", fontsize=15 * k,
+                 color=INK2, va="top")
+        fig.text(2 / W, 1 - 8.2 / H, "Libor “Burny” Burian (Hypercurious Lab)  ·  Victor Levoso", fontsize=12 * k, va="top")
+        fig.text(2 / W, 1 - 10.4 / H, "Developed in a mechanistic interpretability hackathon on automatically evaluating "
+                 "explanations (mechinterp.com)", fontsize=8.5 * k, color=INK2, va="top")
+        qr = np.array(list(segno.make(GITHUB, error="m").matrix_iter(scale=1, border=4)), float)  # ISO 4-module quiet zone
+        ax = fig.add_axes(at(127.5, 0.6, 10, 10))
+        ax.imshow(qr, cmap="gray_r", interpolation="nearest")
+        ax.axis("off")
+        fig.text(132.5 / W, 1 - 10.9 / H, "code · paper · data", fontsize=7 * k, ha="center", va="top", color=INK2)
+
+        # main finding, one sentence with its numbers
+        e1, e2 = card["jump"]
+        wf, e3, wa = rows["W-freq"], rows["E3"], rows["W-alg"]
+        fig.patches.append(FancyBboxPatch((2 / W, 1 - 18.4 / H), 136 / W, 4.4 / H, boxstyle="round,pad=0.004",
+                                          transform=fig.transFigure, facecolor=SURFACE, edgecolor=TRUE, linewidth=1.5 * k))
+        _write(fig, 3 / W, 1 - 14.5 / H,
+               f"Main finding: naming the target's key frequencies raised hidden-state similarity (HS) from {e1:.2f} to "
+               f"{e2:.2f}. A wrong-frequency explanation still gave right answers (accuracy {wf['accuracy']:.3f}, output KL "
+               f"{wf['kl_out']:.3f}) but low HS ({wf['hs']:.2f}). HS did not separate the wrong Pizza algorithm "
+               f"(HS {wa['hs']:.2f}) from the true explanation (E3, HS {e3['hs']:.2f}).", 12 * k, 178, lead=1.25)
+
+        top, col_w, xs = 20.2, 32.9, (2, 36.4, 70.8, 105.2)  # columns: left edges in cm, width 32.9 cm, gaps 1.5 cm
+        # column 1: question, method, scores
+        y = head(xs[0], top, "1  Question")
+        for t in ("AI agents now write explanations of how networks work. Checking them by hand does not scale.",
+                  "Idea: give only the explanation to a second agent and ask it to rebuild the network, without the "
+                  "original weights or the web. Grade the rebuild against the original.",
+                  "Right answers can come from many mechanisms, so we also compare the insides: the hidden states.",
+                  "Bills et al. (2023) score explanations of single neurons by simulating their activations; here the "
+                  "agent rebuilds the whole network."):
+            y = body(xs[0], y, "•  " + t, width=58, gap=0.3)
+        y = head(xs[0], cm(y) + 0.5, "2  Method")
+        _flow(fig.add_axes(at(xs[0], cm(y), col_w, 33)), card["model"], k=2.7)
+        y = head(xs[0], cm(y) + 33.6, "3  Scores")
+        y = body(xs[0], y, f"Output KL: KL(M ‖ M̂) between the output probabilities, averaged over all {P * P:,} "
+                 "inputs (nats; 0 = identical).", width=58, gap=0.3)
+        body(xs[0], y, f"HS: held-out R² of ridge maps between the two networks' hidden states, both directions "
+             f"(harmonic mean), {N_FOLDS}-fold cross-validation, averaged over {len(SITES)} sites "
+             f"({', '.join(SITES)}); 0–1, higher = more similar insides.", width=58)
+
+        # column 2: the main result and the KL-vs-HS picture
+        y = head(xs[1], top, "4  HS per explanation")
+        ax = fig.add_axes(at(xs[1] + 3, cm(y) + 0.6, col_w - 3, 13.5))
+        _hs_dots(ax, card, target, k=2.4, title=False)
+        ax.set_ylabel("HS ↑ (0–1)")
+        ax.get_legend().set_bbox_to_anchor((0.5, -0.33))  # below the rotated tick labels at this scale
+        y = head(xs[1], 44, "5  Output KL misses what HS catches")
+        ax = fig.add_axes(at(xs[1] + 3, cm(y) + 0.6, col_w - 3, 10.5))
+        handles = _kl_hs_scatter(ax, [r for r in load_runs(max_round) if not r.get("failed")], target, k=2.4)
+        ax.set_xlabel("output KL(M ‖ M̂), nats, log  (← closer outputs)")
+        ax.set_ylabel("HS ↑")
+        # column 3: the eval-score table, then the KL-vs-HS legend under it
+        y = head(xs[2], top, f"6  Eval scores on {target} (means)")
+        _score_table(fig.add_axes(at(xs[2], cm(y), col_w, 27.5)), c["rows"], k=2.5)
+        fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(xs[2] / W, 1 - 51.6 / H), fontsize=5.6 * k,
+                   ncol=2, handletextpad=0.2, columnspacing=0.8, labelspacing=0.3, title="Markers in 5",
+                   title_fontsize=5.6 * k, alignment="left")
+        # columns 2–3, bottom: the archived output examples (`fig_outputs`, recorded in results/saved_report_inputs.json)
+        y = head(xs[1], 62.4, "7  Concrete outputs next to the ground truth")
+        img = plt.imread(OUT / f"outputs_{target}.png")
+        ax = fig.add_axes(at(xs[1], cm(y), 2 * col_w + 1.5, 86.6 - cm(y)))
+        ax.imshow(img, interpolation="lanczos")
+        ax.axis("off")
+
+        # column 4: findings, limitations, takeaway
+        y = head(xs[3], top, "8  What works")
+        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if h["ok"]], 8 * k, 61, 1.3 / W, evidence=True)
+        y = head(xs[3], cm(y) + 0.2, "9  What doesn't")
+        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if not h["ok"]], 8 * k, 61, 1.3 / W,
+                       evidence=True)
+        y = head(xs[3], cm(y) + 0.2, "10  Limitations")
+        for t in (f"N = {card['n_per_condition']} runs per condition; the preregistered N = 10 round is postponed.",
+                  "One task: one-layer modular-addition transformers.",
+                  "Agents tune constants against task accuracy, so a score reflects the explanation plus the agent's "
+                  "repairs.", "On this task HS behaves largely as a frequency-overlap score."):
+            y = body(xs[3], y, "•  " + t, width=70, size=8 * k, gap=0.2)
+        y = head(xs[3], cm(y) + 0.2, "Takeaway")
+        body(xs[3], y, "Grade the particular claim an explanation makes: a frequency claim, a claim about single neurons "
+             "and a claim about a causal computation need different evidence.", width=60, size=8.5 * k,
+             fontweight="bold")
+
+        fig.text(2 / W, 1 - 88.8 / H, f"{GITHUB.removeprefix('https://')}  ·  explorer: {site}  ·  "
+                 f"huggingface.co/{HF_REPO}  ·  round {card['round']}; every number read from results/ by "
+                 "figures.fig_poster", fontsize=6.5 * k, color=INK2, va="bottom")
+        OUT.mkdir(parents=True, exist_ok=True)
+        fig.savefig(OUT / "poster.pdf", metadata={"CreationDate": None})  # no timestamp: unchanged poster, unchanged file
+        fig.savefig(OUT / "poster.png", dpi=60)
+    plt.close(fig)
+    return OUT / "poster.png"
+
+
 def make_all(max_round: int, *, saved_only: bool = False) -> list[Path]:
     """Every figure whose inputs exist (missing inputs are skipped, never faked)."""
     figs = [fig_architecture(), fig_ladder(max_round), fig_kl_vs_hs(max_round), fig_planted(), fig_trajectory(),
             fig_length(max_round), fig_simulators(max_round), fig_summary_card(max_round)]
-    if saved_only:  # The two example figures are archived displays of seed-zero network outputs.
-        return [p for p in figs if p]
-    from vmi.analysis.examples import panel_models
-    panels = panel_models(max_round)  # load the example networks once for both example figures
-    figs += [fig_examples(max_round, panels=panels), fig_outputs(max_round, panels=panels), anim_conditions(max_round)]
+    if not saved_only:  # under saved_only the two example figures are archived displays of seed-zero network outputs
+        from vmi.analysis.examples import panel_models
+        panels = panel_models(max_round)  # load the example networks once for both example figures
+        figs += [fig_examples(max_round, panels=panels), fig_outputs(max_round, panels=panels), anim_conditions(max_round)]
+    figs.append(fig_poster(max_round))  # last: it embeds the output examples (drawn above, or archived)
     return [p for p in figs if p]

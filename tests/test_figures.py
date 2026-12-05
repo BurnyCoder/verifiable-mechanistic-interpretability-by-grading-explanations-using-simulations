@@ -40,6 +40,39 @@ def test_summary_card_is_a_16_9_post_image(tmp_path, monkeypatch):
         assert im.size == (2400, 1350)
 
 
+def test_poster_rows_match_the_readme_tables():
+    """The poster's eval-score rows use the README tables' selections: scoreboard (registered failures included),
+    no-agent baselines, and E3 ablations (failed runs left out)."""
+    rows = {r["name"]: r for r in figures.poster_content(2)["rows"]}
+    runs = load_runs(2)
+    for lv in ("E1", "E2", "E3", "E4", "E0", "W-freq", "W-alg", "W-role", "W-scramble"):
+        rs = _select(runs, target="T0", level=lv)
+        assert rows[lv]["n"] == len(rs) and rows[lv]["hs"] == pytest.approx(np.mean([r["hs"] for r in rs]))
+        assert rows[lv]["kl_out"] == pytest.approx(np.mean([r["kl_out"] for r in rs]))
+    for name, refs in figures._references("T0").items():
+        assert rows[name]["n"] == len(refs) and rows[name]["accuracy"] == pytest.approx(np.mean([r["accuracy"] for r in refs]))
+    low = [r for r in _select(runs, target="T0", level="E3", variant="effort-low") if not r.get("failed")]
+    assert rows["effort low"]["hs"] == pytest.approx(np.mean([r["hs"] for r in low]))
+    groups = [r["group"] for r in figures.poster_content(2)["rows"]]
+    assert groups == sorted(groups, key=["method", "control", "baseline", "ablation"].index)  # drawn in this order
+
+
+def test_poster_is_the_neurips_size(tmp_path, monkeypatch):
+    """A one-page PDF of 140 × 90 cm (the NeurIPS 2026 main-conference size) and a 60 dpi PNG of the same page."""
+    from PIL import Image
+    archived = figures.OUT / "outputs_T0.png"  # the poster embeds the archived output examples
+    monkeypatch.setattr(figures, "OUT", tmp_path)
+    (tmp_path / archived.name).write_bytes(archived.read_bytes())
+    p = figures.fig_poster(2)
+    w_in, h_in = (x / 2.54 for x in figures.POSTER_CM)
+    with Image.open(p) as im:  # matplotlib rounds the pixel size down or to nearest: allow one pixel
+        assert abs(im.size[0] - w_in * 60) <= 1 and abs(im.size[1] - h_in * 60) <= 1
+    pdf = p.with_suffix(".pdf").read_bytes()
+    assert len(re.findall(rb"/Type /Page\b", pdf)) == 1
+    box = [float(x) for x in re.search(rb"/MediaBox \[ *([\d. ]+)\]", pdf).group(1).split()]
+    assert box[2:] == pytest.approx([w_in * 72, h_in * 72], abs=0.5)  # PDF points: 1/72 in
+
+
 def test_animation_has_one_frame_per_condition(tmp_path, monkeypatch):
     from PIL import Image
 
