@@ -1,7 +1,5 @@
 # Verifiable mechanistic interpretability by grading explanations using simulations
 
-## Abstract
-
 Agents can now do somewhat automated research in domains where you have a metric, a single number, a rubric, that you can hillclimb. 
 
 So the bottleneck in automated mechanistic interpretability (a field that is reverse-engineering structures learned by neural networks) is moving towards verifying if the explanation of the model internals is correct. 
