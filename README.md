@@ -27,13 +27,28 @@ server, [mechinterp.com](https://mechinterp.com/).
 
 **Interactive results explorer:** [burnycoder.github.io/…](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 
-**Contents:** [In one image](#the-paper-in-one-image) · [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Architecture](#architecture) · [Visual overview](#visual-overview) · [Side-by-side comparisons](#side-by-side-comparisons) · [Concrete inputs and outputs](#concrete-inputs-and-outputs) · [In the agent's own words](#in-the-agents-own-words) · [Status](#status) · [Methodology](#methodology) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do) · [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md) · [Round reviews, independent audits and a citation check](reports/reviews/) · [Replacement networks, agent transcripts and trained models on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
+**Contents:** [In one image](#the-paper-in-one-image) · [As a poster](#the-paper-as-a-conference-poster) · [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Architecture](#architecture) · [Visual overview](#visual-overview) · [Side-by-side comparisons](#side-by-side-comparisons) · [Concrete inputs and outputs](#concrete-inputs-and-outputs) · [In the agent's own words](#in-the-agents-own-words) · [Status](#status) · [Methodology](#methodology) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do) · [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md) · [Round reviews, independent audits and a citation check](reports/reviews/) · [Replacement networks, agent transcripts and trained models on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
 
 ## The paper in one image
 
 ![The study in one image: the method, hidden-state similarity per explanation, what works and what does not](reports/figures/summary_card.png)
 
 A 16:9 summary for sharing, for example on X. Left: the method as a flow. Middle: hidden-state similarity of every main-simulator run per explanation on T0, with the no-agent networks as dashed lines. Right: the ✓/✗ titles of the [highlights table](#highlights-what-works-and-what-doesnt). `vmi analyse` draws it from `results/` (`figures.fig_summary_card`).
+
+## The paper as a conference poster
+
+[![The whole paper as a NeurIPS conference poster: question, method, scores, hidden-state similarity per explanation, output KL against HS, an eval-score table, what works and what does not, limitations and output examples](reports/figures/poster.png)](reports/figures/poster.pdf)
+
+A poster at the NeurIPS 2026 main-conference print size, 140 × 90 cm landscape ([poster instructions](https://neurips.cc/Conferences/2026/PosterInstructions)). Click it for the print-ready vector PDF ([poster.pdf](reports/figures/poster.pdf)); the PNG above is 60 dpi.
+
+It reads left to right:
+
+1. the question, the method as a flow, and how KL and HS are computed;
+2. HS per explanation, and output KL against HS (right answers from wrong frequencies have small KL but low HS);
+3. eval scores for the method, controls, no-agent baselines and ablations (means over runs);
+4. the [highlights](#highlights-what-works-and-what-doesnt) with their numbers, limitations and the takeaway.
+
+Along the bottom are the archived output examples next to the ground truth. The QR code links to this repository. `vmi analyse` draws the poster from `results/` with `figures.fig_poster`, reusing the panels of the image above at a larger scale. Body text is 24–28 pt, within poster guides' range for reading from about 2 m ([UC Davis](https://urc.ucdavis.edu/sites/g/files/dgvnsk3561/files/inline-files/General%20Poster%20Design%20Principles%20-%20Handout.pdf), [WashU](https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/)).
 
 ## In one paragraph
 
@@ -1208,6 +1223,8 @@ accounting, and no-explanation, wrong-explanation, wrong-target and planted-mech
   network on T0, drawn from the saved weights (`figures.anim_conditions`, frames listed in `examples.ANIMATION_PANELS`).
   The same frames go to a multipage PDF that the paper plays with the LaTeX [animate](https://ctan.org/pkg/animate)
   package; the GitHub Pages explorer shows both images from its own copies (`site.copy_figures` → `docs/figures/`).
+- A NeurIPS-size conference poster (140 × 90 cm; vector PDF for printing and a PNG; `figures.fig_poster`) with an
+  eval-score table and a QR code to the repository, built from the summary card's panels and `results/`.
 - Archived agent inputs and outputs: the launch prompt, `TASK.md` and final `build_weights.py` of the six fixed-rule
   example runs, with SHA-256 hashes and a check that each explanation equals the one in the run's sandbox
   (`agent_examples.archive_io` → [results/agent_io/](results/agent_io/)); `tables.agent_io_md` renders them in the README
@@ -1216,7 +1233,7 @@ accounting, and no-explanation, wrong-explanation, wrong-target and planted-mech
 ## Technologies
 
 Python 3.12, PyTorch 2.14 (CUDA 13.0), numpy/scipy (versions recorded in `results/environment.json`), matplotlib (GIF via
-[`PillowWriter`](https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html) and Pillow), [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer)
+[`PillowWriter`](https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html) and Pillow), [segno](https://segno.readthedocs.io/) (the poster's QR code), [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer)
 (paper-faithful model, training and Fourier analysis), Claude Code 2.1.330 with Claude Haiku 5.5, llama.cpp b12600
 with Qwen3.6-35B-A3B / Qwen3.5-9B / Qwen3.5-4B GGUFs (tried; stopped at chance), bubblewrap 0.9 in WSL2 Ubuntu 24.04, pandoc + XeLaTeX, uv,
 Hugging Face Hub.

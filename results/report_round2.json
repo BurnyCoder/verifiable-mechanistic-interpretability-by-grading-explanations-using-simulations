@@ -8,7 +8,8 @@
     "reports/figures/trajectory_T0.png",
     "reports/figures/length_T0.png",
     "reports/figures/simulators_T0.png",
-    "reports/figures/summary_card.png"
+    "reports/figures/summary_card.png",
+    "reports/figures/poster.png"
   ],
   "filled": {
     "README.md": [

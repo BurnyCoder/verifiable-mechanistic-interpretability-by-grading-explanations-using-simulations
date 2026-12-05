@@ -32,6 +32,8 @@
   "reports/figures/length_T0.png": "rendered display, see reporting inputs and generators",
   "reports/figures/outputs_T0.png": "rendered display, see reporting inputs and generators",
   "reports/figures/planted_T0.png": "rendered display, see reporting inputs and generators",
+  "reports/figures/poster.pdf": "rendered display, see reporting inputs and generators",
+  "reports/figures/poster.png": "rendered display, see reporting inputs and generators",
   "reports/figures/simulators_T0.png": "rendered display, see reporting inputs and generators",
   "reports/figures/summary_card.png": "rendered display, see reporting inputs and generators",
   "reports/figures/trajectory_T0.png": "rendered display, see reporting inputs and generators",
