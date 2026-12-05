@@ -6,9 +6,9 @@ Agents can now do somewhat automated research in domains where you have a metric
 
 So the bottleneck in automated mechanistic interpretability (a field that is reverse-engineering structures learned by neural networks) is moving towards verifying if the explanation of the model internals is correct. 
 
-You generate tons of explanations, and then you score each of the explanations to determine which one is relatively better than other ones. 
+You generate tons of explanations, and then you score each of the explanations to determine which one is relatively better than the others. 
 
-In ordinary mechanistic interpretability, you (or an agent) look at a neural network, and create a compressed explanation that’s more understandable to a human. 
+In ordinary mechanistic interpretability, you (or an agent) look at a neural network and create a compressed explanation that’s more understandable to a human. 
 
 Here we do the inverse as a scoring metric: Given an explanation, can you create neural network weights that are as faithful to the original network as possible? 
 
@@ -19,18 +19,9 @@ Developed in a mechanistic interpretability hackathon on **automatically evaluat
 explanations**, which the authors co-organized in their mechanistic interpretability community and its Discord
 server, [mechinterp.com](https://mechinterp.com/).
 
-## Contents
+**Interactive results explorer:** [burnycoder.github.io/…](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 
-> **Study status.** Rounds 1 and 2 are complete. The main explanation comparisons reached three builds per condition. The planned round with ten builds remains postponed (deviation 6).
-> The authors registered the hypotheses, metrics and primary analyses before the reported runs. Later analyses and protocol deviations are identified in the reports. `vmi analyse 2 --saved-only` rebuilds the cumulative tables from archived results. [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md).
-> **Interactive results explorer:** [burnycoder.github.io/…](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
-> Round reviews, independent audits and a citation check: [reports/reviews/](reports/reviews/).
-> Replacement networks, agent transcripts and trained models: [Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation)
-> ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
-
-**Contents:** [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Visual overview](#visual-overview) · [In the agent's own words](#in-the-agents-own-words) · [Methodology](#methodology) · [Architecture](#architecture) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do)
-
-**Independent scientific audit · 26 November 2026.** The T0 hidden-state trend survives reconstruction from the saved grades. The output-KL trend fails, and the published checkpoint lacks a complete H3 replication. The report gives both rounds, each target, the post-hoc logit result, and the limits of the grading split. [Audit and claim ledger](reports/reviews/scientific-audit-2026-11-26.md) · [Reconstruction](results/scientific-audit/reconstruction.json) · [Review of what the edits removed and restored](reports/reviews/content-retention-2026-12-01.md).
+**Contents:** [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Visual overview](#visual-overview) · [In the agent's own words](#in-the-agents-own-words) · [Methodology](#methodology) · [Architecture](#architecture) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do) · [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md) · [Round reviews, independent audits and a citation check](reports/reviews/) · [Replacement networks, agent transcripts and trained models on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
 
 ## In one paragraph
 
@@ -186,6 +177,12 @@ visible messages, quoted verbatim.)
 > *After the first self-test:* “Now I understand the task. I need to implement the Fourier-based addition mechanism described in EXPLANATION.md. Let me create a working implementation step by step. First, let me create the embedding layer with Fourier components for the key frequencies.”  
 > *Closing:* “I see the issue - the attention mechanism in forward.py uses the same key vector for both positions, which means the attention weights will be identical.”
 <!-- END agent-words -->
+
+## Status
+
+**Study status.** Rounds 1 and 2 are complete. The main explanation comparisons reached three builds per condition. The planned round with ten builds remains postponed (deviation 6).
+
+The authors registered the hypotheses, metrics and primary analyses before the reported runs. Later analyses and protocol deviations are identified in the reports. `vmi analyse 2 --saved-only` rebuilds the cumulative tables from archived results. 
 
 ## Methodology
 
