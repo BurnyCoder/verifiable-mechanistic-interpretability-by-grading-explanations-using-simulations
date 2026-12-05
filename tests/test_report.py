@@ -140,6 +140,16 @@ def test_glossary_explains_labels_once_per_unit_and_leaves_code_and_links_alone(
     assert gloss(s) == s.replace("E0–E4 and ## x", "E0–E4 and ## x")  # ranges, headings and code fences unchanged
     t = "Mixed: E2 then T-new, KL_out 0.1"
     assert gloss(gloss(t)) == gloss(t)  # idempotent
+    item = "- HS rises on T0.\n\n  HS again on T0.\n- HS once more."  # a list item's continuation shares its glosses
+    assert gloss(item).count("HS (") == 2 and gloss(item).count("T0 (") == 1
+
+
+def test_long_key_results_split_inside_their_bullets():
+    """Long headline bullets become paragraphs; later paragraphs are indented so they stay in the bullet (that no word
+    is lost is checked on `paragraphs` itself in test_agent_io)."""
+    blocks = tables.key_results(2).split("\n\n")
+    assert all(b.startswith(("*", "- ", "  ")) for b in blocks)  # caption, bullets, or indented continuations
+    assert any(b.startswith("  ") for b in blocks)  # at least one bullet is long enough to split
 
 
 def test_agent_example_explanations_name_the_cause():

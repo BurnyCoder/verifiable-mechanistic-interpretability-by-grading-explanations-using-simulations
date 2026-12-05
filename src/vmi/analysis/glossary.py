@@ -1,7 +1,8 @@
 """Plain-language glosses for the README: "E1" → "E1 (algorithm only)", "HS" → "HS (hidden-state similarity, …)".
 
 Local explanation: `gloss(md)` adds a short meaning in parentheses after the first occurrence of each abbreviation in
-every table row (one line) and every paragraph or list item. It leaves untouched: code spans, code fences, link texts
+every table row (one line) and every paragraph or list item (a list item's indented continuation paragraphs count as
+part of the item). It leaves untouched: code spans, code fences, link texts
 and targets, image lines, HTML comments, headings, abbreviations already followed by "(", and compound forms such as
 "E3/E4", "E3>W-freq", "E1→E4" or "T0's", where an inserted gloss would break the text. Idempotent: glossed text is
 left as it is.
@@ -32,9 +33,10 @@ _COMPOUND = re.compile(rf"(?<![\w\-])({_LABELS})([>/→])(?=({_LABELS})(?![\w\-]
 _PROTECT = re.compile(r"`[^`]*`|\[[^\]]*\]\([^)]*\)|<[^>]+>|https?://\S+")  # code spans, links, html, urls
 
 
-def _gloss_unit(text: str) -> str:
-    """Gloss the first occurrence of each label in one unit (a table row or a paragraph), outside protected spans."""
-    seen: set[str] = set()
+def _gloss_unit(text: str, seen: set[str] | None = None) -> str:
+    """Gloss the first occurrence of each label in one unit (a table row or a paragraph), outside protected spans.
+    `seen` carries the labels already glossed in the same list item, so its continuation paragraphs skip them."""
+    seen = set() if seen is None else seen
     out, pos = [], 0
     spans = [(m.start(), m.end()) for m in _PROTECT.finditer(text)]
 
@@ -62,12 +64,16 @@ def _gloss_unit(text: str) -> str:
 def gloss(md: str) -> str:
     """Gloss a markdown document or block: table rows one by one, prose paragraph by paragraph."""
     lines, out, para, fence = md.split("\n"), [], [], False
+    seen: set[str] = set()  # labels glossed in the current list item, shared with its indented continuation paragraphs
 
     def flush():
+        nonlocal seen
         if para:
             unit = "\n".join(para)
+            if not unit.startswith("  ") or unit.lstrip().startswith(("- ", "* ")):  # not a continuation paragraph
+                seen = set()
             keep = unit.lstrip().startswith("*Labels.*")  # the legend explains the labels itself
-            out.extend((unit if keep else _gloss_unit(unit)).split("\n"))
+            out.extend((unit if keep else _gloss_unit(unit, seen)).split("\n"))
             para.clear()
 
     for ln in lines:

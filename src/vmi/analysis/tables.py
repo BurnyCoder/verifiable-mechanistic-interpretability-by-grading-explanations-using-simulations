@@ -272,7 +272,11 @@ def key_results(max_round: int, target: str = "T0") -> str:
         rep = c.get("reported runs", {"runs": 0, "spend": 0.0})
         out.append(f"- **Cost:** the {rep['runs']} reported Claude Haiku 5.5 runs cost ${rep['spend']:.2f} "
                    f"(${sum(v['spend'] for v in c.values()):.2f} including development runs and plumbing checks).")
-    return out[0] + "\n\n" + "\n".join(out[1:])  # blank line: a markdown list must not continue the paragraph above
+    from vmi.analysis.agent_examples import paragraphs
+    # A long bullet becomes paragraphs of whole sentences; the later ones are indented two spaces, which keeps them
+    # inside the list item (CommonMark and pandoc: a continuation block lines up with the item's content).
+    items = ["\n\n  ".join(paragraphs(x)) for x in out[1:]]
+    return out[0] + "\n\n" + "\n".join(items)  # blank line: a markdown list must not continue the paragraph above
 
 
 def memorisation(max_round: int, model: str = "claude-haiku-5-5") -> dict:
@@ -879,7 +883,8 @@ def agent_words_md(max_round: int, rows=None) -> str:
     for x in rows:
         traj = " → ".join(f"{a:.4f}" for a in x["accs"]) or "never reached"
         out += [f"**{x['kind']} {x['label']}** ({x['target']} · {x['level']} · {x['model']}; self-test accuracy over the "
-                f"run: {traj}; final HS {x['hs']:.2f})", "", f"*Why:* {x['why']}", ""]
+                f"run: {traj}; final HS {x['hs']:.2f})", "",
+                "*Why:* " + "\n\n".join(agent_examples.paragraphs(x["why"])), ""]  # long notes split at sentences
         quotes = [("Plan", x["plan"]), ("After the first self-test", x["reaction"]),
                   ("Closing", agent_examples.first_sentence(x["final"], 260))]
         out += [f"> *{k}:* “{q}”  " for k, q in quotes if q]
