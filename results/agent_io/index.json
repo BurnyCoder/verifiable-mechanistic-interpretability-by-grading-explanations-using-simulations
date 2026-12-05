@@ -1,0 +1,133 @@
+{
+  "round": 2,
+  "source": "run folders (prompt.txt, work_out/TASK.md, work_out/build_weights.py)",
+  "rules": "agent_examples.RULES",
+  "cases": [
+    {
+      "label": "success",
+      "kind": "✅",
+      "rule": "first replicate of the true explanation E3 on T0",
+      "run_id": "main__T0__E3__claudehaiku55-claudecode__tdef__s0",
+      "target": "T0",
+      "level": "E3",
+      "variant": "",
+      "model": "claude-haiku-5-5",
+      "harness": "claudecode",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "941e531bfba6d7c6295748b1e9b23d52fcd4045b14c97e4dc7e0851528a1e68d"
+      },
+      "explanation": "results/explanations/T0/E3/EXPLANATION.md",
+      "explanation_sha256": "74f93ad8a8b5378e85a22d9e136a6d3fb4422fef9228bb13ff9baef3541c71ff",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 0.9995",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0"
+    },
+    {
+      "label": "beats the compiler",
+      "kind": "✅",
+      "rule": "largest agent-minus-compiler HS over true explanations on any target",
+      "run_id": "seed__T2__E3__claudehaiku55-claudecode__tdef__s1",
+      "target": "T2",
+      "level": "E3",
+      "variant": "",
+      "model": "claude-haiku-5-5",
+      "harness": "claudecode",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "8feb7f11a65aba8a11194345cf7ffcd6d8492c296aaa40632a033f1e4d63e115"
+      },
+      "explanation": "results/explanations/T2/E3/EXPLANATION.md",
+      "explanation_sha256": "3f16affb81d685530b49cfb87b1bf458e510ef71fa7b29a0580f978733feebe6",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 1.0000",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1"
+    },
+    {
+      "label": "faithful to a wrong explanation",
+      "kind": "✅",
+      "rule": "first replicate of W-freq on T0 (the grader must catch it)",
+      "run_id": "controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0",
+      "target": "T0",
+      "level": "W-freq",
+      "variant": "",
+      "model": "claude-haiku-5-5",
+      "harness": "claudecode",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "3eb8fdae1200f275d76fa763b368fcb44d41ffc55a3b574436a55f16fa11f2d1"
+      },
+      "explanation": "results/explanations/T0/W-freq/EXPLANATION.md",
+      "explanation_sha256": "6c234f7acb66d9a4c2c56e0187666521b47dbd125e992a80f6ed3f5e1510251f",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 1.0000",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0"
+    },
+    {
+      "label": "uses published frequencies",
+      "kind": "❌",
+      "rule": "first replicate of the algorithm-only explanation E1 on T0",
+      "run_id": "main__T0__E1__claudehaiku55-claudecode__tdef__s0",
+      "target": "T0",
+      "level": "E1",
+      "variant": "",
+      "model": "claude-haiku-5-5",
+      "harness": "claudecode",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "a15bef028387d1bd3cdd8dcb73b4bb432c9a9f40838405b6b998ddad35e1090c"
+      },
+      "explanation": "results/explanations/T0/E1/EXPLANATION.md",
+      "explanation_sha256": "505269f9565388ca191e396ddba5c0fa3c88b0e6d05af57604db56a0f9b95794",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 1.0000",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0"
+    },
+    {
+      "label": "broken answers",
+      "kind": "❌",
+      "rule": "lowest task accuracy among the main simulator's runs",
+      "run_id": "hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0",
+      "target": "T0",
+      "level": "E3",
+      "variant": "effort-low",
+      "model": "claude-haiku-5-5",
+      "harness": "claudecode",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "69d8c77305362834cce7827e5df45a5031688a4c68f0f50a324b42bedc6285c0"
+      },
+      "explanation": "results/explanations/T0/E3/EXPLANATION.md",
+      "explanation_sha256": "74f93ad8a8b5378e85a22d9e136a6d3fb4422fef9228bb13ff9baef3541c71ff",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 0.5624",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0"
+    },
+    {
+      "label": "small local model",
+      "kind": "❌",
+      "rule": "first local-model run on E3",
+      "run_id": "ablations__T0__E3__qwen354b-mini__t0.6__s0",
+      "target": "T0",
+      "level": "E3",
+      "variant": "",
+      "model": "qwen3.5-4b",
+      "harness": "mini",
+      "files": {
+        "prompt.txt": "f578bc85d54c918a53b00542802697e2949197ddbef6f025d3c15cb21888ee63",
+        "TASK.md": "76a3cac066375a4c15542037a6f7c4e9ad7e94d5425927bd55f42d6ef2b00b87",
+        "build_weights.py": "3d7019a39866d3053870334133d3a9eed1a1e43bcbb749627aee85157822dc36"
+      },
+      "explanation": "results/explanations/T0/E3/EXPLANATION.md",
+      "explanation_sha256": "74f93ad8a8b5378e85a22d9e136a6d3fb4422fef9228bb13ff9baef3541c71ff",
+      "explanation_identical": true,
+      "last_selftest": "shapes OK; accuracy on all 12769 inputs: 0.0088",
+      "url": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0"
+    }
+  ]
+}

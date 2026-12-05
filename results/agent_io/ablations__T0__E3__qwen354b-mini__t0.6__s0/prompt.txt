@@ -1,0 +1,1 @@
+Your current folder contains TASK.md, ARCHITECTURE.md, EXPLANATION.md, forward.py, selftest.py and a starter build_weights.py. Read TASK.md and complete the task it describes. Work autonomously and do not ask questions. When build_weights.py builds your weights.npz and selftest.py passes, stop.
