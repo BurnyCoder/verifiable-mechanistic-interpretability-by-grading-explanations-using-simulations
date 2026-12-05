@@ -1,15 +1,17 @@
 # Verifiable mechanistic interpretability by grading explanations using simulations
 
 Agents can now do somewhat automated research in domains where you have a metric, a single number, a rubric, that you can hillclimb. 
-
+	
+This metric is used to make agents continually try to get a better and better score in a loop, and also to train the agents to perform better at the task using reinforcement learning.
+	
 So the bottleneck in automated mechanistic interpretability (a field that is reverse-engineering structures learned by neural networks) is moving towards verifying if the explanation of the model internals is correct. 
-
+	
 You generate tons of explanations, and then you score each of the explanations to determine which one is relatively better than the others. 
-
+	
 In ordinary mechanistic interpretability, you (or an agent) look at a neural network and create a compressed explanation that’s more understandable to a human. 
-
+	
 Here we do the inverse as a scoring metric: Given an explanation, can you create neural network weights that are as faithful to the original network as possible? 
-
+	
 We grade mechanistic interpretability explanations by simulation: a weights-blind, offline local LLM agent rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain.
 
 **Authors:** Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en).
