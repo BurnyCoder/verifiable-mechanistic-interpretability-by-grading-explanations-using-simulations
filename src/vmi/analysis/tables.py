@@ -941,8 +941,8 @@ def agent_io_md(max_round: int, target: str = "T0") -> str:
         line = next((" ".join(ln.split()) for ln in script if ae.INT_LIST.search(ln)), None)
         line = (line if len(line) <= 60 else line[:59] + "…") if line else None
         used = built.get(c["run_id"], {}).get("used_freqs")
-        used = ("–" if used is None else "all 56 (no frequency stands out)" if len(used) == 56
-                else "{" + ", ".join(map(str, used)) + "}")
+        used = ("–" if used is None else "none (its W_L = W_U·W_out is all zeros)" if not used
+                else "all 56 (no frequency stands out)" if len(used) == 56 else "{" + ", ".join(map(str, used)) + "}")
         truth = json.loads((RES / "explanations" / c["target"] / "analysis.json").read_text())["key_freqs"]
         r = json.loads((RES / "runs" / f"{c['run_id']}.json").read_text(encoding="utf-8"))
         chars = json.loads((REPO_ROOT / c["explanation"]).with_name("length.json").read_text())["chars"]
@@ -952,7 +952,7 @@ def agent_io_md(max_round: int, target: str = "T0") -> str:
                    + (f"`{line.replace('|', '\\|')}`" if line else "–")
                    + f" | {used} | {{{', '.join(map(str, truth))}}} | {r['accuracy']:.4f} | {_f(r['kl_out'])} | "
                    f"{r['hs']:.3f} |")
-        if line and set(ae._freqs(line) or []) == set(truth) and used.startswith("all"):
+        if line and set(ae._freqs(line) or []) == set(truth) and used.startswith("none"):
             notes.append(f"The {c['label']} run's script lists the target's frequencies, but its network built none "
                          "of them: what a script says and what its weights compute can differ, and the grader scores "
                          "the weights.")
@@ -969,7 +969,8 @@ def agent_io_md(max_round: int, target: str = "T0") -> str:
                 "", *_fence(io(c, "build_weights.py"), "python"), "",
                 f"**Its last self-test:** `{c['last_selftest']}`. **Graded against {c['target']}:** accuracy "
                 f"{r['accuracy']:.4f}, output KL {_f(r['kl_out'])}, HS {r['hs']:.3f} (the agent-free compiler on the same "
-                f"explanation: HS {comp['hs']:.3f}). [Transcript and weights on Hugging Face]({c['url']}).", "",
+                f"explanation: accuracy {comp['accuracy']:.4f}, output KL {_f(comp['kl_out'])}, HS {comp['hs']:.3f}). "
+                f"[Transcript and weights on Hugging Face]({c['url']}).", "",
                 "</details>"]
     return "\n".join(out).rstrip()
 

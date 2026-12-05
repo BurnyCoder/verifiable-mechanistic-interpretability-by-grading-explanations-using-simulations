@@ -461,6 +461,8 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
     truth_norms = _wl_norms(panels[0]["model"], F)
     truth_norms = truth_norms / truth_norms.max()
     ks = np.arange(1, len(truth_norms) + 1)
+    kls = [p["kl_out"] for p in panels if p["kl_out"] > 0]  # KL 0 (the target itself) has no place on a log axis
+    kl_lim = (10.0 ** np.floor(np.log10(min(kls))), 10.0 ** np.ceil(np.log10(max(kls))))  # one range for every frame
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"conditions_{target}.gif"
     fig = plt.figure(figsize=(10.5, 3.9))
@@ -487,6 +489,10 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
                 ax.axvspan(f - 0.5, f + 0.5, color=GRID, zorder=0)
             norms = _wl_norms(p["model"], F)
             ax.bar(ks, norms / max(norms.max(), 1e-12), width=0.8, color=col, zorder=2)
+            if norms.max() == 0:  # nothing to draw: say so instead of leaving an empty panel
+                ax.text(0.5, 0.55, "W_L = W_U·W_out is all zeros: no frequency built", transform=ax.transAxes,
+                        ha="center", fontsize=9, color=col, zorder=4,
+                        bbox={"facecolor": SURFACE, "edgecolor": col, "boxstyle": "round,pad=0.3"})
             ax.plot(ks, truth_norms, color=INK, linewidth=0.7, drawstyle="steps-mid", zorder=3)
             ax.set_ylim(0, 1.05)
             ax.set_xlim(0.5, len(ks) + 0.5)
@@ -494,7 +500,8 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
             ax.set_xlabel("frequency k (grey bands: the target's key frequencies; black line: the target's spectrum)",
                           fontsize=7.5)
             ax.set_title("Which frequencies it built: W_L Fourier norm / max", fontsize=8, loc="left")
-            ax = fig.add_subplot(gs[2])
+            right = gs[2].subgridspec(2, 1, height_ratios=[2, 1], hspace=1.0)  # 0–1 scores above, KL on its own axis
+            ax = fig.add_subplot(right[0])
             ax.barh([1, 0], [acc, p["hs"]], color=col, height=0.55)
             for y, v in ((1, acc), (0, p["hs"])):
                 ax.text(min(v, 0.97) + 0.02 if v < 0.8 else v - 0.02, y, f"{v:.3f}", va="center",
@@ -502,10 +509,22 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
             ax.set_yticks([1, 0], ["task accuracy", "HS vs target"], fontsize=8)
             ax.set_xlim(0, 1)
             ax.grid(axis="y", visible=False)
-            kl = p["kl_out"]
-            kl = "0" if kl == 0 else f"{kl:.2e}" if kl < 1e-3 else f"{kl:.3f}"
             ax.set_title("Scores vs target", fontsize=8, loc="left")
-            ax.set_xlabel(f"output KL vs target: {kl} nats", fontsize=8)
+            ax = fig.add_subplot(right[1])  # a dot, not a bar: bar lengths on a log axis would mislead
+            ax.set_xscale("log")
+            ax.set_xlim(*kl_lim)
+            ax.set_ylim(-1, 1.4)
+            ax.set_yticks([])
+            ax.grid(axis="y", visible=False)
+            kl = p["kl_out"]
+            if kl > 0:
+                ax.plot([kl], [0], "o", color=col, markersize=7)
+                ax.annotate(f"{kl:.2e}" if kl < 1e-3 else f"{kl:.3f}", (kl, 0), xytext=(0, 6),
+                            textcoords="offset points", ha="center", va="bottom", fontsize=8)
+            else:
+                ax.text(0.5, 0.35, "0 (identical outputs)", transform=ax.transAxes, ha="center", va="center", fontsize=8)
+            ax.tick_params(axis="x", labelsize=7)
+            ax.set_xlabel("output KL vs target, nats (log; left = closer)", fontsize=7.5)
             fig.text(0.04, 0.93, f"{i + 1}/{len(panels)}  {p['name']}", fontsize=13, fontweight="bold", color=col)
             fig.text(0.04, 0.865, f"{p['role']}  ·  target {target}, round {max_round}; agent networks: the "
                      "condition's first run (seed 0), a fixed rule", fontsize=8.5, color=INK2)

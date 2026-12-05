@@ -67,8 +67,18 @@ def test_built_frequencies_are_the_stored_ones():
     rows = {r["run_id"]: r for r in json.loads((REPO_ROOT / "results" / "frequencies_round2.json").read_text())["rows"]}
     for c in INDEX["cases"]:
         used = rows[c["run_id"]]["used_freqs"]
-        cell = "all 56 (no frequency stands out)" if len(used) == 56 else "{" + ", ".join(map(str, used)) + "}"
+        cell = ("none (its W_L = W_U·W_out is all zeros)" if not used else "all 56 (no frequency stands out)"
+                if len(used) == 56 else "{" + ", ".join(map(str, used)) + "}")
         assert f"| {cell} |" in md, c["run_id"]
+
+
+def test_complete_runs_compare_with_the_compiler():
+    """Each complete run's grades sit next to the agent-free compiler's accuracy, KL and HS on the same explanation."""
+    md = tables.agent_io_md(2)
+    for level in ("E3", "W-freq"):
+        comp = json.loads((REPO_ROOT / "results" / "compiler" / "T0" / f"{level}.json").read_text(encoding="utf-8"))
+        assert (f"compiler on the same explanation: accuracy {comp['accuracy']:.4f}, output KL "
+                f"{tables._f(comp['kl_out'])}, HS {comp['hs']:.3f})") in md
 
 
 def test_glossary_leaves_fenced_text_alone():

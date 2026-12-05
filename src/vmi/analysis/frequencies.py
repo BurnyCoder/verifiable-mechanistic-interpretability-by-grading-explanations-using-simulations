@@ -68,6 +68,14 @@ def norm_share(norms, freqs) -> float:
     return float(sq[[k - 1 for k in freqs]].sum() / sq.sum()) if float(sq.sum()) > 0 else 0.0
 
 
+def built_frequencies(model, F) -> list[int]:
+    """The frequencies a network built: grokviz `key_frequencies` (W_L Fourier norm ≥ 0.25·max), except that a network
+    whose W_L = W_U·W_out is all zeros has built none, where τ·max = 0 would keep all 56 (audit 2026-12-05)."""
+    from grokviz import fourier as gf
+    from grokviz import metrics as gm
+    return gm.key_frequencies(model, F) if float(gf.frequency_norms(gm.wl_fourier_norms(model, F)).max()) > 0 else []
+
+
 def used_frequencies(settings: Settings, max_round: int) -> dict:
     from grokviz import fourier as gf
     from grokviz import metrics as gm
@@ -84,7 +92,7 @@ def used_frequencies(settings: Settings, max_round: int) -> dict:
         if r.get("stage") == "dev" or int(r.get("round", 0)) > max_round or r.get("failed") or not npz.exists():
             continue
         model = weights.to_model(weights.load_npz(Path(npz))).double()
-        used = gm.key_frequencies(model, F)
+        used = built_frequencies(model, F)
         norms = gf.frequency_norms(gm.wl_fourier_norms(model, F))  # [(p-1)/2], index k-1 ↔ frequency k
         tgt = json.loads((RES / "explanations" / r["target"] / "analysis.json").read_text())["key_freqs"]
         row = {"run_id": r["run_id"], "target": r["target"], "level": r["level"], "variant": r.get("variant", ""),

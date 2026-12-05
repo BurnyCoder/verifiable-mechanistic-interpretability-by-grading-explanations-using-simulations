@@ -373,7 +373,7 @@ When you are done, `build_weights.py` and `weights.npz` must exist in this folde
 | ✅ | **faithful to a wrong explanation**<br>T0 (main target network) · W-freq (wrong frequencies) · claude-haiku-5-5 | [T0/W-freq/EXPLANATION.md](results/explanations/T0/W-freq/EXPLANATION.md) (3,724 chars) | Key frequencies: k ∈ {22, 31, 42, 52, 55} | `KEYS = [22, 31, 42, 52, 55]` | {31, 42, 52, 55} | {2, 3, 23, 37, 39} | 1.0000 | 9.31e-04 | 0.055 |
 | ❌ | **uses published frequencies**<br>T0 (main target network) · E1 (algorithm only) · claude-haiku-5-5 | [T0/E1/EXPLANATION.md](results/explanations/T0/E1/EXPLANATION.md) (1,556 chars) | none named | `KEY_FREQS = [14, 35, 41, 42, 52] # key frequencies (choice:…` | {14, 35, 41, 52} | {2, 3, 23, 37, 39} | 1.0000 | 1.05e-04 | 0.048 |
 | ❌ | **broken answers**<br>T0 (main target network) · E3 (+ per-frequency details) · effort-low · claude-haiku-5-5 | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `F = [2, 3, 23, 37, 39]` | {3, 23} | {2, 3, 23, 37, 39} | 0.5624 | 1.974 | 0.922 |
-| ❌ | **small local model**<br>T0 (main target network) · E3 (+ per-frequency details) · qwen3.5-4b | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `K = [2, 3, 23, 37, 39]` | all 56 (no frequency stands out) | {2, 3, 23, 37, 39} | 0.0088 | 4.727 | 0.000 |
+| ❌ | **small local model**<br>T0 (main target network) · E3 (+ per-frequency details) · qwen3.5-4b | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `K = [2, 3, 23, 37, 39]` | none (its W_L = W_U·W_out is all zeros) | {2, 3, 23, 37, 39} | 0.0088 | 4.727 | 0.000 |
 
 The small local model run's script lists the target's frequencies, but its network built none of them: what a script says and what its weights compute can differ, and the grader scores the weights.
 
@@ -545,7 +545,7 @@ np.savez("weights.npz", W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O
 print("wrote weights.npz")
 ```
 
-**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 0.9995`. **Graded against T0 (main target network):** accuracy 0.9995, output KL (output divergence, 0 = identical class probabilities) 0.023, HS (hidden-state similarity by linear prediction) 0.939 (the agent-free compiler on the same explanation: HS 0.927). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0).
+**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 0.9995`. **Graded against T0 (main target network):** accuracy 0.9995, output KL (output divergence, 0 = identical class probabilities) 0.023, HS (hidden-state similarity by linear prediction) 0.939 (the agent-free compiler on the same explanation: accuracy 1.0000, output KL 4.25e-04, HS 0.927). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0).
 
 </details>
 
@@ -715,7 +715,7 @@ np.savez("weights.npz", W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O
 print("wrote weights.npz")
 ```
 
-**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 1.0000`. **Graded against T0 (main target network):** accuracy 1.0000, output KL (output divergence, 0 = identical class probabilities) 9.31e-04, HS (hidden-state similarity by linear prediction) 0.055 (the agent-free compiler on the same explanation: HS 0.095). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0).
+**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 1.0000`. **Graded against T0 (main target network):** accuracy 1.0000, output KL (output divergence, 0 = identical class probabilities) 9.31e-04, HS (hidden-state similarity by linear prediction) 0.055 (the agent-free compiler on the same explanation: accuracy 1.0000, output KL 0.001, HS 0.095). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0).
 
 </details>
 <!-- END agent-io-T0 -->
