@@ -1,8 +1,9 @@
-"""Data file for the interactive GitHub Pages site (docs/index.html reads docs/data.json).
+"""Data file for the interactive GitHub Pages site (docs/index.html reads docs/data.json), plus the figures it shows.
 
 Local explanation: collects every graded agent run (all stages and targets), the reference compiler's scores, the
 no-agent reference points, the hypothesis verdicts and the key-results text into one JSON file; the page draws its
-charts and tables from it, so the site, like README and paper, shows only numbers read from results/.
+charts and tables from it, so the site, like README and paper, shows only numbers read from results/. The one-image
+summary and the per-network animation are copied from reports/figures into docs/figures (`copy_figures`).
 Global context: written by `vmi analyse` after the hypotheses and tables.
 """
 
@@ -10,6 +11,8 @@ from __future__ import annotations  # postponed annotations
 
 import json  # results
 import math  # NaN filtering
+import shutil  # figure copies
+from pathlib import Path  # paths
 
 from vmi.analysis import tables  # key results, hypotheses
 from vmi.config import REPO_ROOT  # paths
@@ -17,10 +20,20 @@ from vmi.config import REPO_ROOT  # paths
 RES = REPO_ROOT / "results"
 OUT = REPO_ROOT / "docs" / "data.json"
 KEYS = ("hs", "kl_out", "accuracy", "matched_neuron_corr", "centred_logit_fvu", "calibrated_kl")
+FIGURES = ("summary_card.png", "conditions_T0.gif")  # drawn by `figures.make_all` into reports/figures; the page shows them
 
 
 def _clean(x):
     return None if isinstance(x, float) and not math.isfinite(x) else x
+
+
+def copy_figures(dest: Path = OUT.parent / "figures") -> list[Path]:
+    """Copy the figures the page embeds into docs/figures: the site publishes the docs/ folder only
+    (https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site),
+    so it cannot link to reports/figures. Figures not drawn yet are skipped."""
+    from vmi.analysis.figures import OUT as FIG
+    dest.mkdir(parents=True, exist_ok=True)
+    return [Path(shutil.copyfile(FIG / n, dest / n)) for n in FIGURES if (FIG / n).exists()]
 
 
 def build(max_round: int, destination=None) -> dict:
@@ -64,4 +77,6 @@ def build(max_round: int, destination=None) -> dict:
             "replications": replication_rows(max_round),
             "key_results_md": tables.key_results(max_round)}
     (destination or OUT).write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
+    if destination is None:  # the latest round's page also shows the summary card and the animation
+        copy_figures()
     return data

@@ -443,9 +443,13 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
     baselines and ablations. Each frame shows the probability of the true answer on all 113×113 inputs, which
     frequencies the network built (W_L spectrum, target's outline and key frequencies for comparison), and its stored
     accuracy, HS and output KL. Written with matplotlib's PillowWriter
-    (https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html), 2.5 s per frame, looping."""
+    (https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html), 2.5 s per frame, looping.
+    The same frames also go to a multipage PDF, one page per frame (matplotlib's PdfPages,
+    https://matplotlib.org/stable/api/backend_pdf_api.html), which the paper plays with the LaTeX animate package's
+    \\animategraphics (each page of a multipage PDF is one frame: https://ctan.org/pkg/animate)."""
     from grokviz import fourier as gf
     from matplotlib.animation import PillowWriter
+    from matplotlib.backends.backend_pdf import PdfPages
 
     from vmi.analysis.examples import animation_models
     from vmi.grader.activations import collect
@@ -461,13 +465,15 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
     path = OUT / f"conditions_{target}.gif"
     fig = plt.figure(figsize=(10.5, 3.9))
     writer = PillowWriter(fps=0.4)
-    with writer.saving(fig, str(path), dpi=110):
+    # CreationDate None leaves the timestamp out, so an unchanged figure gives an unchanged file
+    with writer.saving(fig, str(path), dpi=110), PdfPages(path.with_suffix(".pdf"),
+                                                          metadata={"CreationDate": None}) as pdf:
         for i, p in enumerate(panels):
             fig.clear()
             col = KIND_COLOUR[p["kind"]]
             prob = _p_correct(collect(p["model"], "cpu").logits)
             acc = p["accuracy"]
-            gs =fig.add_gridspec(1, 3, width_ratios=[1, 2.1, 1.1], left=0.04, right=0.98, top=0.78, bottom=0.17,
+            gs = fig.add_gridspec(1, 3, width_ratios=[1, 2.1, 1.1], left=0.04, right=0.98, top=0.78, bottom=0.17,
                                   wspace=0.3)
             ax = fig.add_subplot(gs[0])
             ax.imshow(prob, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
@@ -506,7 +512,8 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
             fig.text(0.04, 0.03, "HS: hidden-state similarity to the target (held-out linear prediction both ways, "
                      "0–1). Output KL: divergence of output probabilities from the target (0 = identical).",
                      fontsize=7.5, color=INK2)
-            writer.grab_frame()
+            writer.grab_frame()  # one GIF frame
+            pdf.savefig(fig)  # the same frame as one PDF page
     plt.close(fig)
     return path
 

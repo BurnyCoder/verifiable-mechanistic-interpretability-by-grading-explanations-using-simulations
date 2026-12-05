@@ -1,16 +1,20 @@
-"""README figures that summarise the study: the one-image summary card and the per-condition animation.
+"""Figures that summarise the study: the one-image summary card and the per-condition animation.
 
 Local explanation: the card's text and numbers must be exactly those of the README highlights table and of the graded
-runs in results/, and the image must have the 16:9 size used for posts on X; the animation must have one frame per
-listed condition plus the target. The animation test needs the agent run folders and is skipped without them.
-Global context: `figures.make_all` draws both for `vmi analyse`; README embeds them (no hand-typed numbers).
+runs in results/, and the image must have the 16:9 size used for posts on X; the animation (GIF, and the multipage PDF
+the paper plays) must have one frame per listed condition plus the target. The animation test needs the agent run
+folders and is skipped without them. The paper and the GitHub Pages site must embed both, the site from its own copies.
+Global context: `figures.make_all` draws both for `vmi analyse`; README, paper and site embed them (no hand-typed numbers).
 """
+
+import re
 
 import numpy as np
 import pytest
 
-from vmi.analysis import figures, predictions
+from vmi.analysis import figures, predictions, site
 from vmi.analysis.hypotheses import _select, load_runs
+from vmi.config import REPO_ROOT
 
 
 def test_summary_card_content_matches_results():
@@ -47,3 +51,23 @@ def test_animation_has_one_frame_per_condition(tmp_path, monkeypatch):
     p = figures.anim_conditions(2)
     with Image.open(p) as im:
         assert im.n_frames == len(ANIMATION_PANELS) + 1  # the target itself is the first frame
+    pages = re.findall(rb"/Type /Page\b", p.with_suffix(".pdf").read_bytes())  # the paper's frames, one page each
+    assert len(pages) == len(ANIMATION_PANELS) + 1
+
+
+def test_site_copies_the_figures_it_shows(tmp_path):
+    """GitHub Pages serves only docs/, so the page's figures are copied there, byte for byte."""
+    for p in site.copy_figures(tmp_path):
+        assert p.read_bytes() == (figures.OUT / p.name).read_bytes()
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(site.FIGURES)
+
+
+def test_paper_and_site_show_the_summary_and_the_animation():
+    paper = (REPO_ROOT / "reports" / "paper" / "paper.md").read_text(encoding="utf-8")
+    assert "(../figures/summary_card.png)" in paper
+    assert re.search(r"\\animategraphics\[[^\]]*\]\{[\d.]+\}\{\.\./figures/conditions_T0\}\{\}\{\}", paper)
+    assert r"\usepackage{animate}" in paper
+    page = (REPO_ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for name in site.FIGURES:
+        assert f'src="figures/{name}"' in page
+        assert (REPO_ROOT / "docs" / "figures" / name).read_bytes() == (figures.OUT / name).read_bytes()
