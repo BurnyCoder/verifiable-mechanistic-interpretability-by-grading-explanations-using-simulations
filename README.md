@@ -1104,6 +1104,8 @@ accounting, and no-explanation, wrong-explanation, wrong-target and planted-mech
   figures, README blocks and the paper's text (`vmi paper` builds the PDF).
 - A 16:9 one-image summary for sharing (`figures.fig_summary_card`, read from `results/`) and a GIF with one frame per
   network on T0, drawn from the saved weights (`figures.anim_conditions`, frames listed in `examples.ANIMATION_PANELS`).
+  The same frames go to a multipage PDF that the paper plays with the LaTeX [animate](https://ctan.org/pkg/animate)
+  package; the GitHub Pages explorer shows both images from its own copies (`site.copy_figures` → `docs/figures/`).
 - Archived agent inputs and outputs: the launch prompt, `TASK.md` and final `build_weights.py` of the six fixed-rule
   example runs, with SHA-256 hashes and a check that each explanation equals the one in the run's sandbox
   (`agent_examples.archive_io` → [results/agent_io/](results/agent_io/)); `tables.agent_io_md` renders them in the README
@@ -1221,7 +1223,7 @@ tests/              unit and integration tests (pytest)
 results/            raw results (one JSON per graded run, compiler, controls, baselines) — the source of every number
 results/agent_io/   example agents' launch prompt, TASK.md and final build_weights.py, with hashes (index.json)
 reports/            literature and SOTA reviews, preregistration, plan, progress, experiments, reviews, paper, figures
-docs/               usage and architecture
+docs/               usage and architecture; the GitHub Pages explorer (index.html, data.json, figures/)
 ```
 
 ## To do
@@ -1274,8 +1276,9 @@ docs/               usage and architecture
       for H7 ([I](reports/next-steps.md#i-protocol-fixes-found-by-audit-8-for-a-next-protocol-version-the-current-one-stays-frozen))
 - [ ] From audit 9: logit-matched students that meet their training criterion, and a target whose logits do not
       expose the mechanism, to test whether HS adds anything beyond a logit-level output comparison ([J](reports/next-steps.md#j-found-by-audit-9))
-- [ ] Embed the one-image summary and the per-network animation in the paper and the GitHub Pages explorer (the
-      README has them; the paper and the explorer do not yet)
+- [x] Embed the one-image summary and the per-network animation in the paper (after the abstract and in §4.2; the animation plays in
+      PDF viewers that run the animate package's JavaScript, others show its first frame) and the GitHub Pages explorer
+- [ ] Add the one-image summary and the animation to the Hugging Face model card
 
 ## License
 
