@@ -81,6 +81,18 @@ def test_complete_runs_compare_with_the_compiler():
                 f"{tables._f(comp['kl_out'])}, HS {comp['hs']:.3f})") in md
 
 
+def test_long_notes_split_into_paragraphs_without_losing_words():
+    """Paragraphs hold whole sentences, stay under the limit unless one sentence is longer, keep quotes intact, and
+    rejoin to the original text."""
+    note = ("First finding with HS 0.92. Second sentence (“a quote. It has two sentences inside”) ends here. "
+            + "Third sentence is long " * 20 + "and ends. Fourth one.")
+    paras = agent_examples.paragraphs(note, limit=120)
+    assert " ".join(paras) == " ".join(note.split())
+    assert any("“a quote. It has two sentences inside”" in p for p in paras)
+    assert all(len(p) <= 120 or "." not in p.rstrip(".") for p in paras)  # only an unsplittable sentence may exceed it
+    assert agent_examples.paragraphs("Short note. Two sentences.") == ["Short note. Two sentences."]
+
+
 def test_glossary_leaves_fenced_text_alone():
     md = tables.agent_io_md(2)
     assert _fenced(gloss(md)) == _fenced(md)

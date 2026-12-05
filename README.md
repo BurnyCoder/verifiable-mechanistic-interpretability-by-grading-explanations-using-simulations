@@ -14,7 +14,11 @@ Here we do the inverse as a scoring metric: Given an explanation, can you create
 	
 We grade mechanistic interpretability explanations by simulation: a weights-blind, offline local LLM agent rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain.
 
-*Context and sources for the paragraphs above:* agents that improve a solution in a loop against an automatic evaluator ([AlphaEvolve, Novikov et al. 2025](https://arxiv.org/abs/2506.13131)) or run a whole research cycle with an automated reviewer ([The AI Scientist, Lu et al. 2024](https://arxiv.org/abs/2408.06292)); reinforcement learning on automatically checkable rewards ([RLVR in Tülu 3, Lambert et al. 2024](https://arxiv.org/abs/2411.15124); [DeepSeek-R1, DeepSeek-AI 2025](https://arxiv.org/abs/2501.12948)); automated interpretability scored by simulation ([Bills et al. 2023](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)) and interpretability agents ([MAIA, Rott Shaham et al. 2024](https://arxiv.org/abs/2404.14394)).
+*Context and sources for the paragraphs above:*
+
+- agents that improve a solution in a loop against an automatic evaluator ([AlphaEvolve, Novikov et al. 2025](https://arxiv.org/abs/2506.13131)) or run a whole research cycle with an automated reviewer ([The AI Scientist, Lu et al. 2024](https://arxiv.org/abs/2408.06292));
+- reinforcement learning on automatically checkable rewards ([RLVR in Tülu 3, Lambert et al. 2024](https://arxiv.org/abs/2411.15124); [DeepSeek-R1, DeepSeek-AI 2025](https://arxiv.org/abs/2501.12948));
+- automated interpretability scored by simulation ([Bills et al. 2023](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)) and interpretability agents ([MAIA, Rott Shaham et al. 2024](https://arxiv.org/abs/2404.14394)).
 
 **Authors:** Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en).
 Developed in a mechanistic interpretability hackathon on **automatically evaluating mechanistic interpretability
@@ -36,10 +40,14 @@ A 16:9 summary for sharing, for example on X. Left: the method as a flow. Middle
 **Plain language.** People (and now AI agents) write explanations of how neural networks work. How do we check an
 explanation automatically? We hand it to a second AI agent and ask it to build a replacement network from scratch.
 The agent gets the task, the network design and, in the main experiment, a way to test its answers. During the run
-it cannot inspect the original weights or search the web. There are many ways to get the right answers, so we also
+it cannot inspect the original weights or search the web.
+
+There are many ways to get the right answers, so we also
 look inside. If the rebuild gives similar answers **and** we can predict each network’s internal activity from the
 other’s at corresponding layers, that is evidence the explanation captured part of how the original works. If only
-the answers match, the explanation may have missed a step, or the agent may have misread it. On our main addition
+the answers match, the explanation may have missed a step, or the agent may have misread it.
+
+On our main addition
 network, the internal score rose as the algorithm descriptions became more detailed. Some rebuilds
 given the wrong frequencies (the repeating patterns used to represent numbers) got every sum right. Their internal
 scores were far lower than those of rebuilds given the correct frequencies.
@@ -52,30 +60,46 @@ project tests exactly that, on a small network whose mechanism is well understoo
 
 **Expert version.** We test whether *weights-blind simulation* is a valid score for mechanistic explanations. Target:
 the one-layer modular-addition transformer of [Nanda et al. 2023](https://arxiv.org/abs/2301.05217) (p = 113).
-A script with weights access renders explanations at five levels of true detail (task, architecture and training outline → Fourier algorithm → key
+
+*Explanations:* a script with weights access renders explanations at five levels of true detail (task, architecture and training outline → Fourier algorithm → key
 frequencies → per-frequency quantities → per-neuron table) plus wrong explanations (wrong frequencies, the Pizza
 algorithm of [Zhong et al. 2023](https://arxiv.org/abs/2306.17844), misattributed components, scrambled neurons),
-length-matched to their true counterparts except the Pizza one, which is about <!-- v:walg-shorter -->40<!-- /v --> % shorter. **Claude Haiku 5.5 in Claude Code**, in a bubblewrap sandbox with no network except its model endpoint and no path to the weights, writes
+length-matched to their true counterparts except the Pizza one, which is about <!-- v:walg-shorter -->40<!-- /v --> % shorter.
+
+*Simulator:* **Claude Haiku 5.5 in Claude Code**, in a bubblewrap sandbox with no network except its model endpoint and no path to the weights, writes
 `weights.npz` for a replacement of the same architecture. Local Qwen models in a bash-only harness were tried as a
 simulator-capability ablation; every one of their finished round-1 runs built a constant-output network (chance), so they were stopped
-after <!-- v:n-local -->five<!-- /v --> finished runs in round 1 (a sixth was interrupted). The score is **output KL (output divergence, 0 = identical class probabilities)** over all 113² inputs and **hidden-state similarity (HS)**:
-cross-validated ridge-regression variance explained in both directions at three sites — linear because the
-no-LayerNorm residual stream is defined only up to an invertible linear map, and no wider, motivated by [Sutter et al. 2025](https://arxiv.org/abs/2507.08802) (under their
-assumptions, unrestricted alignment maps make any algorithm an input-restricted distributed abstraction of any network,
-their Theorem 1; they themselves advise restricting alignment maps to linear ones if representations are linear,
-their §8, which is the assumption made here)
-(at the MLP site the linear fit is wider than the neurons' own symmetry, permutation and scaling; see the paper §3.4).
-*Motivation:* existing simulation scores predict a neuron's activations from its explanation
-([Bills et al. 2023](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)); related
-per-feature scores (fuzzing, detection) often fail to separate trained from randomised models
-([Heap et al. 2025](https://arxiv.org/abs/2501.17727)), and LLM simulators predicting a text classifier's outputs
-gain little from concept explanations over no-explanation baselines (significant but small gains; in an extension with four simulators, attributions improve significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation baseline) when class names are meaningful, which the authors explain by a "shortcut hypothesis": predictions rest mainly on task priors, so the
-simulator can solve the task directly ([Poché et al. 2026](https://arxiv.org/abs/2609.08585)); we
-test the strongest form, rebuilding the whole network, and validate the score itself with preregistered controls.
+after <!-- v:n-local -->five<!-- /v --> finished runs in round 1 (a sixth was interrupted).
+
+*Score:* **output KL (output divergence, 0 = identical class probabilities)** over all 113² inputs and **hidden-state similarity (HS)**:
+cross-validated ridge-regression variance explained in both directions at three sites.
+
+*Why a linear fit:* linear because the
+no-LayerNorm residual stream is defined only up to an invertible linear map, and no wider, motivated by [Sutter et al. 2025](https://arxiv.org/abs/2507.08802): under their
+assumptions, unrestricted alignment maps make any algorithm an input-restricted distributed abstraction of any network
+(their Theorem 1), and they themselves advise restricting alignment maps to linear ones if representations are linear
+(their §8), which is the assumption made here. At the MLP site the linear fit is wider than the neurons' own symmetry,
+permutation and scaling; see the paper §3.4.
+
+*Motivation:*
+
+- existing simulation scores predict a neuron's activations from its explanation
+  ([Bills et al. 2023](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html));
+- related
+  per-feature scores (fuzzing, detection) often fail to separate trained from randomised models
+  ([Heap et al. 2025](https://arxiv.org/abs/2501.17727));
+- and LLM simulators predicting a text classifier's outputs
+  gain little from concept explanations over no-explanation baselines (significant but small gains; in an extension with four simulators, attributions improve significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation baseline) when class names are meaningful, which the authors explain by a "shortcut hypothesis": predictions rest mainly on task priors, so the
+  simulator can solve the task directly ([Poché et al. 2026](https://arxiv.org/abs/2609.08585)).
+
+We test the strongest form, rebuilding the whole network, and validate the score itself with preregistered controls.
+
 *Novelty:* to our knowledge the first validation of full-weight, weights-blind simulation on an SGD-trained network,
 with output KL plus a symmetry-aware hidden-state metric, an agent-free reference compiler, explanation-length
 accounting, and no-, wrong-explanation, wrong-target and planted-mechanism controls (details in
-[Novelty and related work](#novelty-and-related-work)). *Stack:* Python 3.12, PyTorch, Claude Code with Claude Haiku
+[Novelty and related work](#novelty-and-related-work)).
+
+*Stack:* Python 3.12, PyTorch, Claude Code with Claude Haiku
 5.5, bubblewrap in WSL2, uv, Hugging Face Hub, GitHub Pages ([Features](#features), [Technologies](#technologies)).
 
 ## Highlights: what works and what doesn't
@@ -155,17 +179,24 @@ flowchart TB
 
 ### What happens when you run it
 
-(1) Target runs are downloaded at pinned revisions. (2) The explainer computes the
-target's key frequencies, neuron clusters, attention fits and per-neuron fits and renders every explanation level
-from one parameter dict, which also feeds the reference compiler. (3) For each agent run a fresh folder gets the
-task files and one explanation. (4) The agent runs offline inside bubblewrap; its only way out is a unix socket to a
-proxy (Claude) or relay (llama-server) outside the sandbox, which logs every request and response body in full (headers excluded). (5) The
-build script is audited for gradient-descent and optimiser patterns (small searches over a constant pass it; audit 7
-found them by reading every script); the grader runs both networks on all 12,769 inputs and computes the
-metrics. (6) `vmi analyse ROUND` evaluates every preregistered hypothesis, redraws the figures and refills every
-generated table and inline number in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
-paper, the stage-0 report and the round's own report, plus the site's `docs/data.json`, from `results/` (`vmi paper`
-then builds the PDF). Progress, plan and learnings files are written by hand.
+1. Target runs are downloaded at pinned revisions.
+2. The explainer computes the
+   target's key frequencies, neuron clusters, attention fits and per-neuron fits and renders every explanation level
+   from one parameter dict, which also feeds the reference compiler.
+3. For each agent run a fresh folder gets the
+   task files and one explanation.
+4. The agent runs offline inside bubblewrap; its only way out is a unix socket to a
+   proxy (Claude) or relay (llama-server) outside the sandbox, which logs every request and response body in full (headers excluded).
+5. The
+   build script is audited for gradient-descent and optimiser patterns (small searches over a constant pass it; audit 7
+   found them by reading every script); the grader runs both networks on all 12,769 inputs and computes the
+   metrics.
+6. `vmi analyse ROUND` evaluates every preregistered hypothesis, redraws the figures and refills every
+   generated table and inline number in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
+   paper, the stage-0 report and the round's own report, plus the site's `docs/data.json`, from `results/` (`vmi paper`
+   then builds the PDF).
+
+Progress, plan and learnings files are written by hand.
 
 ## Visual overview
 
@@ -199,7 +230,11 @@ GitHub READMEs cannot run scripts, so the interactive views live there.
 
 ![Animation: one frame per network on T0, from the target through the method, controls, baselines and ablations](reports/figures/conditions_T0.gif)
 
-The README's video, a looping GIF. Frames: the target T0 (ground truth), the method (E1–E4), the controls (E0, W-freq, W-alg, W-role, W-scramble), the baselines (a retrain and a probability-distilled student), random initialisation, and two ablations (E3 at low effort, E3 with the local Qwen3.5-4B). Each agent frame is the condition's first run (seed 0), the fixed rule of the figures above. Left: probability of the true answer on all 113 × 113 inputs. Middle: the frequencies the network built (bars) against the target's spectrum (black line) and key frequencies (grey bands). Right: the stored task accuracy, HS and output KL. ✅ The E2–E4 builds put their peaks in the grey bands. ❌ So do the W-alg and W-scramble builds. The E0 and E1 builds peak at the published paper's frequencies and W-freq at its wrong ones, with answers just as correct. The low-effort E3 build has the target's peaks but broken answers, and the Qwen build answers at chance. [Drawing code](src/vmi/analysis/figures.py) · [frequency records](results/frequencies_round2.json).
+The README's video, a looping GIF. Frames: the target T0 (ground truth), the method (E1–E4), the controls (E0, W-freq, W-alg, W-role, W-scramble), the baselines (a retrain and a probability-distilled student), random initialisation, and two ablations (E3 at low effort, E3 with the local Qwen3.5-4B). Each agent frame is the condition's first run (seed 0), the fixed rule of the figures above.
+
+Left: probability of the true answer on all 113 × 113 inputs. Middle: the frequencies the network built (bars) against the target's spectrum (black line) and key frequencies (grey bands). Right: the stored task accuracy, HS and output KL (on its own log axis).
+
+✅ The E2–E4 builds put their peaks in the grey bands. ❌ So do the W-alg and W-scramble builds. The E0 and E1 builds peak at the published paper's frequencies and W-freq at its wrong ones, with answers just as correct. The low-effort E3 build has the target's peaks but broken answers, and the Qwen build answers at chance (its W_L = W_U·W_out is all zeros: it built no frequency). [Drawing code](src/vmi/analysis/figures.py) · [frequency records](results/frequencies_round2.json).
 
 ## Side-by-side comparisons
 
@@ -759,7 +794,9 @@ One run per case, chosen by a fixed rule (listed in [reports/agent-examples.md](
 reading transcripts first). The line shown is from
 the `build_weights.py` the agent wrote; the quote is the first sentence of its closing message. Below the table, each
 case says *why* it is right or wrong, comparing the frequencies the agent built with the ones it was told and the
-ones the target network really uses, and quoting what the agent said. Where a run failed, the cause was tested by
+ones the target network really uses, and quoting what the agent said.
+
+Where a run failed, the cause was tested by
 re-running the agent's own script with one change at a time (`vmi diagnose`, results in `results/diagnoses/`); the
 agent's own diagnosis can be wrong. Longer excerpts:
 [reports/agent-examples.md](reports/agent-examples.md); every run's full transcript is linked.
@@ -770,7 +807,9 @@ them by self-test accuracy or a least-squares fit: in <!-- v:tune-said -->44 of 
 static audit (gradient-descent and optimiser patterns only) did not flag (every script read, audit 7; none in a
 hypothesis test; median
 <!-- v:selftest-median -->3<!-- /v --> self-test runs per run, and <!-- v:own-check -->27 of 96<!-- /v --> runs also score accuracy with their own code;
-post hoc counts, paper Appendix D). Given the self-inconsistent W-role explanation,
+post hoc counts, paper Appendix D).
+
+Given the self-inconsistent W-role explanation,
 which our literal compiler builds into a network with accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->, every agent build is a working adder
 (accuracy <!-- v:wrole-agent-acc -->1.000<!-- /v -->). Only task labels are involved, never the target, but a score measures the explanation
 together with the agent's repair.
@@ -836,7 +875,15 @@ visible messages, quoted verbatim.)
 
 **❌ broken answers** (T0 (main target network) · E3 (+ per-frequency details) · effort-low · claude-haiku-5-5; self-test accuracy over the run: 0.6790 → 0.4047 → 0.2905 → 0.5627 → 0.5805 → 0.7846 → 0.5624; final HS (hidden-state similarity by linear prediction) 0.92)
 
-*Why:* Low accuracy and high HS (hidden-state similarity by linear prediction): its script uses the target's frequencies {2, 3, 23, 37, 39}, and the measured states align (HS 0.92), but the answers are wrong (accuracy 0.5624). The wrong detail is a layout bug, not the explanation: its constants line `SEP, BIAS, P0, P1, P2, P3, RO = 10, 11, 12, 22, 42, 52, 52` gives head 3's output (P3) and the readout (RO) the same residual dimensions 52–61, although its own docstring puts heads 2/3 at 42–51, so head 3's attention output is added onto the answer the unembedding reads. Re-running its own script with that one fix gives accuracy 1.0000 at HS 0.91 (other changes tested: head 3 moved to unused dimensions (P3 = 62), nothing else changed: accuracy 1.0000; neurons split in the explanation's proportions, scaled to all 512 (k=2: 0 neurons): accuracy 0.5719; its own accuracy-best '=' penalty (1 instead of 10): accuracy 0.7846). The slip is Haiku's own: nothing the agent was given suggests a layout (the starter script defines only the array shapes, and TASK.md and ARCHITECTURE.md name no dimensions). Its own docstring puts heads 2 and 3 together at dimensions 42–51 and the readout at 52–61, so the constants line should read P3 = 42; it reads 52, the readout's first dimension. It stopped by its own choice after 22 tool calls and 6.4 minutes, well within the 60-minute, $2 per-run budget (no turn cap was set: Claude Code's --max-turns was not used). Its 2 replicates were identical in everything checked — the same files given to the agent (identical SHA-256 hashes), prompt, model (claude-haiku-5-5), Claude Code 2.1.330, effort and grading — so nothing the agent could see differed except the unseedable sampling (outside its view, the runs ran at different times and the server-side model behind the name cannot be verified); they reached accuracy 0.9994 and 0.9986. So the bug occurred in 1 of 3 identical runs: a chance slip that the setup does not force, whose frequency so few runs barely constrain (95 % Clopper–Pearson interval 1%–91%). The agent never found the bug: it blamed the neurons (“Bias-free ReLU neurons don't span cos(w(a+b)) well.”), tuned constants around the bug (self-test peak 0.7846) and then kept the setting it judged more faithful to the explanation (“I'll keep the faithful setting (penalty 10, slope 0.707, κ=0), which gives 0.56, and report the trade-off.”).
+*Why:* Low accuracy and high HS (hidden-state similarity by linear prediction): its script uses the target's frequencies {2, 3, 23, 37, 39}, and the measured states align (HS 0.92), but the answers are wrong (accuracy 0.5624). The wrong detail is a layout bug, not the explanation: its constants line `SEP, BIAS, P0, P1, P2, P3, RO = 10, 11, 12, 22, 42, 52, 52` gives head 3's output (P3) and the readout (RO) the same residual dimensions 52–61, although its own docstring puts heads 2/3 at 42–51, so head 3's attention output is added onto the answer the unembedding reads.
+
+Re-running its own script with that one fix gives accuracy 1.0000 at HS (hidden-state similarity by linear prediction) 0.91 (other changes tested: head 3 moved to unused dimensions (P3 = 62), nothing else changed: accuracy 1.0000; neurons split in the explanation's proportions, scaled to all 512 (k=2: 0 neurons): accuracy 0.5719; its own accuracy-best '=' penalty (1 instead of 10): accuracy 0.7846). The slip is Haiku's own: nothing the agent was given suggests a layout (the starter script defines only the array shapes, and TASK.md and ARCHITECTURE.md name no dimensions).
+
+Its own docstring puts heads 2 and 3 together at dimensions 42–51 and the readout at 52–61, so the constants line should read P3 = 42; it reads 52, the readout's first dimension. It stopped by its own choice after 22 tool calls and 6.4 minutes, well within the 60-minute, $2 per-run budget (no turn cap was set: Claude Code's --max-turns was not used).
+
+Its 2 replicates were identical in everything checked — the same files given to the agent (identical SHA-256 hashes), prompt, model (claude-haiku-5-5), Claude Code 2.1.330, effort and grading — so nothing the agent could see differed except the unseedable sampling (outside its view, the runs ran at different times and the server-side model behind the name cannot be verified); they reached accuracy 0.9994 and 0.9986. So the bug occurred in 1 of 3 identical runs: a chance slip that the setup does not force, whose frequency so few runs barely constrain (95 % Clopper–Pearson interval 1%–91%).
+
+The agent never found the bug: it blamed the neurons (“Bias-free ReLU neurons don't span cos(w(a+b)) well.”), tuned constants around the bug (self-test peak 0.7846) and then kept the setting it judged more faithful to the explanation (“I'll keep the faithful setting (penalty 10, slope 0.707, κ=0), which gives 0.56, and report the trade-off.”).
 
 > *Plan:* “I've read the task and the explanation. The plan is to build the embedding, attention, and MLP weights directly from the explanation, then fit only the MLP-to-readout map with closed-form least squares. I'll write the script in one go and then run it.”  
 > *After the first self-test:* “The self-test runs but accuracy is only 0.679. I'll check which readout frequencies the fit gets wrong.”  
@@ -893,19 +940,30 @@ A script with weights access measures each target's mechanism (key frequencies, 
 per-neuron fits) and renders every explanation from one parameter dict. No number in an explanation is typed by hand,
 and each explanation's length is recorded.
 
-*Labels.* **T0**: the main target network (it differs from the published checkpoint; its weights and key frequencies were uploaded to Hugging Face on 2026-10-21, after the simulator's June 2026 training-data cutoff and its 2026-10-07 release, and the sandbox has no internet). **E0–E4**: true explanations with increasing detail (E0 task, architecture and training outline only, E1 algorithm only, E2 + the key frequencies, E3 + per-frequency quantities, E4 + a per-neuron table); "true" at the level of frequencies and component roles, except that T0's describe frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 uses only in its read-out, as used everywhere (paper §3.2). **W-freq, W-alg, W-role, W-scramble**: wrong explanations (wrong frequencies, the Pizza algorithm, wrong component roles, redrawn neuron frequencies and phases), length-matched except W-alg (about <!-- v:walg-shorter -->40<!-- /v --> % shorter). **HS** measures held-out linear prediction in both directions. The mean score of random networks exceeded that of the independent task-trained retrains on T0. **KL** measures divergence in nats between the full output distributions. **Compiler** means the deterministic script that writes a reference set of weights from the numerical specification.
+*Labels.*
+
+- **T0**: the main target network (it differs from the published checkpoint; its weights and key frequencies were uploaded to Hugging Face on 2026-10-21, after the simulator's June 2026 training-data cutoff and its 2026-10-07 release, and the sandbox has no internet).
+- **E0–E4**: true explanations with increasing detail (E0 task, architecture and training outline only, E1 algorithm only, E2 + the key frequencies, E3 + per-frequency quantities, E4 + a per-neuron table); "true" at the level of frequencies and component roles, except that T0's describe frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 uses only in its read-out, as used everywhere (paper §3.2).
+- **W-freq, W-alg, W-role, W-scramble**: wrong explanations (wrong frequencies, the Pizza algorithm, wrong component roles, redrawn neuron frequencies and phases), length-matched except W-alg (about <!-- v:walg-shorter -->40<!-- /v --> % shorter).
+- **HS** measures held-out linear prediction in both directions. The mean score of random networks exceeded that of the independent task-trained retrains on T0.
+- **KL** measures divergence in nats between the full output distributions.
+- **Compiler** means the deterministic script that writes a reference set of weights from the numerical specification.
 
 ### Simulator: how a replacement is built, without training
 
 The main simulator is Claude Haiku 5.5 in Claude Code 2.1.330 (default sampling, effort `medium`; `low` and `high` are
 hyperparameter variants). It runs in a bubblewrap sandbox in WSL2 with no network except its model endpoint: a proxy
 outside the sandbox holds the API key, allows only the run's model and enforces per-run and total budgets. The
-sandbox has no path to the target's weights, and a run gets at most 60 minutes and $2. The agent gets `TASK.md`,
+sandbox has no path to the target's weights, and a run gets at most 60 minutes and $2.
+
+The agent gets `TASK.md`,
 `ARCHITECTURE.md`, `EXPLANATION.md` (plus `neurons.csv` for E4 and W-scramble), a numpy `forward.py`, `selftest.py`
 (shapes and accuracy against the task labels) and a starter `build_weights.py`. It must write a `build_weights.py`
 that produces `weights.npz` without training: gradient descent, optimisers and any loop that updates weights to
 reduce a loss are forbidden. A static audit checks every script, and audit 7 also read every script and found small
-searches over constants (see the agent examples below). Local Qwen3.6-35B-A3B, Qwen3.5-9B and Qwen3.5-4B models in a
+searches over constants (see the agent examples below).
+
+Local Qwen3.6-35B-A3B, Qwen3.5-9B and Qwen3.5-4B models in a
 bash-only harness were the preregistered simulator-capability ablation (only the two smaller ones ran on T0).
 
 ### Baselines and controls without an agent
@@ -952,9 +1010,21 @@ controls → baselines → ablations → hyperparameter sensitivity → seed sen
 
 - **Model-specific detail raises hidden-state similarity:** HS on T0 (main target network) is 0.05 (E1, algorithm only), 0.89 (E2 (+ key frequencies)), 0.93 (E3 (+ per-frequency details)) and 0.94 (E4 (+ per-neuron table)); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.
 - **Correct behaviour from the wrong key frequencies is caught by HS (hidden-state similarity by linear prediction), not by output KL (output divergence, 0 = identical class probabilities):** the wrong-frequency replacement reaches KL 0.003 nats (true E3 (+ per-frequency details): 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq (wrong frequencies) against 0.12–0.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.
-- **Small output KL (output divergence, 0 = identical class probabilities) coexists with low hidden-state similarity:** independent retrains (HS (hidden-state similarity by linear prediction) 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones. Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 (+ per-frequency details) replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
-- **Negative result:** at N = 3 the primary HS (hidden-state similarity by linear prediction) does not separate the Pizza explanation (W-alg (wrong algorithm: Pizza), HS 0.91; E3 (+ per-frequency details) − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble (redrawn neuron frequencies and phases), HS 0.94; E4 (+ per-neuron table) − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91). The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0 (main target network), mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1 (target from another seed), T-new (target trained after the freeze), T-paper (the published checkpoint); on T2 (target from another seed) the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41). Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66) score HS 0.91–0.95 and the Pizza-side ones (E2 (+ key frequencies), E3, E4, W-alg) 0.89–0.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).
-- **Memorisation (post hoc):** E0 (no explanation) and E1 (algorithm only) contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 (main target network) and on the published checkpoint are replicates of one condition. When the explanation gives no frequencies, the simulator often builds most of the published paper's frequencies {14, 35, 41, 42, 52} into its replacement (possible cues include the sandbox description of the paper's architecture and, for E1, the paper's own algorithm; only E0's text also outlines the training setup; no sandbox file names a frequency or the paper; audit 8). E1 (6 runs on T0 and T-paper (the published checkpoint)): 5 of 6 build scripts list at least four of the paper's five frequencies (3 of 6 replacements build at least four by the key-frequency rule, a lower bound); on average 68% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS (hidden-state similarity by linear prediction) 0.08 against T0 but 0.70 against the published checkpoint (target swap: same weights, other target; range 0.24–0.95); E0 (3 runs on T0): 1 of 3 build scripts list at least four of the paper's five frequencies (1 of 3 replacements build at least four by the key-frequency rule, a lower bound); on average 36% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.13 against T0 but 0.28 against the published checkpoint (target swap: same weights, other target; range 0.03–0.63). On a published model, a high score can therefore come from the simulator's memory rather than the explanation. The origin of the simulator's prior knowledge is unknown (one published model and one simulator tested).
+- **Small output KL (output divergence, 0 = identical class probabilities) coexists with low hidden-state similarity:** independent retrains (HS (hidden-state similarity by linear prediction) 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.
+
+  Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 (+ per-frequency details) replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
+- **Negative result:** at N = 3 the primary HS (hidden-state similarity by linear prediction) does not separate the Pizza explanation (W-alg (wrong algorithm: Pizza), HS 0.91; E3 (+ per-frequency details) − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble (redrawn neuron frequencies and phases), HS 0.94; E4 (+ per-neuron table) − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
+
+  The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0 (main target network), mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1 (target from another seed), T-new (target trained after the freeze), T-paper (the published checkpoint); on T2 (target from another seed) the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
+
+  Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66) score HS 0.91–0.95 and the Pizza-side ones (E2 (+ key frequencies), E3, E4, W-alg) 0.89–0.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).
+- **Memorisation (post hoc):** E0 (no explanation) and E1 (algorithm only) contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 (main target network) and on the published checkpoint are replicates of one condition.
+
+  When the explanation gives no frequencies, the simulator often builds most of the published paper's frequencies {14, 35, 41, 42, 52} into its replacement (possible cues include the sandbox description of the paper's architecture and, for E1, the paper's own algorithm; only E0's text also outlines the training setup; no sandbox file names a frequency or the paper; audit 8).
+
+  E1 (6 runs on T0 and T-paper (the published checkpoint)): 5 of 6 build scripts list at least four of the paper's five frequencies (3 of 6 replacements build at least four by the key-frequency rule, a lower bound); on average 68% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS (hidden-state similarity by linear prediction) 0.08 against T0 but 0.70 against the published checkpoint (target swap: same weights, other target; range 0.24–0.95); E0 (3 runs on T0): 1 of 3 build scripts list at least four of the paper's five frequencies (1 of 3 replacements build at least four by the key-frequency rule, a lower bound); on average 36% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.13 against T0 but 0.28 against the published checkpoint (target swap: same weights, other target; range 0.03–0.63).
+
+  On a published model, a high score can therefore come from the simulator's memory rather than the explanation. The origin of the simulator's prior knowledge is unknown (one published model and one simulator tested).
 - **Exploratory logit comparison:** all 3 E3 (+ per-frequency details) builds had lower scale-adjusted logit error (0.123–0.210) than all 3 W-alg (wrong algorithm: Pizza) builds (0.232–0.232). E4 (+ per-neuron table) and W-scramble (redrawn neuron frequencies and phases) overlapped. These within-sample ranges add a descriptive result alongside the inconclusive registered HS (hidden-state similarity by linear prediction) comparisons.
 - **Cost:** the 96 reported Claude Haiku 5.5 runs cost $2.20 ($2.33 including development runs and plumbing checks).
 <!-- END key-results -->
@@ -973,18 +1043,33 @@ the grader actually produced; it is regenerated from `results/` after every roun
 runs per condition each verdict rests on.
 
 **In plain words.** We expected the score to reward every bit of true detail and to punish every wrong explanation.
-With three runs per condition, five predictions pass their preregistered tests: the score rises with true detail,
-mostly once the explanation names *which frequencies* the network uses (the handful of numbers it does the arithmetic
-with), although giving no explanation at all scored slightly above giving only the algorithm, against H1's prediction; it punishes a wrong explanation even when that explanation gives all the right answers; it rates networks rebuilt
-from the detailed explanations (E3, E4) above freshly trained ones; it does not fit one network's explanation to another network; and against the original's training checkpoints it rises while the
-original forms its mechanism — but the original's own final weights do that too, so this shows shared structure, not a
-separate ability (H1, H3, H4, H7, H8). These expectations failed: grading by the answers alone (output
-KL (output divergence, 0 = identical class probabilities)) does not improve with more detail — it is best for E2 and worse for E3 and E4, and worst for the algorithm alone (H1's second part); with three runs, the score did not separate two algorithms that use the same
-frequencies, or the AI's rebuild of a correct list of neurons from its rebuild of a shuffled one (H2); on the main network the AI stayed at the
-level of our own AI-free compiler, but on other networks it sometimes beat it, so the compiler is not a ceiling (H5);
-and on a network whose mechanism we planted, further training first disturbed and then restored its answers, so
-output KL rose and fell again instead of rising steadily (H4b; post hoc, this says more about the planted series than
-about the grader). Whether stronger AIs do better (H5, H6) could not be tested, because the small local models never built
+
+With three runs per condition, five predictions pass their preregistered tests (H1, H3, H4, H7, H8):
+
+- the score rises with true detail,
+  mostly once the explanation names *which frequencies* the network uses (the handful of numbers it does the arithmetic
+  with), although giving no explanation at all scored slightly above giving only the algorithm, against H1's prediction;
+- it punishes a wrong explanation even when that explanation gives all the right answers;
+- it rates networks rebuilt
+  from the detailed explanations (E3, E4) above freshly trained ones;
+- it does not fit one network's explanation to another network;
+- and against the original's training checkpoints it rises while the
+  original forms its mechanism — but the original's own final weights do that too, so this shows shared structure, not a
+  separate ability.
+
+These expectations failed:
+
+- grading by the answers alone (output
+  KL (output divergence, 0 = identical class probabilities)) does not improve with more detail — it is best for E2 and worse for E3 and E4, and worst for the algorithm alone (H1's second part);
+- with three runs, the score did not separate two algorithms that use the same
+  frequencies, or the AI's rebuild of a correct list of neurons from its rebuild of a shuffled one (H2);
+- on the main network the AI stayed at the
+  level of our own AI-free compiler, but on other networks it sometimes beat it, so the compiler is not a ceiling (H5);
+- and on a network whose mechanism we planted, further training first disturbed and then restored its answers, so
+  output KL rose and fell again instead of rising steadily (H4b; post hoc, this says more about the planted series than
+  about the grader).
+
+Whether stronger AIs do better (H5, H6) could not be tested, because the small local models never built
 a working network. "Direction matches" only says whether the numbers went the predicted way; the formal verdict adds
 the preregistered statistical test, which for H2 needs more than three runs per condition.
 
@@ -1031,7 +1116,9 @@ The labels used below (T0, E0–E4, W-*, HS, KL, compiler) are defined under
 
 **In expert terms.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5 and H6 unresolved. H8 met its descriptive correlation criterion on a single training trajectory. [Independent verdicts and effect sizes](reports/reviews/scientific-audit-2026-11-26.md).
 
-**What each comparison tests.** H1–H3 change the explanation given to the simulator. The descriptions vary in content and sometimes length. On T0, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v --> on the registered HS measure. Whitening the replacement’s activity in the reverse prediction brings the E2 and E3 means close together, and individual E3 and E4 scores overlap. The E3 mean exceeded the wrong-frequency mean on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->. H4 compares rebuilds with explanation-free baselines. H7 and the published-checkpoint swap keep a rebuild fixed and change its comparison target. The format, self-test, effort and simulator variants change how the rebuild is produced. The main T0 explanation comparisons used three simulator builds per condition. [Sensitivity measurements](results/sensitivity) · [Control measurements](results/controls).
+**What each comparison tests.** H1–H3 change the explanation given to the simulator. The descriptions vary in content and sometimes length. On T0, <!-- v:e3-vs-e2 -->every E3 run is above every E2 run<!-- /v --> on the registered HS measure. Whitening the replacement’s activity in the reverse prediction brings the E2 and E3 means close together, and individual E3 and E4 scores overlap. The E3 mean exceeded the wrong-frequency mean on <!-- v:wfreq-gap-targets -->all five targets<!-- /v -->.
+
+H4 compares rebuilds with explanation-free baselines. H7 and the published-checkpoint swap keep a rebuild fixed and change its comparison target. The format, self-test, effort and simulator variants change how the rebuild is produced. The main T0 explanation comparisons used three simulator builds per condition. [Sensitivity measurements](results/sensitivity) · [Control measurements](results/controls).
 
 H8 compares checkpoints from one training run. In a post-hoc check, the final target and the other networks sharing its frequencies also aligned more closely with later checkpoints during circuit formation. Small changes after the loss levelled off affected their whole-run rank correlations. Even the final target had a lower correlation than every E3/E4 rebuild. [Checkpoint controls](results/audit4/h8_positive_control.json) · [Paper §4.3](reports/paper/paper.md#43-calibration-specificity-and-training-dynamics).
 
@@ -1063,22 +1150,37 @@ When both a true condition and the wrong-frequency condition miss the agreement 
 
 Stage 0 (tooling, dev target only), then three rounds — **N = 1 of everything, then N = 3, then N = 10** (round 3
 postponed to a later day, deviation 6) — each running
-main method → controls → baselines → ablations → hyperparameter sensitivity → seed sensitivity. 32 Claude Haiku
-conditions per round: main (T0 (main target network) × E1–E4), controls (E0 (no explanation), W-freq (wrong frequencies), W-alg (wrong algorithm: Pizza), W-role (wrong component roles), W-scramble (shuffled neuron table)), ablations (math and code
-formats; no self-test), hyperparameter (effort low/high × {E3 (+ per-frequency details), W-freq}), seed sensitivity (T1 (target from another seed), T2 (target from another seed) × 4; T-new (target trained after the freeze) × 3;
-T-paper (the published checkpoint) × 5 incl. the published explanation). Round 1 also planned 12 local Qwen conditions (3 simulators ×
+main method → controls → baselines → ablations → hyperparameter sensitivity → seed sensitivity.
+
+32 Claude Haiku
+conditions per round:
+
+- main (T0 (main target network) × E1–E4);
+- controls (E0 (no explanation), W-freq (wrong frequencies), W-alg (wrong algorithm: Pizza), W-role (wrong component roles), W-scramble (shuffled neuron table));
+- ablations (math and code
+  formats; no self-test);
+- hyperparameter (effort low/high × {E3 (+ per-frequency details), W-freq});
+- seed sensitivity (T1 (target from another seed), T2 (target from another seed) × 4; T-new (target trained after the freeze) × 3;
+  T-paper (the published checkpoint) × 5 incl. the published explanation).
+
+Round 1 also planned 12 local Qwen conditions (3 simulators ×
 {E2 (+ key frequencies), E3, E4 (+ per-neuron table), W-freq}); after <!-- v:n-local -->five<!-- /v --> runs at chance they were stopped and dropped from rounds 2–3 (preregistration,
 deviation 5). Full table:
 [reports/planned-runs.md](reports/planned-runs.md); all runs so far: [reports/experiments/experiments.md](reports/experiments/experiments.md).
 
 ## Novelty and related work
 
-Closest work: [iWSP (Mehta et al. 2026)](https://arxiv.org/abs/2611.18114) has an LLM agent (Claude Code with Claude
-5.5 models on its benchmark tasks) write small models in code and rebuild them in fresh sessions from a ≤ 200-word description, with a no-description control; it rebuilds only
-agent-written models, scores by accuracy and prediction correlation (feature CKA for one model) and uses no output KL;
-[Gao (2026)](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean) proposes scoring
-by substituting simulated activations and measuring downstream KL (output divergence, 0 = identical class probabilities) (cf. the ablation score of Bills et al. 2023, which uses Jensen–Shannon divergence); [Cammarata et al. 2021](https://distill.pub/2020/circuits/curve-circuits/)
-hand-built one circuit and compared activations. New here is the combination: an SGD-trained target, a weights-blind
+Closest work:
+
+- [iWSP (Mehta et al. 2026)](https://arxiv.org/abs/2611.18114) has an LLM agent (Claude Code with Claude
+  5.5 models on its benchmark tasks) write small models in code and rebuild them in fresh sessions from a ≤ 200-word description, with a no-description control; it rebuilds only
+  agent-written models, scores by accuracy and prediction correlation (feature CKA for one model) and uses no output KL;
+- [Gao (2026)](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean) proposes scoring
+  by substituting simulated activations and measuring downstream KL (output divergence, 0 = identical class probabilities) (cf. the ablation score of Bills et al. 2023, which uses Jensen–Shannon divergence);
+- [Cammarata et al. 2021](https://distill.pub/2020/circuits/curve-circuits/)
+  hand-built one circuit and compared activations.
+
+New here is the combination: an SGD-trained target, a weights-blind
 agent (offline except for its model endpoint) that writes the full network, output KL plus a symmetry-aware hidden-state metric, explanation-length
 accounting, and no-explanation, wrong-explanation, wrong-target and planted-mechanism controls
 ([literature review](reports/literature-review.md), [state of the art](reports/state-of-the-art-review.md)).

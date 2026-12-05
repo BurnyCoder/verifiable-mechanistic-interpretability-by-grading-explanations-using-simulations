@@ -102,6 +102,22 @@ def first_sentence(text: str, n: int = 220) -> str:
     return s if len(s) <= n else s[: s.rfind(" ", 0, n)] + " …"
 
 
+def paragraphs(text: str, limit: int = 600) -> list[str]:
+    """Split a long note into paragraphs of whole sentences, each at most about `limit` characters (a single longer
+    sentence stays whole). A sentence ends at . ! or ? followed by a space and a capital letter, never inside the
+    agent's quoted words (“…”), which are masked while splitting and restored unchanged."""
+    quoted = iter(re.findall(r"“[^”]*”", text))
+    masked = re.sub(r"“[^”]*”", "\x00", " ".join(text.split()))
+    out: list[str] = []
+    for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", masked):
+        s = re.sub("\x00", lambda _: next(quoted), s)
+        if out and len(out[-1]) + 1 + len(s) <= limit:
+            out[-1] += " " + s
+        else:
+            out.append(s)
+    return out
+
+
 def _short(text: str, n: int = 260) -> str:
     text = " ".join(text.split())
     if len(text) <= n:
@@ -316,7 +332,7 @@ def write_doc(max_round: int, archived_rows: list[dict] | None = None) -> str:
             # Keep bookmarks to the earlier section heading when regenerating this transcript.
             parts += [f'<a name="-fills-gaps-from-memory--{x["run_id"].lower()}"></a>', ""]
         parts += [f"## {x['kind']} {x['label']} — `{x['run_id']}`", "", f"*Chosen by rule:* {x['rule']}.", "",
-                  f"**Why:** {x['why']}", "",
+                  "**Why:** " + "\n\n".join(paragraphs(x["why"])), "",
                   f"- **Result:** task accuracy {x['accuracy']:.4f}, HS {x['hs']:.3f}"
                   + (f" (reference compiler on the same explanation: {x['compiler_hs']:.3f})" if x["compiler_hs"] is not None else ""),
                   f"- **Process:** {x['tool_calls']} tool calls, {x['selftest_runs']} self-test runs, {x['errors']} tool "
