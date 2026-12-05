@@ -887,6 +887,93 @@ def agent_words_md(max_round: int, rows=None) -> str:
     return "\n".join(out).rstrip()
 
 
+def _fence(text: str, lang: str) -> list[str]:
+    """Verbatim text in a ``` fence. `glossary.gloss` and markdown both toggle on lines starting with ```, so such a
+    line inside would end the fence early; refuse it instead of printing a broken block."""
+    body = text.rstrip("\n").split("\n")
+    if any(ln.lstrip().startswith("```") for ln in body):
+        raise ValueError("verbatim text contains a line starting with ```")
+    return [f"```{lang}", *body, "```"]
+
+
+def agent_io_md(max_round: int, target: str = "T0") -> str:
+    """Concrete inputs and outputs of the example agent runs (`agent_examples.RULES`), read only from results/: the
+    launch prompt and TASK.md every agent received, a side-by-side table (what each explanation says about frequencies →
+    what the agent's script declares and what its network built → the target's real frequencies, with the grades), and
+    two complete runs (a true and a wrong-frequency explanation on T0) with the full EXPLANATION.md and build_weights.py.
+    The files are archived by `agent_examples.archive_io` from the run folders, which are not in git."""
+    from vmi.analysis import agent_examples as ae
+    idx_path = ae.IO_DIR / "index.json"
+    if not idx_path.exists():
+        return "_inputs and outputs not archived yet (`agent_examples.archive_io`)_"
+    cases = json.loads(idx_path.read_text(encoding="utf-8"))["cases"]
+    read = lambda p: (REPO_ROOT / p).read_text(encoding="utf-8")  # noqa: E731
+    io = lambda c, name: read(f"results/agent_io/{c['run_id']}/{name}")  # noqa: E731
+    built = {r["run_id"]: r for r in json.loads((RES / f"frequencies_round{max_round}.json").read_text())["rows"]}
+    first = cases[0]
+    same_task = all(c["files"]["TASK.md"] == first["files"]["TASK.md"] for c in cases)
+    same_prompt = all(c["files"]["prompt.txt"] == first["files"]["prompt.txt"] for c in cases)
+    out = ["**What every agent receives.** The sandbox folder holds `TASK.md` (the task and the rules), `ARCHITECTURE.md` "
+           "(tokens, positions and the shapes of the 11 weight arrays), `EXPLANATION.md` (the explanation under test; plus "
+           "`neurons.csv` for E4 and W-scramble), `forward.py` (numpy forward pass), `selftest.py` (checks shapes and "
+           "task accuracy) and a starter `build_weights.py` that saves all-zero weights "
+           "([template folder](sandbox_template/)). The agent is started with this one message"
+           + (f", identical in all {len(cases)} example runs" if same_prompt else "") + ":", "",
+           f"> {io(first, 'prompt.txt').strip()}", "",
+           f"<details><summary>The full <code>TASK.md</code> the agents read"
+           + (f" (identical in all {len(cases)} example runs)" if same_task else f" (run {first['run_id']})")
+           + "</summary>", "", *_fence(io(first, "TASK.md"), "markdown"), "", "</details>", "",
+           f"**Input → output → ground truth, side by side.** The {len(cases)} runs are chosen by fixed rules, not by "
+           "their results (rules: [reports/agent-examples.md](reports/agent-examples.md)). The frequency line is the "
+           "first line of the agent's own script that lists three or more integers. The built frequencies are those "
+           "whose W_L Fourier norm is at least 0.25 of the network's largest, a lower bound: weaker frequencies the "
+           "network also uses fall below it "
+           f"([results/frequencies_round{max_round}.json](results/frequencies_round{max_round}.json)).", "",
+           "| | Case | Input: the explanation it got | What the input says about frequencies | Output: frequency line in its "
+           "`build_weights.py` | Output: frequencies its network built | Ground truth: the target's key frequencies | "
+           "accuracy | output KL ↓ | HS ↑ |", "|---|---|---|---|---|---|---|---|---|---|"]
+    notes = []
+    for c in cases:
+        exp = read(c["explanation"])
+        said = next((ln.strip(" -") for ln in exp.splitlines() if "Key frequencies:" in ln), None)
+        said = said.split("(w_k")[0].strip() if said else "none named"
+        script = io(c, "build_weights.py").splitlines()
+        line = next((" ".join(ln.split()) for ln in script if ae.INT_LIST.search(ln)), None)
+        line = (line if len(line) <= 60 else line[:59] + "…") if line else None
+        used = built.get(c["run_id"], {}).get("used_freqs")
+        used = ("–" if used is None else "all 56 (no frequency stands out)" if len(used) == 56
+                else "{" + ", ".join(map(str, used)) + "}")
+        truth = json.loads((RES / "explanations" / c["target"] / "analysis.json").read_text())["key_freqs"]
+        r = json.loads((RES / "runs" / f"{c['run_id']}.json").read_text(encoding="utf-8"))
+        chars = json.loads((REPO_ROOT / c["explanation"]).with_name("length.json").read_text())["chars"]
+        lv = c["level"] + (f" · {c['variant']}" if c["variant"] else "")
+        out.append(f"| {c['kind']} | **{c['label']}**<br>{c['target']} · {lv} · {c['model']} | "
+                   f"[{c['explanation'].split('explanations/')[1]}]({c['explanation']}) ({chars:,} chars) | {said} | "
+                   + (f"`{line.replace('|', '\\|')}`" if line else "–")
+                   + f" | {used} | {{{', '.join(map(str, truth))}}} | {r['accuracy']:.4f} | {_f(r['kl_out'])} | "
+                   f"{r['hs']:.3f} |")
+        if line and set(ae._freqs(line) or []) == set(truth) and used.startswith("all"):
+            notes.append(f"The {c['label']} run's script lists the target's frequencies, but its network built none "
+                         "of them: what a script says and what its weights compute can differ, and the grader scores "
+                         "the weights.")
+    out += ["", *notes]
+    for c in [x for x in cases if x["target"] == target and x["level"] in ("E3", "W-freq") and not x["variant"]
+              and x["model"] == first["model"]]:
+        r = json.loads((RES / "runs" / f"{c['run_id']}.json").read_text(encoding="utf-8"))
+        comp = json.loads((RES / "compiler" / c["target"] / f"{c['level']}.json").read_text())
+        out += ["", f"<details><summary>{c['kind']} <b>{c['label']}</b> ({c['target']} · {c['level']} · {c['model']}): "
+                "the complete input and output</summary>", "",
+                f"**Input: `EXPLANATION.md`** ([file]({c['explanation']}); byte-identical to the copy in the run's sandbox: "
+                f"{'yes' if c['explanation_identical'] else 'no'}):", "", *_fence(read(c["explanation"]), "markdown"), "",
+                f"**Output: the `build_weights.py` it wrote** ([archived copy](results/agent_io/{c['run_id']}/build_weights.py)):",
+                "", *_fence(io(c, "build_weights.py"), "python"), "",
+                f"**Its last self-test:** `{c['last_selftest']}`. **Graded against {c['target']}:** accuracy "
+                f"{r['accuracy']:.4f}, output KL {_f(r['kl_out'])}, HS {r['hs']:.3f} (the agent-free compiler on the same "
+                f"explanation: HS {comp['hs']:.3f}). [Transcript and weights on Hugging Face]({c['url']}).", "",
+                "</details>"]
+    return "\n".join(out).rstrip()
+
+
 def replications_table(max_round: int) -> str:
     """H1–H3 re-checked on the seed-sensitivity targets (preregistered replications)."""
     from vmi.analysis.predictions import replication_rows

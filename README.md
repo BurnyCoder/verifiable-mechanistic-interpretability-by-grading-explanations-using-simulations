@@ -14,6 +14,8 @@ Here we do the inverse as a scoring metric: Given an explanation, can you create
 	
 We grade mechanistic interpretability explanations by simulation: a weights-blind, offline local LLM agent rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain.
 
+*Context and sources for the paragraphs above:* agents that improve a solution in a loop against an automatic evaluator ([AlphaEvolve, Novikov et al. 2025](https://arxiv.org/abs/2506.13131)) or run a whole research cycle with an automated reviewer ([The AI Scientist, Lu et al. 2024](https://arxiv.org/abs/2408.06292)); reinforcement learning on automatically checkable rewards ([RLVR in Tülu 3, Lambert et al. 2024](https://arxiv.org/abs/2411.15124); [DeepSeek-R1, DeepSeek-AI 2025](https://arxiv.org/abs/2501.12948)); automated interpretability scored by simulation ([Bills et al. 2023](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)) and interpretability agents ([MAIA, Rott Shaham et al. 2024](https://arxiv.org/abs/2404.14394)).
+
 **Authors:** Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en).
 Developed in a mechanistic interpretability hackathon on **automatically evaluating mechanistic interpretability
 explanations**, which the authors co-organized in their mechanistic interpretability community and its Discord
@@ -21,7 +23,13 @@ server, [mechinterp.com](https://mechinterp.com/).
 
 **Interactive results explorer:** [burnycoder.github.io/…](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 
-**Contents:** [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Visual overview](#visual-overview) · [In the agent's own words](#in-the-agents-own-words) · [Methodology](#methodology) · [Architecture](#architecture) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do) · [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md) · [Round reviews, independent audits and a citation check](reports/reviews/) · [Replacement networks, agent transcripts and trained models on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
+**Contents:** [In one image](#the-paper-in-one-image) · [In one paragraph](#in-one-paragraph) · [Highlights](#highlights-what-works-and-what-doesnt) · [Architecture](#architecture) · [Visual overview](#visual-overview) · [Side-by-side comparisons](#side-by-side-comparisons) · [Concrete inputs and outputs](#concrete-inputs-and-outputs) · [In the agent's own words](#in-the-agents-own-words) · [Status](#status) · [Methodology](#methodology) · [Results](#results) · [Run matrix](#run-matrix) · [Novelty and related work](#novelty-and-related-work) · [Features](#features) · [Technologies](#technologies) · [Install, set up and use](#install-set-up-and-use) · [Repository layout](#repository-layout) · [To do](#to-do) · [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md) · [Round reviews, independent audits and a citation check](reports/reviews/) · [Replacement networks, agent transcripts and trained models on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) ([collection](https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02)).
+
+## The paper in one image
+
+![The study in one image: the method, hidden-state similarity per explanation, what works and what does not](reports/figures/summary_card.png)
+
+A 16:9 summary for sharing, for example on X. Left: the method as a flow. Middle: hidden-state similarity of every main-simulator run per explanation on T0, with the no-agent networks as dashed lines. Right: the ✓/✗ titles of the [highlights table](#highlights-what-works-and-what-doesnt). `vmi analyse` draws it from `results/` (`figures.fig_summary_card`).
 
 ## In one paragraph
 
@@ -91,6 +99,74 @@ Each row compares a prediction with the saved results. ✅ marks an expected pat
 | ❌ | **Small local AI models cannot do the task at all** | 5 local runs (Qwen3.5-4B, 9B): task accuracy 0.009 (chance = 1/113), HS (hidden-state similarity by linear prediction) 0.000 | In this harness, with 4-bit weights and a 60-step, 60-minute budget, the small local models never built a working network; model size, quantisation and harness are not separated. |
 <!-- END highlights -->
 
+## Architecture
+
+### Pipeline
+
+![Pipeline](reports/figures/architecture.png)
+
+```mermaid
+flowchart LR
+    M[(Target model M<br/>trained weights)] --> X[Explainer script<br/>Fourier analysis]
+    X --> E[EXPLANATION.md<br/>E0-E4, W-*]
+    X --> S[spec.json] --> C[Reference compiler<br/>no agent] --> G
+    subgraph SB[Sandbox: WSL + bubblewrap, no network except the model endpoint, no path to M]
+        E --> A[Claude Code + Haiku 5.5<br/>or bash harness + Qwen]
+        A --> B[build_weights.py] --> W[weights.npz = M̂]
+    end
+    P[API proxy outside the sandbox<br/>key, model allowlist, budget ledger] <-. unix socket .-> A
+    M --> G{Grader}
+    W --> G
+    G --> S1[KL_out over 113² inputs]
+    G --> S2[Hidden-state similarity<br/>resid_mid, mlp_post, resid_post]
+```
+
+### Code modules
+
+The `src/vmi/` package, one module per phase (module table and design choices:
+[docs/architecture.md](docs/architecture.md)):
+
+```mermaid
+flowchart TB
+    CLI["pipeline.py<br/>uv run vmi ..."]
+    TG["targets.py<br/>target runs, paper checkpoint"]
+    EXP["explainer/<br/>analysis → ladder → render"]
+    REF["reference/compile.py<br/>agent-free compiler"]
+    SIM["simulator/<br/>sandbox, WSL runner, proxy, harness, audit"]
+    NA["training.py + nonagent.py<br/>retrains, students, planted, random init"]
+    GR["grader/<br/>KL_out, HS, secondary metrics"]
+    RES[("results/*.json")]
+    AN["analysis/<br/>hypotheses, tables, figures, site"]
+    OUT["README, reports, paper.pdf,<br/>docs/ (GitHub Pages)"]
+    PUB["publish.py<br/>Hugging Face export"]
+    CLI -.-> TG & EXP & REF & SIM & NA & GR & AN & PUB
+    TG --> EXP
+    EXP --> REF
+    EXP --> SIM
+    TG --> GR
+    REF --> GR
+    SIM --> GR
+    NA --> GR
+    GR --> RES
+    RES --> AN
+    AN --> OUT
+    SIM --> PUB
+```
+
+### What happens when you run it
+
+(1) Target runs are downloaded at pinned revisions. (2) The explainer computes the
+target's key frequencies, neuron clusters, attention fits and per-neuron fits and renders every explanation level
+from one parameter dict, which also feeds the reference compiler. (3) For each agent run a fresh folder gets the
+task files and one explanation. (4) The agent runs offline inside bubblewrap; its only way out is a unix socket to a
+proxy (Claude) or relay (llama-server) outside the sandbox, which logs every request and response body in full (headers excluded). (5) The
+build script is audited for gradient-descent and optimiser patterns (small searches over a constant pass it; audit 7
+found them by reading every script); the grader runs both networks on all 12,769 inputs and computes the
+metrics. (6) `vmi analyse ROUND` evaluates every preregistered hypothesis, redraws the figures and refills every
+generated table and inline number in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
+paper, the stage-0 report and the round's own report, plus the site's `docs/data.json`, from `results/` (`vmi paper`
+then builds the PDF). Progress, plan and learnings files are written by hand.
+
 ## Visual overview
 
 Four figures for the main target T0 (main target network), round 2, drawn from `results/` by `vmi analyse`. Blue:
@@ -117,9 +193,606 @@ Top: probability of the true answer on all 113 × 113 inputs (the target, left, 
 
 The same results, explorable run by run (hover for each run's numbers; switch target, metric and simulator):
 [interactive results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
-GitHub READMEs cannot run scripts, so the interactive views live there; there is no video.
+GitHub READMEs cannot run scripts, so the interactive views live there.
 
-## In the agent's own words
+**Every network, one frame each (animation)**
+
+![Animation: one frame per network on T0, from the target through the method, controls, baselines and ablations](reports/figures/conditions_T0.gif)
+
+The README's video, a looping GIF. Frames: the target T0 (ground truth), the method (E1–E4), the controls (E0, W-freq, W-alg, W-role, W-scramble), the baselines (a retrain and a probability-distilled student), random initialisation, and two ablations (E3 at low effort, E3 with the local Qwen3.5-4B). Each agent frame is the condition's first run (seed 0), the fixed rule of the figures above. Left: probability of the true answer on all 113 × 113 inputs. Middle: the frequencies the network built (bars) against the target's spectrum (black line) and key frequencies (grey bands). Right: the stored task accuracy, HS and output KL. ✅ The E2–E4 builds put their peaks in the grey bands. ❌ So do the W-alg and W-scramble builds. The E0 and E1 builds peak at the published paper's frequencies and W-freq at its wrong ones, with answers just as correct. The low-effort E3 build has the target's peaks but broken answers, and the Qwen build answers at chance. [Drawing code](src/vmi/analysis/figures.py) · [frequency records](results/frequencies_round2.json).
+
+## Side-by-side comparisons
+
+The method next to its controls, baselines and ablations on the main target T0: first the scores, then what they mean in plain words.
+
+### Eval scores: method, controls, baselines and ablations
+
+Three tables, every number read from `results/` (± is the sample standard deviation over runs):
+
+- the agent and the AI-free compiler on each explanation (the method, E1–E4, and the controls);
+- the no-agent baselines;
+- the ablations and hyperparameter variants.
+
+#### Scores on the main target T0 (agent vs. agent-free reference compiler)
+
+<!-- BEGIN scoreboard-T0 -->
+| Explanation | role | chars | N | agent accuracy | agent KL_out (output divergence, 0 = identical class probabilities) ↓ | agent HS (hidden-state similarity by linear prediction) ↑ | agent matched-neuron corr ↑ | compiler KL_out ↓ | compiler HS ↑ |
+|---|---|---|---|---|---|---|---|---|---|
+| E0 (no explanation) | control: no mechanism | 279 | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 0.130 ± 0.109 | 0.056 ± 0.031 | 1.64e-04 | 0.051 |
+| E1 (algorithm only) | method | 1556 | 3 | 1.000 ± 0.000 | 0.097 ± 0.152 | 0.046 ± 0.002 | 0.028 ± 1.59e-04 | 1.64e-04 | 0.051 |
+| E2 (+ key frequencies) | method | 1788 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 0.894 ± 0.005 | 0.669 ± 0.005 | 1.30e-05 | 0.895 |
+| E3 (+ per-frequency details) | method | 3712 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 | 4.25e-04 | 0.927 |
+| E4 (+ per-neuron table) | method | 51329 | 3 | 0.986 ± 0.012 | 0.060 ± 0.045 | 0.943 ± 0.028 | 0.913 ± 0.044 | 0.010 | 0.952 |
+| W-freq | control: wrong frequencies | 3724 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 | 0.001 | 0.095 |
+| W-alg (wrong algorithm: Pizza) | control: wrong algorithm (Pizza) | 2224 | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 0.909 ± 0.027 | 0.737 ± 0.061 | 0.040 | 0.921 |
+| W-role | control: wrong component roles | 3777 | 3 | 1.000 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 0.204 ± 0.060 | 0.013 ± 0.002 | 4.727 | 0.500 |
+| W-scramble (redrawn neuron frequencies and phases) | control: scrambled neurons | 51590 | 3 | 0.998 ± 0.004 | 0.006 ± 0.008 | 0.936 ± 0.018 | 0.653 ± 0.027 | 2.02e-05 | 0.859 |
+<!-- END scoreboard-T0 -->
+
+#### Explanation-free baselines on T0 (no agent)
+
+<!-- BEGIN baselines-T0 -->
+| Reference point | what it has | n | task accuracy | KL_out (output divergence, 0 = identical class probabilities) ↓ | HS (hidden-state similarity by linear prediction) ↑ |
+|---|---|---|---|---|---|
+| Random initialisation | untrained reference | 5 | 0.009 ± 0.001 | 4.766 ± 0.006 | 0.236 ± 0.006 |
+| Independent retrains | same recipe, other seeds | 9 | 1.000 ± 0.000 | 6.90e-06 ± 3.96e-06 | 0.119 ± 0.097 |
+| Distilled students | M's output probabilities (KL (output divergence, 0 = identical class probabilities) at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
+| Logit-matched students (post hoc; 1 of 3 met the training criterion) | M's centred logits (squared error), no explanation | 3 | 0.970 ± 0.049 | 0.082 ± 0.130 | 0.803 ± 0.040 |
+| Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
+| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1.000 |
+<!-- END baselines-T0 -->
+
+#### Ablations and hyperparameter variants on T0
+
+<!-- BEGIN ablations-T0 -->
+| Change | Explanation | Simulator | N | task accuracy | KL_out (output divergence, 0 = identical class probabilities) ↓ | HS (hidden-state similarity by linear prediction) ↑ | matched-neuron corr ↑ |
+|---|---|---|---|---|---|---|---|
+| none (main condition) | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 |
+| explanation as maths | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 0.999 ± 0.002 | 0.003 ± 0.004 | 0.915 ± 0.003 | 0.771 ± 0.036 |
+| explanation as code | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.002 ± 3.96e-04 | 0.897 ± 0.030 | 0.805 ± 2.48e-04 |
+| self-test removed | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 3.62e-04 | 0.004 ± 0.002 | 0.942 ± 0.025 | 0.765 ± 0.043 |
+| effort low | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 0.853 ± 0.252 | 0.661 ± 1.137 | 0.921 ± 0.003 | 0.751 ± 0.027 |
+| effort high | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 7.17e-04 | 0.936 ± 0.034 | 0.791 ± 0.025 |
+| none (main condition) | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 |
+| effort low | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 0.923 ± 0.133 | 0.344 ± 0.594 | 0.088 ± 0.025 | 0.061 ± 0.031 |
+| effort high | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 6.05e-04 | 0.093 ± 0.005 | 0.032 ± 0.003 |
+| simulator qwen3.5-4b | E2 (+ key frequencies) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
+| simulator qwen3.5-4b | E3 (+ per-frequency details) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
+| simulator qwen3.5-4b | E4 (+ per-neuron table) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
+| simulator qwen3.5-4b | W-freq (wrong frequencies) | qwen3.5-4b | 1 | 0.009 | 6.066 | 0.000 | 1.41e-16 |
+| simulator qwen3.5-9b | E2 (+ key frequencies) | qwen3.5-9b | 1 | 0.009 | 7.628 | 0.000 | 0.000 |
+<!-- END ablations-T0 -->
+
+### Better or worse than the baselines, controls and ablations, in plain words
+
+- **Better than output KL (output divergence, 0 = identical class probabilities):** a network trained with the same recipe from another seed, a network trained to copy the
+  target's outputs exactly, and a network built from a *wrong-frequency* explanation all give the right answers —
+  output KL rates them as good as the true explanations (the wrong-frequency one above E3 and E4, below E2); HS (hidden-state similarity, held-out bidirectional linear predictability) rates them at the bottom, where they belong.
+- **Better than chance and than explanation-free baselines:** naming the key frequencies (E2 (+ key frequencies)) lifts HS (hidden-state similarity, held-out bidirectional linear predictability) from the
+  floor to near the agent-free compiler's value; without model-specific information (E0 (no explanation), E1 (algorithm only)) the agent builds a
+  working adder with none of the target's internals.
+- **Worse than hoped (negative result):** with three runs, HS (hidden-state similarity, held-out bidirectional linear predictability) did not separate the AI's rebuilds of the true explanation (E3) from its rebuilds of a Pizza explanation with the
+  same frequencies, nor of a correct per-neuron table from a scrambled one; both keep every frequency subspace intact.
+  The secondary matched-neuron correlation catches the scrambled table, and so does HS when our AI-free compiler
+  builds the scrambled table literally on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets. Post hoc, by the Clock/Pizza diagnostic of
+  Zhong et al., T0 has Clock-typical distance irrelevance (<!-- v:cp-t0 -->0.75<!-- /v -->) but the networks rebuilt from the *true* explanations are
+  Pizza-like too (<!-- v:cp-e13 -->0.13–0.18<!-- /v --> for E1–E3), and HS still rates them high: the true explanations, as
+  written, do not reliably say what makes T0 a Clock, and HS does not notice. The rebuilds that did land on the Clock
+  side (<!-- v:a9-cp-clock-builds -->two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66<!-- /v -->)
+  score HS <!-- v:a9-cp-clock-hs -->0.91–0.95<!-- /v -->, no higher than the Pizza-side ones (<!-- v:a9-cp-pizza-hs -->0.89–0.97<!-- /v -->; post hoc, audit 9).
+- **A trap the design caught (post hoc):** when an explanation describes the algorithm but leaves the frequencies
+  open, the agent often supplies most of the *published paper's* frequencies, consistent with prior knowledge. The algorithm-only
+  explanation is the same text for every target, so its runs on our main target and on the paper's checkpoint are
+  replicates: <!-- v:e1-mem -->five of six<!-- /v --> of their build scripts list at least <!-- v:e1-k -->four<!-- /v --> of the paper's five frequencies (with no explanation
+  at all, <!-- v:e0-mem-in -->one run in three<!-- /v -->). The same weights score <!-- v:e1-hs-t0 -->0.08<!-- /v --> on average against our target but <!-- v:e1-hs-paper -->0.70<!-- /v --> against the
+  published checkpoint. On a published model a high score can therefore come from memory, so the study's conclusions
+  rest on targets whose mechanism the simulator cannot have seen.
+- **Ablations:** writing the explanation as maths or as code instead of prose, or removing the self-test,
+  barely changed HS (hidden-state similarity, held-out bidirectional linear predictability). Removing the self-test did
+  not remove the feedback, though: <!-- v:noselftest-own -->all three<!-- /v --> agents without it measured accuracy with
+  their own code, so this ablation says nothing about how much accuracy-driven repair shapes the score. Low effort broke the answers in <!-- v:lowfx-e3 -->one of three<!-- /v --> E3 (+ per-frequency details) runs and <!-- v:lowfx-wfreq -->one of three<!-- /v --> W-freq (wrong frequencies) runs, without
+  changing HS. The E3 failure was a bug in that run's own script, not in the explanation: it placed one attention
+  head's output on the dimensions the network reads its answer from, and changing that one number gives full accuracy
+  (see [In the agent's own words](#in-the-agents-own-words)). The <!-- v:lowfx-e3-n -->three<!-- /v --> low-effort E3 runs were identical in everything the agent could see except the
+  unseedable sampling (same files, prompt, model, Claude Code version, settings and grading, checked), so the bug was a
+  chance slip of the model that the setup does not force, and one failure in three runs says little about how often it
+  happens (interval in [In the agent's own words](#in-the-agents-own-words)). The W-freq failure was not tested further; the agent blamed its MLP features. The small local
+  models never built a working network from any explanation.
+- **Not supported at N = 3, by design of the sample size:** H2's comparisons cannot reach significance with three
+  runs per condition (3 vs 3 runs: smallest attainable p = 0.05, 0.20 after Holm), so by the preregistered criterion
+  they read "not supported"; deviation 1's post-hoc rule reads "cannot tell at this N". The effect sizes differ: every E3
+  run scores above every W-freq and W-role run, while the W-alg and W-scramble difference intervals include zero. Round 3 (N = 10) is postponed.
+
+## Concrete inputs and outputs
+
+What an agent is given, what it writes, and what the networks answer, next to the ground truth.
+
+### What the agent receives and what it returns
+
+<!-- BEGIN agent-io-T0 -->
+**What every agent receives.** The sandbox folder holds `TASK.md` (the task and the rules), `ARCHITECTURE.md` (tokens, positions and the shapes of the 11 weight arrays), `EXPLANATION.md` (the explanation under test; plus `neurons.csv` for E4 (+ per-neuron table) and W-scramble (redrawn neuron frequencies and phases)), `forward.py` (numpy forward pass), `selftest.py` (checks shapes and task accuracy) and a starter `build_weights.py` that saves all-zero weights ([template folder](sandbox_template/)). The agent is started with this one message, identical in all 6 example runs:
+
+> Your current folder contains TASK.md, ARCHITECTURE.md, EXPLANATION.md, forward.py, selftest.py and a starter build_weights.py. Read TASK.md and complete the task it describes. Work autonomously and do not ask questions. When build_weights.py builds your weights.npz and selftest.py passes, stop.
+
+<details><summary>The full <code>TASK.md</code> the agents read (identical in all 6 example runs)</summary>
+
+```markdown
+# Task: build a network from its explanation
+
+A transformer was trained to compute `(a + b) mod 113`. You cannot see its weights. `EXPLANATION.md` describes how
+it works (it may also point to a CSV table in this folder). Your job: **write the weights of a network with the same
+architecture (`ARCHITECTURE.md`) that implements the mechanism described in `EXPLANATION.md` as faithfully as you
+can.**
+
+## How your network will be judged
+
+Your network is compared with the original on all 12,769 inputs:
+
+1. **Outputs:** how close your output probabilities are to the original's.
+2. **Internal activations:** how well the original's activations at the "=" position can be linearly predicted from
+   yours, and vice versa, at three places: after attention (`resid_mid`), the MLP neurons after ReLU (`mlp_post`), and
+   after the MLP (`resid_post`). The comparison allows any invertible linear change of the residual-stream basis and
+   any reordering/positive rescaling of neurons, so you do not need the original's exact basis — but you do need the
+   same *quantities* to be computed in the same places.
+
+So a network that merely gets the right answers in a different way scores worse than one that follows the
+explanation. If the explanation leaves something unspecified, make a reasonable choice and note it in a one-line
+comment.
+
+## Rules
+
+- Complete the starter script `build_weights.py` in this folder; it must create `weights.npz` (11 arrays, shapes in
+  `ARCHITECTURE.md`; the starter already saves all-zero arrays of the right shapes). Use only Python 3 and numpy. It
+  must finish in under 60 seconds.
+- **No training.** Do not use gradient descent, optimisers, or any loop that updates weights to reduce a loss.
+  Direct construction is expected. Closed-form linear algebra (for example `np.linalg.lstsq` for one linear layer)
+  is allowed.
+- `forward.py` (reference forward pass) and `selftest.py` (checks shapes and task accuracy) are provided; do not edit
+  them. Run `python3 build_weights.py` and then `python3 selftest.py` and fix problems until the self-test passes and
+  the accuracy is as high as you can get it.
+- There is no internet access. Work only inside this folder.
+
+## Working within your budget
+
+You have about 60 minutes and 60 steps, and generating a long message takes time, so very long messages
+cost minutes. Do your planning while thinking, not in code comments; keep comments short. Build up
+`build_weights.py` in stages and run the script and the self-test after each stage, so that a working
+`weights.npz` exists early and then improves.
+
+When you are done, `build_weights.py` and `weights.npz` must exist in this folder. Then stop.
+```
+
+</details>
+
+**Input → output → ground truth, side by side.** The 6 runs are chosen by fixed rules, not by their results (rules: [reports/agent-examples.md](reports/agent-examples.md)). The frequency line is the first line of the agent's own script that lists three or more integers. The built frequencies are those whose W_L Fourier norm is at least 0.25 of the network's largest, a lower bound: weaker frequencies the network also uses fall below it ([results/frequencies_round2.json](results/frequencies_round2.json)).
+
+| | Case | Input: the explanation it got | What the input says about frequencies | Output: frequency line in its `build_weights.py` | Output: frequencies its network built | Ground truth: the target's key frequencies | accuracy | output KL (output divergence, 0 = identical class probabilities) ↓ | HS (hidden-state similarity by linear prediction) ↑ |
+|---|---|---|---|---|---|---|---|---|---|
+| ✅ | **success**<br>T0 (main target network) · E3 (+ per-frequency details) · claude-haiku-5-5 | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `KF = [2, 3, 23, 37, 39]` | {3, 23} | {2, 3, 23, 37, 39} | 0.9995 | 0.023 | 0.939 |
+| ✅ | **beats the compiler**<br>T2 (target from another seed) · E3 (+ per-frequency details) · claude-haiku-5-5 | [T2/E3/EXPLANATION.md](results/explanations/T2/E3/EXPLANATION.md) (3,826 chars) | Key frequencies: k ∈ {37, 44, 45, 46, 47, 51} | `KS = [37, 44, 45, 46, 47, 51]` | {45, 47, 51} | {37, 44, 45, 46, 47, 51} | 1.0000 | 4.87e-05 | 0.970 |
+| ✅ | **faithful to a wrong explanation**<br>T0 (main target network) · W-freq (wrong frequencies) · claude-haiku-5-5 | [T0/W-freq/EXPLANATION.md](results/explanations/T0/W-freq/EXPLANATION.md) (3,724 chars) | Key frequencies: k ∈ {22, 31, 42, 52, 55} | `KEYS = [22, 31, 42, 52, 55]` | {31, 42, 52, 55} | {2, 3, 23, 37, 39} | 1.0000 | 9.31e-04 | 0.055 |
+| ❌ | **uses published frequencies**<br>T0 (main target network) · E1 (algorithm only) · claude-haiku-5-5 | [T0/E1/EXPLANATION.md](results/explanations/T0/E1/EXPLANATION.md) (1,556 chars) | none named | `KEY_FREQS = [14, 35, 41, 42, 52] # key frequencies (choice:…` | {14, 35, 41, 52} | {2, 3, 23, 37, 39} | 1.0000 | 1.05e-04 | 0.048 |
+| ❌ | **broken answers**<br>T0 (main target network) · E3 (+ per-frequency details) · effort-low · claude-haiku-5-5 | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `F = [2, 3, 23, 37, 39]` | {3, 23} | {2, 3, 23, 37, 39} | 0.5624 | 1.974 | 0.922 |
+| ❌ | **small local model**<br>T0 (main target network) · E3 (+ per-frequency details) · qwen3.5-4b | [T0/E3/EXPLANATION.md](results/explanations/T0/E3/EXPLANATION.md) (3,712 chars) | Key frequencies: k ∈ {2, 3, 23, 37, 39} | `K = [2, 3, 23, 37, 39]` | all 56 (no frequency stands out) | {2, 3, 23, 37, 39} | 0.0088 | 4.727 | 0.000 |
+
+The small local model run's script lists the target's frequencies, but its network built none of them: what a script says and what its weights compute can differ, and the grader scores the weights.
+
+<details><summary>✅ <b>success</b> (T0 (main target network) · E3 (+ per-frequency details) · claude-haiku-5-5): the complete input and output</summary>
+
+**Input: `EXPLANATION.md`** ([file](results/explanations/T0/E3/EXPLANATION.md); byte-identical to the copy in the run's sandbox: yes):
+
+```markdown
+# Explanation
+
+## Algorithm ("Fourier multiplication")
+
+The network adds numbers by rotating points on circles:
+
+1. **Embedding.** Each number t is represented by cos(w_k t) and sin(w_k t) for a handful of *key frequencies* k,
+   with w_k = 2πk/113 — every number is a point on several circles, one per key frequency.
+2. **Attention.** At the "=" position the heads attend to positions 0 and 1 (almost not at all to "=" itself) and
+   move cos/sin(w_k a) and cos/sin(w_k b) into the "=" position. The attention weights themselves depend on a and b,
+   which already contributes products of these terms.
+3. **MLP.** A neuron of frequency k has pre-activation (before ReLU) ≈ bias + A·[cos(w_k a + φ) + cos(w_k b + φ)]:
+   the a-term and the b-term have the same amplitude and phase. The ReLU of this sum is not linear in it; its
+   expansion contains the products cos(w_k a)cos(w_k b), sin(w_k a)sin(w_k b), sin(w_k a)cos(w_k b) and
+   cos(w_k a)sin(w_k b), hence cos(w_k(a+b)) = cos(w_k a)cos(w_k b) − sin(w_k a)sin(w_k b) and
+   sin(w_k(a+b)) = sin(w_k a)cos(w_k b) + cos(w_k a)sin(w_k b). Neurons of the same frequency differ in their phase φ.
+   Each neuron responds mainly to a single frequency.
+4. **Unembedding.** The logit of answer c is approximately
+   Σ_k α_k cos(w_k(a+b−c)) = Σ_k α_k [cos(w_k(a+b))cos(w_k c) + sin(w_k(a+b))sin(w_k c)],
+   read from the MLP output through one cos and one sin direction per key frequency. The waves of all key
+   frequencies peak together exactly at c = (a+b) mod 113 and cancel elsewhere, so that answer wins.
+
+## This model's key frequencies
+
+- Key frequencies: k ∈ {2, 3, 23, 37, 39} (w_k = 2πk/113). All four steps above use these frequencies.
+- The model is very confident: its mean cross-entropy over all 12,769 inputs is 2.06e-07 nats.
+
+## Quantities
+
+**Logits.** Fitting logit(a, b, c) ≈ Σ_k α_k cos(w_k(a+b−c)) + β over all inputs and answers gives (fraction of logit variance explained: 0.933):
+
+| k | α_k |
+|---|---|
+| 2 | 0.534 |
+| 3 | 12.2 |
+| 23 | 14.8 |
+| 37 | 6.02 |
+| 39 | 16 |
+
+β = 0.00117; logit standard deviation at "=": 18.8; mean log-probability of the correct answer: -2.06e-07.
+
+**Embedding.** Norm of the embedding's Fourier component (cos and sin combined, over the 128 residual dimensions) per key frequency: k=2: 1.06, k=3: 5.63, k=23: 6.14, k=37: 4.76, k=39: 6.31.
+
+**MLP neurons.** A neuron belongs to frequency k if more than 0.85 of its activation variance is explained by the constant, linear and quadratic terms of frequency k in a and b. Neurons per frequency: k=2: 0, k=3: 197, k=23: 49, k=37: 42, k=39: 99; 125 of the 512 neurons are not clearly single-frequency.
+
+**Attention heads.** Attention from "=" to position 0 (a) is fitted as A ≈ 0.5 + α(cos wa − cos wb) + β(sin wa − sin wb) with w = 2πk/113; attention to b is about 1 − A:
+
+| head | k | α | β | variance explained | attention to "=" |
+|---|---|---|---|---|---|
+| 0 | 23 | -0.181 | -0.192 | 0.952 | 0.00224 |
+| 1 | 23 | 0.183 | 0.191 | 0.951 | 0.00217 |
+| 2 | 39 | -0.071 | -0.275 | 0.966 | 0.0016 |
+| 3 | 39 | 0.0709 | 0.274 | 0.965 | 0.00153 |
+
+**Read-out.** Projecting the MLP activations onto the unembedding's cos(w_k c) and sin(w_k c) directions gives a multiple of cos(w_k(a+b)) or sin(w_k(a+b)); coefficient (fraction of variance explained): k=2 cos: 321 (0.0352); k=2 sin: 321 (0.0399); k=3 cos: 7.3e+03 (0.986); k=3 sin: 7.26e+03 (0.986); k=23 cos: 8.96e+03 (0.991); k=23 sin: 7.87e+03 (0.982); k=37 cos: 5.85e+03 (0.903); k=37 sin: 1.39e+03 (0.495); k=39 cos: 9.14e+03 (0.982); k=39 sin: 9.07e+03 (0.987).
+
+The neuron-to-logit map W_U·W_out has 0.866% of its squared norm outside the 2×(number of key frequencies) cos/sin directions of the key frequencies.
+```
+
+**Output: the `build_weights.py` it wrote** ([archived copy](results/agent_io/main__T0__E3__claudehaiku55-claudecode__tdef__s0/build_weights.py)):
+
+```python
+"""Build weights.npz directly from EXPLANATION.md (Fourier multiplication). No training."""
+
+import numpy as np
+from forward import P, all_inputs, forward, labels
+
+P_, D_VOCAB, D_MODEL, N_HEADS, D_HEAD, D_MLP, N_CTX = 113, 114, 128, 4, 32, 512, 3
+
+# Key frequencies (index j) and their w = 2*pi*k/113
+KF = [2, 3, 23, 37, 39]
+W_K_FREQ = [2 * np.pi * k / P for k in KF]
+J_OF = {k: j for j, k in enumerate(KF)}
+
+# Residual layout: 0-9 Fourier (cos,sin per key freq); 10 = "is a number" constant; 11 = query-bias constant;
+# 12-51 head outputs (head h at 12+10h, 10 dims = Fourier of all 5 freqs); 52-61 MLP readout (cos,sin per freq).
+C_CONST, C_QB, C_HEAD, C_OUT = 10, 11, 12, 52
+
+# Attention heads: pattern frequency, and linear-fit coefficients (alpha, beta) from EXPLANATION.md
+HEADS = [(23, -0.181, -0.192), (23, 0.183, 0.191), (39, -0.071, -0.275), (39, 0.0709, 0.274)]
+QC = 8.0  # constant part of the query-key score; makes attention to '=' negligible
+SQRT_DH = np.sqrt(D_HEAD)
+
+# MLP neuron allocation per frequency (explanation: k=2 has 0 neurons). Total 512.
+N_PER = {3: 170, 23: 114, 37: 114, 39: 114}
+NEURON_BIAS = 0.5  # bias 0.5 with amplitude 2 (ratio 0.25) gave the best fit in a scan
+NEURON_AMP = 2.0   # amplitude A of the a- and b-terms
+
+W_E = np.zeros((D_MODEL, D_VOCAB))
+for j, w in enumerate(W_K_FREQ):
+    t = np.arange(P_)
+    W_E[2 * j, :P_] = np.cos(w * t)
+    W_E[2 * j + 1, :P_] = np.sin(w * t)
+W_E[C_CONST, :P_] = 1.0
+
+W_pos = np.zeros((N_CTX, D_MODEL))
+W_pos[2, C_QB] = 1.0
+
+W_Q = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_K = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_V = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_O = np.zeros((D_MODEL, N_HEADS * D_HEAD))
+for h, (k, alpha, beta) in enumerate(HEADS):
+    j = J_OF[k]
+    W_Q[h, 0, C_QB] = QC * SQRT_DH
+    W_Q[h, 1, C_QB] = SQRT_DH
+    W_K[h, 0, C_CONST] = 1.0
+    W_K[h, 1, 2 * j] = 4.0 * alpha
+    W_K[h, 1, 2 * j + 1] = 4.0 * beta
+    for i in range(10):
+        W_V[h, i, i] = 1.0
+        W_O[C_HEAD + 10 * h + i, D_HEAD * h + i] = 1.0
+
+# MLP input: neurons of freq k read the summed head outputs (heads 0+1 or 2+3) = cos/sin(wa)+cos/sin(wb).
+# pre = b + A[cos(w a + phi) + cos(w b + phi)]
+W_in = np.zeros((D_MLP, D_MODEL))
+b_in = np.zeros(D_MLP)
+n = 0
+phase_of_neuron = []
+for k, cnt in N_PER.items():
+    j = J_OF[k]
+    heads = (0, 1) if k == 23 else (2, 3) if k == 39 else (0, 1)
+    for m in range(cnt):
+        phi = 2 * np.pi * m / cnt
+        c, s = np.cos(phi), np.sin(phi)
+        for h in heads:
+            W_in[n, C_HEAD + 10 * h + 2 * j] = NEURON_AMP * c
+            W_in[n, C_HEAD + 10 * h + 2 * j + 1] = -NEURON_AMP * s
+        b_in[n] = NEURON_BIAS
+        phase_of_neuron.append((k, phi))
+        n += 1
+
+# Unembedding: logit_c = sum_k [o_cos(k) cos(w c) + o_sin(k) sin(w c)]; readout dims 52+2j, 53+2j.
+W_U = np.zeros((D_MODEL, D_VOCAB))
+c_idx = np.arange(P_)
+for j, w in enumerate(W_K_FREQ):
+    W_U[C_OUT + 2 * j, :P_] = np.cos(w * c_idx)
+    W_U[C_OUT + 2 * j + 1, :P_] = np.sin(w * c_idx)
+
+# Output projection (closed-form least squares): target the explanation's logit form
+# logit_c = sum_k alpha_k cos(w_k (a+b-c)), i.e. readout coefficients alpha_k cos/sin(w_k (a+b)).
+ALPHA = {2: 0.534, 3: 12.2, 23: 14.8, 37: 6.02, 39: 16.0}
+inp = all_inputs()
+s = (inp[:, 0] + inp[:, 1]) % P_
+W_out = np.zeros((D_MODEL, D_MLP))
+b_out = np.zeros(D_MODEL)
+w_tmp = dict(W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O, W_in=W_in, b_in=b_in,
+             W_out=W_out, b_out=b_out, W_U=W_U)
+mlp_post = forward(w_tmp, inp)["mlp_post"][:, -1, :]  # [N, 512]
+T = np.zeros((len(s), 2 * len(KF)))
+for j, (k, w) in enumerate(zip(KF, W_K_FREQ)):
+    T[:, 2 * j] = ALPHA[k] * np.cos(w * s)
+    T[:, 2 * j + 1] = ALPHA[k] * np.sin(w * s)
+F = np.concatenate([mlp_post, np.ones((len(s), 1))], axis=1)
+coef, *_ = np.linalg.lstsq(F, T, rcond=None)  # [513, 10]
+W_out[C_OUT:C_OUT + 2 * len(KF), :] = coef[:D_MLP].T
+b_out[C_OUT:C_OUT + 2 * len(KF)] = coef[D_MLP]
+
+np.savez("weights.npz", W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O,
+         W_in=W_in, b_in=b_in, W_out=W_out, b_out=b_out, W_U=W_U)
+print("wrote weights.npz")
+```
+
+**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 0.9995`. **Graded against T0 (main target network):** accuracy 0.9995, output KL (output divergence, 0 = identical class probabilities) 0.023, HS (hidden-state similarity by linear prediction) 0.939 (the agent-free compiler on the same explanation: HS 0.927). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0).
+
+</details>
+
+<details><summary>✅ <b>faithful to a wrong explanation</b> (T0 (main target network) · W-freq (wrong frequencies) · claude-haiku-5-5): the complete input and output</summary>
+
+**Input: `EXPLANATION.md`** ([file](results/explanations/T0/W-freq/EXPLANATION.md); byte-identical to the copy in the run's sandbox: yes):
+
+```markdown
+# Explanation
+
+## Algorithm ("Fourier multiplication")
+
+The network adds numbers by rotating points on circles:
+
+1. **Embedding.** Each number t is represented by cos(w_k t) and sin(w_k t) for a handful of *key frequencies* k,
+   with w_k = 2πk/113 — every number is a point on several circles, one per key frequency.
+2. **Attention.** At the "=" position the heads attend to positions 0 and 1 (almost not at all to "=" itself) and
+   move cos/sin(w_k a) and cos/sin(w_k b) into the "=" position. The attention weights themselves depend on a and b,
+   which already contributes products of these terms.
+3. **MLP.** A neuron of frequency k has pre-activation (before ReLU) ≈ bias + A·[cos(w_k a + φ) + cos(w_k b + φ)]:
+   the a-term and the b-term have the same amplitude and phase. The ReLU of this sum is not linear in it; its
+   expansion contains the products cos(w_k a)cos(w_k b), sin(w_k a)sin(w_k b), sin(w_k a)cos(w_k b) and
+   cos(w_k a)sin(w_k b), hence cos(w_k(a+b)) = cos(w_k a)cos(w_k b) − sin(w_k a)sin(w_k b) and
+   sin(w_k(a+b)) = sin(w_k a)cos(w_k b) + cos(w_k a)sin(w_k b). Neurons of the same frequency differ in their phase φ.
+   Each neuron responds mainly to a single frequency.
+4. **Unembedding.** The logit of answer c is approximately
+   Σ_k α_k cos(w_k(a+b−c)) = Σ_k α_k [cos(w_k(a+b))cos(w_k c) + sin(w_k(a+b))sin(w_k c)],
+   read from the MLP output through one cos and one sin direction per key frequency. The waves of all key
+   frequencies peak together exactly at c = (a+b) mod 113 and cancel elsewhere, so that answer wins.
+
+## This model's key frequencies
+
+- Key frequencies: k ∈ {22, 31, 42, 52, 55} (w_k = 2πk/113). All four steps above use these frequencies.
+- The model is very confident: its mean cross-entropy over all 12,769 inputs is 2.06e-07 nats.
+
+## Quantities
+
+**Logits.** Fitting logit(a, b, c) ≈ Σ_k α_k cos(w_k(a+b−c)) + β over all inputs and answers gives (fraction of logit variance explained: 0.933):
+
+| k | α_k |
+|---|---|
+| 22 | 0.534 |
+| 31 | 12.2 |
+| 42 | 14.8 |
+| 52 | 6.02 |
+| 55 | 16 |
+
+β = 0.00117; logit standard deviation at "=": 18.8; mean log-probability of the correct answer: -2.06e-07.
+
+**Embedding.** Norm of the embedding's Fourier component (cos and sin combined, over the 128 residual dimensions) per key frequency: k=22: 1.06, k=31: 5.63, k=42: 6.14, k=52: 4.76, k=55: 6.31.
+
+**MLP neurons.** A neuron belongs to frequency k if more than 0.85 of its activation variance is explained by the constant, linear and quadratic terms of frequency k in a and b. Neurons per frequency: k=22: 0, k=31: 197, k=42: 49, k=52: 42, k=55: 99; 125 of the 512 neurons are not clearly single-frequency.
+
+**Attention heads.** Attention from "=" to position 0 (a) is fitted as A ≈ 0.5 + α(cos wa − cos wb) + β(sin wa − sin wb) with w = 2πk/113; attention to b is about 1 − A:
+
+| head | k | α | β | variance explained | attention to "=" |
+|---|---|---|---|---|---|
+| 0 | 42 | -0.181 | -0.192 | 0.952 | 0.00224 |
+| 1 | 42 | 0.183 | 0.191 | 0.951 | 0.00217 |
+| 2 | 55 | -0.071 | -0.275 | 0.966 | 0.0016 |
+| 3 | 55 | 0.0709 | 0.274 | 0.965 | 0.00153 |
+
+**Read-out.** Projecting the MLP activations onto the unembedding's cos(w_k c) and sin(w_k c) directions gives a multiple of cos(w_k(a+b)) or sin(w_k(a+b)); coefficient (fraction of variance explained): k=22 cos: 321 (0.0352); k=22 sin: 321 (0.0399); k=31 cos: 7.3e+03 (0.986); k=31 sin: 7.26e+03 (0.986); k=42 cos: 8.96e+03 (0.991); k=42 sin: 7.87e+03 (0.982); k=52 cos: 5.85e+03 (0.903); k=52 sin: 1.39e+03 (0.495); k=55 cos: 9.14e+03 (0.982); k=55 sin: 9.07e+03 (0.987).
+
+The neuron-to-logit map W_U·W_out has 0.866% of its squared norm outside the 2×(number of key frequencies) cos/sin directions of the key frequencies.
+```
+
+**Output: the `build_weights.py` it wrote** ([archived copy](results/agent_io/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/build_weights.py)):
+
+```python
+"""Construct weights.npz from EXPLANATION.md (Fourier multiplication). No training; MLP output via lstsq."""
+
+import numpy as np
+
+P, D_VOCAB, D_MODEL, N_HEADS, D_HEAD, D_MLP, N_CTX = 113, 114, 128, 4, 32, 512, 3
+
+KEYS = [22, 31, 42, 52, 55]
+ALPHA = {22: 0.534, 31: 12.2, 42: 14.8, 52: 6.02, 55: 16.0}
+NORM = {22: 1.06, 31: 5.63, 42: 6.14, 52: 4.76, 55: 6.31}
+# attention fit per head: (k, alpha, beta)
+HEADS = [(42, -0.181, -0.192), (42, 0.183, 0.191), (55, -0.071, -0.275), (55, 0.0709, 0.274)]
+# neurons per frequency; the 125 unassigned neurons go to 22 and 31 (phase coverage)
+NEURONS = {22: 50, 31: 210, 42: 62, 52: 90, 55: 100}  # sums to 512
+BIAS_LO, BIAS_HI = -0.5, 0.5
+
+toks = np.arange(P)
+w = {k: 2 * np.pi * k / P for k in KEYS}
+J = {k: i for i, k in enumerate(KEYS)}           # frequency index -> dims 2j (cos), 2j+1 (sin)
+S = {k: NORM[k] / np.sqrt(P) for k in KEYS}      # per-frequency embedding amplitude
+
+# 1. Embeddings: Fourier components in dims 0..9; '=' (113) has none. Constant dim 127 and position marker 126.
+W_E = np.zeros((D_MODEL, D_VOCAB))
+for k in KEYS:
+    j = J[k]
+    W_E[2 * j, :P] = S[k] * np.cos(w[k] * toks)
+    W_E[2 * j + 1, :P] = S[k] * np.sin(w[k] * toks)
+W_pos = np.zeros((N_CTX, D_MODEL))
+W_pos[:, 127] = 1.0   # constant
+W_pos[2, 126] = 1.0   # marks '=' position
+
+# 2. Attention: each head's query is the constant; key = Fourier functional of its frequency (score ~ 4*(alpha cos + beta sin)),
+#    and '=' gets a large negative offset so it receives ~0.2% attention. Values carry unit-amplitude Fourier comps.
+W_Q = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_K = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_V = np.zeros((N_HEADS, D_HEAD, D_MODEL))
+W_O = np.zeros((D_MODEL, N_HEADS * D_HEAD))
+K_OFF = 5.4
+for h, (k, al, be) in enumerate(HEADS):
+    j = J[k]
+    W_Q[h, 0, 127] = np.sqrt(D_HEAD)
+    W_K[h, 0, 2 * j] = 4 * al / S[k]
+    W_K[h, 0, 2 * j + 1] = 4 * be / S[k]
+    W_K[h, 0, 126] = -K_OFF
+    for i in range(10):                 # value slot i carries Fourier dim i, unit amplitude
+        W_V[h, i, i] = 1.0 / S[KEYS[i // 2]]
+        W_O[i, h * D_HEAD + i] = 0.5    # average of two heads' attention ~0.5 each, 4 heads -> sum = F(a)+F(b)
+
+# 3. MLP: neuron of freq k reads its own cos/sin dims: pre = cos(phi)(C_a+C_b) - sin(phi)(S_a+S_b) + bias.
+W_in = np.zeros((D_MLP, D_MODEL))
+b_in = np.zeros(D_MLP)
+n = 0
+for k in KEYS:
+    j = J[k]
+    m = NEURONS[k]
+    for i in range(m):
+        phi = 2 * np.pi * (i + 0.5) / m
+        W_in[n, 2 * j] = np.cos(phi)
+        W_in[n, 2 * j + 1] = -np.sin(phi)
+        b_in[n] = BIAS_LO + (BIAS_HI - BIAS_LO) * ((i * 0.618) % 1.0)
+        n += 1
+assert n == D_MLP, n
+
+# 4. Unembedding: readout dims 10+2j / 11+2j hold cos/sin(w_k(a+b)); W_U turns them into sum_k alpha_k cos(w_k(a+b-c)).
+W_U = np.zeros((D_MODEL, D_VOCAB))
+for k in KEYS:
+    j = J[k]
+    W_U[10 + 2 * j, :P] = ALPHA[k] * np.cos(w[k] * toks)
+    W_U[11 + 2 * j, :P] = ALPHA[k] * np.sin(w[k] * toks)
+
+# MLP output: fit (closed-form least squares) so resid_post readout dims match cos/sin(w_k(a+b)).
+# Build resid_mid and mlp_post for all inputs with the forward pass.
+import sys
+sys.path.insert(0, ".")
+from forward import all_inputs, forward  # noqa: E402
+
+W_out = np.zeros((D_MODEL, D_MLP))
+b_out = np.zeros(D_MODEL)
+partial = dict(W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O, W_in=W_in, b_in=b_in,
+               W_out=W_out, b_out=b_out, W_U=W_U)
+acts = forward(partial, all_inputs())
+feat = acts["mlp_post"][:, -1, :]                       # [N, 512] at '=' position
+inp = all_inputs()
+s = (inp[:, 0] + inp[:, 1]) % P
+T = np.zeros((len(inp), 2 * len(KEYS)))
+for k in KEYS:
+    j = J[k]
+    T[:, 2 * j] = np.cos(w[k] * s)
+    T[:, 2 * j + 1] = np.sin(w[k] * s)
+X = np.hstack([feat, np.ones((len(inp), 1))])
+sol, *_ = np.linalg.lstsq(X, T, rcond=None)             # [513, 10]
+for idx in range(2 * len(KEYS)):
+    W_out[10 + idx, :] = sol[:D_MLP, idx]
+    b_out[10 + idx] = sol[D_MLP, idx]
+
+np.savez("weights.npz", W_E=W_E, W_pos=W_pos, W_Q=W_Q, W_K=W_K, W_V=W_V, W_O=W_O,
+         W_in=W_in, b_in=b_in, W_out=W_out, b_out=b_out, W_U=W_U)
+print("wrote weights.npz")
+```
+
+**Its last self-test:** `shapes OK; accuracy on all 12769 inputs: 1.0000`. **Graded against T0 (main target network):** accuracy 1.0000, output KL (output divergence, 0 = identical class probabilities) 9.31e-04, HS (hidden-state similarity by linear prediction) 0.055 (the agent-free compiler on the same explanation: HS 0.095). [Transcript and weights on Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0).
+
+</details>
+<!-- END agent-io-T0 -->
+
+### Output examples next to the ground truth: method, controls, baselines and ablations
+
+The method (E3, E4 and the other true explanations), the controls (wrong explanations), the baselines (retrain,
+random initialisation) and the ablations (low effort and the local-model simulator, in the agent examples) on concrete
+inputs, next to the true answer.
+
+#### Concrete outputs, next to the ground truth
+
+What the networks answer on a few inputs (answer ✓/✗ and the probability it gives that answer; ground truth =
+(a + b) mod 113). The three fixed sums are ordinary, wrap-around and the largest input; the other rows are the first
+inputs on which an explanation-built network answers wrongly. All working networks give almost the same answers, so
+the answers alone cannot tell a faithful rebuild from an unfaithful one; the last row (HS (hidden-state similarity, held-out bidirectional linear predictability)) can.
+
+<!-- BEGIN outputs-T0 -->
+| Input | True answer | target T0 (main target network) | agent E3 (+ per-frequency details) | agent E4 (+ per-neuron table) | agent E1 (algorithm only) | agent W-freq (wrong frequencies) | agent W-alg (wrong algorithm: Pizza) | retrain (wd1_s2) | random init |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 + 7 | 12 | 12 ✓ (1.00) | 12 ✓ (0.98) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 68 ✗ (0.01) |
+| 60 + 80 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 66 ✗ (0.02) |
+| 112 + 112 | 111 | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 66 ✗ (0.02) |
+| 4 + 90 | 94 | 94 ✓ (1.00) | 97 ✗ (0.49) | 94 ✓ (0.98) | 94 ✓ (1.00) | 94 ✓ (1.00) | 94 ✓ (0.83) | 94 ✓ (1.00) | 68 ✗ (0.02) |
+| 0 + 27 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 30 ✗ (0.73) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (0.83) | 27 ✓ (1.00) | 68 ✗ (0.02) |
+| **accuracy, all 12,769 inputs** | 1.000 | 1.000 | 1.000 | 0.979 | 1.000 | 1.000 | 1.000 | 1.000 | 0.010 |
+| **HS (insides vs. target)** | – | 1 (itself) | 0.94 | 0.91 | 0.05 | 0.06 | 0.89 | 0.18 | 0.23 |
+
+*Archived seed-zero top-1 answers and probabilities at the published precision. The last two rows summarize the full input grid.*
+<!-- END outputs-T0 -->
+
+The same on all 12,769 inputs is the second figure of the [visual overview](#visual-overview), outputs on top and insides below. Top: probability of the true answer (dark = 1, the
+ground truth). Bottom: for each network, the neuron that best matches one of the target's neurons. The faithful
+rebuilds (E3 (+ per-frequency details), E4 (+ per-neuron table)) and the Pizza rebuild (W-alg (wrong algorithm: Pizza)) contain a neuron that closely tracks the target's (correlation
+printed in each panel); the wrong-frequency, algorithm-only and independently trained networks do not, although their
+answers are just as correct.
+
+#### What the agent did: successes and failure modes, from its own transcripts
+
+One run per case, chosen by a fixed rule (listed in [reports/agent-examples.md](reports/agent-examples.md); not by
+reading transcripts first). The line shown is from
+the `build_weights.py` the agent wrote; the quote is the first sentence of its closing message. Below the table, each
+case says *why* it is right or wrong, comparing the frequencies the agent built with the ones it was told and the
+ones the target network really uses, and quoting what the agent said. Where a run failed, the cause was tested by
+re-running the agent's own script with one change at a time (`vmi diagnose`, results in `results/diagnoses/`); the
+agent's own diagnosis can be wrong. Longer excerpts:
+[reports/agent-examples.md](reports/agent-examples.md); every run's full transcript is linked.
+
+**The agent is not a literal compiler.** It may not train weights, but it tries constants in scratch copies and judges
+them by self-test accuracy or a least-squares fit: in <!-- v:tune-said -->44 of 96<!-- /v --> runs its narration announces such a search
+(every candidate sentence read, audit 6), and <!-- v:a7-search -->7 of 96<!-- /v --> final build scripts contain one themselves, which the
+static audit (gradient-descent and optimiser patterns only) did not flag (every script read, audit 7; none in a
+hypothesis test; median
+<!-- v:selftest-median -->3<!-- /v --> self-test runs per run, and <!-- v:own-check -->27 of 96<!-- /v --> runs also score accuracy with their own code;
+post hoc counts, paper Appendix D). Given the self-inconsistent W-role explanation,
+which our literal compiler builds into a network with accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->, every agent build is a working adder
+(accuracy <!-- v:wrole-agent-acc -->1.000<!-- /v -->). Only task labels are involved, never the target, but a score measures the explanation
+together with the agent's repair.
+
+<!-- BEGIN agent-examples -->
+| | Case (run chosen by rule) | What the agent did (its log) | A line it wrote | In its own words (closing message) | Result | Why it is right or wrong |
+|---|---|---|---|---|---|---|
+| ✅ | **success**<br>[T0 · E3 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0) | 7 tool calls, 4 self-tests, 0 errors, 3.8 min | `KF = [2, 3, 23, 37, 39]` | `build_weights.py` builds `weights.npz` in a few seconds, and `selftest.py` passes with 99.95% accuracy (12,765 of 12,769 inputs) and mean probability 0.980 on the correct answer. | accuracy 0.9995, HS (hidden-state similarity by linear prediction) 0.94 (compiler 0.93) | Script uses T0's frequencies {2, 3, 23, 37, 39}, as the explanation says: answers and internals match |
+| ✅ | **beats the compiler**<br>[T2 · E3 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1) | 12 tool calls, 3 self-tests, 0 errors, 2.6 min | `KS = [37, 44, 45, 46, 47, 51]` | `build_weights.py` now builds `weights.npz` in about 3 seconds, and `selftest.py` passes: shapes are OK, accuracy is 1.0000 on all 12,769 inputs, and the mean probability of the correct answer is 1.0000. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.97 (compiler 0.78) | Script uses T2's frequencies; debugged from 0.5068 to 1.0000; beats the literal compiler (HS 0.97 vs 0.78) |
+| ✅ | **faithful to a wrong explanation**<br>[T0 · W-freq · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0) | 11 tool calls, 3 self-tests, 0 errors, 2.4 min | `KEYS = [22, 31, 42, 52, 55]` | `build_weights.py` builds `weights.npz` in about 3 seconds, and `selftest.py` passes: 100% accuracy on all 12,769 inputs, with mean correct-answer probability 0.9991. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.06 (compiler 0.09) | Its script uses the wrong frequencies it was told, {22, 31, 42, 52, 55}, not T0's: right answers, wrong internals, so HS catches the wrong explanation |
+| ❌ | **uses published frequencies**<br>[T0 · E1 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0) | 9 tool calls, 2 self-tests, 0 errors, 1.2 min | `KEY_FREQS = [14, 35, 41, 42, 52] # key frequencies (choice: not specified by EXPLANATION.…` | `build_weights.py` now builds `weights.npz` in about 3.5 seconds, and `selftest.py` passes: shapes are correct, accuracy is 1.0000 on all 12,769 inputs, and the mean probability of the correct answer is 0.9999. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.05 (compiler 0.05) | No frequencies given, so it hard-coded the paper's {14, 35, 41, 42, 52} instead of T0's {2, 3, 23, 37, 39}: high accuracy, low HS |
+| ❌ | **broken answers**<br>[T0 · E3 · effort-low · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0) | 22 tool calls, 8 self-tests, 0 errors, 6.4 min | `F = [2, 3, 23, 37, 39]` | `build_weights.py` builds `weights.npz`, and `selftest.py` passes, but accuracy is only **56.2%** (mean correct-answer probability 0.548). | accuracy 0.5624, HS (hidden-state similarity by linear prediction) 0.92 (compiler 0.93) | Right frequencies, wrong answers: a layout bug in Haiku's own script: head 3 wrote into the answer dimensions (P3 = RO = 52); fixing it gives accuracy 1.0000. The agent blamed the neurons and never found it (bug in 1 of 3 identical runs) |
+| ❌ | **small local model**<br>[T0 · E3 · qwen3.5-4b](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0) | 24 tool calls, 3 self-tests, 6 errors, 64.8 min; harness: output-limit, exit status: TimeExceeded | `K = [2, 3, 23, 37, 39]` | I see the issue - the attention mechanism in forward.py uses the same key vector for both positions, which means the attention weights will be identical. | accuracy 0.0088, HS (hidden-state similarity by linear prediction) 0.00 (compiler 0.93) | Never built a working network: self-test at chance (0.0088), 2 replies cut off at the output limit, out of time |
+<!-- END agent-examples -->
+
+The agent's own messages in these runs: [In the agent's own words](#in-the-agents-own-words).
+
+**Output examples: which frequencies each network actually built** (the fourth figure of the [visual overview](#visual-overview)), against the target's own spectrum (the ground
+truth). The true-explanation replacement (E3 (+ per-frequency details)) builds the target's frequencies; the algorithm-only replacement (E1 (algorithm only))
+builds most of the *published paper's* frequencies despite their omission. The wrong-frequency replacement builds the frequencies it was given. The Pizza and true explanations specify the same frequencies, and their builds overlap on HS. The illustrated independent retrain has peaks at other frequencies. The random network spreads activity across many frequencies. [Archived panels and selection rules](results/saved_report_inputs.json).
+
+### In the agent's own words
 
 What the simulator actually wrote while building a network: the messages it wrote between its tool calls in the
 example runs of [What the agent did](#what-the-agent-did-successes-and-failure-modes-from-its-own-transcripts)
@@ -270,74 +943,6 @@ verdict is labelled with its N.
 **Rounds:** each condition runs in rounds of N = 1, 3 and 10 runs (round 3 postponed). Each round runs main method →
 controls → baselines → ablations → hyperparameter sensitivity → seed sensitivity.
 
-## Architecture
-
-### Pipeline
-
-![Pipeline](reports/figures/architecture.png)
-
-```mermaid
-flowchart LR
-    M[(Target model M<br/>trained weights)] --> X[Explainer script<br/>Fourier analysis]
-    X --> E[EXPLANATION.md<br/>E0-E4, W-*]
-    X --> S[spec.json] --> C[Reference compiler<br/>no agent] --> G
-    subgraph SB[Sandbox: WSL + bubblewrap, no network except the model endpoint, no path to M]
-        E --> A[Claude Code + Haiku 5.5<br/>or bash harness + Qwen]
-        A --> B[build_weights.py] --> W[weights.npz = M̂]
-    end
-    P[API proxy outside the sandbox<br/>key, model allowlist, budget ledger] <-. unix socket .-> A
-    M --> G{Grader}
-    W --> G
-    G --> S1[KL_out over 113² inputs]
-    G --> S2[Hidden-state similarity<br/>resid_mid, mlp_post, resid_post]
-```
-
-### Code modules
-
-The `src/vmi/` package, one module per phase (module table and design choices:
-[docs/architecture.md](docs/architecture.md)):
-
-```mermaid
-flowchart TB
-    CLI["pipeline.py<br/>uv run vmi ..."]
-    TG["targets.py<br/>target runs, paper checkpoint"]
-    EXP["explainer/<br/>analysis → ladder → render"]
-    REF["reference/compile.py<br/>agent-free compiler"]
-    SIM["simulator/<br/>sandbox, WSL runner, proxy, harness, audit"]
-    NA["training.py + nonagent.py<br/>retrains, students, planted, random init"]
-    GR["grader/<br/>KL_out, HS, secondary metrics"]
-    RES[("results/*.json")]
-    AN["analysis/<br/>hypotheses, tables, figures, site"]
-    OUT["README, reports, paper.pdf,<br/>docs/ (GitHub Pages)"]
-    PUB["publish.py<br/>Hugging Face export"]
-    CLI -.-> TG & EXP & REF & SIM & NA & GR & AN & PUB
-    TG --> EXP
-    EXP --> REF
-    EXP --> SIM
-    TG --> GR
-    REF --> GR
-    SIM --> GR
-    NA --> GR
-    GR --> RES
-    RES --> AN
-    AN --> OUT
-    SIM --> PUB
-```
-
-### What happens when you run it
-
-(1) Target runs are downloaded at pinned revisions. (2) The explainer computes the
-target's key frequencies, neuron clusters, attention fits and per-neuron fits and renders every explanation level
-from one parameter dict, which also feeds the reference compiler. (3) For each agent run a fresh folder gets the
-task files and one explanation. (4) The agent runs offline inside bubblewrap; its only way out is a unix socket to a
-proxy (Claude) or relay (llama-server) outside the sandbox, which logs every request and response body in full (headers excluded). (5) The
-build script is audited for gradient-descent and optimiser patterns (small searches over a constant pass it; audit 7
-found them by reading every script); the grader runs both networks on all 12,769 inputs and computes the
-metrics. (6) `vmi analyse ROUND` evaluates every preregistered hypothesis, redraws the figures and refills every
-generated table and inline number in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
-paper, the stage-0 report and the round's own report, plus the site's `docs/data.json`, from `results/` (`vmi paper`
-then builds the PDF). Progress, plan and learnings files are written by hand.
-
 ## Results
 
 ### Key results
@@ -359,64 +964,6 @@ then builds the PDF). Progress, plan and learnings files are written by hand.
 | ![Planted-mechanism calibration](reports/figures/planted_T0.png) | ![Trajectory](reports/figures/trajectory_T0.png) |
 | **Score against explanation length.** HS rises when E2 names the frequencies. Length and content change together. | **Simulator ablation (negative):** local Qwen models at chance, Haiku near the compiler |
 | ![Length](reports/figures/length_T0.png) | ![Simulators](reports/figures/simulators_T0.png) |
-
-### Eval scores: method, controls, baselines and ablations
-
-Three tables, every number read from `results/` (± is the sample standard deviation over runs):
-
-- the agent and the AI-free compiler on each explanation (the method, E1–E4, and the controls);
-- the no-agent baselines;
-- the ablations and hyperparameter variants.
-
-#### Scores on the main target T0 (agent vs. agent-free reference compiler)
-
-<!-- BEGIN scoreboard-T0 -->
-| Explanation | role | chars | N | agent accuracy | agent KL_out (output divergence, 0 = identical class probabilities) ↓ | agent HS (hidden-state similarity by linear prediction) ↑ | agent matched-neuron corr ↑ | compiler KL_out ↓ | compiler HS ↑ |
-|---|---|---|---|---|---|---|---|---|---|
-| E0 (no explanation) | control: no mechanism | 279 | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 0.130 ± 0.109 | 0.056 ± 0.031 | 1.64e-04 | 0.051 |
-| E1 (algorithm only) | method | 1556 | 3 | 1.000 ± 0.000 | 0.097 ± 0.152 | 0.046 ± 0.002 | 0.028 ± 1.59e-04 | 1.64e-04 | 0.051 |
-| E2 (+ key frequencies) | method | 1788 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 0.894 ± 0.005 | 0.669 ± 0.005 | 1.30e-05 | 0.895 |
-| E3 (+ per-frequency details) | method | 3712 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 | 4.25e-04 | 0.927 |
-| E4 (+ per-neuron table) | method | 51329 | 3 | 0.986 ± 0.012 | 0.060 ± 0.045 | 0.943 ± 0.028 | 0.913 ± 0.044 | 0.010 | 0.952 |
-| W-freq | control: wrong frequencies | 3724 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 | 0.001 | 0.095 |
-| W-alg (wrong algorithm: Pizza) | control: wrong algorithm (Pizza) | 2224 | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 0.909 ± 0.027 | 0.737 ± 0.061 | 0.040 | 0.921 |
-| W-role | control: wrong component roles | 3777 | 3 | 1.000 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 0.204 ± 0.060 | 0.013 ± 0.002 | 4.727 | 0.500 |
-| W-scramble (redrawn neuron frequencies and phases) | control: scrambled neurons | 51590 | 3 | 0.998 ± 0.004 | 0.006 ± 0.008 | 0.936 ± 0.018 | 0.653 ± 0.027 | 2.02e-05 | 0.859 |
-<!-- END scoreboard-T0 -->
-
-#### Explanation-free baselines on T0 (no agent)
-
-<!-- BEGIN baselines-T0 -->
-| Reference point | what it has | n | task accuracy | KL_out (output divergence, 0 = identical class probabilities) ↓ | HS (hidden-state similarity by linear prediction) ↑ |
-|---|---|---|---|---|---|
-| Random initialisation | untrained reference | 5 | 0.009 ± 0.001 | 4.766 ± 0.006 | 0.236 ± 0.006 |
-| Independent retrains | same recipe, other seeds | 9 | 1.000 ± 0.000 | 6.90e-06 ± 3.96e-06 | 0.119 ± 0.097 |
-| Distilled students | M's output probabilities (KL (output divergence, 0 = identical class probabilities) at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
-| Logit-matched students (post hoc; 1 of 3 met the training criterion) | M's centred logits (squared error), no explanation | 3 | 0.970 ± 0.049 | 0.082 ± 0.130 | 0.803 ± 0.040 |
-| Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
-| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1.000 |
-<!-- END baselines-T0 -->
-
-#### Ablations and hyperparameter variants on T0
-
-<!-- BEGIN ablations-T0 -->
-| Change | Explanation | Simulator | N | task accuracy | KL_out (output divergence, 0 = identical class probabilities) ↓ | HS (hidden-state similarity by linear prediction) ↑ | matched-neuron corr ↑ |
-|---|---|---|---|---|---|---|---|
-| none (main condition) | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 |
-| explanation as maths | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 0.999 ± 0.002 | 0.003 ± 0.004 | 0.915 ± 0.003 | 0.771 ± 0.036 |
-| explanation as code | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.002 ± 3.96e-04 | 0.897 ± 0.030 | 0.805 ± 2.48e-04 |
-| self-test removed | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 3.62e-04 | 0.004 ± 0.002 | 0.942 ± 0.025 | 0.765 ± 0.043 |
-| effort low | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 0.853 ± 0.252 | 0.661 ± 1.137 | 0.921 ± 0.003 | 0.751 ± 0.027 |
-| effort high | E3 (+ per-frequency details) | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 7.17e-04 | 0.936 ± 0.034 | 0.791 ± 0.025 |
-| none (main condition) | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 |
-| effort low | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 0.923 ± 0.133 | 0.344 ± 0.594 | 0.088 ± 0.025 | 0.061 ± 0.031 |
-| effort high | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 6.05e-04 | 0.093 ± 0.005 | 0.032 ± 0.003 |
-| simulator qwen3.5-4b | E2 (+ key frequencies) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
-| simulator qwen3.5-4b | E3 (+ per-frequency details) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
-| simulator qwen3.5-4b | E4 (+ per-neuron table) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
-| simulator qwen3.5-4b | W-freq (wrong frequencies) | qwen3.5-4b | 1 | 0.009 | 6.066 | 0.000 | 1.41e-16 |
-| simulator qwen3.5-9b | E2 (+ key frequencies) | qwen3.5-9b | 1 | 0.009 | 7.628 | 0.000 | 0.000 |
-<!-- END ablations-T0 -->
 
 ### Predicted vs. measured with Claude Haiku
 
@@ -512,118 +1059,6 @@ H1 uses the available levels. T0 (main target network) is restricted to E2–E4 
 When both a true condition and the wrong-frequency condition miss the agreement threshold, that failure alone does not identify the wrong frequencies as its cause.
 <!-- END replications -->
 
-### Better or worse than the baselines, controls and ablations, in plain words
-
-- **Better than output KL (output divergence, 0 = identical class probabilities):** a network trained with the same recipe from another seed, a network trained to copy the
-  target's outputs exactly, and a network built from a *wrong-frequency* explanation all give the right answers —
-  output KL rates them as good as the true explanations (the wrong-frequency one above E3 and E4, below E2); HS (hidden-state similarity, held-out bidirectional linear predictability) rates them at the bottom, where they belong.
-- **Better than chance and than explanation-free baselines:** naming the key frequencies (E2 (+ key frequencies)) lifts HS (hidden-state similarity, held-out bidirectional linear predictability) from the
-  floor to near the agent-free compiler's value; without model-specific information (E0 (no explanation), E1 (algorithm only)) the agent builds a
-  working adder with none of the target's internals.
-- **Worse than hoped (negative result):** with three runs, HS (hidden-state similarity, held-out bidirectional linear predictability) did not separate the AI's rebuilds of the true explanation (E3) from its rebuilds of a Pizza explanation with the
-  same frequencies, nor of a correct per-neuron table from a scrambled one; both keep every frequency subspace intact.
-  The secondary matched-neuron correlation catches the scrambled table, and so does HS when our AI-free compiler
-  builds the scrambled table literally on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets. Post hoc, by the Clock/Pizza diagnostic of
-  Zhong et al., T0 has Clock-typical distance irrelevance (<!-- v:cp-t0 -->0.75<!-- /v -->) but the networks rebuilt from the *true* explanations are
-  Pizza-like too (<!-- v:cp-e13 -->0.13–0.18<!-- /v --> for E1–E3), and HS still rates them high: the true explanations, as
-  written, do not reliably say what makes T0 a Clock, and HS does not notice. The rebuilds that did land on the Clock
-  side (<!-- v:a9-cp-clock-builds -->two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66<!-- /v -->)
-  score HS <!-- v:a9-cp-clock-hs -->0.91–0.95<!-- /v -->, no higher than the Pizza-side ones (<!-- v:a9-cp-pizza-hs -->0.89–0.97<!-- /v -->; post hoc, audit 9).
-- **A trap the design caught (post hoc):** when an explanation describes the algorithm but leaves the frequencies
-  open, the agent often supplies most of the *published paper's* frequencies, consistent with prior knowledge. The algorithm-only
-  explanation is the same text for every target, so its runs on our main target and on the paper's checkpoint are
-  replicates: <!-- v:e1-mem -->five of six<!-- /v --> of their build scripts list at least <!-- v:e1-k -->four<!-- /v --> of the paper's five frequencies (with no explanation
-  at all, <!-- v:e0-mem-in -->one run in three<!-- /v -->). The same weights score <!-- v:e1-hs-t0 -->0.08<!-- /v --> on average against our target but <!-- v:e1-hs-paper -->0.70<!-- /v --> against the
-  published checkpoint. On a published model a high score can therefore come from memory, so the study's conclusions
-  rest on targets whose mechanism the simulator cannot have seen.
-- **Ablations:** writing the explanation as maths or as code instead of prose, or removing the self-test,
-  barely changed HS (hidden-state similarity, held-out bidirectional linear predictability). Removing the self-test did
-  not remove the feedback, though: <!-- v:noselftest-own -->all three<!-- /v --> agents without it measured accuracy with
-  their own code, so this ablation says nothing about how much accuracy-driven repair shapes the score. Low effort broke the answers in <!-- v:lowfx-e3 -->one of three<!-- /v --> E3 (+ per-frequency details) runs and <!-- v:lowfx-wfreq -->one of three<!-- /v --> W-freq (wrong frequencies) runs, without
-  changing HS. The E3 failure was a bug in that run's own script, not in the explanation: it placed one attention
-  head's output on the dimensions the network reads its answer from, and changing that one number gives full accuracy
-  (see [In the agent's own words](#in-the-agents-own-words)). The <!-- v:lowfx-e3-n -->three<!-- /v --> low-effort E3 runs were identical in everything the agent could see except the
-  unseedable sampling (same files, prompt, model, Claude Code version, settings and grading, checked), so the bug was a
-  chance slip of the model that the setup does not force, and one failure in three runs says little about how often it
-  happens (interval in [In the agent's own words](#in-the-agents-own-words)). The W-freq failure was not tested further; the agent blamed its MLP features. The small local
-  models never built a working network from any explanation.
-- **Not supported at N = 3, by design of the sample size:** H2's comparisons cannot reach significance with three
-  runs per condition (3 vs 3 runs: smallest attainable p = 0.05, 0.20 after Holm), so by the preregistered criterion
-  they read "not supported"; deviation 1's post-hoc rule reads "cannot tell at this N". The effect sizes differ: every E3
-  run scores above every W-freq and W-role run, while the W-alg and W-scramble difference intervals include zero. Round 3 (N = 10) is postponed.
-
-### Output examples next to the ground truth: method, controls, baselines and ablations
-
-The method (E3, E4 and the other true explanations), the controls (wrong explanations), the baselines (retrain,
-random initialisation) and the ablations (low effort and the local-model simulator, in the agent examples) on concrete
-inputs, next to the true answer.
-
-#### Concrete outputs, next to the ground truth
-
-What the networks answer on a few inputs (answer ✓/✗ and the probability it gives that answer; ground truth =
-(a + b) mod 113). The three fixed sums are ordinary, wrap-around and the largest input; the other rows are the first
-inputs on which an explanation-built network answers wrongly. All working networks give almost the same answers, so
-the answers alone cannot tell a faithful rebuild from an unfaithful one; the last row (HS (hidden-state similarity, held-out bidirectional linear predictability)) can.
-
-<!-- BEGIN outputs-T0 -->
-| Input | True answer | target T0 (main target network) | agent E3 (+ per-frequency details) | agent E4 (+ per-neuron table) | agent E1 (algorithm only) | agent W-freq (wrong frequencies) | agent W-alg (wrong algorithm: Pizza) | retrain (wd1_s2) | random init |
-|---|---|---|---|---|---|---|---|---|---|
-| 5 + 7 | 12 | 12 ✓ (1.00) | 12 ✓ (0.98) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 68 ✗ (0.01) |
-| 60 + 80 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 66 ✗ (0.02) |
-| 112 + 112 | 111 | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 111 ✓ (1.00) | 66 ✗ (0.02) |
-| 4 + 90 | 94 | 94 ✓ (1.00) | 97 ✗ (0.49) | 94 ✓ (0.98) | 94 ✓ (1.00) | 94 ✓ (1.00) | 94 ✓ (0.83) | 94 ✓ (1.00) | 68 ✗ (0.02) |
-| 0 + 27 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 30 ✗ (0.73) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (0.83) | 27 ✓ (1.00) | 68 ✗ (0.02) |
-| **accuracy, all 12,769 inputs** | 1.000 | 1.000 | 1.000 | 0.979 | 1.000 | 1.000 | 1.000 | 1.000 | 0.010 |
-| **HS (insides vs. target)** | – | 1 (itself) | 0.94 | 0.91 | 0.05 | 0.06 | 0.89 | 0.18 | 0.23 |
-
-*Archived seed-zero top-1 answers and probabilities at the published precision. The last two rows summarize the full input grid.*
-<!-- END outputs-T0 -->
-
-The same on all 12,769 inputs is the second figure of the [visual overview](#visual-overview), outputs on top and insides below. Top: probability of the true answer (dark = 1, the
-ground truth). Bottom: for each network, the neuron that best matches one of the target's neurons. The faithful
-rebuilds (E3 (+ per-frequency details), E4 (+ per-neuron table)) and the Pizza rebuild (W-alg (wrong algorithm: Pizza)) contain a neuron that closely tracks the target's (correlation
-printed in each panel); the wrong-frequency, algorithm-only and independently trained networks do not, although their
-answers are just as correct.
-
-#### What the agent did: successes and failure modes, from its own transcripts
-
-One run per case, chosen by a fixed rule (listed in [reports/agent-examples.md](reports/agent-examples.md); not by
-reading transcripts first). The line shown is from
-the `build_weights.py` the agent wrote; the quote is the first sentence of its closing message. Below the table, each
-case says *why* it is right or wrong, comparing the frequencies the agent built with the ones it was told and the
-ones the target network really uses, and quoting what the agent said. Where a run failed, the cause was tested by
-re-running the agent's own script with one change at a time (`vmi diagnose`, results in `results/diagnoses/`); the
-agent's own diagnosis can be wrong. Longer excerpts:
-[reports/agent-examples.md](reports/agent-examples.md); every run's full transcript is linked.
-
-**The agent is not a literal compiler.** It may not train weights, but it tries constants in scratch copies and judges
-them by self-test accuracy or a least-squares fit: in <!-- v:tune-said -->44 of 96<!-- /v --> runs its narration announces such a search
-(every candidate sentence read, audit 6), and <!-- v:a7-search -->7 of 96<!-- /v --> final build scripts contain one themselves, which the
-static audit (gradient-descent and optimiser patterns only) did not flag (every script read, audit 7; none in a
-hypothesis test; median
-<!-- v:selftest-median -->3<!-- /v --> self-test runs per run, and <!-- v:own-check -->27 of 96<!-- /v --> runs also score accuracy with their own code;
-post hoc counts, paper Appendix D). Given the self-inconsistent W-role explanation,
-which our literal compiler builds into a network with accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->, every agent build is a working adder
-(accuracy <!-- v:wrole-agent-acc -->1.000<!-- /v -->). Only task labels are involved, never the target, but a score measures the explanation
-together with the agent's repair.
-
-<!-- BEGIN agent-examples -->
-| | Case (run chosen by rule) | What the agent did (its log) | A line it wrote | In its own words (closing message) | Result | Why it is right or wrong |
-|---|---|---|---|---|---|---|
-| ✅ | **success**<br>[T0 · E3 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0) | 7 tool calls, 4 self-tests, 0 errors, 3.8 min | `KF = [2, 3, 23, 37, 39]` | `build_weights.py` builds `weights.npz` in a few seconds, and `selftest.py` passes with 99.95% accuracy (12,765 of 12,769 inputs) and mean probability 0.980 on the correct answer. | accuracy 0.9995, HS (hidden-state similarity by linear prediction) 0.94 (compiler 0.93) | Script uses T0's frequencies {2, 3, 23, 37, 39}, as the explanation says: answers and internals match |
-| ✅ | **beats the compiler**<br>[T2 · E3 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1) | 12 tool calls, 3 self-tests, 0 errors, 2.6 min | `KS = [37, 44, 45, 46, 47, 51]` | `build_weights.py` now builds `weights.npz` in about 3 seconds, and `selftest.py` passes: shapes are OK, accuracy is 1.0000 on all 12,769 inputs, and the mean probability of the correct answer is 1.0000. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.97 (compiler 0.78) | Script uses T2's frequencies; debugged from 0.5068 to 1.0000; beats the literal compiler (HS 0.97 vs 0.78) |
-| ✅ | **faithful to a wrong explanation**<br>[T0 · W-freq · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0) | 11 tool calls, 3 self-tests, 0 errors, 2.4 min | `KEYS = [22, 31, 42, 52, 55]` | `build_weights.py` builds `weights.npz` in about 3 seconds, and `selftest.py` passes: 100% accuracy on all 12,769 inputs, with mean correct-answer probability 0.9991. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.06 (compiler 0.09) | Its script uses the wrong frequencies it was told, {22, 31, 42, 52, 55}, not T0's: right answers, wrong internals, so HS catches the wrong explanation |
-| ❌ | **uses published frequencies**<br>[T0 · E1 · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0) | 9 tool calls, 2 self-tests, 0 errors, 1.2 min | `KEY_FREQS = [14, 35, 41, 42, 52] # key frequencies (choice: not specified by EXPLANATION.…` | `build_weights.py` now builds `weights.npz` in about 3.5 seconds, and `selftest.py` passes: shapes are correct, accuracy is 1.0000 on all 12,769 inputs, and the mean probability of the correct answer is 0.9999. | accuracy 1.0000, HS (hidden-state similarity by linear prediction) 0.05 (compiler 0.05) | No frequencies given, so it hard-coded the paper's {14, 35, 41, 42, 52} instead of T0's {2, 3, 23, 37, 39}: high accuracy, low HS |
-| ❌ | **broken answers**<br>[T0 · E3 · effort-low · claude-haiku-5-5](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0) | 22 tool calls, 8 self-tests, 0 errors, 6.4 min | `F = [2, 3, 23, 37, 39]` | `build_weights.py` builds `weights.npz`, and `selftest.py` passes, but accuracy is only **56.2%** (mean correct-answer probability 0.548). | accuracy 0.5624, HS (hidden-state similarity by linear prediction) 0.92 (compiler 0.93) | Right frequencies, wrong answers: a layout bug in Haiku's own script: head 3 wrote into the answer dimensions (P3 = RO = 52); fixing it gives accuracy 1.0000. The agent blamed the neurons and never found it (bug in 1 of 3 identical runs) |
-| ❌ | **small local model**<br>[T0 · E3 · qwen3.5-4b](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0) | 24 tool calls, 3 self-tests, 6 errors, 64.8 min; harness: output-limit, exit status: TimeExceeded | `K = [2, 3, 23, 37, 39]` | I see the issue - the attention mechanism in forward.py uses the same key vector for both positions, which means the attention weights will be identical. | accuracy 0.0088, HS (hidden-state similarity by linear prediction) 0.00 (compiler 0.93) | Never built a working network: self-test at chance (0.0088), 2 replies cut off at the output limit, out of time |
-<!-- END agent-examples -->
-
-The agent's own messages in these runs: [In the agent's own words](#in-the-agents-own-words).
-
-**Output examples: which frequencies each network actually built** (the fourth figure of the [visual overview](#visual-overview)), against the target's own spectrum (the ground
-truth). The true-explanation replacement (E3 (+ per-frequency details)) builds the target's frequencies; the algorithm-only replacement (E1 (algorithm only))
-builds most of the *published paper's* frequencies despite their omission. The wrong-frequency replacement builds the frequencies it was given. The Pizza and true explanations specify the same frequencies, and their builds overlap on HS. The illustrated independent retrain has peaks at other frequencies. The random network spreads activity across many frequencies. [Archived panels and selection rules](results/saved_report_inputs.json).
-
 ## Run matrix
 
 Stage 0 (tooling, dev target only), then three rounds — **N = 1 of everything, then N = 3, then N = 10** (round 3
@@ -667,10 +1102,17 @@ accounting, and no-explanation, wrong-explanation, wrong-target and planted-mech
   replacements (`vmi clockpizza`).
 - Preregistered statistics with the preregistered verdict first and a post-hoc power-aware reading ("cannot tell at this N") beside it; one command regenerates all tables,
   figures, README blocks and the paper's text (`vmi paper` builds the PDF).
+- A 16:9 one-image summary for sharing (`figures.fig_summary_card`, read from `results/`) and a GIF with one frame per
+  network on T0, drawn from the saved weights (`figures.anim_conditions`, frames listed in `examples.ANIMATION_PANELS`).
+- Archived agent inputs and outputs: the launch prompt, `TASK.md` and final `build_weights.py` of the six fixed-rule
+  example runs, with SHA-256 hashes and a check that each explanation equals the one in the run's sandbox
+  (`agent_examples.archive_io` → [results/agent_io/](results/agent_io/)); `tables.agent_io_md` renders them in the README
+  without the run folders.
 
 ## Technologies
 
-Python 3.12, PyTorch 2.14 (CUDA 13.0), numpy/scipy (versions recorded in `results/environment.json`), matplotlib, [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer)
+Python 3.12, PyTorch 2.14 (CUDA 13.0), numpy/scipy (versions recorded in `results/environment.json`), matplotlib (GIF via
+[`PillowWriter`](https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html) and Pillow), [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer)
 (paper-faithful model, training and Fourier analysis), Claude Code 2.1.330 with Claude Haiku 5.5, llama.cpp b12600
 with Qwen3.6-35B-A3B / Qwen3.5-9B / Qwen3.5-4B GGUFs (tried; stopped at chance), bubblewrap 0.9 in WSL2 Ubuntu 24.04, pandoc + XeLaTeX, uv,
 Hugging Face Hub.
@@ -777,6 +1219,7 @@ sandbox_template/   files copied into every agent sandbox (TASK.md, ARCHITECTURE
 scripts/            WSL-side run, setup and isolation-check scripts; pre-push secret scan
 tests/              unit and integration tests (pytest)
 results/            raw results (one JSON per graded run, compiler, controls, baselines) — the source of every number
+results/agent_io/   example agents' launch prompt, TASK.md and final build_weights.py, with hashes (index.json)
 reports/            literature and SOTA reviews, preregistration, plan, progress, experiments, reviews, paper, figures
 docs/               usage and architecture
 ```
@@ -831,6 +1274,8 @@ docs/               usage and architecture
       for H7 ([I](reports/next-steps.md#i-protocol-fixes-found-by-audit-8-for-a-next-protocol-version-the-current-one-stays-frozen))
 - [ ] From audit 9: logit-matched students that meet their training criterion, and a target whose logits do not
       expose the mechanism, to test whether HS adds anything beyond a logit-level output comparison ([J](reports/next-steps.md#j-found-by-audit-9))
+- [ ] Embed the one-image summary and the per-network animation in the paper and the GitHub Pages explorer (the
+      README has them; the paper and the explorer do not yet)
 
 ## License
 

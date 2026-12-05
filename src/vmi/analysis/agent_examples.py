@@ -261,6 +261,51 @@ def rows(max_round: int) -> list[dict]:
     return out
 
 
+IO_DIR = REPO_ROOT / "results" / "agent_io"  # archived inputs and outputs of the example runs (README block agent-io-T0)
+IO_FILES = {"prompt.txt": "prompt.txt", "TASK.md": "work_out/TASK.md", "build_weights.py": "work_out/build_weights.py"}
+
+
+def explanation_dir(target: str, level: str, variant: str = ""):
+    """Folder of the explanation a run received: results/explanations/<target>/<level>-<variant> when the variant has
+    its own text (format ablations, e.g. E3-fmt-code), else <level> (effort and self-test variants reuse the text)."""
+    base = REPO_ROOT / "results" / "explanations" / target
+    return base / f"{level}-{variant}" if variant and (base / f"{level}-{variant}").is_dir() else base / level
+
+
+def archive_io(max_round: int) -> dict:
+    """Copy what each example run (`pick_runs`) was given and what it returned into results/agent_io/<run_id>/: the
+    launch prompt, the filled TASK.md and the final build_weights.py. index.json records SHA-256 hashes, the self-test's
+    last output, and whether the run's EXPLANATION.md is byte-identical to the archived explanation in results/, so the
+    README can show inputs and outputs without the run folders (which are not in git)."""
+    import hashlib
+    import shutil
+    runs_dir = load().runs_dir
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    cases = []
+    for (label, kind, rule), r in pick_runs(max_round):
+        src = runs_dir / r["run_id"]
+        if not (src / "work_out" / "build_weights.py").exists():  # run folder not on this machine: skip, never invent
+            continue
+        out = IO_DIR / r["run_id"]
+        out.mkdir(parents=True, exist_ok=True)
+        files = {}
+        for name, rel in IO_FILES.items():
+            shutil.copyfile(src / rel, out / name)
+            files[name] = sha(out / name)
+        exp = explanation_dir(r["target"], r["level"], r.get("variant", "")) / "EXPLANATION.md"
+        cases.append({"label": label, "kind": kind, "rule": rule, "run_id": r["run_id"], "target": r["target"],
+                      "level": r["level"], "variant": r.get("variant", ""), "model": r["model"],
+                      "harness": r.get("harness"), "files": files,
+                      "explanation": exp.relative_to(REPO_ROOT).as_posix(), "explanation_sha256": sha(exp),
+                      "explanation_identical": sha(src / "work_out" / "EXPLANATION.md") == sha(exp),
+                      "last_selftest": extract(r)["last_selftest"], "url": HF_RUNS + r["run_id"]})
+    index = {"round": max_round, "source": "run folders (prompt.txt, work_out/TASK.md, work_out/build_weights.py)",
+             "rules": "agent_examples.RULES", "cases": cases}
+    (IO_DIR / "index.json").write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8",
+                                       newline="\n")
+    return index
+
+
 def write_doc(max_round: int, archived_rows: list[dict] | None = None) -> str:
     """Full excerpts to reports/agent-examples.md; returns the path."""
     parts = [f"# What the simulator agents did: examples from their own transcripts (round {max_round})", "",

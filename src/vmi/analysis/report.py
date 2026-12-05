@@ -53,7 +53,7 @@ def blocks(max_round: int, *, saved_only: bool = False) -> dict[str, str]:
            "predictions-plain": tables.predictions_table(max_round, plain=True),
            "ablations-T0": tables.ablations_table(max_round, "T0"), "highlights": tables.highlights_table(max_round),
            "outputs-T0": example_table, "agent-examples": tables.agent_examples_table(max_round, quotes),
-           "agent-words": tables.agent_words_md(max_round, quotes),
+           "agent-words": tables.agent_words_md(max_round, quotes), "agent-io-T0": tables.agent_io_md(max_round),
            "kl-calibration-T0": tables.kl_calibration_table(max_round, "T0")}
     if max_round >= 2:
         out.update({"agent-behaviour": tables.agent_behaviour_table(), "clock-pizza-T0": tables.clock_pizza_table(),
@@ -104,6 +104,7 @@ def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
         frequencies.used_frequencies(settings, max_round)
         from vmi.analysis import agent_examples  # transcript excerpts → reports/agent-examples.md
         agent_examples.write_doc(max_round)
+        agent_examples.archive_io(max_round)  # example runs' prompt, TASK.md and build script → results/agent_io/
         from vmi.analysis import agent_behaviour, environment  # post hoc (audit 2026-11-22): self-test use, versions
         agent_behaviour.analyse(max_round)
         environment.write(max_round)
