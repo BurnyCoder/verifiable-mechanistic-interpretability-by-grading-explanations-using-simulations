@@ -1,5 +1,7 @@
 # Verifiable mechanistic interpretability by grading explanations using simulations
 
+## Abstract
+
 Agents can now do somewhat automated research in domains where you have a metric, a single number, a rubric, that you can hillclimb. 
 
 So the bottleneck in automated mechanistic interpretability (a field that is reverse-engineering structures learned by neural networks) is moving towards verifying if the explanation of the model internals is correct. 
@@ -16,6 +18,8 @@ We grade mechanistic interpretability explanations by simulation: a weights-blin
 Developed in a mechanistic interpretability hackathon on **automatically evaluating mechanistic interpretability
 explanations**, which the authors co-organized in their mechanistic interpretability community and its Discord
 server, [mechinterp.com](https://mechinterp.com/).
+
+## Contents
 
 > **Study status.** Rounds 1 and 2 are complete. The main explanation comparisons reached three builds per condition. The planned round with ten builds remains postponed (deviation 6).
 > The authors registered the hypotheses, metrics and primary analyses before the reported runs. Later analyses and protocol deviations are identified in the reports. `vmi analyse 2 --saved-only` rebuilds the cumulative tables from archived results. [Frozen protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md) · [Dated amendments](reports/preregistration.md#amendments) · [Paper PDF](reports/paper.pdf) · [Progress](reports/progress.md).
