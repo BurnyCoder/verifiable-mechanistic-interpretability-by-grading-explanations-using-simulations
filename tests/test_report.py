@@ -278,6 +278,22 @@ def test_declared_frequencies_read_the_agents_frequency_list(tmp_path):
     assert declared_frequencies(tmp_path / "missing.py") is None
 
 
+def test_an_all_zero_network_built_no_frequencies():
+    """τ·max with max = 0 keeps every frequency in grokviz's rule; a network with W_L = 0 has built none."""
+    import torch
+    from grokviz import fourier as gf
+    from grokviz.model import GrokTransformer
+
+    from vmi.analysis.frequencies import built_frequencies
+    F, _ = gf.fourier_basis(113)
+    model = GrokTransformer(seed=1000).double()
+    assert len(built_frequencies(model, F)) > 0  # a random network has a largest frequency
+    with torch.no_grad():
+        for prm in model.parameters():
+            prm.zero_()
+    assert built_frequencies(model, F) == []
+
+
 def test_h5_reports_t0_apart_from_the_seed_targets_and_t_paper():
     """Audit 2026-11-22 (second pass): §5's H5 test is on T0; the seed targets are an extension and T-paper is
     reported apart (memorisation), so the wording never pools them."""
