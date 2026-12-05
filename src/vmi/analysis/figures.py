@@ -4,7 +4,8 @@ Local explanation: each `fig_*` function reads results files, draws one matplotl
 `make_all(round)` draws every figure whose inputs exist. Colours follow one rule everywhere: blue = true explanation,
 orange = control (no or wrong explanation), aqua = no-agent reference points; marker shape separates agent runs
 (filled circle) from the agent-free reference compiler (open diamond), so identity never rests on colour alone.
-Two measures with different scales get two panels, never two y-axes.
+Two measures with different scales get two panels, never two y-axes. `fig_summary_card` draws the whole study as one
+16:9 image for a post on X; `anim_conditions` writes a GIF with one frame per condition (the README's video).
 Global context: `vmi report` calls `make_all`; README, paper, summary and site embed these PNGs.
 Palette: the validated default categorical palette (slots 1–3 pass the all-pairs colour-vision-deficiency check) of
 the dataviz guidance used for this project; matplotlib API: https://matplotlib.org/stable/api/
@@ -43,10 +44,11 @@ def _json(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def _save(fig, name: str) -> Path:
+def _save(fig, name: str, tight: bool = True) -> Path:
+    """Write reports/figures/<name>.png at 200 dpi; tight=False keeps the exact figure size (fixed-size post images)."""
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"{name}.png"
-    fig.savefig(p, dpi=200, bbox_inches="tight")
+    fig.savefig(p, dpi=200, bbox_inches="tight" if tight else None)
     plt.close(fig)
     return p
 
@@ -57,6 +59,24 @@ def _references(target: str) -> dict[str, list[dict]]:
     return {k: v for k, v in (("random init", _json(RES / "controls" / f"random_init_{target}.json") or []),
                               ("retrains", b.get("retrains", [])), ("KL-distilled students", b.get("students", [])),
                               ("logit-matched students (post hoc)", b.get("students_logit", []))) if v}
+
+
+def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float = 7) -> None:
+    """Dashed green line at the mean of each no-agent reference (random init, retrains, students), labelled at x_label.
+
+    Lines closer than 12 px share one label, so labels never overprint or float between lines (set the y scale first)."""
+    refs = sorted(((float(np.mean([r[key] for r in rs])), f"{name} (n={len(rs)})") for name, rs in _references(target).items()))
+    groups: list[list[tuple[float, str]]] = []
+    for m, label in refs:
+        ax.axhline(m, color=REF, linewidth=1, linestyle=(0, (4, 3)), zorder=1)
+        px = ax.transData.transform((0, max(m, 1e-12)))[1]
+        if groups and px - ax.transData.transform((0, max(groups[-1][-1][0], 1e-12)))[1] < 12:
+            groups[-1].append((m, label))
+        else:
+            groups.append([(m, label)])
+    for g in groups:
+        ax.annotate(" ≈ ".join(lbl for _, lbl in g), (x_label, max(m for m, _ in g)), xytext=(2, 2),
+                    textcoords="offset points", color=INK2, fontsize=fontsize, ha="right", va="bottom")
 
 
 def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
@@ -81,18 +101,7 @@ def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
             ax.set_yscale("log")
         else:
             ax.set_ylim(-0.02, 1.02)
-        refs = sorted(((float(np.mean([r[key] for r in rs])), f"{name} (n={len(rs)})") for name, rs in _references(target).items()))
-        groups: list[list[tuple[float, str]]] = []
-        for m, label in refs:  # lines closer than 12 px share one label, so labels never overprint or float between lines
-            ax.axhline(m, color=REF, linewidth=1, linestyle=(0, (4, 3)), zorder=1)
-            px = ax.transData.transform((0, max(m, 1e-12)))[1]
-            if groups and px - ax.transData.transform((0, max(groups[-1][-1][0], 1e-12)))[1] < 12:
-                groups[-1].append((m, label))
-            else:
-                groups.append([(m, label)])
-        for g in groups:
-            ax.annotate(" ≈ ".join(lbl for _, lbl in g), (len(levels) - 0.5, max(m for m, _ in g)), xytext=(2, 2),
-                        textcoords="offset points", color=INK2, fontsize=7, ha="right", va="bottom")
+        _reference_lines(ax, target, key, len(levels) - 0.5)
         ax.set_xticks(range(len(levels)), levels, rotation=30)
         ax.set_title(title, loc="left")
     n = min((len(_select(runs, target=target, level=lv)) for lv in levels), default=0)
@@ -274,6 +283,24 @@ def fig_simulators(max_round: int, target: str = "T0") -> Path | None:
 KIND_COLOUR = {"target": INK2, "true": TRUE, "control": CTRL, "reference": REF}
 
 
+def _wl_norms(model, F) -> np.ndarray:
+    """Per-frequency norm of the neuron-to-logit map W_L = W_U·W_out, cos and sin combined (grokviz
+    `wl_fourier_norms` → `frequency_norms`; Nanda et al. 2023, Fig. 3), for frequencies 1 … (p − 1)/2."""
+    import torch
+    from grokviz import fourier as gf
+    from grokviz import metrics as gm
+    with torch.no_grad():
+        return gf.frequency_norms(gm.wl_fourier_norms(model, F)).numpy()
+
+
+def _p_correct(logits) -> np.ndarray:
+    """Probability each input's true answer (a + b) mod 113 gets, as a 113 × 113 grid (rows a, columns b); logits in
+    the grader's input order a·113 + b (`grader.activations.collect`)."""
+    import torch
+    truth = torch.tensor([(a + b) % 113 for a in range(113) for b in range(113)])
+    return torch.softmax(logits, -1).gather(1, truth[:, None]).squeeze(1).reshape(113, 113).numpy()
+
+
 def _title(p: dict) -> str:
     return p["name"] + (" (ground truth)" if p["kind"] == "target" else f" — HS {p['hs']:.2f}")
 
@@ -284,9 +311,7 @@ def fig_examples(max_round: int, target: str = "T0", panels: list[dict] | None =
     One panel per network (`examples.panel_models`), bars = per-frequency norm of W_L = W_U·W_out (grokviz
     `wl_fourier_norms`, cos and sin combined; paper Fig. 3), each panel scaled to its own maximum; shaded columns
     mark the target's key frequencies. HS against the target is printed in each panel title."""
-    import torch
     from grokviz import fourier as gf
-    from grokviz import metrics as gm
 
     from vmi.analysis.examples import panel_models
     panels = panels or panel_models(max_round, target)
@@ -294,8 +319,7 @@ def fig_examples(max_round: int, target: str = "T0", panels: list[dict] | None =
     key = set(json.loads((RES / "explanations" / target / "analysis.json").read_text())["key_freqs"])
     fig, axes = plt.subplots(len(panels), 1, figsize=(7.2, 1.0 * len(panels)), sharex=True)
     for ax, p in zip(axes, panels):
-        with torch.no_grad():
-            norms = gf.frequency_norms(gm.wl_fourier_norms(p["model"], F)).numpy()
+        norms = _wl_norms(p["model"], F)
         for f in key:
             ax.axvspan(f - 0.5, f + 0.5, color=GRID, zorder=0)
         ax.bar(np.arange(1, len(norms) + 1), norms / max(norms.max(), 1e-12), width=0.8, color=KIND_COLOUR[p["kind"]], zorder=2)
@@ -323,7 +347,6 @@ def fig_outputs(max_round: int, target: str = "T0", panels: list[dict] | None = 
     from vmi.analysis.examples import panel_models
     from vmi.grader.activations import collect
     panels = panels or panel_models(max_round, target)
-    truth = torch.tensor([(a + b) % 113 for a in range(113) for b in range(113)])
     acts = {p["name"]: collect(p["model"], "cpu") for p in panels}
     ref = acts[panels[0]["name"]].mlp_post
     j0 = int(ref.var(0).argmax())  # the target neuron with the largest activation variance over inputs
@@ -331,7 +354,7 @@ def fig_outputs(max_round: int, target: str = "T0", panels: list[dict] | None = 
     fig, axes = plt.subplots(2, len(panels), figsize=(1.45 * len(panels), 3.9))  # one column per network
     for col, p in zip(axes.T, panels):
         a = acts[p["name"]]
-        prob = torch.softmax(a.logits, -1).gather(1, truth[:, None]).squeeze(1).reshape(113, 113).numpy()
+        prob = _p_correct(a.logits)
         X = (a.mlp_post - a.mlp_post.mean(0)) / (a.mlp_post.std(0) + 1e-12)
         r = (X * x0[:, None]).mean(0)  # Pearson r of every neuron with the target neuron j0
         j = int(r.abs().argmax())
@@ -358,23 +381,32 @@ def fig_outputs(max_round: int, target: str = "T0", panels: list[dict] | None = 
     return _save(fig, f"outputs_{target}")
 
 
+def _box(ax, x, y, w, h, text, edge=INK2, dashed=False, size=7.5):
+    """Rounded box with centred text in data coordinates (diagram figures); matplotlib.patches.FancyBboxPatch."""
+    from matplotlib.patches import FancyBboxPatch
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", linewidth=1.3,
+                                edgecolor=edge, facecolor=SURFACE, linestyle=(0, (4, 3)) if dashed else "solid"))
+    ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size, color=INK, linespacing=1.3)
+
+
+def _arrow(ax, a, b, text="", color=INK2, dx=0.0, dy=1.2):
+    """Arrow from point a to point b with an optional label at its midpoint; matplotlib.patches.FancyArrowPatch."""
+    from matplotlib.patches import FancyArrowPatch
+    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=10, linewidth=1.2, color=color))
+    if text:
+        ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, text, ha="center", fontsize=7, color=INK2)
+
+
 def fig_architecture() -> Path:
     """Pipeline diagram (no data): explainer → weights-blind offline agent → grader, with the agent-free compiler path."""
+    from functools import partial
+
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
     fig, ax = plt.subplots(figsize=(11, 5))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 54)
     ax.axis("off")
-
-    def box(x, y, w, h, text, edge=INK2, dashed=False, size=7.5):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.3,rounding_size=1.0", linewidth=1.3,
-                                    edgecolor=edge, facecolor=SURFACE, linestyle=(0, (4, 3)) if dashed else "solid"))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=size, color=INK, linespacing=1.3)
-
-    def arrow(a, b, text="", color=INK2, dx=0.0, dy=1.2):
-        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=10, linewidth=1.2, color=color))
-        if text:
-            ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, text, ha="center", fontsize=7, color=INK2)
+    box, arrow = partial(_box, ax), partial(_arrow, ax)  # the shared diagram helpers, bound to this figure's axes
 
     # top row: target → explainer → explanation → [sandbox: agent → weights] → grader
     box(0.5, 31, 12, 10, "Target model M\n(trained weights)")
@@ -406,13 +438,186 @@ def fig_architecture() -> Path:
     return _save(fig, "architecture")
 
 
+def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | None = None) -> Path | None:
+    """Animated GIF, one frame per network (`examples.animation_models`): the target, then method, controls,
+    baselines and ablations. Each frame shows the probability of the true answer on all 113×113 inputs, which
+    frequencies the network built (W_L spectrum, target's outline and key frequencies for comparison), and its stored
+    accuracy, HS and output KL. Written with matplotlib's PillowWriter
+    (https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html), 2.5 s per frame, looping."""
+    from grokviz import fourier as gf
+    from matplotlib.animation import PillowWriter
+
+    from vmi.analysis.examples import animation_models
+    from vmi.grader.activations import collect
+    panels = panels or animation_models(max_round, target)
+    if len(panels) < 2:
+        return None
+    F, _ = gf.fourier_basis(113)
+    key = set(json.loads((RES / "explanations" / target / "analysis.json").read_text())["key_freqs"])
+    truth_norms = _wl_norms(panels[0]["model"], F)
+    truth_norms = truth_norms / truth_norms.max()
+    ks = np.arange(1, len(truth_norms) + 1)
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"conditions_{target}.gif"
+    fig = plt.figure(figsize=(10.5, 3.9))
+    writer = PillowWriter(fps=0.4)
+    with writer.saving(fig, str(path), dpi=110):
+        for i, p in enumerate(panels):
+            fig.clear()
+            col = KIND_COLOUR[p["kind"]]
+            prob = _p_correct(collect(p["model"], "cpu").logits)
+            acc = p["accuracy"]
+            gs =fig.add_gridspec(1, 3, width_ratios=[1, 2.1, 1.1], left=0.04, right=0.98, top=0.78, bottom=0.17,
+                                  wspace=0.3)
+            ax = fig.add_subplot(gs[0])
+            ax.imshow(prob, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            ax.grid(False)
+            ax.set_title("P(true answer), dark = 1, white = 0\nall 113 × 113 inputs (rows a, columns b)", fontsize=8,
+                         loc="left")
+            ax = fig.add_subplot(gs[1])
+            for f in key:
+                ax.axvspan(f - 0.5, f + 0.5, color=GRID, zorder=0)
+            norms = _wl_norms(p["model"], F)
+            ax.bar(ks, norms / max(norms.max(), 1e-12), width=0.8, color=col, zorder=2)
+            ax.plot(ks, truth_norms, color=INK, linewidth=0.7, drawstyle="steps-mid", zorder=3)
+            ax.set_ylim(0, 1.05)
+            ax.set_xlim(0.5, len(ks) + 0.5)
+            ax.grid(axis="x", visible=False)
+            ax.set_xlabel("frequency k (grey bands: the target's key frequencies; black line: the target's spectrum)",
+                          fontsize=7.5)
+            ax.set_title("Which frequencies it built: W_L Fourier norm / max", fontsize=8, loc="left")
+            ax = fig.add_subplot(gs[2])
+            ax.barh([1, 0], [acc, p["hs"]], color=col, height=0.55)
+            for y, v in ((1, acc), (0, p["hs"])):
+                ax.text(min(v, 0.97) + 0.02 if v < 0.8 else v - 0.02, y, f"{v:.3f}", va="center",
+                        ha="left" if v < 0.8 else "right", fontsize=8.5, color=INK if v < 0.8 else SURFACE)
+            ax.set_yticks([1, 0], ["task accuracy", "HS vs target"], fontsize=8)
+            ax.set_xlim(0, 1)
+            ax.grid(axis="y", visible=False)
+            kl = p["kl_out"]
+            kl = "0" if kl == 0 else f"{kl:.2e}" if kl < 1e-3 else f"{kl:.3f}"
+            ax.set_title("Scores vs target", fontsize=8, loc="left")
+            ax.set_xlabel(f"output KL vs target: {kl} nats", fontsize=8)
+            fig.text(0.04, 0.93, f"{i + 1}/{len(panels)}  {p['name']}", fontsize=13, fontweight="bold", color=col)
+            fig.text(0.04, 0.865, f"{p['role']}  ·  target {target}, round {max_round}; agent networks: the "
+                     "condition's first run (seed 0), a fixed rule", fontsize=8.5, color=INK2)
+            fig.text(0.04, 0.03, "HS: hidden-state similarity to the target (held-out linear prediction both ways, "
+                     "0–1). Output KL: divergence of output probabilities from the target (0 = identical).",
+                     fontsize=7.5, color=INK2)
+            writer.grab_frame()
+    plt.close(fig)
+    return path
+
+
+def summary_card_content(max_round: int, target: str = "T0") -> dict:
+    """Everything the summary card states, read from results/: HS of every main-simulator run per explanation, the
+    E1 → E2 jump, runs per condition, and the ✅/❌ titles of the README highlights table (`predictions.highlight_rows`)."""
+    from vmi.analysis import predictions  # imported here: predictions pulls in more of the analysis package
+    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    levels = []
+    for lv in LADDER:
+        vals = [r["hs"] for r in _select(runs, target=target, level=lv)]
+        if vals:
+            levels.append({"level": lv, "true": lv in IS_TRUE, "hs": vals, "mean": float(np.mean(vals))})
+    mean = {lv["level"]: lv["mean"] for lv in levels}
+    return {"round": max_round, "target": target, "model": MAIN_MODEL, "levels": levels,
+            "n_per_condition": min(len(lv["hs"]) for lv in levels),
+            "jump": (mean.get("E1"), mean.get("E2")),
+            "highlights": [{"ok": h["ok"], "title": h["title"]} for h in predictions.highlight_rows(max_round, target)]}
+
+
+def fig_summary_card(max_round: int, target: str = "T0") -> Path:
+    """The whole study in one 16:9 image for a post on X (2400×1350 px): the method as a small flow diagram, HS per
+    explanation with the no-agent references, and the README's ✅/❌ highlights. Every number comes from
+    `summary_card_content` (results/); the layout is fixed, so the saved size is exact (no tight bounding box)."""
+    import textwrap  # wrap the highlight titles to the column width
+
+    from vmi.config import P
+    from vmi.publish import GITHUB  # the repository's URL, defined once for the Hugging Face card
+    c = summary_card_content(max_round, target)
+    fig = plt.figure(figsize=(12, 6.75))
+    fig.text(0.02, 0.945, "Grading mechanistic-interpretability explanations by simulation", fontsize=19,
+             fontweight="bold", va="center")
+    fig.text(0.02, 0.89, "Give an AI agent only an explanation of a network. Can it rebuild the network's weights? "
+             "Grade the rebuild's outputs (KL) and its insides (HS).", fontsize=11.5, color=INK2, va="center")
+
+    # left: the method, top to bottom (coordinates 0–100 in both directions)
+    ax = fig.add_axes([0.015, 0.1, 0.30, 0.74])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(-3, 103)  # room for the boxes' rounded padding at the top and bottom
+    ax.axis("off")
+    steps = [("Target network M\nmodular addition (a + b) mod " + f"{P}\none layer, trained with SGD", INK2),
+             ("Explanation of M\ntrue: E0–E4 (more detail)\nwrong: W-freq, W-alg, W-role, W-scramble", INK2),
+             (f"AI agent ({c['model']})\noffline sandbox, no path to M\nwrites build_weights.py, no training", TRUE),
+             ("Rebuilt network M̂\n(weights.npz, same architecture)", TRUE),
+             (f"Grade M̂ against M on all {P * P:,} inputs\nKL: output divergence (0 = identical) ↓\n"
+              "HS: hidden-state similarity, held-out\nlinear prediction both ways (0–1) ↑", INK2)]
+    h, gap = 14.0, 6.0
+    for i, (text, edge) in enumerate(steps):
+        y = 100 - (i + 1) * h - i * gap
+        _box(ax, 6, y, 78, h, text, edge=edge, size=9)
+        if i:
+            _arrow(ax, (45, y + h + gap - 0.5), (45, y + h + 0.6))
+    ax.plot([86, 96, 96, 86], [100 - h / 2, 100 - h / 2, h / 2 + 1, h / 2 + 1], color=INK2, linewidth=1.2)
+    _arrow(ax, (90, h / 2 + 1), (85, h / 2 + 1))
+    ax.text(91, 50, "M goes to the grader only", rotation=90, ha="center", va="center", fontsize=8, color=INK2)
+
+    # middle: HS of every run per explanation, means as short bars, no-agent references as dashed lines
+    ax = fig.add_axes([0.375, 0.21, 0.29, 0.6])
+    names = [lv["level"] for lv in c["levels"]]
+    for i, lv in enumerate(c["levels"]):
+        col = TRUE if lv["true"] else CTRL
+        ax.scatter(np.full(len(lv["hs"]), i) + np.linspace(-0.15, 0.15, len(lv["hs"])), lv["hs"], s=26, color=col,
+                   alpha=0.85, edgecolor=col, linewidth=0.5, zorder=3)
+        ax.plot([i - 0.3, i + 0.3], [lv["mean"]] * 2, color=col, linewidth=2.5, zorder=4)
+    ax.set_ylim(-0.02, 1.02)
+    _reference_lines(ax, target, "hs", len(names) - 0.5, fontsize=7)
+    ax.set_xticks(range(len(names)), names, rotation=35)
+    ax.set_ylabel("HS ↑ (1 = insides predictable from each other)")
+    ax.set_title(f"HS per explanation, target {target}", loc="left", fontsize=11)
+    e1, e2 = c["jump"]
+    if e1 is not None and e2 is not None:
+        i1, i2 = names.index("E1"), names.index("E2")
+        ax.annotate("", (i2 - 0.1, e2 - 0.03), (i1 + 0.1, e1 + 0.03),
+                    arrowprops={"arrowstyle": "-|>", "color": INK, "linewidth": 1.2})
+        ax.text(i2 + 0.25, (e1 + e2) / 2, f"naming the key\nfrequencies (E1 → E2):\nHS {e1:.2f} → {e2:.2f}", fontsize=8.5,
+                color=INK, va="center")
+    leg = [plt.Line2D([], [], marker="o", color=TRUE, linestyle="", label="true explanation"),
+           plt.Line2D([], [], marker="o", color=CTRL, linestyle="", label="no / wrong explanation"),
+           plt.Line2D([], [], color=REF, linestyle=(0, (4, 3)), linewidth=1, label="no-agent networks (mean)")]
+    ax.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=7.2, handletextpad=0.3,
+              columnspacing=0.6)
+
+    # right: the README's highlights, what works first
+    ax = fig.add_axes([0.695, 0.1, 0.295, 0.74])
+    ax.axis("off")
+    y = 1.0
+    for ok, head in ((True, "What works"), (False, "What doesn't")):
+        ax.text(0, y, head, fontsize=12, fontweight="bold", va="top", transform=ax.transAxes)
+        y -= 0.065
+        for hl in (h for h in c["highlights"] if h["ok"] == ok):
+            lines = textwrap.wrap(hl["title"], 48)
+            ax.text(0, y, "✓" if ok else "✗", fontsize=11, fontweight="bold", color=REF if ok else CTRL, va="top",
+                    transform=ax.transAxes)
+            ax.text(0.06, y, "\n".join(lines), fontsize=9, va="top", linespacing=1.25, transform=ax.transAxes)
+            y -= 0.036 * len(lines) + 0.015
+        y -= 0.025
+    fig.text(0.02, 0.045, f"Simulator {c['model']} in Claude Code · N = {c['n_per_condition']} runs per condition "
+             f"(round {c['round']}) · {target} = main target network · every number read from results/", fontsize=8,
+             color=INK2)
+    fig.text(0.02, 0.018, GITHUB.removeprefix("https://"), fontsize=8, color=INK2)
+    return _save(fig, "summary_card", tight=False)
+
+
 def make_all(max_round: int, *, saved_only: bool = False) -> list[Path]:
     """Every figure whose inputs exist (missing inputs are skipped, never faked)."""
     figs = [fig_architecture(), fig_ladder(max_round), fig_kl_vs_hs(max_round), fig_planted(), fig_trajectory(),
-            fig_length(max_round), fig_simulators(max_round)]
+            fig_length(max_round), fig_simulators(max_round), fig_summary_card(max_round)]
     if saved_only:  # The two example figures are archived displays of seed-zero network outputs.
         return [p for p in figs if p]
     from vmi.analysis.examples import panel_models
     panels = panel_models(max_round)  # load the example networks once for both example figures
-    figs += [fig_examples(max_round, panels=panels), fig_outputs(max_round, panels=panels)]
+    figs += [fig_examples(max_round, panels=panels), fig_outputs(max_round, panels=panels), anim_conditions(max_round)]
     return [p for p in figs if p]
