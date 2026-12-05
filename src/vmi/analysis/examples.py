@@ -44,11 +44,29 @@ ANIMATION_PANELS = [
 ]
 
 
+def _first_run(settings, runs: list[dict], target: str, level: str, model: str | None = None,
+               variant: str = "") -> tuple[dict, object] | None:
+    """The condition's first run (lowest seed, the figures' fixed rule) and its saved replacement network, or None
+    when the condition has no run or its weights are not on this machine."""
+    from vmi import weights
+    from vmi.analysis.hypotheses import MAIN_MODEL
+    rs = sorted(_select(runs, target=target, level=level, model=model or MAIN_MODEL, variant=variant),
+                key=lambda r: r["seed"])
+    npz = rs and settings.runs_dir / rs[0]["run_id"] / "work_out" / "weights.npz"
+    return (rs[0], weights.to_model(weights.load_npz(npz))) if npz and npz.exists() else None
+
+
+def _retrain(target: str) -> str:
+    """The fixed independent retrain shown next to a target: wd1_s2, or wd1_s3 when the target is wd1_s2 itself."""
+    from vmi import targets
+    return "wd1_s2" if targets.resolve(target).run_id != "wd1_s2" else "wd1_s3"
+
+
 def panel_models(max_round: int, target: str = "T0") -> list[dict]:
     """[{name, kind, model, hs}] for the target and one network per condition (float64, CPU)."""
     from grokviz.model import GrokTransformer
 
-    from vmi import targets, weights
+    from vmi import targets
     from vmi.config import load
     from vmi.grader.score import grade_models
     settings = load()
@@ -56,12 +74,9 @@ def panel_models(max_round: int, target: str = "T0") -> list[dict]:
     M = targets.load_model(settings, target).double()
     out = [{"name": f"target {target}", "kind": "target", "model": M, "hs": None}]
     for lv, kind in PANELS:
-        rs = sorted(_select(runs, target=target, level=lv), key=lambda r: r["seed"])
-        npz = rs and settings.runs_dir / rs[0]["run_id"] / "work_out" / "weights.npz"
-        if npz and npz.exists():
-            out.append({"name": f"agent, {lv}", "kind": kind, "model": weights.to_model(weights.load_npz(npz)).double(),
-                        "hs": rs[0]["hs"]})
-    retrain = "wd1_s2" if targets.resolve(target).run_id != "wd1_s2" else "wd1_s3"
+        if found := _first_run(settings, runs, target, lv):
+            out.append({"name": f"agent, {lv}", "kind": kind, "model": found[1].double(), "hs": found[0]["hs"]})
+    retrain = _retrain(target)
     for name, model in ((f"retrain ({retrain})", targets.load_model(settings, retrain).double()),
                         ("random init", GrokTransformer(seed=1000).double())):
         out.append({"name": name, "kind": "reference", "model": model, "hs": grade_models(M, model, secondary=False)["hs"]})
@@ -81,7 +96,6 @@ def animation_models(max_round: int, target: str = "T0") -> list[dict]:
     from grokviz.model import GrokTransformer
 
     from vmi import targets, weights
-    from vmi.analysis.hypotheses import MAIN_MODEL
     from vmi.config import REPO_ROOT, load
     settings = load()
     res = REPO_ROOT / "results"
@@ -92,19 +106,17 @@ def animation_models(max_round: int, target: str = "T0") -> list[dict]:
     out = [{"name": f"target {target}", "role": "ground truth", "kind": "target", "model": M, "hs": dump["hs"],
             "kl_out": dump["kl_out"], "accuracy": dump["accuracy"], "source": f"results/baselines/{target}.json"}]
     rand = json.loads((res / "controls" / f"random_init_{target}.json").read_text(encoding="utf-8"))
-    retrain = "wd1_s2" if targets.resolve(target).run_id != "wd1_s2" else "wd1_s3"  # same fixed choice as panel_models
+    retrain = _retrain(target)  # same fixed choice as panel_models
     stored = {"retrain": next((r for r in base["retrains"] if r.get("run") == retrain), None),
               "student": next((s for s in base["students"] if s["seed"] == 1000), None),
               "random": next((r for r in rand if r["seed"] == 0), None)}  # nonagent.random_init: seed s → init 1000 + s
     student = settings.data_dir / "trained" / f"student_{target}_s1000" / "step_020000.npz"  # nonagent.baselines snapshot
     for spec in ANIMATION_PANELS:
         if "level" in spec:
-            rs = sorted(_select(runs, target=target, level=spec["level"], model=spec.get("model", MAIN_MODEL),
-                                variant=spec.get("variant", "")), key=lambda r: r["seed"])
-            npz = rs and settings.runs_dir / rs[0]["run_id"] / "work_out" / "weights.npz"
-            if not (npz and npz.exists()):
+            found = _first_run(settings, runs, target, spec["level"], spec.get("model"), spec.get("variant", ""))
+            if not found:
                 continue
-            grade, model, source = rs[0], weights.to_model(weights.load_npz(npz)), rs[0]["run_id"]
+            (grade, model), source = found, found[0]["run_id"]
         else:
             grade = stored[spec["network"]]
             if grade is None or (spec["network"] == "student" and not student.exists()):
