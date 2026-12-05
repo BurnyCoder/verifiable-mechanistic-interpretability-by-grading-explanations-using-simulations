@@ -7,7 +7,8 @@
     "reports/figures/planted_T0.png",
     "reports/figures/trajectory_T0.png",
     "reports/figures/length_T0.png",
-    "reports/figures/simulators_T0.png"
+    "reports/figures/simulators_T0.png",
+    "reports/figures/summary_card.png"
   ],
   "filled": {
     "README.md": [
@@ -22,16 +23,9 @@
       "outputs-T0",
       "agent-examples",
       "agent-words",
+      "agent-io-T0",
       "walg-shorter",
       "n-local",
-      "au-fold",
-      "a5-weak-k",
-      "au-coverage",
-      "a5-hyp",
-      "a5-regrade",
-      "e0-vs-e1",
-      "e3-vs-e2",
-      "wfreq-gap-targets",
       "a5-scr-t0",
       "cp-t0",
       "cp-e13",
@@ -53,6 +47,14 @@
       "own-check",
       "wrole-comp-acc",
       "wrole-agent-acc",
+      "au-fold",
+      "a5-weak-k",
+      "au-coverage",
+      "a5-hyp",
+      "a5-regrade",
+      "e0-vs-e1",
+      "e3-vs-e2",
+      "wfreq-gap-targets",
       "round2-runs",
       "round2-failed"
     ],
