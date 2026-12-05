@@ -6,7 +6,8 @@
 <title>Grading mechanistic explanations by weights-blind simulation — results explorer</title>
 <!-- Results explorer. Every number is read from data.json, which `vmi analyse` writes from results/. Charts are plain
      SVG with hover tooltips; colours: blue = true explanation, orange = control explanation, aqua = no-agent reference;
-     marker shape separates agent runs (circles) from the agent-free reference compiler (diamonds). -->
+     marker shape separates agent runs (circles) from the agent-free reference compiler (diamonds). The two images in
+     figures/ are copies of reports/figures (summary card and animation), drawn from results/ by `vmi analyse`. -->
 <style>
 .viz-root { color-scheme: light; --surface-1:#fcfcfb; --surface-2:#f2f1ee; --text-primary:#0b0b0b; --text-secondary:#52514e;
   --grid:#e6e5e1; --true:#2a78d6; --ctrl:#eb6834; --ref:#1baf7a; --border:#d9d8d3; }
@@ -30,6 +31,7 @@ th { cursor:pointer; color:var(--text-secondary); font-weight:600; } td.num { fo
 .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--text-secondary); margin:4px 0 0; }
 .legend span { display:inline-flex; align-items:center; gap:6px; }
 .tablewrap { max-height:460px; overflow:auto; }
+.fig { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--border); border-radius:8px; }
 </style>
 </head>
 <body>
@@ -48,6 +50,13 @@ and measured how well each network’s hidden states linearly predicted the othe
 <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations">Code and preregistration</a> ·
 <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paper.pdf">paper (PDF)</a> ·
 <a href="https://huggingface.co/BurnyCoder/grading-explanations-by-simulation">replacement networks and transcripts</a></p>
+
+<h2>The study in one image</h2>
+<img class="fig" src="figures/summary_card.png" width="2400" height="1350" alt="The study in one image: the method as a flow, hidden-state similarity of every main-simulator run per explanation on T0 with the no-agent networks as dashed lines, and what works and what does not">
+<p class="muted">Left: the method as a flow. Middle: hidden-state similarity (HS) of every main-simulator run per
+explanation on T0, with the means of the networks built without an agent as dashed lines. Right: the ✓/✗ titles of the
+README's <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations#highlights-what-works-and-what-doesnt">highlights table</a>.
+Drawn from results/ by <code>figures.fig_summary_card</code>.</p>
 
 <h2>Key results</h2>
 <div class="card" id="keyres">loading…</div>
@@ -77,6 +86,16 @@ and measured how well each network’s hidden states linearly predicted the othe
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--ctrl)"/></svg>control explanation</span>
   <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="var(--ref)"/></svg>no-agent reference model (retrain, distilled student, logit-matched student, random init)</span>
 </div>
+
+<h2>Every network on T0, one frame each</h2>
+<img class="fig" src="figures/conditions_T0.gif" width="1155" height="429" alt="Animation: one frame per network on T0, from the target through the method, controls, baselines and ablations">
+<p class="muted">2.5 s per frame, looping. Frames: the target T0 (ground truth); the method (E1–E4); the controls (E0,
+W-freq, W-alg, W-role, W-scramble); a retrain and a probability-distilled student (baselines); random initialisation;
+and two ablations (E3 at low effort, E3 with the local Qwen3.5-4B). Each agent frame is the condition's first run
+(seed 0), a fixed rule. Left: probability of the true answer on all 113 × 113 inputs. Middle: the frequencies the
+network built (bars) against the target's spectrum (black line) and key frequencies (grey bands). Right: the stored
+task accuracy, HS and output KL.
+<a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/analysis/figures.py">Drawing code</a>.</p>
 
 <h2>Preregistered hypotheses</h2>
 <div class="tablewrap"><table id="hyp"></table></div>

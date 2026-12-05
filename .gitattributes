@@ -3,5 +3,6 @@
 # into a Linux sandbox; LF everywhere avoids "\r: command not found". Binary files are left untouched.
 * text=auto eol=lf
 *.png binary
+*.gif binary
 *.pdf binary
 *.npz binary

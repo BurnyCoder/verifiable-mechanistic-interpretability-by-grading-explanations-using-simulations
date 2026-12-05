@@ -3,7 +3,9 @@ title: "Grading mechanistic explanations by weights-blind simulation: a preregis
 author:
   - Libor “Burny” Burian
   - Victor Levoso
-date: 2026-12-01
+date: 2026-12-05
+header-includes:
+  - \usepackage{animate}
 geometry: margin=2.2cm
 fontsize: 10pt
 mainfont: Cambria
@@ -47,6 +49,8 @@ significance after Holm (a post-hoc rule calls them "cannot tell at this N"); an
 disturbs and then restores its function (accuracy dips and recovers), and output KL follows that change rather than rising monotonically. On T0, the target of the preregistered H5 comparison, the agent stays within the agent-free
 compiler's level; on the seed-sensitivity targets it exceeds it in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v --> (largest
 <!-- v:h5-max -->+0.179 (T2 E3)<!-- /v -->; margins under 0.01: <!-- v:h5-small -->T1 E2 +0.007, T-new E4 +0.001<!-- /v -->), so the compiler is not a ceiling.
+
+![The study in one image, drawn from results/ by `figures.fig_summary_card`. Left: the method as a flow. Middle: HS of every Claude Haiku 5.5 run per explanation on T0 (dots), their means (bars), and the means of the networks built without an agent (dashed lines). Right: what works and what does not, the titles of the README's highlights table.](../figures/summary_card.png)
 
 ## 1 Introduction
 
@@ -350,6 +354,23 @@ Keeping only T0's key-frequency components in its embedding and unembedding leav
 ![Output examples: per-frequency norm of W_L = W_U·W_out for the target and for one network per condition, each scaled to its maximum; shaded columns are the target's key frequencies.](../figures/examples_T0.png)
 
 In these fixed example panels, the E3 and E4 read-outs peak at target frequencies. E1's read-out peaks at frequencies associated with the published checkpoint (§4.6). W-freq peaks at frequencies supplied by its control text. The Pizza and true explanations name the same frequencies. The plotted retrain concentrates on different frequencies, and the random initialisation has a relatively broad spectrum. Each panel is scaled to its own maximum, so the bar heights compare frequencies within a network.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\animategraphics[controls,loop,width=\linewidth]{0.4}{../figures/conditions_T0}{}{}
+\caption{Every network on T0, one frame each. This is an animation: it plays in PDF viewers that run the
+\texttt{animate} package's JavaScript (Acrobat Reader, Okular, PDF-XChange, Foxit Reader and PDF.js, Firefox's
+built-in viewer, per the package's documentation); other viewers show the first frame, the target
+(\href{https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/figures/conditions_T0.gif}{GIF version}).
+Frames, 2.5 s each: the target T0 (ground truth); the method (E1--E4); the controls (E0, W-freq, W-alg, W-role,
+W-scramble); a retrain and a probability-distilled student (baselines); random initialisation; and two ablations (E3
+at low effort, E3 with the local Qwen3.5-4B). Each agent frame is the condition's first run (seed 0), a fixed rule.
+Left: probability of the true answer on all 113 × 113 inputs. Middle: the frequencies the network built (W\textsubscript{L}
+Fourier norm, bars) against the target's spectrum (black line) and key frequencies (grey bands). Right: the stored task
+accuracy, HS and output KL.}
+\end{figure}
+```
 
 ### 4.3 Calibration, specificity and training dynamics
 
