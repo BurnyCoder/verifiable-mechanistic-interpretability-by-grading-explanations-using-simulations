@@ -79,7 +79,7 @@ test) and `scipy.linalg.orthogonal_procrustes`; netrep was not used in the end (
 - **Substitution-based scores** (Bills' ablation score; [Paulo & Belrose 2025](https://arxiv.org/abs/2501.18838);
   Gao's downstream-KL proposal) replace activations by explanation-driven predictions and measure output damage.
 - **Whole-model rebuilds** exist for agent-written models (iWSP, [arXiv:2611.18114](https://arxiv.org/abs/2611.18114))
-  and for compiled programs (Tracr, [arXiv:2301.05062](https://arxiv.org/abs/2301.05062)), not for SGD-trained models
+  and for compiled programs (Tracr, [arXiv:2301.05062](https://arxiv.org/abs/2301.05062)), not for gradient-trained models
   from explanations.
 - **Length accounting** is acknowledged as missing ([Paulo et al. 2024](https://arxiv.org/abs/2410.13928)) and handled
   in proofs by FLOPs
