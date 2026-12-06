@@ -323,8 +323,11 @@ Three tables, every number read from `results/` (± is the sample standard devia
   working adder with none of the target's internals.
 - **Worse than hoped (negative result):** with three runs, HS (hidden-state similarity, held-out bidirectional linear predictability) did not separate the AI's rebuilds of the true explanation (E3) from its rebuilds of a Pizza explanation with the
   same frequencies, nor of a correct per-neuron table from a scrambled one; both keep every frequency subspace intact.
+
   The secondary matched-neuron correlation catches the scrambled table, and so does HS when our AI-free compiler
-  builds the scrambled table literally on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets. Post hoc, by the Clock/Pizza diagnostic of
+  builds the scrambled table literally on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets.
+
+  Post hoc, by the Clock/Pizza diagnostic of
   Zhong et al., T0 has Clock-typical distance irrelevance (<!-- v:cp-t0 -->0.75<!-- /v -->) but the networks rebuilt from the *true* explanations are
   Pizza-like too (<!-- v:cp-e13 -->0.13–0.18<!-- /v --> for E1–E3), and HS still rates them high: the true explanations, as
   written, do not reliably say what makes T0 a Clock, and HS does not notice. The rebuilds that did land on the Clock
@@ -340,13 +343,19 @@ Three tables, every number read from `results/` (± is the sample standard devia
 - **Ablations:** writing the explanation as maths or as code instead of prose, or removing the self-test,
   barely changed HS (hidden-state similarity, held-out bidirectional linear predictability). Removing the self-test did
   not remove the feedback, though: <!-- v:noselftest-own -->all three<!-- /v --> agents without it measured accuracy with
-  their own code, so this ablation says nothing about how much accuracy-driven repair shapes the score. Low effort broke the answers in <!-- v:lowfx-e3 -->one of three<!-- /v --> E3 (+ per-frequency details) runs and <!-- v:lowfx-wfreq -->one of three<!-- /v --> W-freq (wrong frequencies) runs, without
+  their own code, so this ablation says nothing about how much accuracy-driven repair shapes the score.
+
+  Low effort broke the answers in <!-- v:lowfx-e3 -->one of three<!-- /v --> E3 (+ per-frequency details) runs and <!-- v:lowfx-wfreq -->one of three<!-- /v --> W-freq (wrong frequencies) runs, without
   changing HS. The E3 failure was a bug in that run's own script, not in the explanation: it placed one attention
   head's output on the dimensions the network reads its answer from, and changing that one number gives full accuracy
-  (see [In the agent's own words](#in-the-agents-own-words)). The <!-- v:lowfx-e3-n -->three<!-- /v --> low-effort E3 runs were identical in everything the agent could see except the
+  (see [In the agent's own words](#in-the-agents-own-words)).
+
+  The <!-- v:lowfx-e3-n -->three<!-- /v --> low-effort E3 runs were identical in everything the agent could see except the
   unseedable sampling (same files, prompt, model, Claude Code version, settings and grading, checked), so the bug was a
   chance slip of the model that the setup does not force, and one failure in three runs says little about how often it
-  happens (interval in [In the agent's own words](#in-the-agents-own-words)). The W-freq failure was not tested further; the agent blamed its MLP features. The small local
+  happens (interval in [In the agent's own words](#in-the-agents-own-words)).
+
+  The W-freq failure was not tested further; the agent blamed its MLP features. The small local
   models never built a working network from any explanation.
 - **Not supported at N = 3, by design of the sample size:** H2's comparisons cannot reach significance with three
   runs per condition (3 vs 3 runs: smallest attainable p = 0.05, 0.20 after Holm), so by the preregistered criterion
