@@ -96,3 +96,13 @@ def test_long_notes_split_into_paragraphs_without_losing_words():
 def test_glossary_leaves_fenced_text_alone():
     md = tables.agent_io_md(2)
     assert _fenced(gloss(md)) == _fenced(md)
+
+
+def test_closing_count_note_flags_agent_arithmetic_slip():
+    note = agent_examples.closing_count_note(
+        {"accuracy": 12763 / 12769, "final": "passes with 99.95% accuracy (12,765 of 12,769 inputs)."}
+    )
+    assert "12,763 of 12,769" in note and "12,765" in note
+    assert agent_examples.closing_count_note(
+        {"accuracy": 12763 / 12769, "final": "passes with 99.95% accuracy (12,763 of 12,769 inputs)."}
+    ) == ""

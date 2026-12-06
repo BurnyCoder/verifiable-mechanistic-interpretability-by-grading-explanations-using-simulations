@@ -49,3 +49,15 @@ def test_logit_mse_is_zero_only_for_matching_centred_logits():
 def test_retrain_ids_exclude_target_and_dev():
     ids = retrain_ids("T0")
     assert len(ids) == 9 and "wd1_s1" not in ids and "wd1_s10" not in ids
+
+
+def test_student_reading_distinguishes_single_qualifying_student_from_mean():
+    from vmi.analysis.logit_fit import student_reading
+    rows = [
+        {"converged": False, "centred_logit_fvu": 0.165, "hs": 0.783},
+        {"converged": False, "centred_logit_fvu": 0.051, "hs": 0.778},
+        {"converged": True, "centred_logit_fvu": 0.023, "hs": 0.849},
+    ]
+    out = student_reading(rows)
+    assert "qualifying student's HS 0.849 (all-3 mean 0.803)" in out
+    assert "mean HS 0.849" not in out

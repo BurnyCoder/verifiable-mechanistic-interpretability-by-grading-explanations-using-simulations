@@ -6,7 +6,7 @@ result; plus the models trained in this project (T-new with all checkpoints, the
 probability-distilled students and the post-hoc logit-matched students) and a model card. Text files are redacted (local user names and home paths) and the whole
 folder is scanned for API-key/token patterns and private identifiers before anything is uploaded; a hit aborts.
 `upload` pushes the folder to one model repo and adds it, with the target runs repo, to the project's collection.
-Global context: called after each stage (CLAUDE.md: push to GitHub and Hugging Face after every stage). The repo
+Global context: called after each stage to push code artefacts and model weights to Hugging Face. The repo
 never contains the target models themselves (they live in BurnyCoder/grokking-modular-addition-runs) or the
 paper's checkpoint (not redistributed).
 Sources: huggingface_hub CLI `hf upload`, `hf repos create`, `hf collections` (https://huggingface.co/docs/huggingface_hub/guides/cli).
@@ -84,7 +84,9 @@ An LLM agent (Claude Haiku 5.5 in Claude Code; local Qwen models were tried and 
 the model endpoint with the target weights withheld, gets the task, architecture and self-test,
 reads an explanation of a one-layer modular-addition transformer ([Nanda et al. 2023](https://arxiv.org/abs/2301.05217))
 and writes the weights of a replacement network. The replacement is graded against the target by output KL and by
-cross-validated hidden-state similarity. Code, preregistration, paper and all graded results: [GitHub]({GITHUB}).
+cross-validated hidden-state similarity. Code, preregistration, paper and all graded results: [GitHub]({GITHUB}) ·
+[paper (PDF)]({GITHUB}/blob/main/reports/paper.pdf) · [NeurIPS poster (PDF)]({GITHUB}/blob/main/reports/figures/poster.pdf) ·
+[interactive results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 Target models: [{TARGET_RUNS_REPO}](https://huggingface.co/{TARGET_RUNS_REPO}).
 
 ## Scientific audit · 26 November 2026
@@ -95,7 +97,7 @@ The main target's hidden-state trend passed the registered criterion. The decrea
 
 | Folder | What |
 |---|---|
-| `replacements/<run_id>/` | one folder per graded agent run ({n_runs} so far, of which {n_dev} are stage-0 development runs excluded from the reported agent cohort): `weights.npz` (the replacement, 11 float64 arrays in the paper's layout), `build_weights.py` (the agent's script), `transcript.md`, `events.ndjson.gz` (full event stream), `wire.log.gz` (every request and response body between the sandbox and the model; no headers), `result.json` (grader output) |
+| `replacements/<run_id>/` | one folder per graded agent run ({n_runs} so far, of which {n_dev} are stage-0 development runs excluded from the reported agent cohort): `weights.npz` (the replacement, 11 floating-point arrays in the paper's layout, validated as float64 by the grader), `build_weights.py` (the agent's script), `transcript.md`, `events.ndjson.gz` (full event stream), `wire.log.gz` (every request and response body between the sandbox and the model; no headers), `result.json` (grader output) |
 | `compiler/<target>/<explanation>.npz` | the agent-free reference compiler's build for every explanation of every target |
 | `trained/T-new/` | the held-out target trained after the protocol freeze (paper recipe, seed 11): all 401 checkpoints, curves, metadata |
 | `trained/planted_T0/` | the reference-compiled E3 model for T0 and its snapshots after 100, 1,000 and 10,000 further training steps |
@@ -103,8 +105,8 @@ The main target's hidden-state trend passed the registered criterion. The decrea
 | `trained/students_logit_T0/` | three students trained to match T0's centred logits (squared error, 20,000 steps each; post hoc, audit 9) |
 
 Run IDs read `stage__target__explanation[-variant]__simulator__temperature__seed`. Local user names and home paths in
-logs are replaced by `user`. Load a replacement with `numpy.load("weights.npz")`; the array names and shapes are in the
-repository's `sandbox_template/ARCHITECTURE.md`.
+logs are replaced by `user`. Load a replacement with `numpy.load("weights.npz")`; the array names and shapes are in
+[`sandbox_template/ARCHITECTURE.md`]({GITHUB}/blob/main/sandbox_template/ARCHITECTURE.md).
 
 ## Runs
 

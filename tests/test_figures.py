@@ -104,3 +104,23 @@ def test_paper_and_site_show_the_summary_and_the_animation():
     for name in site.FIGURES:
         assert f'src="figures/{name}"' in page
         assert (REPO_ROOT / "docs" / "figures" / name).read_bytes() == (figures.OUT / name).read_bytes()
+
+
+def test_fig_simulators_labels_partial_models_accurately(tmp_path, monkeypatch):
+    """Models that ran only a subset of the capability-ablation grid (qwen3.5-9b: E2 only) must say so in the legend."""
+    import matplotlib.pyplot as plt
+    seen: list[str] = []
+    real_legend = plt.Axes.legend
+
+    def capture(self, *args, **kwargs):
+        leg = real_legend(self, *args, **kwargs)
+        seen.extend(t.get_text() for t in leg.get_texts())
+        return leg
+
+    monkeypatch.setattr(figures, "OUT", tmp_path)
+    monkeypatch.setattr(plt.Axes, "legend", capture)
+    p = figures.fig_simulators(2)
+    assert p is not None and p.exists()
+    assert "qwen3.5-9b (N = 1, E2 only)" in seen
+    assert "qwen3.5-9b (N = 1 per condition)" not in seen
+    assert "qwen3.5-4b (N = 1 per condition)" in seen

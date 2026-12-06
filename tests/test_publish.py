@@ -23,3 +23,10 @@ def test_scan_finds_secrets_in_plain_and_gzipped_files(tmp_path):
     (tmp_path / "log.gz").write_bytes(gzip.compress(f"header x-api-key: {fake_key}".encode()))
     hits = publish._scan(tmp_path)
     assert any("log.gz" in h for h in hits)
+
+
+def test_model_card_has_clickable_links_and_accurate_dtype():
+    card = publish._card(116, 15)
+    assert "11 floating-point arrays" in card
+    assert "reports/paper.pdf" in card and "reports/figures/poster.pdf" in card
+    assert "sandbox_template/ARCHITECTURE.md)" in card
