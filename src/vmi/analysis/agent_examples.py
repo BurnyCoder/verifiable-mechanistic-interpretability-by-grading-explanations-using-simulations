@@ -322,6 +322,26 @@ def archive_io(max_round: int) -> dict:
     return index
 
 
+def closing_count_note(x: dict) -> str:
+    """Fact-check any explicit '<k> of 12,769' input count inside an agent's closing quote against its graded accuracy.
+
+    Local explanation: preserves the verbatim archived transcript quote while flagging arithmetic slips by the agent
+    itself (for instance, reporting 12,765 of 12,769 when raw accuracy 0.99953 corresponds to 12,763 of 12,769).
+    Global context: used by both `write_doc` (reports/agent-examples.md) and `tables.agent_words_md` (README.md).
+    """
+    from vmi.config import P
+    total = P * P
+    m = re.search(rf"\b([\d,]+)\s+of\s+{total:,}\b", x.get("final") or "")
+    if not m or x.get("accuracy") is None:
+        return ""
+    claimed = int(m.group(1).replace(",", ""))
+    actual = round(float(x["accuracy"]) * total)
+    if claimed == actual:
+        return ""
+    return (f"*Note on the closing quote: raw graded accuracy {x['accuracy']:.5f} corresponds to {actual:,} of "
+            f"{total:,} inputs ({total - actual} errors); the agent miscalculated {claimed:,} in its closing message.*")
+
+
 def write_doc(max_round: int, archived_rows: list[dict] | None = None) -> str:
     """Full excerpts to reports/agent-examples.md; returns the path."""
     parts = [f"# What the simulator agents did: examples from their own transcripts (round {max_round})", "",
@@ -348,6 +368,8 @@ def write_doc(max_round: int, archived_rows: list[dict] | None = None) -> str:
         parts += ["", "**What it said, in order** (its messages between tool calls; the model's hidden thinking is not "
                   "returned by the API):", ""]
         parts += [f"{i}. {s}" for i, s in enumerate(x["said"], 1)] or ["(nothing)"]
+        if note := closing_count_note(x):
+            parts += ["", note]
         parts += ["", f"[Full transcript and weights]({x['url']})", ""]
     path = REPO_ROOT / "reports" / "agent-examples.md"
     path.write_text("\n".join(parts), encoding="utf-8", newline="\n")

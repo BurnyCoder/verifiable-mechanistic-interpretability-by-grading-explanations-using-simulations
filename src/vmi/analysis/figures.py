@@ -7,7 +7,7 @@ orange = control (no or wrong explanation), aqua = no-agent reference points; ma
 Two measures with different scales get two panels, never two y-axes. `fig_summary_card` draws the whole study as one
 16:9 image for a post on X; `fig_poster` draws it as a NeurIPS conference poster (140 × 90 cm, PDF and PNG) from the
 same panels at a larger scale; `anim_conditions` writes a GIF with one frame per condition (the README's video).
-Global context: `vmi report` calls `make_all`; README, paper, summary and site embed these PNGs.
+Global context: `vmi analyse` calls `make_all`; README, paper, summary and site embed these PNGs.
 Palette: the validated default categorical palette (slots 1–3 pass the all-pairs colour-vision-deficiency check) of
 the dataviz guidance used for this project; matplotlib API: https://matplotlib.org/stable/api/
 """
@@ -77,8 +77,23 @@ def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float 
         else:
             groups.append([(m, label)])
     for g in groups:
-        ax.annotate(" ≈ ".join(lbl for _, lbl in g), (x_label, max(m for m, _ in g)), xytext=(2, 2),
-                    textcoords="offset points", color=INK2, fontsize=fontsize, ha="right", va="bottom")
+        # Place labels on the uncluttered side of each line (below the top and lowest HS lines, shifted left of W-role
+        # in the mid-low HS band, and left-aligned for the high KL line where W-role's compiler diamond sits on the
+        # right) behind data markers (zorder=2.5) with a light background pad so text never collides with markers.
+        top_m = max(m for m, _ in g)
+        bot_m = min(m for m, _ in g)
+        lbl = " ≈ ".join(lbl for _, lbl in g)
+        below = (key == "hs" and (top_m > 0.7 or top_m < 0.15))
+        mid_hs = (key == "hs" and 0.15 <= top_m <= 0.4)
+        left_kl = (key == "kl_out" and top_m > 1.0)
+        x_pos = -0.35 if left_kl else (x_label - 1.85 if mid_hs else x_label)
+        anchor_y = bot_m if below else top_m
+        ha = "left" if left_kl else "right"
+        va = "top" if below else "bottom"
+        dy = -3 * k if below else 2 * k
+        ax.annotate(lbl, (x_pos, anchor_y), xytext=(2 if left_kl else -2, dy), textcoords="offset points", color=INK2,
+                    fontsize=fontsize, ha=ha, va=va, zorder=2.5,
+                    bbox={"boxstyle": "round,pad=0.12", "facecolor": SURFACE, "edgecolor": "none", "alpha": 0.85})
 
 
 def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
@@ -267,7 +282,7 @@ def fig_simulators(max_round: int, target: str = "T0") -> Path | None:
         return None
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
     markers = ["o", "s", "^", "v"]
-    n_of = {m: max(len(_select(runs, target=target, level=lv, model=m)) for lv in levels) for m in models}  # runs per condition
+    counts_of = {m: [len(_select(runs, target=target, level=lv, model=m)) for lv in levels] for m in models}
     for j, m in enumerate(models):
         off = (j - (len(models) - 1) / 2) * 0.12
         for i, lv in enumerate(levels):
@@ -282,7 +297,16 @@ def fig_simulators(max_round: int, target: str = "T0") -> Path | None:
     ax.set_xticks(range(len(levels)), levels)
     ax.set_ylim(-0.02, 1.02)
     ax.set_ylabel("HS ↑")
-    h = [plt.Line2D([], [], marker=markers[j], color=SERIES[j], linestyle="", label=f"{m} (N = {n_of[m]} per condition)") for j, m in enumerate(models)]
+
+    def _sim_label(m: str) -> str:
+        # Distinguish full-grid models from partially completed ones (e.g. qwen3.5-9b ran E2 only before local runs stopped).
+        cs = counts_of[m]
+        if len(set(cs)) == 1 and cs[0] > 0:
+            return f"{m} (N = {cs[0]} per condition)"
+        done_lvs = [lv for lv, c in zip(levels, cs) if c > 0]
+        return f"{m} (N = {max(cs)}, {', '.join(done_lvs)} only)"
+
+    h = [plt.Line2D([], [], marker=markers[j], color=SERIES[j], linestyle="", label=_sim_label(m)) for j, m in enumerate(models)]
     h.append(plt.Line2D([], [], marker="D", markerfacecolor="none", color=INK2, linestyle="", label="reference compiler"))
     ax.legend(handles=h, loc="center left", bbox_to_anchor=(1.0, 0.5), fontsize=7)
     ax.set_title(f"Target {target}: simulator capability ablation (rounds 1–{max_round}; local runs stopped after round 1)", loc="left")
@@ -580,7 +604,7 @@ def _flow(ax, model: str, k: float = 1.0) -> None:
     ax.set_xlim(0, 100)
     ax.set_ylim(-3, 103)  # room for the boxes' rounded padding at the top and bottom
     ax.axis("off")
-    steps = [("Target network M\nmodular addition (a + b) mod " + f"{P}\none layer, trained with SGD", INK2),
+    steps = [("Target network M\nmodular addition (a + b) mod " + f"{P}\none layer, trained with AdamW", INK2),
              ("Explanation of M\ntrue: E0–E4 (more detail)\nwrong: W-freq, W-alg, W-role, W-scramble", INK2),
              (f"AI agent ({model})\noffline sandbox, no path to M\nwrites build_weights.py, no training", TRUE),
              ("Rebuilt network M̂\n(weights.npz, same architecture)", TRUE),

@@ -127,13 +127,19 @@ def student_reading(rows: list[dict]) -> str:
                 f"{fvu}), so by the pre-specified rule their HS (mean {np.mean([r['hs'] for r in rows]):.2f}) is not "
                 f"interpreted, and whether matched logits carry T0's hidden states stays open")
     hs = float(np.mean([r["hs"] for r in conv]))
+    all_hs = float(np.mean([r["hs"] for r in rows]))
+    # Avoid calling a single qualifying student a "mean" next to the all-3 table mean; report both explicitly.
+    if len(conv) == 1:
+        lead = f"the qualifying student's HS {hs:.3f} (all-{len(rows)} mean {all_hs:.3f})"
+    else:
+        lead = f"mean HS {hs:.3f}"
     note = "" if len(conv) == len(rows) else f" ({len(conv)} of {len(rows)} met the training criterion; the others are not interpreted)"
     if hs >= 0.85:
-        return f"mean HS {hs:.3f} is in the E2–E4 range, so by the pre-specified reading HS adds little beyond the logits on this task{note}"
+        return f"{lead} is in the E2–E4 range, so by the pre-specified reading HS adds little beyond the logits on this task{note}"
     if hs <= 0.35:
-        return (f"mean HS {hs:.3f} stays in the range of retrains, probability-matched students and random networks, so by "
+        return (f"{lead} stays in the range of retrains, probability-matched students and random networks, so by "
                 f"the pre-specified reading T0's hidden states carry mechanism information that matched logits do not{note}")
-    return f"mean HS {hs:.3f} lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial{note}"
+    return f"{lead} lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial{note}"
 
 
 def table(baselines: dict | None = None) -> str:

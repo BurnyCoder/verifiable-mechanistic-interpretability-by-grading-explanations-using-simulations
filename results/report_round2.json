@@ -231,7 +231,10 @@
       "frequencies",
       "predictions",
       "replications",
-      "ablations-T0"
+      "ablations-T0",
+      "a9-stu-raw",
+      "a9-raw-e3",
+      "a9-ls-reading"
     ]
   },
   "source": "saved measurements and archived examples",

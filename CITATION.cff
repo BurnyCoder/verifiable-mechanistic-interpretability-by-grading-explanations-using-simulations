@@ -16,7 +16,7 @@ authors:
     given-names: Victor
 repository-code: "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations"
 license: MIT
-date-released: "2026-11-23"
+date-released: "2026-12-06"
 preferred-citation:
   type: article
   title: "Grading mechanistic explanations by weights-blind simulation: a preregistered test on the modular-addition transformer"

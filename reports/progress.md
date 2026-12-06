@@ -1,5 +1,9 @@
 # Progress
 
+## 6 December 2026 · Independent CPU-only fact-check and audit (deviation 18)
+
+Independently re-verified all 116 raw run records, exact permutation statistics, CPU forward-pass equivalence (`sandbox_template/forward.py` vs `GrokTransformer`), rendered figures, `paper.pdf`, `docs/index.html`, `src/vmi/publish.py`, and primary web citations without relying on earlier audits. No primary metric, test, p-value, stored score or verdict changed. Fixed the "SGD-trained" optimizer misdescription (actual: full-batch AdamW) across prose and flow diagrams, `README.md`'s opening "local LLM" wording, `simulators_T0.png`'s partial-grid legend (`qwen3.5-9b (N = 1, E2 only)`), reference-line overlaps in `ladder_T0.png` and `poster.png`, `docs/index.html`'s `centred_logit_fvu` log scale/tooltips/null-safe sorting, Haiku's `12,765` vs `12,763` closing-quote arithmetic note, single-qualifying-student wording, `ROUND_DOCS` inline value refresh, deviation/audit counts, `paper.pdf` `$\hat{M}$` glyphs and table header spacing, unlinked bibliography DOIs, and Hugging Face card links. [December 6 audit](reviews/audit-10-2026-12-06.md).
+
 ## 1 December 2026 · Context restored after comparing releases
 
 A second comparison recovered the caveat about H8’s late checkpoints, the details of the E0 training prompt and the later first-round figure edition. It also identified different KL averages on the website and in the paper. The site now plots the published arithmetic mean and retains the geometric mean in its tooltip. [Findings and verification](reviews/content-retention-2026-12-01.md#second-check-of-the-restored-publication).
@@ -100,7 +104,7 @@ ask.
   irrelevance recomputed for 41 networks (`results/audit7/clock_pizza_check.json`); three parallel source checks read
   the cited papers in full.
 - Found and disclosed: the static audit catches gradient-descent and optimiser patterns, not small searches over a
-  constant; reading every final build script found such searches in some runs, none in a hypothesis test, and a
+  constant; reading every final build script found such searches in some runs, none in the primary T0 hypothesis tests (5 in T-new/T-paper replication runs and 2 in T0 ablations), and a
   sensitivity check without them changes no verdict (`results/audit7/build_script_searches.json`). Corrected: Nanda et
   al.'s logit scale (given as a figure) and key-frequency reading (six embedding frequencies, five used), Gromov,
   Gross et al., Huang et al., Poché et al.'s shortcut hypothesis, iWSP's agents.

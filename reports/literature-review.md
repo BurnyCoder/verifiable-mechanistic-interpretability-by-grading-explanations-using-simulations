@@ -147,7 +147,7 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
   [code](https://github.com/csinva/weight-space-programming-autoresearch)): Claude Code writes the weights of small
   transformers directly; a *rebuild test* gives a fresh session a ≤ 200-word description and scores the rebuilt model
   by accuracy, parameter ratio and prediction correlation, against a no-description control. **Difference from this
-  project:** applied only to agent-written models (never SGD-trained ones); no output-KL comparison, and the only
+  project:** applied only to agent-written models (never gradient-trained ones); no output-KL comparison, and the only
   representation comparison is linear CKA between original and rebuilt features for one model (the visual-cortex
   model, App. A.2). iWSP builds on Takehi et al. (2026-11-02), *Sparks of weight-space programming* (blog,
   [rikiyat.github.io](https://rikiyat.github.io/blog/weight-space-programming/)), where an LLM reads, edits and writes
@@ -166,8 +166,8 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
   given as simulator source ([Lehmann, arXiv:2611.16981](https://arxiv.org/abs/2611.16981)), of a small medical-imaging
   CNN without training data ([Lindholz et al., arXiv:2611.12066](https://arxiv.org/abs/2611.12066)), of a policy checked
   by probabilistic model checking ([Gross, arXiv:2611.11604](https://arxiv.org/abs/2611.11604)), or of a PDE solver
-  from governing equations ([Sato et al., arXiv:2611.12954](https://arxiv.org/abs/2611.12954)). None rebuilds an
-  SGD-trained network from an explanation of it or compares hidden states with an original, so the novelty statement
+  from governing equations ([Sato et al., arXiv:2611.12954](https://arxiv.org/abs/2611.12954)). None rebuilds a
+  gradient-trained network from an explanation of it or compares hidden states with an original, so the novelty statement
   below stands.
 - **Interpretability agents and their evaluation:** MAIA ([arXiv:2404.14394](https://arxiv.org/abs/2404.14394));
   AgenticInterpBench ([arXiv:2606.24026](https://arxiv.org/abs/2606.24026)); **Haklay et al. 2026, *Pitfalls in
@@ -186,8 +186,9 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
   Lermen et al. 2025 — explainer and simulator can collude via steganography
   ([arXiv:2504.07831](https://arxiv.org/abs/2504.07831)).
 
-**Honest novelty statement.** Each ingredient has precedent. What we did not find is the combination: an
-**SGD-trained** target, a **weights-blind, offline** agent that compiles a **mechanistic explanation** into a full
+**Honest novelty statement.** Each ingredient has precedent. What we did not find is the combination: a
+**gradient-trained (full-batch AdamW)** target, a **weights-blind, sandboxed** agent (offline except for its model
+endpoint) that compiles a **mechanistic explanation** into a full
 replacement of the same architecture, scored by **output KL plus symmetry-aware hidden-state similarity**, with
 **explanation-length accounting** and **no-explanation, wrong-explanation, wrong-target and planted-mechanism
 controls**. The contribution is that combination and a careful validation of it, not a new concept.

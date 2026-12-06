@@ -27,7 +27,7 @@ verdict is labelled "at N=3 — not yet N=10". Protocol and deviations: [preregi
 - **Correct behaviour from the wrong key frequencies is caught by HS, not by output KL:** the wrong-frequency replacement reaches KL 0.003 nats (true E3: 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq against 0.12–0.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.
 - **Small output KL coexists with low hidden-state similarity:** independent retrains (HS 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.
 
-  Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
+  Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
 - **Negative result:** at N = 3 the primary HS does not separate the Pizza explanation (W-alg, HS 0.91; E3 − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble, HS 0.94; E4 − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
 
   The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0, mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
@@ -149,7 +149,7 @@ E3's characters on every target, `results/explanations/*/W-alg/length.json`), un
 
 *Audit 9 (post hoc).* The distilled students match T0's output probabilities (KL at temperature 1), not its logits
 (centred-logit FVU <!-- v:a9-stu-raw -->0.94–1.37<!-- /v -->; E3 replacements <!-- v:a9-raw-e3 -->0.12–0.21<!-- /v -->). The
-logit-matched students were pre-specified in deviation 16(a) before training: <!-- v:a9-ls-reading -->mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted)<!-- /v -->.
+logit-matched students were pre-specified in deviation 16(a) before training: <!-- v:a9-ls-reading -->the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted)<!-- /v -->.
 A logit-level output comparison with one fitted scale separates the explanations about as well as HS (paper §4.2).
 
 ## Ablations and hyperparameter variants
@@ -346,7 +346,10 @@ Deviation 6 (round 3 postponed, user decision), deviation 7 (two analysis-code c
 (the first audit's missing preregistered statistics and invariance erratum), deviation 9 (the second audit's errata
 and post-hoc checks), deviation 10 (the third audit's corrections of H1's reporting and the T-paper replication),
 deviation 11 (the fourth audit's readings of H4b and H8), deviation 12 (the fifth audit's scope corrections),
-deviation 13 (the sixth audit's re-derivations and H2's literal reading), deviation 14 (the seventh audit's
-re-derivations and the searches inside final build scripts) and deviation 15 (the eighth audit: the preregistered
-verdict shown first, H4b stated as falsified, H7's scope, the self-test ablation's leftover cue) are logged at the end
-of the preregistration.
+deviation 13 (the sixth audit's re-derivations and H2's literal reading), deviation 14 (the seventh audit's re-derivations and the searches inside final build scripts), deviation 15 (the eighth
+audit: the preregistered verdict shown first, H4b stated as falsified, H7's scope, the self-test ablation's leftover
+cue), deviation 16 (the ninth audit: distilled-student probability vs. logit distinction, logit-level comparison,
+pre-specified logit-matched students, Clock-side builds, and E0 > E1 explanation), deviation 17 (the 2026-11-26
+results-only reconstruction of the frozen protocol across both rounds), and deviation 18 (the 2026-12-06 independent
+CPU-only fact-check audit of raw records, forward-pass equivalence, figures, UI, paper PDF and web citations) are logged
+at the end of the preregistration.

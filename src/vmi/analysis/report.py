@@ -127,8 +127,10 @@ def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
             from vmi.analysis import agent_examples
             agent_examples.write_doc(max_round, saved_inputs(max_round)[1])
         values = tables.inline_values(max_round)
-        for d in DOCS:
-            filled[d] = filled.get(d, []) + inject_values(REPO_ROOT / d, values)
+        # Refresh inline <!-- v:... --> values in both top-level docs and the latest round's own experiment report.
+        for d in documents:
+            if d:
+                filled[d] = filled.get(d, []) + inject_values(REPO_ROOT / d, values)
     from vmi.analysis import site  # interactive GitHub Pages explorer reads docs/data.json
     site.build(max_round, None if latest else REPO_ROOT / "docs" / f"data_round{max_round}.json")
     summary = {"hypotheses": hyp.relative_to(REPO_ROOT).as_posix(), "figures": [p.relative_to(REPO_ROOT).as_posix() for p in figs],

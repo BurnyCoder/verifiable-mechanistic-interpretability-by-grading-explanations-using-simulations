@@ -12,7 +12,7 @@ In ordinary mechanistic interpretability, you (or an agent) look at a neural net
 	
 Here we do the inverse as a scoring metric: Given an explanation, can you create neural network weights that are as faithful to the original network as possible? 
 	
-We grade mechanistic interpretability explanations by simulation: a weights-blind, offline local LLM agent rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain.
+We grade mechanistic interpretability explanations by simulation: a weights-blind, sandboxed LLM agent (Claude Haiku 5.5 via an external API proxy; offline except for its model endpoint) rebuilds the weights of a neural network (such as a modular-addition transformer) from the explanation, scored by output KL and hidden-state similarity between the reconstructed model and the original model that the explanation is trying to explain.
 
 *Context and sources for the paragraphs above:*
 
@@ -109,7 +109,7 @@ permutation and scaling; see the paper §3.4.
 
 We test the strongest form, rebuilding the whole network, and validate the score itself with preregistered controls.
 
-*Novelty:* to our knowledge the first validation of full-weight, weights-blind simulation on an SGD-trained network,
+*Novelty:* to our knowledge the first validation of full-weight, weights-blind simulation on a gradient-trained (full-batch AdamW) network,
 with output KL plus a symmetry-aware hidden-state metric, an agent-free reference compiler, explanation-length
 accounting, and no-, wrong-explanation, wrong-target and planted-mechanism controls (details in
 [Novelty and related work](#novelty-and-related-work)).
@@ -128,7 +128,7 @@ Each row compares a prediction with the saved results. ✅ marks an expected pat
 |---|---|---|---|
 | ✅ | **Naming the key frequencies is what raises HS (hidden-state similarity by linear prediction)** | HS 0.046 with the algorithm only (E1) → 0.894 once the frequencies are named (E2 (+ key frequencies)); the AI-free compiler gets 0.895 from E2 | The score rewards the part of the explanation that pins down which frequencies this network uses. |
 | ✅ | **Right answers from the wrong key frequencies: caught by HS (hidden-state similarity by linear prediction), missed by output KL (output divergence, 0 = identical class probabilities)** | wrong-frequency explanation: accuracy 1.000, output KL 0.003 (true E3 (+ per-frequency details): 0.010), but HS 0.070 (true E3: 0.929) | Checking only the answers would rate a wrong explanation as good as a true one. The output logits do show it (post hoc): after one fitted scale, their centred-logit FVU is 1.00 for W-freq (wrong frequencies) against 0.12–0.21 for E3. |
-| ✅ | **Probability-distilled students achieved small output KL (output divergence, 0 = identical class probabilities) with low HS (hidden-state similarity by linear prediction)** | networks trained to copy the target's output probabilities: KL 2.38e-06 (true explanations E2–E4: mean 0.023), HS 0.233; random networks: HS 0.236; networks trained on the task from other seeds: HS 0.119; networks trained to copy its centred logits (post hoc): HS 0.803 | Mean HS for these students was close to the random-initialisation mean. HS measures cross-validated linear predictability. Random networks had positive scores. Matching the logits (pre-specified reading): mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted). |
+| ✅ | **Probability-distilled students achieved small output KL (output divergence, 0 = identical class probabilities) with low HS (hidden-state similarity by linear prediction)** | networks trained to copy the target's output probabilities: KL 2.38e-06 (true explanations E2–E4: mean 0.023), HS 0.233; random networks: HS 0.236; networks trained on the task from other seeds: HS 0.119; networks trained to copy its centred logits (post hoc): HS 0.803 | Mean HS for these students was close to the random-initialisation mean. HS measures cross-validated linear predictability. Random networks had positive scores. Matching the logits (pre-specified reading): the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted). |
 | ✅ | **T0 (main target network) replacements scored higher against T0 than against every tested wrong target** | T0's E3 (+ per-frequency details) and E4 (+ per-neuron table) rebuilds: HS (hidden-state similarity by linear prediction) 0.936 against T0, at most 0.290 against 12 other trained networks (other seeds, the published model, no-mechanism controls) | The score was specific to the network that was explained, against networks with other key frequencies (each trained wrong target shares at most one with T0); same-frequency networks were not among them. |
 | ✅ | **The gap to the wrong-frequency explanation also appears on a network trained after the protocol was frozen** | T-new (target trained after the freeze): HS (hidden-state similarity by linear prediction) 0.910 (E3 (+ per-frequency details)) and 0.984 (E4 (+ per-neuron table)) vs 0.094 (wrong frequencies) | Prompts and templates were frozen before this network was trained, so they cannot have been tuned to it. Descriptive: with three runs per condition its preregistered replication tests cannot reach significance. |
 | ❌ | **Did not separate the Clock algorithm from the Pizza algorithm** | Pizza explanation (W-alg (wrong algorithm: Pizza)): HS (hidden-state similarity by linear prediction) 0.909; true explanation (E3 (+ per-frequency details)): HS 0.929 | Both builds use the same frequency features; HS, a linear fit over whole layers, did not separate what is computed from them (difference within noise at N = 3). Post hoc, Zhong et al.'s output diagnostic finds T0 (main target network) Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side score no higher HS than the Pizza-side ones (paper §5). |
@@ -873,6 +873,8 @@ visible messages, quoted verbatim.)
 > *After the first self-test:* “The first build is already at 99.6% accuracy. Before tuning, I'll check whether the errors come from the missing k=2 neurons or from the attention and ReLU approximations, by trying a few bias and amplitude settings in scratch copies.”  
 > *Closing:* “`build_weights.py` builds `weights.npz` in a few seconds, and `selftest.py` passes with 99.95% accuracy (12,765 of 12,769 inputs) and mean probability 0.980 on the correct answer.”  
 
+*Note on the closing quote: raw graded accuracy 0.99953 corresponds to 12,763 of 12,769 inputs (6 errors); the agent miscalculated 12,765 in its closing message.*
+
 **✅ beats the compiler** (T2 (target from another seed) · E3 (+ per-frequency details) · claude-haiku-5-5; self-test accuracy over the run: 0.5068 → 1.0000 → 1.0000; final HS (hidden-state similarity by linear prediction) 0.97)
 
 *Why:* Right, and better than the AI-free compiler: its script uses T2's frequencies {37, 44, 45, 46, 47, 51} and it debugged its way from a first self-test at 0.5068 to 1.0000 (“The first build runs but gets only 50.7% accuracy.”). HS (hidden-state similarity by linear prediction) 0.97 against the compiler's 0.78, which follows the rendered explanation literally.
@@ -1036,7 +1038,7 @@ controls → baselines → ablations → hyperparameter sensitivity → seed sen
 - **Correct behaviour from the wrong key frequencies is caught by HS (hidden-state similarity by linear prediction), not by output KL (output divergence, 0 = identical class probabilities):** the wrong-frequency replacement reaches KL 0.003 nats (true E3 (+ per-frequency details): 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq (wrong frequencies) against 0.12–0.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.
 - **Small output KL (output divergence, 0 = identical class probabilities) coexists with low hidden-state similarity:** independent retrains (HS (hidden-state similarity by linear prediction) 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.
 
-  Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 (+ per-frequency details) replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: mean HS 0.849 lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
+  Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 (+ per-frequency details) replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
 - **Negative result:** at N = 3 the primary HS (hidden-state similarity by linear prediction) does not separate the Pizza explanation (W-alg (wrong algorithm: Pizza), HS 0.91; E3 (+ per-frequency details) − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble (redrawn neuron frequencies and phases), HS 0.94; E4 (+ per-neuron table) − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
 
   The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0 (main target network), mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1 (target from another seed), T-new (target trained after the freeze), T-paper (the published checkpoint); on T2 (target from another seed) the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
@@ -1106,12 +1108,13 @@ scores had been seen.
 - Deviations 1–4, during round 1, aligned the analysis code with the amended protocol (deviation 1 also added the
   post-hoc "cannot tell at this N" rule), reordered stages, re-ran an infrastructure failure and repaired a secondary
   metric.
-- Twelve came after round-level results or because of them:
+- Fourteen came after round-level results or because of them:
   - the local runs were stopped because of their results (deviation 5);
   - round 3 was postponed (deviation 6, scheduling only);
   - two analysis-code errors were corrected when the N = 3 verdicts were first read (deviation 7; neither made a
     verdict "supported");
-  - deviations 8–16 record nine audits.
+  - deviations 8–18 record eleven independent audits (audits 1–9, the 2026-11-26 results-only scientific audit, and the
+    2026-12-06 independent fact-check audit).
 - From deviation 8 on, each deviation records an independent audit made after every round-2 number had been seen
   ([reports/reviews/](reports/reviews/)). The audits re-derived the verdicts and re-graded the stored scores with
   independent code. For example, in audit 5 <!-- v:a5-hyp -->88 of 88<!-- /v --> stored statistics, verdicts and published
@@ -1204,7 +1207,7 @@ Closest work:
 - [Cammarata et al. 2021](https://distill.pub/2020/circuits/curve-circuits/)
   hand-built one circuit and compared activations.
 
-New here is the combination: an SGD-trained target, a weights-blind
+New here is the combination: a gradient-trained (full-batch AdamW) target, a weights-blind
 agent (offline except for its model endpoint) that writes the full network, output KL plus a symmetry-aware hidden-state metric, explanation-length
 accounting, and no-explanation, wrong-explanation, wrong-target and planted-mechanism controls
 ([literature review](reports/literature-review.md), [state of the art](reports/state-of-the-art-review.md)).
@@ -1321,11 +1324,14 @@ only and needs no targets, run folders or API key. It prints how many checks agr
 uv run python scripts/audit7/verdicts.py
 ```
 
-To regenerate every table, figure, README block and the paper's text, run `uv run vmi analyse 2`, then `uv run vmi
-paper` for the PDF. This needs the target runs (see Setup) and the agent run folders in `VMI_RUNS_DIR` (weights, event
-logs, transcripts). Those folders are not in git. Without them, `vmi analyse` would replace the agent-example blocks
-with a placeholder and draw the example figures without the agents' networks, so run it only where the folders
-exist. The same replacement weights, build scripts and transcripts are on
+To regenerate every table, figure, README block, interactive explorer JSON and the paper's text directly from the
+committed records in `results/` without external run folders, run `uv run --frozen vmi analyse 2 --saved-only`, then
+`uv run --frozen vmi paper` for the PDF (verified offline by `uv run --frozen python scripts/verify_saved_report.py`).
+To also re-extract agent transcripts and redraw the two archived example panels from raw weight and log files, run
+`uv run vmi analyse 2` where the target runs (see Setup) and the agent run folders in `VMI_RUNS_DIR` exist. Those run
+folders are not in git; without `--saved-only` and without `VMI_RUNS_DIR`, `vmi analyse` would replace the
+agent-example blocks with a placeholder and draw the example figures without the agents' networks. The same replacement
+weights, build scripts and transcripts are on
 [Hugging Face](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) under `replacements/<run_id>/`.
 That is a flat layout, not the run-folder layout the pipeline reads.
 

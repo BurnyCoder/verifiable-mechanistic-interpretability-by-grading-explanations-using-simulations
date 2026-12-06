@@ -27,6 +27,8 @@ KF = [2, 3, 23, 37, 39]
 5. The best setting is bias 0.5 with amplitude 2 (ratio 0.25), giving 99.95% accuracy. I'll apply it to the real build, clean up a misleading comment, and rerun the official build and self-test.
 6. `build_weights.py` builds `weights.npz` in a few seconds, and `selftest.py` passes with 99.95% accuracy (12,765 of 12,769 inputs) and mean probability 0.980 on the correct answer. I did not edit `forward.py` or `selftest.py`. The weights are built directly from `EXPLANATION.md`, with no training: - **Embeddings:** each number `t` gets cos and sin of `w_k t` for the five key frequencies, plus a constant "is a number" dimension. `=` gets zeros in those dimensions. - **Attention:** heads 0–1 use frequency 23 and heads 2–3 use frequency 39.
 
+*Note on the closing quote: raw graded accuracy 0.99953 corresponds to 12,763 of 12,769 inputs (6 errors); the agent miscalculated 12,765 in its closing message.*
+
 [Full transcript and weights](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0)
 
 ## ✅ beats the compiler — `seed__T2__E3__claudehaiku55-claudecode__tdef__s1`
