@@ -4,6 +4,18 @@ from vmi.paired.decision import clean_panel, outcomes, verify_receipts, verify_r
 from vmi.paired.design import schedule
 
 
+def test_order_checks_events_not_just_nominal_ids():
+    from scripts.december.order import recorded
+    assignments = schedule()[:12]
+    journal = [dict(ticket=r["run_id"],run_id=r["run_id"],event=k,amount=v,time="same second")
+               for r in assignments for k,v in (("reserve",1500000),("settle",1))]
+    assert recorded(assignments,journal)["calls"]==12
+    with pytest.raises(ValueError,match="overlap"):
+        recorded(assignments,journal[2:4]+journal[:2]+journal[4:])
+    with pytest.raises(ValueError,match="overlapping cycles"):
+        recorded(assignments,journal[12:]+journal[:12])
+
+
 def test_reference_controls_are_mandatory_and_hash_checked():
     checks = {f.stem: dict(record_sha256=digest(f),errors=dict(hs=0.,kl_out=0.))
               for f in (ROOT/"compiler").glob("*.json")}

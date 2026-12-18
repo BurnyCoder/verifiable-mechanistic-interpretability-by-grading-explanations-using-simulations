@@ -64,6 +64,7 @@ def chart_data(targets,rows):
 
 def detailed(targets,review,rows):
     """Secondary metrics are descriptive and retain the registered denominator for failures."""
+    from .order import summary as order
     data = ["### Output scores and implementation checks","",
             "| Target | Arm | Fail | KL | Accuracy | Neuron r | FVU | q | Gradient | q in bin | USD |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -105,7 +106,7 @@ def detailed(targets,review,rows):
             cells.append(f"{left} ({a['n']}) / {b['delta']:+.4f}")
         data.append("| "+" | ".join(cells)+" |")
     links = [f"[{name[13:-3].replace('-','–')}]({BASE}/reports/paired/{name})" for name in review["reports"]]
-    data += ["",f"[Decisions]({BASE}/results/paired/adjudication.json) · "+" · ".join(links)]
+    data += ["",f"[Decisions]({BASE}/results/paired/adjudication.json) · "+" · ".join(links),"",order()]
     return "\n".join(data)
 
 
