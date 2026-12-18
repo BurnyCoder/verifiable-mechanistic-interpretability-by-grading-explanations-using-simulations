@@ -140,9 +140,12 @@ def render():
     full = json.loads(SOURCE.read_bytes())
     sizes = [len(full["historical"][k]["trained_with"]) for k in ("published", "local")]
     # Disable Matplotlib's line simplification, https://matplotlib.org/stable/users/explain/artists/performance.html
-    with mpl.rc_context({"path.simplify": False, "font.family": "DejaVu Sans", "font.size": 10,
+    # Reset inherited styles from earlier stages of the multi-figure report build.
+    with mpl.rc_context():
+        mpl.rcdefaults()
+        mpl.rcParams.update({"path.simplify": False, "font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#c3ceda",
-                         "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED}):
+                         "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED})
         fig = Figure(figsize=(14, 7.6), facecolor="white")
         axes = fig.subplots(2, 3, width_ratios=[1, 1, 1.12])
         fig.subplots_adjust(left=.101, right=.978, top=.725, bottom=.155, hspace=.45, wspace=.23)

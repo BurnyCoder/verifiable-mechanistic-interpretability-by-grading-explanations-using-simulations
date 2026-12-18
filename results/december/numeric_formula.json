@@ -1,0 +1,4886 @@
+{
+  "manifest_sha256": "26ddc52f1c81b4677739b8f251dd991c9f8ba78a58474e87336e9255737752f9",
+  "replay_sha256": "c5c0a31fc35c21ea28d2af7ea36106a2b00b886719d42c52cc47cefb40892124",
+  "answer_classes": 113,
+  "missing": [],
+  "targets": {
+    "T0": {
+      "amplitudes": {
+        "2": 0.534295,
+        "3": 12.2186,
+        "23": 14.8197,
+        "37": 6.02294,
+        "39": 16.0288
+      },
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000001218664456,
+        "raw_fvu": 0.06682889282439224,
+        "calibrated_fvu": 0.06682889282300633,
+        "cosine": 0.9660078194181421
+      },
+      "pizza": {
+        "scale": 1.2832104930693158,
+        "raw_fvu": 0.26913237839573734,
+        "calibrated_fvu": 0.23170848996330323,
+        "cosine": 0.8765223956275714
+      }
+    },
+    "T1": {
+      "amplitudes": {
+        "11": 48.8975,
+        "25": 9.50401,
+        "49": 24.2448
+      },
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000004879653066,
+        "raw_fvu": 0.014687033513412578,
+        "calibrated_fvu": 0.014687033513177968,
+        "cosine": 0.992629319779958
+      },
+      "pizza": {
+        "scale": 1.285338082193354,
+        "raw_fvu": 0.22619695971725406,
+        "calibrated_fvu": 0.18608598142180297,
+        "cosine": 0.9021718342855738
+      }
+    },
+    "T2": {
+      "amplitudes": {
+        "37": 4.37941,
+        "44": 2.92197,
+        "45": 8.91552,
+        "46": 2.47105,
+        "47": 6.73269,
+        "51": 12.2591
+      },
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999989664602262,
+        "raw_fvu": 0.051308845653736786,
+        "calibrated_fvu": 0.05130884565272339,
+        "cosine": 0.9740077794079863
+      },
+      "pizza": {
+        "scale": 1.3143884048965095,
+        "raw_fvu": 0.22739532703720047,
+        "calibrated_fvu": 0.1805108804824185,
+        "cosine": 0.9052563833067302
+      }
+    }
+  },
+  "builds": {
+    "pair003": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": true,
+      "kind": "agent",
+      "closer": "undefined",
+      "clock": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      },
+      "pizza": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      }
+    },
+    "pair004": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138416,
+        "raw_fvu": 2.8543215185160656e-05,
+        "calibrated_fvu": 2.834765993050893e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979658823,
+        "raw_fvu": 0.22687527857261622,
+        "calibrated_fvu": 0.18941781209614214,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair011": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400160534361,
+        "raw_fvu": 0.45343961621065343,
+        "calibrated_fvu": 0.18937850594598424,
+        "cosine": 0.9003452082695924
+      },
+      "pizza": {
+        "scale": 0.9999995923779825,
+        "raw_fvu": 2.3054097458837279e-07,
+        "calibrated_fvu": 2.3054080843256661e-07,
+        "cosine": 0.999999884729589
+      }
+    },
+    "pair012": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134228,
+        "raw_fvu": 2.8543215184852675e-05,
+        "calibrated_fvu": 2.8347659930571085e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979654378,
+        "raw_fvu": 0.22687527857241302,
+        "calibrated_fvu": 0.1894178120960292,
+        "cosine": 0.9003233796275486
+      }
+    },
+    "pair013": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366397298681181,
+        "raw_fvu": 0.45344025063741616,
+        "calibrated_fvu": 0.1893784778683935,
+        "cosine": 0.9003452238622729
+      },
+      "pizza": {
+        "scale": 0.9999991428536139,
+        "raw_fvu": 1.9590443510403486e-07,
+        "calibrated_fvu": 1.9590370040299236e-07,
+        "cosine": 0.9999999020481449
+      }
+    },
+    "pair014": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999442467284485,
+        "raw_fvu": 5.574801623040227e-05,
+        "calibrated_fvu": 5.5744907629772914e-05,
+        "cosine": 0.9999721271577374
+      },
+      "pizza": {
+        "scale": 1.2732394390733655,
+        "raw_fvu": 0.22671744142648537,
+        "calibrated_fvu": 0.18938546420181618,
+        "cosine": 0.9003413440457924
+      }
+    },
+    "pair019": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401709139342,
+        "raw_fvu": 0.45343922650300644,
+        "calibrated_fvu": 0.1893784523109481,
+        "cosine": 0.9003452380554093
+      },
+      "pizza": {
+        "scale": 0.9999998356244503,
+        "raw_fvu": 1.6437552377791313e-07,
+        "calibrated_fvu": 1.6437549675858742e-07,
+        "cosine": 0.9999999178122481
+      }
+    },
+    "pair020": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.8543215184888782e-05,
+        "calibrated_fvu": 2.834765993056378e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243683,
+        "calibrated_fvu": 0.18941781209604244,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair025": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9836461307154252,
+        "raw_fvu": 0.018566978529957208,
+        "calibrated_fvu": 0.018295619675504644,
+        "cosine": 0.9908099617608289
+      },
+      "pizza": {
+        "scale": 1.2537855993053104,
+        "raw_fvu": 0.2351948756702588,
+        "calibrated_fvu": 0.20252052939064288,
+        "cosine": 0.8930170606485395
+      }
+    },
+    "pair026": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366395499736183,
+        "raw_fvu": 0.4534411771842899,
+        "calibrated_fvu": 0.18937924294221858,
+        "cosine": 0.9003447989841343
+      },
+      "pizza": {
+        "scale": 0.9999988602850949,
+        "raw_fvu": 1.1397162037770167e-06,
+        "calibrated_fvu": 1.1397149048254719e-06,
+        "cosine": 0.999999430142385
+      }
+    },
+    "pair035": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636638891764467,
+        "raw_fvu": 0.4534426982858402,
+        "calibrated_fvu": 0.18937927024853615,
+        "cosine": 0.9003447838197677
+      },
+      "pizza": {
+        "scale": 0.9999978264058751,
+        "raw_fvu": 1.173405278552472e-06,
+        "calibrated_fvu": 1.1734005540260583e-06,
+        "cosine": 0.9999994132995509
+      }
+    },
+    "pair036": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004181459857422,
+        "raw_fvu": 2.8526038895463918e-05,
+        "calibrated_fvu": 2.835134391374782e-05,
+        "cosine": 0.9999858242275668
+      },
+      "pizza": {
+        "scale": 1.2738051388620735,
+        "raw_fvu": 0.22686350257906954,
+        "calibrated_fvu": 0.18941126583825904,
+        "cosine": 0.9003270151238052
+      }
+    },
+    "pair041": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.00044241007136,
+        "raw_fvu": 2.854320920186537e-05,
+        "calibrated_fvu": 2.8347661142153968e-05,
+        "cosine": 0.9999858260689788
+      },
+      "pizza": {
+        "scale": 1.2738308893246129,
+        "raw_fvu": 0.2268752746221969,
+        "calibrated_fvu": 0.18941780990013177,
+        "cosine": 0.9003233808470533
+      }
+    },
+    "pair042": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388917688879,
+        "raw_fvu": 0.45344269827574746,
+        "calibrated_fvu": 0.18937927024853615,
+        "cosine": 0.9003447838197677
+      },
+      "pizza": {
+        "scale": 0.9999978264128191,
+        "raw_fvu": 1.173405278522287e-06,
+        "calibrated_fvu": 1.1734005540260604e-06,
+        "cosine": 0.9999994132995509
+      }
+    },
+    "pair045": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401625499603,
+        "raw_fvu": 0.4534392522151244,
+        "calibrated_fvu": 0.1893784621252682,
+        "cosine": 0.9003452326051
+      },
+      "pizza": {
+        "scale": 0.9999998224867739,
+        "raw_fvu": 1.7648268045296065e-07,
+        "calibrated_fvu": 1.7648264894200959e-07,
+        "cosine": 0.9999999117586716
+      }
+    },
+    "pair046": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.8543215184888782e-05,
+        "calibrated_fvu": 2.834765993056378e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243683,
+        "calibrated_fvu": 0.18941781209604244,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair051": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636625389279495,
+        "raw_fvu": 0.45348344515947425,
+        "calibrated_fvu": 0.18939398247986958,
+        "cosine": 0.9003366134508417
+      },
+      "pizza": {
+        "scale": 0.999976617435142,
+        "raw_fvu": 1.9323266137995957e-05,
+        "calibrated_fvu": 1.932271937865224e-05,
+        "cosine": 0.9999903385936393
+      }
+    },
+    "pair052": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424100713598,
+        "raw_fvu": 2.8543209201865007e-05,
+        "calibrated_fvu": 2.8347661142153924e-05,
+        "cosine": 0.9999858260689789
+      },
+      "pizza": {
+        "scale": 1.2738308893246122,
+        "raw_fvu": 0.22687527462219687,
+        "calibrated_fvu": 0.1894178099001318,
+        "cosine": 0.9003233808470532
+      }
+    },
+    "pair057": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160314e-05,
+        "calibrated_fvu": 2.834765993050881e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.273830897965882,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair058": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366253892794952,
+        "raw_fvu": 0.45348344515947364,
+        "calibrated_fvu": 0.18939398247986958,
+        "cosine": 0.9003366134508416
+      },
+      "pizza": {
+        "scale": 0.9999766174351424,
+        "raw_fvu": 1.9323266137995947e-05,
+        "calibrated_fvu": 1.9322719378652244e-05,
+        "cosine": 0.9999903385936393
+      }
+    },
+    "pair061": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160405e-05,
+        "calibrated_fvu": 2.8347659930508885e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.2738308979658821,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274859
+      }
+    },
+    "pair062": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402627609925,
+        "raw_fvu": 0.4534389322904434,
+        "calibrated_fvu": 0.1893783269459807,
+        "cosine": 0.9003453076759045
+      },
+      "pizza": {
+        "scale": 0.9999999695082804,
+        "raw_fvu": 3.049172077816196e-08,
+        "calibrated_fvu": 3.049171984841697e-08,
+        "cosine": 0.9999999847541399
+      }
+    },
+    "pair071": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424181790623,
+        "raw_fvu": 2.8543215159603615e-05,
+        "calibrated_fvu": 2.834765993568408e-05,
+        "cosine": 0.999985826069582
+      },
+      "pizza": {
+        "scale": 1.2738308979289727,
+        "raw_fvu": 0.2268752785557428,
+        "calibrated_fvu": 0.18941781208676242,
+        "cosine": 0.900323379632695
+      }
+    },
+    "pair072": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366403241140681,
+        "raw_fvu": 0.4534388938929933,
+        "calibrated_fvu": 0.18937847773669675,
+        "cosine": 0.9003452239354098
+      },
+      "pizza": {
+        "scale": 1.0000000762629078,
+        "raw_fvu": 1.9574124229732252e-07,
+        "calibrated_fvu": 1.957412364812934e-07,
+        "cosine": 0.999999902129377
+      }
+    },
+    "pair077": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160348e-05,
+        "calibrated_fvu": 2.8347659930508834e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.273830897965882,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair078": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636639729868089,
+        "raw_fvu": 0.4534402506374828,
+        "calibrated_fvu": 0.1893784778683935,
+        "cosine": 0.9003452238622731
+      },
+      "pizza": {
+        "scale": 0.9999991428535681,
+        "raw_fvu": 1.9590443510410492e-07,
+        "calibrated_fvu": 1.95903700402984e-07,
+        "cosine": 0.9999999020481449
+      }
+    },
+    "pair079": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577384315892,
+        "raw_fvu": 0.0004402490227240049,
+        "calibrated_fvu": 0.0004401903294567397,
+        "cosine": 0.9997798806089985
+      },
+      "pizza": {
+        "scale": 1.2729647783053923,
+        "raw_fvu": 0.22700098277426994,
+        "calibrated_fvu": 0.1897444474500074,
+        "cosine": 0.9001419624425875
+      }
+    },
+    "pair080": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366392729475516,
+        "raw_fvu": 0.45344182801994,
+        "calibrated_fvu": 0.1893792702119244,
+        "cosine": 0.9003447838400995
+      },
+      "pizza": {
+        "scale": 0.9999984251475813,
+        "raw_fvu": 1.1733578692518403e-06,
+        "calibrated_fvu": 1.173355389086798e-06,
+        "cosine": 0.9999994133221334
+      }
+    },
+    "pair087": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400414793322,
+        "raw_fvu": 0.4534395309058331,
+        "calibrated_fvu": 0.1893784655189998,
+        "cosine": 0.9003452307204167
+      },
+      "pizza": {
+        "scale": 0.9999996323156004,
+        "raw_fvu": 1.8066936309634797e-07,
+        "calibrated_fvu": 1.806692279044554e-07,
+        "cosine": 0.999999909665382
+      }
+    },
+    "pair088": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424100713598,
+        "raw_fvu": 2.854320920186505e-05,
+        "calibrated_fvu": 2.834766114215386e-05,
+        "cosine": 0.9999858260689789
+      },
+      "pizza": {
+        "scale": 1.2738308893246122,
+        "raw_fvu": 0.2268752746221969,
+        "calibrated_fvu": 0.1894178099001318,
+        "cosine": 0.9003233808470531
+      }
+    },
+    "pair095": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577384315892,
+        "raw_fvu": 0.0004402490227240049,
+        "calibrated_fvu": 0.0004401903294567397,
+        "cosine": 0.9997798806089985
+      },
+      "pizza": {
+        "scale": 1.2729647783053923,
+        "raw_fvu": 0.22700098277426994,
+        "calibrated_fvu": 0.1897444474500074,
+        "cosine": 0.9001419624425875
+      }
+    },
+    "pair096": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398067637913,
+        "raw_fvu": 0.4534400749964786,
+        "calibrated_fvu": 0.18937847773669678,
+        "cosine": 0.9003452239354098
+      },
+      "pizza": {
+        "scale": 0.9999992636371648,
+        "raw_fvu": 1.9574177871223146e-07,
+        "calibrated_fvu": 1.9574123648131423e-07,
+        "cosine": 0.999999902129377
+      }
+    },
+    "pair101": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424100713598,
+        "raw_fvu": 2.8543209201864966e-05,
+        "calibrated_fvu": 2.834766114215394e-05,
+        "cosine": 0.9999858260689789
+      },
+      "pizza": {
+        "scale": 1.2738308893246122,
+        "raw_fvu": 0.2268752746221968,
+        "calibrated_fvu": 0.18941780990013177,
+        "cosine": 0.9003233808470532
+      }
+    },
+    "pair102": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401391096805,
+        "raw_fvu": 0.45343930801941,
+        "calibrated_fvu": 0.18937846552236112,
+        "cosine": 0.9003452307185498
+      },
+      "pizza": {
+        "scale": 0.9999997856680543,
+        "raw_fvu": 1.806734203786444e-07,
+        "calibrated_fvu": 1.8067337444045014e-07,
+        "cosine": 0.9999999096633087
+      }
+    },
+    "pair105": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160348e-05,
+        "calibrated_fvu": 2.8347659930508834e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.273830897965882,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair106": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908675,
+        "raw_fvu": 0.4534426823255146,
+        "calibrated_fvu": 0.1893792703686316,
+        "cosine": 0.9003447837530733
+      },
+      "pizza": {
+        "scale": 0.9999978374425639,
+        "raw_fvu": 1.1735533830593282e-06,
+        "calibrated_fvu": 1.173548706389926e-06,
+        "cosine": 0.9999994132254745
+      }
+    },
+    "pair111": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401458401876,
+        "raw_fvu": 0.4534393052720261,
+        "calibrated_fvu": 0.18937848423690468,
+        "cosine": 0.9003452203255679
+      },
+      "pizza": {
+        "scale": 0.9999997962399693,
+        "raw_fvu": 2.0376007162500278e-07,
+        "calibrated_fvu": 2.0376003010684428e-07,
+        "cosine": 0.9999998981199796
+      }
+    },
+    "pair112": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.854321518488851e-05,
+        "calibrated_fvu": 2.8347659930563526e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243686,
+        "calibrated_fvu": 0.18941781209604247,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair119": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9978721562482336,
+        "raw_fvu": 4.057628590633162e-05,
+        "calibrated_fvu": 3.6029400468885914e-05,
+        "cosine": 0.9999819851374979
+      },
+      "pizza": {
+        "scale": 1.2705511639302485,
+        "raw_fvu": 0.22618699584221866,
+        "calibrated_fvu": 0.189433101652116,
+        "cosine": 0.9003148884406411
+      }
+    },
+    "pair120": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388917688882,
+        "raw_fvu": 0.45438326618211483,
+        "calibrated_fvu": 0.19077426367417671,
+        "cosine": 0.8995697506729667
+      },
+      "pizza": {
+        "scale": 0.9999978264128199,
+        "raw_fvu": 0.001722066712775883,
+        "calibrated_fvu": 0.001722066708059517,
+        "cosine": 0.9991385956372323
+      }
+    },
+    "pair121": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138416,
+        "raw_fvu": 2.8543215185160656e-05,
+        "calibrated_fvu": 2.834765993050893e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979658823,
+        "raw_fvu": 0.22687527857261622,
+        "calibrated_fvu": 0.18941781209614214,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair122": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366396188048685,
+        "raw_fvu": 0.45344103842921524,
+        "calibrated_fvu": 0.18937927021132814,
+        "cosine": 0.9003447838404308
+      },
+      "pizza": {
+        "scale": 0.9999989684014877,
+        "raw_fvu": 1.173355717633457e-06,
+        "calibrated_fvu": 1.1733546534370194e-06,
+        "cosine": 0.999999413322501
+      }
+    },
+    "pair129": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401632734626,
+        "raw_fvu": 0.45343925050549505,
+        "calibrated_fvu": 0.18937846203941752,
+        "cosine": 0.9003452326527767
+      },
+      "pizza": {
+        "scale": 0.9999998236232118,
+        "raw_fvu": 1.7637677287133767e-07,
+        "calibrated_fvu": 1.763767417625609e-07,
+        "cosine": 0.999999911811625
+      }
+    },
+    "pair130": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.8543215184888772e-05,
+        "calibrated_fvu": 2.8347659930563776e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243683,
+        "calibrated_fvu": 0.18941781209604244,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair133": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999502832614473,
+        "raw_fvu": 4.971921042996678e-05,
+        "calibrated_fvu": 4.9716738552980786e-05,
+        "cosine": 0.9999751413217467
+      },
+      "pizza": {
+        "scale": 1.2732389915624802,
+        "raw_fvu": 0.22672256360538542,
+        "calibrated_fvu": 0.189390934343493,
+        "cosine": 0.9003383062252249
+      }
+    },
+    "pair134": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366397292120126,
+        "raw_fvu": 0.4534402521353,
+        "calibrated_fvu": 0.18937847786839354,
+        "cosine": 0.9003452238622731
+      },
+      "pizza": {
+        "scale": 0.9999991418230388,
+        "raw_fvu": 1.9590443687179325e-07,
+        "calibrated_fvu": 1.9590370040297712e-07,
+        "cosine": 0.9999999020481449
+      }
+    },
+    "pair139": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388917688882,
+        "raw_fvu": 0.4534426982757464,
+        "calibrated_fvu": 0.18937927024853612,
+        "cosine": 0.9003447838197676
+      },
+      "pizza": {
+        "scale": 0.9999978264128196,
+        "raw_fvu": 1.173405278522246e-06,
+        "calibrated_fvu": 1.1734005540260219e-06,
+        "cosine": 0.9999994132995507
+      }
+    },
+    "pair140": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577466154858,
+        "raw_fvu": 0.00044024901830620175,
+        "calibrated_fvu": 0.00044019032900529255,
+        "cosine": 0.9997798806092244
+      },
+      "pizza": {
+        "scale": 1.272964786991729,
+        "raw_fvu": 0.22700098674255317,
+        "calibrated_fvu": 0.18974444965705983,
+        "cosine": 0.9001419612166406
+      }
+    },
+    "pair147": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366397300092751,
+        "raw_fvu": 0.45344025029837065,
+        "calibrated_fvu": 0.1893784778434985,
+        "cosine": 0.9003452238760983
+      },
+      "pizza": {
+        "scale": 0.9999991430753357,
+        "raw_fvu": 1.958737236966564e-07,
+        "calibrated_fvu": 1.958729893756615e-07,
+        "cosine": 0.9999999020635004
+      }
+    },
+    "pair148": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160348e-05,
+        "calibrated_fvu": 2.8347659930508834e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.273830897965882,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair155": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000107239534926,
+        "raw_fvu": 1.3366835201861193e-05,
+        "calibrated_fvu": 1.335533750374849e-05,
+        "cosine": 0.9999933223089523
+      },
+      "pizza": {
+        "scale": 1.2732388197856266,
+        "raw_fvu": 0.22693732173442058,
+        "calibrated_fvu": 0.18961609901693355,
+        "cosine": 0.9002132530589995
+      }
+    },
+    "pair156": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366396187665077,
+        "raw_fvu": 0.45344103851549916,
+        "calibrated_fvu": 0.18937927020940964,
+        "cosine": 0.9003447838414962
+      },
+      "pizza": {
+        "scale": 0.9999989683412327,
+        "raw_fvu": 1.1733533510470317e-06,
+        "calibrated_fvu": 1.173352286726272e-06,
+        "cosine": 0.9999994133236846
+      }
+    },
+    "pair157": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.854321518516042e-05,
+        "calibrated_fvu": 2.8347659930508882e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979658821,
+        "raw_fvu": 0.22687527857261616,
+        "calibrated_fvu": 0.18941781209614214,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair158": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366386263101369,
+        "raw_fvu": 0.45344276997282695,
+        "calibrated_fvu": 0.18937847773669678,
+        "cosine": 0.9003452239354098
+      },
+      "pizza": {
+        "scale": 0.9999974094446175,
+        "raw_fvu": 1.957479474919319e-07,
+        "calibrated_fvu": 1.957412364812854e-07,
+        "cosine": 0.999999902129377
+      }
+    },
+    "pair163": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401364603811,
+        "raw_fvu": 0.45343931403114796,
+        "calibrated_fvu": 0.18937846546811865,
+        "cosine": 0.9003452307486731
+      },
+      "pizza": {
+        "scale": 0.9999997815066782,
+        "raw_fvu": 1.806065075592209e-07,
+        "calibrated_fvu": 1.8060645981987712e-07,
+        "cosine": 0.9999999096967659
+      }
+    },
+    "pair164": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.8543215184888843e-05,
+        "calibrated_fvu": 2.8347659930563817e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243686,
+        "calibrated_fvu": 0.18941781209604244,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair169": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138414,
+        "raw_fvu": 2.8543215185160348e-05,
+        "calibrated_fvu": 2.8347659930508834e-05,
+        "cosine": 0.9999858260695849
+      },
+      "pizza": {
+        "scale": 1.273830897965882,
+        "raw_fvu": 0.2268752785726162,
+        "calibrated_fvu": 0.1894178120961422,
+        "cosine": 0.9003233796274858
+      }
+    },
+    "pair170": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401451679873,
+        "raw_fvu": 0.4534393068066492,
+        "calibrated_fvu": 0.1893784842369047,
+        "cosine": 0.9003452203255679
+      },
+      "pizza": {
+        "scale": 0.9999997951841135,
+        "raw_fvu": 2.0376007205639764e-07,
+        "calibrated_fvu": 2.0376003010684171e-07,
+        "cosine": 0.9999998981199796
+      }
+    },
+    "pair175": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366373008015482,
+        "raw_fvu": 0.4534458157089094,
+        "calibrated_fvu": 0.1893785067633181,
+        "cosine": 0.9003452078156922
+      },
+      "pizza": {
+        "scale": 0.9999953274076498,
+        "raw_fvu": 2.315709219816658e-07,
+        "calibrated_fvu": 2.3154908866341744e-07,
+        "cosine": 0.9999998842254487
+      }
+    },
+    "pair176": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999503029477852,
+        "raw_fvu": 4.9699522129427916e-05,
+        "calibrated_fvu": 4.969705220968135e-05,
+        "cosine": 0.9999751511651629
+      },
+      "pizza": {
+        "scale": 1.273238992753094,
+        "raw_fvu": 0.22672257763846576,
+        "calibrated_fvu": 0.18939094878619447,
+        "cosine": 0.9003382982045167
+      }
+    },
+    "pair183": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398850114476,
+        "raw_fvu": 0.45344018890390236,
+        "calibrated_fvu": 0.18937891162146894,
+        "cosine": 0.9003449829807079
+      },
+      "pizza": {
+        "scale": 0.9999993865443375,
+        "raw_fvu": 7.309910175256018e-07,
+        "calibrated_fvu": 7.309906411975657e-07,
+        "cosine": 0.9999996345046125
+      }
+    },
+    "pair184": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134721,
+        "raw_fvu": 2.8543215184889033e-05,
+        "calibrated_fvu": 2.834765993056384e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979654902,
+        "raw_fvu": 0.22687527857243692,
+        "calibrated_fvu": 0.18941781209604247,
+        "cosine": 0.9003233796275412
+      }
+    },
+    "pair191": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366253892794953,
+        "raw_fvu": 0.45348344515947353,
+        "calibrated_fvu": 0.18939398247986958,
+        "cosine": 0.9003366134508417
+      },
+      "pizza": {
+        "scale": 0.9999766174351425,
+        "raw_fvu": 1.932326613799596e-05,
+        "calibrated_fvu": 1.9322719378652265e-05,
+        "cosine": 0.9999903385936393
+      }
+    },
+    "pair192": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134717,
+        "raw_fvu": 2.8543215184888772e-05,
+        "calibrated_fvu": 2.8347659930563776e-05,
+        "cosine": 0.9999858260695844
+      },
+      "pizza": {
+        "scale": 1.2738308979654898,
+        "raw_fvu": 0.22687527857243683,
+        "calibrated_fvu": 0.18941781209604244,
+        "cosine": 0.9003233796275409
+      }
+    },
+    "pair193": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366395505778693,
+        "raw_fvu": 0.4534411941875897,
+        "calibrated_fvu": 0.1893792702064007,
+        "cosine": 0.9003447838431672
+      },
+      "pizza": {
+        "scale": 0.9999988612342193,
+        "raw_fvu": 1.1733498716533756e-06,
+        "calibrated_fvu": 1.173348574864441e-06,
+        "cosine": 0.9999994133255403
+      }
+    },
+    "pair194": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577466154839,
+        "raw_fvu": 0.0004402490183062026,
+        "calibrated_fvu": 0.0004401903290052924,
+        "cosine": 0.9997798806092242
+      },
+      "pizza": {
+        "scale": 1.2729647869917273,
+        "raw_fvu": 0.22700098674255229,
+        "calibrated_fvu": 0.18974444965705933,
+        "cosine": 0.9001419612166409
+      }
+    },
+    "pair201": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0002404263858302,
+        "raw_fvu": 1.4251656288207769e-05,
+        "calibrated_fvu": 1.4193880046884934e-05,
+        "cosine": 0.999992903034793
+      },
+      "pizza": {
+        "scale": 1.2735793455917683,
+        "raw_fvu": 0.22680347288827626,
+        "calibrated_fvu": 0.1893991630244348,
+        "cosine": 0.9003337364419736
+      }
+    },
+    "pair202": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6350603872364496,
+        "raw_fvu": 0.4570672176195284,
+        "calibrated_fvu": 0.1893784842369047,
+        "cosine": 0.9003452203255679
+      },
+      "pizza": {
+        "scale": 0.9975183971447843,
+        "raw_fvu": 6.392790825043266e-06,
+        "calibrated_fvu": 2.037600301068414e-07,
+        "cosine": 0.9999998981199797
+      }
+    },
+    "pair209": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366381439758745,
+        "raw_fvu": 0.4534444054701607,
+        "calibrated_fvu": 0.18937927021192447,
+        "cosine": 0.9003447838400995
+      },
+      "pizza": {
+        "scale": 0.9999966518201301,
+        "raw_fvu": 1.1733665994571997e-06,
+        "calibrated_fvu": 1.1733553890868445e-06,
+        "cosine": 0.9999994133221333
+      }
+    },
+    "pair210": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577466151191,
+        "raw_fvu": 0.00044024901830639956,
+        "calibrated_fvu": 0.0004401903290053126,
+        "cosine": 0.9997798806092244
+      },
+      "pizza": {
+        "scale": 1.2729647869913396,
+        "raw_fvu": 0.22700098674237534,
+        "calibrated_fvu": 0.18974444965696088,
+        "cosine": 0.9001419612166955
+      }
+    },
+    "pair213": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182138396,
+        "raw_fvu": 2.8543215185158986e-05,
+        "calibrated_fvu": 2.834765993050903e-05,
+        "cosine": 0.9999858260695845
+      },
+      "pizza": {
+        "scale": 1.2738308979658801,
+        "raw_fvu": 0.2268752785726153,
+        "calibrated_fvu": 0.18941781209614164,
+        "cosine": 0.9003233796274859
+      }
+    },
+    "pair214": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366381439758408,
+        "raw_fvu": 0.45344440547023757,
+        "calibrated_fvu": 0.18937927021192447,
+        "cosine": 0.9003447838400994
+      },
+      "pizza": {
+        "scale": 0.9999966518200774,
+        "raw_fvu": 1.173366599457564e-06,
+        "calibrated_fvu": 1.1733553890868549e-06,
+        "cosine": 0.9999994133221334
+      }
+    },
+    "pair219": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997577384315892,
+        "raw_fvu": 0.00044024902272400484,
+        "calibrated_fvu": 0.0004401903294567396,
+        "cosine": 0.9997798806089985
+      },
+      "pizza": {
+        "scale": 1.2729647783053923,
+        "raw_fvu": 0.22700098277426994,
+        "calibrated_fvu": 0.1897444474500074,
+        "cosine": 0.9001419624425875
+      }
+    },
+    "pair220": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366315733109242,
+        "raw_fvu": 0.453466664912854,
+        "calibrated_fvu": 0.18939003537176902,
+        "cosine": 0.9003388054661595
+      },
+      "pizza": {
+        "scale": 0.9999871154365209,
+        "raw_fvu": 1.2884729493356984e-05,
+        "calibrated_fvu": 1.2884563479241922e-05,
+        "cosine": 0.9999935576975089
+      }
+    },
+    "pair227": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999711227035953,
+        "raw_fvu": 2.887813032703973e-05,
+        "calibrated_fvu": 2.8877296404710663e-05,
+        "cosine": 0.9999855612475589
+      },
+      "pizza": {
+        "scale": 1.2732590333515732,
+        "raw_fvu": 0.22671863637328465,
+        "calibrated_fvu": 0.18938230854696117,
+        "cosine": 0.9003430965210087
+      }
+    },
+    "pair228": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366397298680888,
+        "raw_fvu": 0.4534402506374834,
+        "calibrated_fvu": 0.18937847786839354,
+        "cosine": 0.900345223862273
+      },
+      "pizza": {
+        "scale": 0.9999991428535677,
+        "raw_fvu": 1.9590443510411077e-07,
+        "calibrated_fvu": 1.9590370040298908e-07,
+        "cosine": 0.9999999020481449
+      }
+    },
+    "pair229": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997187575775018,
+        "raw_fvu": 2.8652642336241406e-05,
+        "calibrated_fvu": 2.8573502787578667e-05,
+        "cosine": 0.999985713146549
+      },
+      "pizza": {
+        "scale": 1.2729465250371013,
+        "raw_fvu": 0.2266406189916724,
+        "calibrated_fvu": 0.18937081983769874,
+        "cosine": 0.9003494766824165
+      }
+    },
+    "pair230": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366397298681183,
+        "raw_fvu": 0.4534402506374159,
+        "calibrated_fvu": 0.18937847786839357,
+        "cosine": 0.9003452238622731
+      },
+      "pizza": {
+        "scale": 0.9999991428536141,
+        "raw_fvu": 1.959044351040117e-07,
+        "calibrated_fvu": 1.9590370040296973e-07,
+        "cosine": 0.9999999020481449
+      }
+    },
+    "pair235": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0004424182134954,
+        "raw_fvu": 2.854321518490556e-05,
+        "calibrated_fvu": 2.8347659930559883e-05,
+        "cosine": 0.9999858260695847
+      },
+      "pizza": {
+        "scale": 1.273830897965529,
+        "raw_fvu": 0.2268752785724335,
+        "calibrated_fvu": 0.18941781209603004,
+        "cosine": 0.9003233796275477
+      }
+    },
+    "pair236": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388981347918,
+        "raw_fvu": 0.45344268382333797,
+        "calibrated_fvu": 0.18937927036863164,
+        "cosine": 0.9003447837530733
+      },
+      "pizza": {
+        "scale": 0.9999978364120358,
+        "raw_fvu": 1.1735533875175639e-06,
+        "calibrated_fvu": 1.1735487063899235e-06,
+        "cosine": 0.9999994132254745
+      }
+    },
+    "T0-clock": {
+      "target": "T0",
+      "arm": "clock",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9271131935022993,
+        "raw_fvu": 0.07848504617887839,
+        "calibrated_fvu": 0.07275408787226241,
+        "cosine": 0.9629360893266686
+      },
+      "pizza": {
+        "scale": 1.2732486133823961,
+        "raw_fvu": 0.1658415484541923,
+        "calibrated_fvu": 0.12556842231567214,
+        "cosine": 0.9351104628247551
+      }
+    },
+    "T0-pizza": {
+      "target": "T0",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366243066911891,
+        "raw_fvu": 0.45344848384710407,
+        "calibrated_fvu": 0.1893384606173033,
+        "cosine": 0.9003674468697193
+      },
+      "pizza": {
+        "scale": 0.9999007808952299,
+        "raw_fvu": 9.911727542978521e-05,
+        "calibrated_fvu": 9.910743002108177e-05,
+        "cosine": 0.999950445057143
+      }
+    },
+    "pair001": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": true,
+      "kind": "agent",
+      "closer": "undefined",
+      "clock": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      },
+      "pizza": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      }
+    },
+    "pair002": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999963218089293,
+        "raw_fvu": 3.678204599315491e-06,
+        "calibrated_fvu": 3.678191070176174e-06,
+        "cosine": 0.9999981609027737
+      },
+      "pizza": {
+        "scale": 1.2732751469588746,
+        "raw_fvu": 0.2267220087769225,
+        "calibrated_fvu": 0.18938221846134193,
+        "cosine": 0.900343146549502
+      }
+    },
+    "pair007": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398843104164,
+        "raw_fvu": 0.4534398307675441,
+        "calibrated_fvu": 0.18937837808381283,
+        "cosine": 0.9003452792768935
+      },
+      "pizza": {
+        "scale": 0.9999993854431959,
+        "raw_fvu": 7.280771504611675e-08,
+        "calibrated_fvu": 7.280733736561487e-08,
+        "cosine": 0.9999999635963304
+      }
+    },
+    "pair008": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712758,
+        "raw_fvu": 3.864055043116541e-06,
+        "calibrated_fvu": 3.854545912116042e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.273398728674581,
+        "raw_fvu": 0.226755080384581,
+        "calibrated_fvu": 0.1893890805758925,
+        "cosine": 0.900339335708547
+      }
+    },
+    "pair015": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366279734717536,
+        "raw_fvu": 0.4534775396657961,
+        "calibrated_fvu": 0.18939397455638438,
+        "cosine": 0.9003366178511323
+      },
+      "pizza": {
+        "scale": 0.9999806765441204,
+        "raw_fvu": 1.9313318203365444e-05,
+        "calibrated_fvu": 1.931294480019896e-05,
+        "cosine": 0.9999903434809755
+      }
+    },
+    "pair016": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000209617852884,
+        "raw_fvu": 3.83826322675208e-06,
+        "calibrated_fvu": 3.837823850416348e-06,
+        "cosine": 0.9999980810862336
+      },
+      "pizza": {
+        "scale": 1.273300406215282,
+        "raw_fvu": 0.22673497994587366,
+        "calibrated_fvu": 0.189390132902398,
+        "cosine": 0.900338751302865
+      }
+    },
+    "pair021": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.999993912642793,
+        "raw_fvu": 6.087394262349068e-06,
+        "calibrated_fvu": 6.08735720620573e-06,
+        "cosine": 0.9999969563167646
+      },
+      "pizza": {
+        "scale": 1.2732797240797433,
+        "raw_fvu": 0.22671556866170042,
+        "calibrated_fvu": 0.1893744375563466,
+        "cosine": 0.900347467616616
+      }
+    },
+    "pair022": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908673,
+        "raw_fvu": 0.4534426823255156,
+        "calibrated_fvu": 0.18937927036863164,
+        "cosine": 0.9003447837530734
+      },
+      "pizza": {
+        "scale": 0.9999978374425638,
+        "raw_fvu": 1.1735533830593754e-06,
+        "calibrated_fvu": 1.1735487063899716e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair029": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000188791962045,
+        "raw_fvu": 9.26595111943391e-06,
+        "calibrated_fvu": 9.230322497556874e-06,
+        "cosine": 0.9999953848281015
+      },
+      "pizza": {
+        "scale": 1.2735136254975707,
+        "raw_fvu": 0.2267854952087552,
+        "calibrated_fvu": 0.18939510814294117,
+        "cosine": 0.9003359883160612
+      }
+    },
+    "pair030": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402346948705,
+        "raw_fvu": 0.4534390308443441,
+        "calibrated_fvu": 0.18937837808346883,
+        "cosine": 0.9003452792770846
+      },
+      "pizza": {
+        "scale": 0.999999935808084,
+        "raw_fvu": 7.280691715143209e-08,
+        "calibrated_fvu": 7.28069130308298e-08,
+        "cosine": 0.9999999635965426
+      }
+    },
+    "pair033": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000188791962045,
+        "raw_fvu": 9.26595111943391e-06,
+        "calibrated_fvu": 9.230322497556874e-06,
+        "cosine": 0.9999953848281015
+      },
+      "pizza": {
+        "scale": 1.2735136254975707,
+        "raw_fvu": 0.2267854952087552,
+        "calibrated_fvu": 0.18939510814294117,
+        "cosine": 0.9003359883160612
+      }
+    },
+    "pair034": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636640216231044,
+        "raw_fvu": 0.4534390494894458,
+        "calibrated_fvu": 0.18937834321874217,
+        "cosine": 0.9003452986389487
+      },
+      "pizza": {
+        "scale": 0.9999999068061078,
+        "raw_fvu": 2.9797059664566474e-08,
+        "calibrated_fvu": 2.979705097946356e-08,
+        "cosine": 0.9999999851014746
+      }
+    },
+    "pair037": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908969,
+        "raw_fvu": 0.453442682325448,
+        "calibrated_fvu": 0.1893792703686316,
+        "cosine": 0.9003447837530734
+      },
+      "pizza": {
+        "scale": 0.9999978374426103,
+        "raw_fvu": 1.173553383059202e-06,
+        "calibrated_fvu": 1.173548706389999e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair038": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712775,
+        "raw_fvu": 3.864055043116861e-06,
+        "calibrated_fvu": 3.854545912115973e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286745831,
+        "raw_fvu": 0.22675508038458186,
+        "calibrated_fvu": 0.18938908057589296,
+        "cosine": 0.9003393357085466
+      }
+    },
+    "pair043": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999940558612779,
+        "raw_fvu": 5.944174058706827e-06,
+        "calibrated_fvu": 5.944138725711654e-06,
+        "cosine": 0.9999970279262205
+      },
+      "pizza": {
+        "scale": 1.2732798678920416,
+        "raw_fvu": 0.2267155355978331,
+        "calibrated_fvu": 0.18937437053922224,
+        "cosine": 0.9003475048339823
+      }
+    },
+    "pair044": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366381439758743,
+        "raw_fvu": 0.45344440547016185,
+        "calibrated_fvu": 0.18937927021192444,
+        "cosine": 0.9003447838400996
+      },
+      "pizza": {
+        "scale": 0.9999966518201298,
+        "raw_fvu": 1.1733665994571851e-06,
+        "calibrated_fvu": 1.1733553890868265e-06,
+        "cosine": 0.9999994133221333
+      }
+    },
+    "pair053": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366403055962672,
+        "raw_fvu": 0.4534388689779011,
+        "calibrated_fvu": 0.18937837808381283,
+        "cosine": 0.9003452792768936
+      },
+      "pizza": {
+        "scale": 1.0000000471761508,
+        "raw_fvu": 7.280733959121084e-08,
+        "calibrated_fvu": 7.280733736562197e-08,
+        "cosine": 0.9999999635963305
+      }
+    },
+    "pair054": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999963218085578,
+        "raw_fvu": 3.6782045993182418e-06,
+        "calibrated_fvu": 3.6781910701761924e-06,
+        "cosine": 0.9999981609027739
+      },
+      "pizza": {
+        "scale": 1.2732751469584407,
+        "raw_fvu": 0.226722008776782,
+        "calibrated_fvu": 0.18938221846129222,
+        "cosine": 0.9003431465495298
+      }
+    },
+    "pair059": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366381439758446,
+        "raw_fvu": 0.4534444054702296,
+        "calibrated_fvu": 0.18937927021192444,
+        "cosine": 0.9003447838400997
+      },
+      "pizza": {
+        "scale": 0.999996651820083,
+        "raw_fvu": 1.1733665994575008e-06,
+        "calibrated_fvu": 1.1733553890868301e-06,
+        "cosine": 0.9999994133221333
+      }
+    },
+    "pair060": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000097524471278,
+        "raw_fvu": 3.864055043116919e-06,
+        "calibrated_fvu": 3.854545912115965e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286745834,
+        "raw_fvu": 0.22675508038458206,
+        "calibrated_fvu": 0.189389080575893,
+        "cosine": 0.9003393357085467
+      }
+    },
+    "pair065": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908674,
+        "raw_fvu": 0.4534426823255155,
+        "calibrated_fvu": 0.18937927036863164,
+        "cosine": 0.9003447837530735
+      },
+      "pizza": {
+        "scale": 0.9999978374425638,
+        "raw_fvu": 1.1735533830593906e-06,
+        "calibrated_fvu": 1.1735487063899872e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair066": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709054,
+        "raw_fvu": 3.86405504305248e-06,
+        "calibrated_fvu": 3.8545459121241545e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286741881,
+        "raw_fvu": 0.22675508038440126,
+        "calibrated_fvu": 0.18938908057579248,
+        "cosine": 0.9003393357086024
+      }
+    },
+    "pair067": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908969,
+        "raw_fvu": 0.453442682325448,
+        "calibrated_fvu": 0.1893792703686316,
+        "cosine": 0.9003447837530734
+      },
+      "pizza": {
+        "scale": 0.9999978374426103,
+        "raw_fvu": 1.173553383059202e-06,
+        "calibrated_fvu": 1.173548706389999e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair068": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709238,
+        "raw_fvu": 3.864055043055673e-06,
+        "calibrated_fvu": 3.854545912123791e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286742072,
+        "raw_fvu": 0.22675508038441033,
+        "calibrated_fvu": 0.18938908057579765,
+        "cosine": 0.9003393357085996
+      }
+    },
+    "pair073": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398828153403,
+        "raw_fvu": 0.4534398106725306,
+        "calibrated_fvu": 0.1893783432179327,
+        "cosine": 0.9003452986393984
+      },
+      "pizza": {
+        "scale": 0.9999993830948115,
+        "raw_fvu": 2.979643302415113e-08,
+        "calibrated_fvu": 2.979605245168145e-08,
+        "cosine": 0.9999999851019735
+      }
+    },
+    "pair074": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999963218089297,
+        "raw_fvu": 3.678204599315494e-06,
+        "calibrated_fvu": 3.6781910701761797e-06,
+        "cosine": 0.9999981609027739
+      },
+      "pizza": {
+        "scale": 1.2732751469588748,
+        "raw_fvu": 0.22672200877692258,
+        "calibrated_fvu": 0.18938221846134198,
+        "cosine": 0.9003431465495021
+      }
+    },
+    "pair083": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398836543398,
+        "raw_fvu": 0.45343983226536033,
+        "calibrated_fvu": 0.18937837808381283,
+        "cosine": 0.9003452792768936
+      },
+      "pizza": {
+        "scale": 0.9999993844126664,
+        "raw_fvu": 7.280771631382089e-08,
+        "calibrated_fvu": 7.280733736561672e-08,
+        "cosine": 0.9999999635963307
+      }
+    },
+    "pair084": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999340946648,
+        "raw_fvu": 4.090562555408702e-06,
+        "calibrated_fvu": 4.086218487373736e-06,
+        "cosine": 0.9999979568886692
+      },
+      "pizza": {
+        "scale": 1.2732006350140257,
+        "raw_fvu": 0.2267005986990341,
+        "calibrated_fvu": 0.18937653816046357,
+        "cosine": 0.9003463010639497
+      }
+    },
+    "pair089": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366387943942445,
+        "raw_fvu": 0.45344292058251434,
+        "calibrated_fvu": 0.18937927024853615,
+        "cosine": 0.9003447838197675
+      },
+      "pizza": {
+        "scale": 0.9999976734620134,
+        "raw_fvu": 1.1734059668238523e-06,
+        "calibrated_fvu": 1.1734005540260155e-06,
+        "cosine": 0.9999994132995506
+      }
+    },
+    "pair090": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0001453968343466,
+        "raw_fvu": 5.865360357894461e-06,
+        "calibrated_fvu": 5.844226388076226e-06,
+        "cosine": 0.9999970778825369
+      },
+      "pizza": {
+        "scale": 1.2734545201945868,
+        "raw_fvu": 0.2267748653685197,
+        "calibrated_fvu": 0.18939726652831188,
+        "cosine": 0.9003347896597621
+      }
+    },
+    "pair091": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999912105037677,
+        "raw_fvu": 8.78957348747971e-06,
+        "calibrated_fvu": 8.78949623155665e-06,
+        "cosine": 0.9999956052422271
+      },
+      "pizza": {
+        "scale": 1.2732679480770879,
+        "raw_fvu": 0.22672525522745585,
+        "calibrated_fvu": 0.1893872413219923,
+        "cosine": 0.900340357130573
+      }
+    },
+    "pair092": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366395499735849,
+        "raw_fvu": 0.4534411771843668,
+        "calibrated_fvu": 0.18937924294221858,
+        "cosine": 0.9003447989841346
+      },
+      "pizza": {
+        "scale": 0.9999988602850426,
+        "raw_fvu": 1.1397162037771261e-06,
+        "calibrated_fvu": 1.1397149048254615e-06,
+        "cosine": 0.9999994301423853
+      }
+    },
+    "pair099": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712775,
+        "raw_fvu": 3.864055043116876e-06,
+        "calibrated_fvu": 3.8545459121159815e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286745831,
+        "raw_fvu": 0.22675508038458186,
+        "calibrated_fvu": 0.18938908057589296,
+        "cosine": 0.9003393357085466
+      }
+    },
+    "pair100": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366399868545097,
+        "raw_fvu": 0.45343981863411864,
+        "calibrated_fvu": 0.18937870730007733,
+        "cosine": 0.9003450964490909
+      },
+      "pizza": {
+        "scale": 0.9999995465138937,
+        "raw_fvu": 4.789356694540006e-07,
+        "calibrated_fvu": 4.78935463804264e-07,
+        "cosine": 0.9999997605322395
+      }
+    },
+    "pair103": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000057127518012,
+        "raw_fvu": 3.887417049063878e-06,
+        "calibrated_fvu": 3.887384414030478e-06,
+        "cosine": 0.9999980563059041
+      },
+      "pizza": {
+        "scale": 1.273286914823643,
+        "raw_fvu": 0.22672492632223334,
+        "calibrated_fvu": 0.1893826292371759,
+        "cosine": 0.9003429184276532
+      }
+    },
+    "pair104": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401459084278,
+        "raw_fvu": 0.45343930505765023,
+        "calibrated_fvu": 0.18937848415001574,
+        "cosine": 0.9003452203738213
+      },
+      "pizza": {
+        "scale": 0.9999997963471576,
+        "raw_fvu": 2.036528834642593e-07,
+        "calibrated_fvu": 2.0365284198977066e-07,
+        "cosine": 0.9999998981735738
+      }
+    },
+    "pair109": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366372426868376,
+        "raw_fvu": 0.45344583811778244,
+        "calibrated_fvu": 0.18937834321793273,
+        "cosine": 0.9003452986393984
+      },
+      "pizza": {
+        "scale": 0.9999952361242163,
+        "raw_fvu": 2.9818747179712756e-08,
+        "calibrated_fvu": 2.9796052451677528e-08,
+        "cosine": 0.9999999851019737
+      }
+    },
+    "pair110": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709054,
+        "raw_fvu": 3.86405504305248e-06,
+        "calibrated_fvu": 3.8545459121241545e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286741881,
+        "raw_fvu": 0.22675508038440126,
+        "calibrated_fvu": 0.18938908057579248,
+        "cosine": 0.9003393357086024
+      }
+    },
+    "pair115": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000996288799442,
+        "raw_fvu": 3.8668417011267444e-06,
+        "calibrated_fvu": 3.856917803203452e-06,
+        "cosine": 0.9999980715392391
+      },
+      "pizza": {
+        "scale": 1.2734013557383033,
+        "raw_fvu": 0.22675570980742057,
+        "calibrated_fvu": 0.18938914924472613,
+        "cosine": 0.9003392975735722
+      }
+    },
+    "pair116": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908964,
+        "raw_fvu": 0.45344268232544904,
+        "calibrated_fvu": 0.1893792703686317,
+        "cosine": 0.9003447837530734
+      },
+      "pizza": {
+        "scale": 0.9999978374426096,
+        "raw_fvu": 1.1735533830591725e-06,
+        "calibrated_fvu": 1.1735487063899667e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair125": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366403956991146,
+        "raw_fvu": 0.45343926479182467,
+        "calibrated_fvu": 0.18937927021192444,
+        "cosine": 0.9003447838400996
+      },
+      "pizza": {
+        "scale": 1.0000001887048144,
+        "raw_fvu": 1.1733554246962504e-06,
+        "calibrated_fvu": 1.1733553890867988e-06,
+        "cosine": 0.9999994133221334
+      }
+    },
+    "pair126": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999340946646135,
+        "raw_fvu": 4.090562555430945e-06,
+        "calibrated_fvu": 4.086218487371395e-06,
+        "cosine": 0.9999979568886692
+      },
+      "pizza": {
+        "scale": 1.273200635013788,
+        "raw_fvu": 0.22670059869898318,
+        "calibrated_fvu": 0.18937653816046363,
+        "cosine": 0.9003463010639497
+      }
+    },
+    "pair131": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987899266,
+        "raw_fvu": 0.45344268232766327,
+        "calibrated_fvu": 0.18937927036863167,
+        "cosine": 0.9003447837530736
+      },
+      "pizza": {
+        "scale": 0.999997837441086,
+        "raw_fvu": 1.1735533830657031e-06,
+        "calibrated_fvu": 1.1735487063899085e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair132": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712775,
+        "raw_fvu": 3.864055043116865e-06,
+        "calibrated_fvu": 3.8545459121159645e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286745831,
+        "raw_fvu": 0.22675508038458192,
+        "calibrated_fvu": 0.18938908057589296,
+        "cosine": 0.9003393357085466
+      }
+    },
+    "pair137": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000097516062505,
+        "raw_fvu": 3.864053588378779e-06,
+        "calibrated_fvu": 3.854546096943391e-06,
+        "cosine": 0.9999980727250943
+      },
+      "pizza": {
+        "scale": 1.2733987197486145,
+        "raw_fvu": 0.22675507630610434,
+        "calibrated_fvu": 0.1893890783089423,
+        "cosine": 0.9003393369674889
+      }
+    },
+    "pair138": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401344158388,
+        "raw_fvu": 0.4534392599193434,
+        "calibrated_fvu": 0.1893783782904256,
+        "cosine": 0.9003452791621526
+      },
+      "pizza": {
+        "scale": 0.9999997782952226,
+        "raw_fvu": 7.306226841608629e-08,
+        "calibrated_fvu": 7.306221926305972e-08,
+        "cosine": 0.9999999634688895
+      }
+    },
+    "pair143": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402354706857,
+        "raw_fvu": 0.45343902369850514,
+        "calibrated_fvu": 0.18937837011213465,
+        "cosine": 0.9003452837039052
+      },
+      "pizza": {
+        "scale": 0.9999999370266929,
+        "raw_fvu": 6.297331106872237e-08,
+        "calibrated_fvu": 6.297330710308467e-08,
+        "cosine": 0.9999999685133462
+      }
+    },
+    "pair144": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0001887919620942,
+        "raw_fvu": 9.265951119449786e-06,
+        "calibrated_fvu": 9.230322497554111e-06,
+        "cosine": 0.9999953848281015
+      },
+      "pizza": {
+        "scale": 1.2735136254976234,
+        "raw_fvu": 0.22678549520877914,
+        "calibrated_fvu": 0.18939510814295443,
+        "cosine": 0.900335988316054
+      }
+    },
+    "pair149": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402354706859,
+        "raw_fvu": 0.45343902369850486,
+        "calibrated_fvu": 0.18937837011213465,
+        "cosine": 0.9003452837039052
+      },
+      "pizza": {
+        "scale": 0.9999999370266929,
+        "raw_fvu": 6.29733110687229e-08,
+        "calibrated_fvu": 6.297330710308525e-08,
+        "cosine": 0.9999999685133459
+      }
+    },
+    "pair150": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000097516263829,
+        "raw_fvu": 3.8640536232065126e-06,
+        "calibrated_fvu": 3.854546092518048e-06,
+        "cosine": 0.9999980727250967
+      },
+      "pizza": {
+        "scale": 1.2733987199623216,
+        "raw_fvu": 0.22675507640375195,
+        "calibrated_fvu": 0.189389078363218,
+        "cosine": 0.9003393369373471
+      }
+    },
+    "pair151": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999940558974212,
+        "raw_fvu": 5.944137910757639e-06,
+        "calibrated_fvu": 5.94410257819215e-06,
+        "cosine": 0.9999970279442945
+      },
+      "pizza": {
+        "scale": 1.2732798678326454,
+        "raw_fvu": 0.22671553568517566,
+        "calibrated_fvu": 0.1893743706441461,
+        "cosine": 0.9003475047757137
+      }
+    },
+    "pair152": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366371456570308,
+        "raw_fvu": 0.45344616935672893,
+        "calibrated_fvu": 0.18937850594394026,
+        "cosine": 0.9003452082707276
+      },
+      "pizza": {
+        "scale": 0.9999950837150604,
+        "raw_fvu": 2.3056245696237314e-07,
+        "calibrated_fvu": 2.3053828687268497e-07,
+        "cosine": 0.9999998847308499
+      }
+    },
+    "pair159": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999340946646135,
+        "raw_fvu": 4.090562555430897e-06,
+        "calibrated_fvu": 4.086218487371346e-06,
+        "cosine": 0.9999979568886692
+      },
+      "pizza": {
+        "scale": 1.273200635013788,
+        "raw_fvu": 0.22670059869898318,
+        "calibrated_fvu": 0.18937653816046363,
+        "cosine": 0.9003463010639497
+      }
+    },
+    "pair160": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402354706558,
+        "raw_fvu": 0.45343902369857325,
+        "calibrated_fvu": 0.18937837011213465,
+        "cosine": 0.9003452837039051
+      },
+      "pizza": {
+        "scale": 0.9999999370266459,
+        "raw_fvu": 6.297331106872497e-08,
+        "calibrated_fvu": 6.29733071030814e-08,
+        "cosine": 0.9999999685133459
+      }
+    },
+    "pair167": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366387594067078,
+        "raw_fvu": 0.45344239892163213,
+        "calibrated_fvu": 0.18937837808381283,
+        "cosine": 0.9003452792768933
+      },
+      "pizza": {
+        "scale": 0.9999976185054893,
+        "raw_fvu": 7.281300890832863e-08,
+        "calibrated_fvu": 7.280733736562375e-08,
+        "cosine": 0.9999999635963306
+      }
+    },
+    "pair168": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0001076749784048,
+        "raw_fvu": 4.590886666293435e-06,
+        "calibrated_fvu": 4.579295314742338e-06,
+        "cosine": 0.9999977103497216
+      },
+      "pizza": {
+        "scale": 1.273411447773119,
+        "raw_fvu": 0.22675862036889097,
+        "calibrated_fvu": 0.18938992942133326,
+        "cosine": 0.9003388643053607
+      }
+    },
+    "pair171": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709052,
+        "raw_fvu": 3.864055043052423e-06,
+        "calibrated_fvu": 3.854545912124174e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286741877,
+        "raw_fvu": 0.22675508038440118,
+        "calibrated_fvu": 0.1893890805757925,
+        "cosine": 0.9003393357086025
+      }
+    },
+    "pair172": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400722947695,
+        "raw_fvu": 0.45343940160812846,
+        "calibrated_fvu": 0.18937837809357075,
+        "cosine": 0.9003452792714746
+      },
+      "pizza": {
+        "scale": 0.9999996807188177,
+        "raw_fvu": 7.281947688878428e-08,
+        "calibrated_fvu": 7.281937494825326e-08,
+        "cosine": 0.9999999635903118
+      }
+    },
+    "pair179": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999135090135389,
+        "raw_fvu": 6.129759321849025e-06,
+        "calibrated_fvu": 6.12227738272422e-06,
+        "cosine": 0.9999969388566234
+      },
+      "pizza": {
+        "scale": 1.273175395258566,
+        "raw_fvu": 0.22669557639565596,
+        "calibrated_fvu": 0.1893769513749575,
+        "cosine": 0.9003460715886101
+      }
+    },
+    "pair180": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402289716526,
+        "raw_fvu": 0.45343901785823787,
+        "calibrated_fvu": 0.1893783394447584,
+        "cosine": 0.9003453007348025
+      },
+      "pizza": {
+        "scale": 0.9999999268183641,
+        "raw_fvu": 2.5141390355877857e-08,
+        "calibrated_fvu": 2.514138500032538e-08,
+        "cosine": 0.9999999874293075
+      }
+    },
+    "pair181": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000963063786383,
+        "raw_fvu": 3.8638459698923055e-06,
+        "calibrated_fvu": 3.854572873279473e-06,
+        "cosine": 0.9999980727117063
+      },
+      "pizza": {
+        "scale": 1.2733974356611326,
+        "raw_fvu": 0.22675448957724645,
+        "calibrated_fvu": 0.18938875218573178,
+        "cosine": 0.9003395180787459
+      }
+    },
+    "pair182": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636640271679313,
+        "raw_fvu": 0.4534389192768001,
+        "calibrated_fvu": 0.189378337842145,
+        "cosine": 0.9003453016248019
+      },
+      "pizza": {
+        "scale": 0.9999999939012398,
+        "raw_fvu": 2.3164367355346692e-08,
+        "calibrated_fvu": 2.3164367318151818e-08,
+        "cosine": 0.9999999884178163
+      }
+    },
+    "pair187": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636640275935637,
+        "raw_fvu": 0.45343891029338335,
+        "calibrated_fvu": 0.18937833893031547,
+        "cosine": 0.9003453010204944
+      },
+      "pizza": {
+        "scale": 1.0000000005868424,
+        "raw_fvu": 2.450675738544847e-08,
+        "calibrated_fvu": 2.4506757385104086e-08,
+        "cosine": 0.9999999877466212
+      }
+    },
+    "pair188": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709052,
+        "raw_fvu": 3.864055043052454e-06,
+        "calibrated_fvu": 3.854545912124185e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286741877,
+        "raw_fvu": 0.22675508038440123,
+        "calibrated_fvu": 0.18938908057579254,
+        "cosine": 0.9003393357086025
+      }
+    },
+    "pair195": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908673,
+        "raw_fvu": 0.4534426823255159,
+        "calibrated_fvu": 0.18937927036863167,
+        "cosine": 0.9003447837530737
+      },
+      "pizza": {
+        "scale": 0.9999978374425635,
+        "raw_fvu": 1.173553383059409e-06,
+        "calibrated_fvu": 1.1735487063900044e-06,
+        "cosine": 0.9999994132254746
+      }
+    },
+    "pair196": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712775,
+        "raw_fvu": 3.864055043116857e-06,
+        "calibrated_fvu": 3.854545912115958e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286745831,
+        "raw_fvu": 0.22675508038458192,
+        "calibrated_fvu": 0.18938908057589296,
+        "cosine": 0.9003393357085466
+      }
+    },
+    "pair203": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366398841154226,
+        "raw_fvu": 0.45343983121271286,
+        "calibrated_fvu": 0.18937837808381286,
+        "cosine": 0.9003452792768935
+      },
+      "pizza": {
+        "scale": 0.9999993851369104,
+        "raw_fvu": 7.280771542266837e-08,
+        "calibrated_fvu": 7.280733736561219e-08,
+        "cosine": 0.9999999635963307
+      }
+    },
+    "pair204": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000097516263829,
+        "raw_fvu": 3.864053623206532e-06,
+        "calibrated_fvu": 3.854546092518064e-06,
+        "cosine": 0.9999980727250967
+      },
+      "pizza": {
+        "scale": 1.2733987199623216,
+        "raw_fvu": 0.22675507640375195,
+        "calibrated_fvu": 0.189389078363218,
+        "cosine": 0.9003393369373471
+      }
+    },
+    "pair205": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366371456570313,
+        "raw_fvu": 0.4534461693567276,
+        "calibrated_fvu": 0.18937850594394026,
+        "cosine": 0.9003452082707276
+      },
+      "pizza": {
+        "scale": 0.9999950837150613,
+        "raw_fvu": 2.3056245696233542e-07,
+        "calibrated_fvu": 2.3053828687265625e-07,
+        "cosine": 0.9999998847308499
+      }
+    },
+    "pair206": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709052,
+        "raw_fvu": 3.8640550430524505e-06,
+        "calibrated_fvu": 3.854545912124186e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286741877,
+        "raw_fvu": 0.22675508038440123,
+        "calibrated_fvu": 0.1893890805757925,
+        "cosine": 0.9003393357086025
+      }
+    },
+    "pair211": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244709052,
+        "raw_fvu": 3.864055043052475e-06,
+        "calibrated_fvu": 3.854545912124201e-06,
+        "cosine": 0.9999980727251869
+      },
+      "pizza": {
+        "scale": 1.2733987286741877,
+        "raw_fvu": 0.22675508038440123,
+        "calibrated_fvu": 0.18938908057579254,
+        "cosine": 0.9003393357086025
+      }
+    },
+    "pair212": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400722947695,
+        "raw_fvu": 0.45343940160812846,
+        "calibrated_fvu": 0.18937837809357075,
+        "cosine": 0.9003452792714746
+      },
+      "pizza": {
+        "scale": 0.9999996807188177,
+        "raw_fvu": 7.281947688878428e-08,
+        "calibrated_fvu": 7.281937494825326e-08,
+        "cosine": 0.9999999635903118
+      }
+    },
+    "pair221": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366372987748585,
+        "raw_fvu": 0.45344581978345133,
+        "calibrated_fvu": 0.18937850594394023,
+        "cosine": 0.9003452082707276
+      },
+      "pizza": {
+        "scale": 0.9999953242242358,
+        "raw_fvu": 2.3056014995107078e-07,
+        "calibrated_fvu": 2.305382868726626e-07,
+        "cosine": 0.9999998847308497
+      }
+    },
+    "pair222": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999340946649861,
+        "raw_fvu": 4.090562555387478e-06,
+        "calibrated_fvu": 4.086218487377059e-06,
+        "cosine": 0.9999979568886692
+      },
+      "pizza": {
+        "scale": 1.2732006350141838,
+        "raw_fvu": 0.2267005986991641,
+        "calibrated_fvu": 0.18937653816056424,
+        "cosine": 0.900346301063894
+      }
+    },
+    "pair223": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401189074784,
+        "raw_fvu": 0.45343982144416617,
+        "calibrated_fvu": 0.18937915859499033,
+        "cosine": 0.900344845825759
+      },
+      "pizza": {
+        "scale": 0.9999997539355314,
+        "raw_fvu": 1.035662445930873e-06,
+        "calibrated_fvu": 1.0356623853831834e-06,
+        "cosine": 0.9999994821686731
+      }
+    },
+    "pair224": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000985812331156,
+        "raw_fvu": 3.865446796573602e-06,
+        "calibrated_fvu": 3.85573049030739e-06,
+        "cosine": 0.9999980721328967
+      },
+      "pizza": {
+        "scale": 1.2734000478952798,
+        "raw_fvu": 0.22675539645449216,
+        "calibrated_fvu": 0.1893891150545249,
+        "cosine": 0.9003393165609701
+      }
+    },
+    "pair231": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712775,
+        "raw_fvu": 3.864055043116857e-06,
+        "calibrated_fvu": 3.854545912115958e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.2733987286745831,
+        "raw_fvu": 0.22675508038458192,
+        "calibrated_fvu": 0.18938908057589296,
+        "cosine": 0.9003393357085466
+      }
+    },
+    "pair232": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402947839602,
+        "raw_fvu": 0.4534388701539101,
+        "calibrated_fvu": 0.18937834321793273,
+        "cosine": 0.9003452986393983
+      },
+      "pizza": {
+        "scale": 1.0000000301927658,
+        "raw_fvu": 2.979605336326683e-08,
+        "calibrated_fvu": 2.9796052451663806e-08,
+        "cosine": 0.9999999851019736
+      }
+    },
+    "pair237": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000975244712758,
+        "raw_fvu": 3.864055043116561e-06,
+        "calibrated_fvu": 3.8545459121160314e-06,
+        "cosine": 0.9999980727251867
+      },
+      "pizza": {
+        "scale": 1.273398728674581,
+        "raw_fvu": 0.22675508038458103,
+        "calibrated_fvu": 0.1893890805758925,
+        "cosine": 0.9003393357085469
+      }
+    },
+    "pair238": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6350545158862403,
+        "raw_fvu": 0.45708071001615813,
+        "calibrated_fvu": 0.18937837808381283,
+        "cosine": 0.9003452792768936
+      },
+      "pizza": {
+        "scale": 0.9975091747464621,
+        "raw_fvu": 6.308040396548616e-06,
+        "calibrated_fvu": 7.28073373656277e-08,
+        "cosine": 0.9999999635963307
+      }
+    },
+    "T1-clock": {
+      "target": "T1",
+      "arm": "clock",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9267817642738793,
+        "raw_fvu": 0.07896374884395209,
+        "calibrated_fvu": 0.07317906812188761,
+        "cosine": 0.9627153950561468
+      },
+      "pizza": {
+        "scale": 1.2732805538458591,
+        "raw_fvu": 0.1655929540267219,
+        "calibrated_fvu": 0.1253000715989093,
+        "cosine": 0.9352539379233271
+      }
+    },
+    "T1-pizza": {
+      "target": "T1",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402769229261,
+        "raw_fvu": 0.45343889019067807,
+        "calibrated_fvu": 0.18937831245829534,
+        "cosine": 0.9003453157215319
+      },
+      "pizza": {
+        "scale": 0.9999999973545065,
+        "raw_fvu": 1.4165475183974992e-09,
+        "calibrated_fvu": 1.416547511398863e-09,
+        "cosine": 0.9999999992917262
+      }
+    },
+    "pair005": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": true,
+      "kind": "agent",
+      "closer": "undefined",
+      "clock": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      },
+      "pizza": {
+        "scale": 0.0,
+        "raw_fvu": null,
+        "calibrated_fvu": null,
+        "cosine": null
+      }
+    },
+    "pair006": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9998777354216127,
+        "raw_fvu": 0.0001222795288433711,
+        "calibrated_fvu": 0.00012226457838833182,
+        "cosine": 0.9999388658421132
+      },
+      "pizza": {
+        "scale": 1.2731656526575277,
+        "raw_fvu": 0.22673980501074906,
+        "calibrated_fvu": 0.18942550589779375,
+        "cosine": 0.9003191068183581
+      }
+    },
+    "pair009": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758926877991,
+        "raw_fvu": 5.806124355791973e-05,
+        "calibrated_fvu": 5.748617985591739e-05,
+        "cosine": 0.9999712564969776
+      },
+      "pizza": {
+        "scale": 1.2742285079954283,
+        "raw_fvu": 0.22698976116896588,
+        "calibrated_fvu": 0.18944828947384423,
+        "cosine": 0.9003064536735008
+      }
+    },
+    "pair010": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400353852363,
+        "raw_fvu": 0.4534396522654903,
+        "calibrated_fvu": 0.18937862487700882,
+        "cosine": 0.9003451422221319
+      },
+      "pizza": {
+        "scale": 0.9999996227433258,
+        "raw_fvu": 3.7725677068868815e-07,
+        "calibrated_fvu": 3.7725662836603626e-07,
+        "cosine": 0.9999998113716679
+      }
+    },
+    "pair017": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589263713879,
+        "raw_fvu": 5.806124295471058e-05,
+        "calibrated_fvu": 5.7486180019865176e-05,
+        "cosine": 0.9999712564968956
+      },
+      "pizza": {
+        "scale": 1.2742285071379016,
+        "raw_fvu": 0.22698976124264558,
+        "calibrated_fvu": 0.18944828974430994,
+        "cosine": 0.9003064535232935
+      }
+    },
+    "pair018": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278901621164,
+        "raw_fvu": 0.45346743647487264,
+        "calibrated_fvu": 0.18937870730760925,
+        "cosine": 0.9003450964449081
+      },
+      "pizza": {
+        "scale": 0.9999805456858631,
+        "raw_fvu": 4.793232401655056e-07,
+        "calibrated_fvu": 4.789447552820488e-07,
+        "cosine": 0.9999997605275939
+      }
+    },
+    "pair023": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9995892278686657,
+        "raw_fvu": 5.6499624928666855e-05,
+        "calibrated_fvu": 5.633076198980054e-05,
+        "cosine": 0.9999718342223494
+      },
+      "pizza": {
+        "scale": 1.2727874023657177,
+        "raw_fvu": 0.22662089466581029,
+        "calibrated_fvu": 0.18938592319627046,
+        "cosine": 0.9003410891455136
+      }
+    },
+    "pair024": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636639549973589,
+        "raw_fvu": 0.45344117718435695,
+        "calibrated_fvu": 0.18937924294221856,
+        "cosine": 0.9003447989841344
+      },
+      "pizza": {
+        "scale": 0.9999988602850493,
+        "raw_fvu": 1.1397162037770937e-06,
+        "calibrated_fvu": 1.139714904825444e-06,
+        "cosine": 0.9999994301423853
+      }
+    },
+    "pair027": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9998777485406497,
+        "raw_fvu": 0.00012226640659785163,
+        "calibrated_fvu": 0.00012225145935121563,
+        "cosine": 0.9999388724020328
+      },
+      "pizza": {
+        "scale": 1.273165708828815,
+        "raw_fvu": 0.2267397589782628,
+        "calibrated_fvu": 0.18942544500895092,
+        "cosine": 0.9003191406335027
+      }
+    },
+    "pair028": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366403524497302,
+        "raw_fvu": 0.45343898399127985,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 1.0000001207710283,
+        "raw_fvu": 4.789447698676728e-07,
+        "calibrated_fvu": 4.78944755282042e-07,
+        "cosine": 0.9999997605275937
+      }
+    },
+    "pair031": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000088286900733,
+        "raw_fvu": 9.692439909902162e-05,
+        "calibrated_fvu": 9.691660665360697e-05,
+        "cosine": 0.9999515405225129
+      },
+      "pizza": {
+        "scale": 1.2733871805887715,
+        "raw_fvu": 0.22682430207116255,
+        "calibrated_fvu": 0.18946424571467102,
+        "cosine": 0.90029759206905
+      }
+    },
+    "pair032": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400347291595,
+        "raw_fvu": 0.4534396537633046,
+        "calibrated_fvu": 0.18937862487700882,
+        "cosine": 0.9003451422221318
+      },
+      "pizza": {
+        "scale": 0.9999996217127961,
+        "raw_fvu": 3.7725677146729825e-07,
+        "calibrated_fvu": 3.772566283660352e-07,
+        "cosine": 0.999999811371668
+      }
+    },
+    "pair039": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758934470486,
+        "raw_fvu": 5.806125273911885e-05,
+        "calibrated_fvu": 5.748617753962013e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367104,
+        "raw_fvu": 0.22698976516732575,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137597
+      }
+    },
+    "pair040": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278901620875,
+        "raw_fvu": 0.4534674364749385,
+        "calibrated_fvu": 0.1893787073076092,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 0.9999805456858177,
+        "raw_fvu": 4.793232401672581e-07,
+        "calibrated_fvu": 4.789447552820364e-07,
+        "cosine": 0.9999997605275935
+      }
+    },
+    "pair047": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9491750781821962,
+        "raw_fvu": 0.037090316853398794,
+        "calibrated_fvu": 0.03432150564202654,
+        "cosine": 0.982689419072971
+      },
+      "pizza": {
+        "scale": 1.209887777439835,
+        "raw_fvu": 0.23909645921298267,
+        "calibrated_fvu": 0.21548709955889864,
+        "cosine": 0.8857273284939905
+      }
+    },
+    "pair048": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278901621164,
+        "raw_fvu": 0.45346743647487264,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 0.9999805456858634,
+        "raw_fvu": 4.793232401655094e-07,
+        "calibrated_fvu": 4.789447552820529e-07,
+        "cosine": 0.9999997605275939
+      }
+    },
+    "pair049": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589263713879,
+        "raw_fvu": 5.8061242954710785e-05,
+        "calibrated_fvu": 5.748618001986529e-05,
+        "cosine": 0.9999712564968954
+      },
+      "pizza": {
+        "scale": 1.2742285071379016,
+        "raw_fvu": 0.22698976124264555,
+        "calibrated_fvu": 0.18944828974430994,
+        "cosine": 0.9003064535232933
+      }
+    },
+    "pair050": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366370082678541,
+        "raw_fvu": 0.45344661878875386,
+        "calibrated_fvu": 0.1893787073076092,
+        "cosine": 0.9003450964449081
+      },
+      "pizza": {
+        "scale": 0.9999948679115968,
+        "raw_fvu": 4.789710938711637e-07,
+        "calibrated_fvu": 4.789447552820542e-07,
+        "cosine": 0.9999997605275938
+      }
+    },
+    "pair055": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636640032677396,
+        "raw_fvu": 0.453439714025224,
+        "calibrated_fvu": 0.18937870730620487,
+        "cosine": 0.9003450964456878
+      },
+      "pizza": {
+        "scale": 0.9999996184899973,
+        "raw_fvu": 4.789431684157653e-07,
+        "calibrated_fvu": 4.789430228658416e-07,
+        "cosine": 0.9999997605284601
+      }
+    },
+    "pair056": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9998500047091166,
+        "raw_fvu": 0.01950923514825967,
+        "calibrated_fvu": 0.01950921308198294,
+        "cosine": 0.9901973474606045
+      },
+      "pizza": {
+        "scale": 1.2731395028492114,
+        "raw_fvu": 0.24171637956984524,
+        "calibrated_fvu": 0.20513055523691115,
+        "cosine": 0.8915545102589572
+      }
+    },
+    "pair063": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388917688586,
+        "raw_fvu": 0.4534426982758141,
+        "calibrated_fvu": 0.18937927024853615,
+        "cosine": 0.9003447838197673
+      },
+      "pizza": {
+        "scale": 0.9999978264127735,
+        "raw_fvu": 1.1734052785223885e-06,
+        "calibrated_fvu": 1.173400554025962e-06,
+        "cosine": 0.9999994132995509
+      }
+    },
+    "pair064": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758934470486,
+        "raw_fvu": 5.806125273911885e-05,
+        "calibrated_fvu": 5.748617753962013e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367104,
+        "raw_fvu": 0.22698976516732575,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137597
+      }
+    },
+    "pair069": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999439025445713,
+        "raw_fvu": 5.610060253043794e-05,
+        "calibrated_fvu": 5.6097455429388e-05,
+        "cosine": 0.9999719508789088
+      },
+      "pizza": {
+        "scale": 1.2731953686167978,
+        "raw_fvu": 0.22676125465714986,
+        "calibrated_fvu": 0.18944130638618115,
+        "cosine": 0.9003103318377609
+      }
+    },
+    "pair070": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402520496852,
+        "raw_fvu": 0.4534389641913281,
+        "calibrated_fvu": 0.1893783379910797,
+        "cosine": 0.9003453015420918
+      },
+      "pizza": {
+        "scale": 0.9999999630680856,
+        "raw_fvu": 2.3348097664340897e-08,
+        "calibrated_fvu": 2.3348096300374515e-08,
+        "cosine": 0.9999999883259518
+      }
+    },
+    "pair075": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344704861,
+        "raw_fvu": 5.806125273911917e-05,
+        "calibrated_fvu": 5.7486177539620055e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367104,
+        "raw_fvu": 0.22698976516732586,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137596
+      }
+    },
+    "pair076": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388917688544,
+        "raw_fvu": 0.45344269827582373,
+        "calibrated_fvu": 0.18937927024853615,
+        "cosine": 0.9003447838197677
+      },
+      "pizza": {
+        "scale": 0.999997826412767,
+        "raw_fvu": 1.1734052785224236e-06,
+        "calibrated_fvu": 1.1734005540259687e-06,
+        "cosine": 0.9999994132995511
+      }
+    },
+    "pair081": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402755498877,
+        "raw_fvu": 0.4534388977900005,
+        "calibrated_fvu": 0.18937831908002928,
+        "cosine": 0.9003453120442015
+      },
+      "pizza": {
+        "scale": 0.9999999999809285,
+        "raw_fvu": 1.9025770431923254e-11,
+        "calibrated_fvu": 1.9025770431559524e-11,
+        "cosine": 0.9999999999904873
+      }
+    },
+    "pair082": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9998777485406494,
+        "raw_fvu": 0.00012226640659778644,
+        "calibrated_fvu": 0.00012225145935115033,
+        "cosine": 0.9999388724020328
+      },
+      "pizza": {
+        "scale": 1.2731657088288497,
+        "raw_fvu": 0.22673975897822782,
+        "calibrated_fvu": 0.18942544500890648,
+        "cosine": 0.9003191406335276
+      }
+    },
+    "pair085": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758934470486,
+        "raw_fvu": 5.806125273911897e-05,
+        "calibrated_fvu": 5.748617753962026e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367104,
+        "raw_fvu": 0.22698976516732575,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137597
+      }
+    },
+    "pair086": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278895060231,
+        "raw_fvu": 0.4534674379728605,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.9003450964449082
+      },
+      "pizza": {
+        "scale": 0.9999805446553072,
+        "raw_fvu": 4.793232802663998e-07,
+        "calibrated_fvu": 4.789447552820411e-07,
+        "cosine": 0.9999997605275938
+      }
+    },
+    "pair093": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636639549973589,
+        "raw_fvu": 0.45344117718435695,
+        "calibrated_fvu": 0.18937924294221853,
+        "cosine": 0.9003447989841344
+      },
+      "pizza": {
+        "scale": 0.9999988602850489,
+        "raw_fvu": 1.1397162037770923e-06,
+        "calibrated_fvu": 1.1397149048254422e-06,
+        "cosine": 0.999999430142385
+      }
+    },
+    "pair094": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708536,
+        "raw_fvu": 5.806125273956295e-05,
+        "calibrated_fvu": 5.748617753950765e-05,
+        "cosine": 0.9999712564981357
+      },
+      "pizza": {
+        "scale": 1.2742285157371003,
+        "raw_fvu": 0.2269897651675039,
+        "calibrated_fvu": 0.18944829192231077,
+        "cosine": 0.9003064523137047
+      }
+    },
+    "pair097": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366388987908677,
+        "raw_fvu": 0.4534426823255142,
+        "calibrated_fvu": 0.18937927036863167,
+        "cosine": 0.9003447837530731
+      },
+      "pizza": {
+        "scale": 0.9999978374425645,
+        "raw_fvu": 1.1735533830593252e-06,
+        "calibrated_fvu": 1.1735487063899241e-06,
+        "cosine": 0.9999994132254747
+      }
+    },
+    "pair098": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000882869007333,
+        "raw_fvu": 9.69243990989894e-05,
+        "calibrated_fvu": 9.691660665357468e-05,
+        "cosine": 0.9999515405225128
+      },
+      "pizza": {
+        "scale": 1.2733871805887718,
+        "raw_fvu": 0.22682430207116264,
+        "calibrated_fvu": 0.18946424571467096,
+        "cosine": 0.9002975920690497
+      }
+    },
+    "pair107": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366399769083677,
+        "raw_fvu": 0.45343983597025594,
+        "calibrated_fvu": 0.18937869933450638,
+        "cosine": 0.9003451008727118
+      },
+      "pizza": {
+        "scale": 0.9999995308910336,
+        "raw_fvu": 4.691091875261402e-07,
+        "calibrated_fvu": 4.691089674628145e-07,
+        "cosine": 0.9999997654454889
+      }
+    },
+    "pair108": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007674059159153,
+        "raw_fvu": 5.810570644218507e-05,
+        "calibrated_fvu": 5.7517731252818794e-05,
+        "cosine": 0.9999712407208254
+      },
+      "pizza": {
+        "scale": 1.2742392778639124,
+        "raw_fvu": 0.2269921314789877,
+        "calibrated_fvu": 0.1894483483431023,
+        "cosine": 0.9003064209794897
+      }
+    },
+    "pair113": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000580557265413,
+        "raw_fvu": 5.7881580847385926e-05,
+        "calibrated_fvu": 5.754494449112493e-05,
+        "cosine": 0.9999712271138149
+      },
+      "pizza": {
+        "scale": 1.2740391316606339,
+        "raw_fvu": 0.22690332473133215,
+        "calibrated_fvu": 0.18940032055321274,
+        "cosine": 0.9003330936085752
+      }
+    },
+    "pair114": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366353211797706,
+        "raw_fvu": 0.45345446202262263,
+        "calibrated_fvu": 0.18938462738314238,
+        "cosine": 0.9003418087686795
+      },
+      "pizza": {
+        "scale": 0.9999922179251786,
+        "raw_fvu": 7.782135336799113e-06,
+        "calibrated_fvu": 7.782074775639293e-06,
+        "cosine": 0.9999961089550422
+      }
+    },
+    "pair117": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366400327316275,
+        "raw_fvu": 0.45343966736173114,
+        "calibrated_fvu": 0.18937863828169074,
+        "cosine": 0.9003451347779414
+      },
+      "pizza": {
+        "scale": 0.9999996185751812,
+        "raw_fvu": 3.9379307211085947e-07,
+        "calibrated_fvu": 3.9379292662591315e-07,
+        "cosine": 0.9999998031035175
+      }
+    },
+    "pair118": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708534,
+        "raw_fvu": 5.806125273957024e-05,
+        "calibrated_fvu": 5.748617753951493e-05,
+        "cosine": 0.9999712564981357
+      },
+      "pizza": {
+        "scale": 1.2742285157371003,
+        "raw_fvu": 0.22698976516750394,
+        "calibrated_fvu": 0.18944829192231083,
+        "cosine": 0.9003064523137047
+      }
+    },
+    "pair123": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366269371286727,
+        "raw_fvu": 0.4534799107735896,
+        "calibrated_fvu": 0.18939398193312065,
+        "cosine": 0.9003366137544777
+      },
+      "pizza": {
+        "scale": 0.9999790487126422,
+        "raw_fvu": 1.9322483863964628e-05,
+        "calibrated_fvu": 1.9322044897610585e-05,
+        "cosine": 0.9999903389308831
+      }
+    },
+    "pair124": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999470442822429,
+        "raw_fvu": 5.295852221459606e-05,
+        "calibrated_fvu": 5.2955717758040866e-05,
+        "cosine": 0.9999735217905732
+      },
+      "pizza": {
+        "scale": 1.2732011960824097,
+        "raw_fvu": 0.22675785632487247,
+        "calibrated_fvu": 0.18943643317169212,
+        "cosine": 0.9003130382418707
+      }
+    },
+    "pair127": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6356587747971899,
+        "raw_fvu": 0.45568813613083087,
+        "calibrated_fvu": 0.18937870730760925,
+        "cosine": 0.9003450964449083
+      },
+      "pizza": {
+        "scale": 0.9984583118559799,
+        "raw_fvu": 2.863091505247775e-06,
+        "calibrated_fvu": 4.789447552820497e-07,
+        "cosine": 0.9999997605275937
+      }
+    },
+    "pair128": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0009632077699595,
+        "raw_fvu": 9.510984557334596e-05,
+        "calibrated_fvu": 9.418394826817849e-05,
+        "cosine": 0.9999529069169866
+      },
+      "pizza": {
+        "scale": 1.2745254868392566,
+        "raw_fvu": 0.22703722566045595,
+        "calibrated_fvu": 0.18943113310014748,
+        "cosine": 0.9003159816974553
+      }
+    },
+    "pair135": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401508481081,
+        "raw_fvu": 0.45343928700225217,
+        "calibrated_fvu": 0.18937847409707714,
+        "cosine": 0.9003452259566455
+      },
+      "pizza": {
+        "scale": 0.9999998041061398,
+        "raw_fvu": 1.9125136334950603e-07,
+        "calibrated_fvu": 1.9125132497509372e-07,
+        "cosine": 0.9999999043743332
+      }
+    },
+    "pair136": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0014646989185485,
+        "raw_fvu": 0.00013804698594494864,
+        "calibrated_fvu": 0.00013590820452274774,
+        "cosine": 0.9999320435887015
+      },
+      "pizza": {
+        "scale": 1.2751338095024782,
+        "raw_fvu": 0.22723692586159705,
+        "calibrated_fvu": 0.18950338084377677,
+        "cosine": 0.9002758572549989
+      }
+    },
+    "pair141": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366370082678546,
+        "raw_fvu": 0.45344661878875275,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 0.9999948679115974,
+        "raw_fvu": 4.78971093871155e-07,
+        "calibrated_fvu": 4.789447552820537e-07,
+        "cosine": 0.9999997605275937
+      }
+    },
+    "pair142": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758934470486,
+        "raw_fvu": 5.806125273911867e-05,
+        "calibrated_fvu": 5.748617753962005e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367101,
+        "raw_fvu": 0.22698976516732575,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137597
+      }
+    },
+    "pair145": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366253886234333,
+        "raw_fvu": 0.45348344665738927,
+        "calibrated_fvu": 0.18939398247986955,
+        "cosine": 0.9003366134508417
+      },
+      "pizza": {
+        "scale": 0.9999766164046362,
+        "raw_fvu": 1.932326618619098e-05,
+        "calibrated_fvu": 1.9322719378652e-05,
+        "cosine": 0.9999903385936393
+      }
+    },
+    "pair146": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708536,
+        "raw_fvu": 5.806125273956274e-05,
+        "calibrated_fvu": 5.748617753950749e-05,
+        "cosine": 0.9999712564981359
+      },
+      "pizza": {
+        "scale": 1.2742285157371003,
+        "raw_fvu": 0.2269897651675039,
+        "calibrated_fvu": 0.1894482919223108,
+        "cosine": 0.9003064523137047
+      }
+    },
+    "pair153": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.63663955057784,
+        "raw_fvu": 0.45344119418765627,
+        "calibrated_fvu": 0.1893792702064007,
+        "cosine": 0.9003447838431672
+      },
+      "pizza": {
+        "scale": 0.9999988612341738,
+        "raw_fvu": 1.173349871653433e-06,
+        "calibrated_fvu": 1.1733485748643944e-06,
+        "cosine": 0.9999994133255403
+      }
+    },
+    "pair154": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708536,
+        "raw_fvu": 5.806125273956301e-05,
+        "calibrated_fvu": 5.748617753950768e-05,
+        "cosine": 0.9999712564981357
+      },
+      "pizza": {
+        "scale": 1.2742285157371005,
+        "raw_fvu": 0.2269897651675039,
+        "calibrated_fvu": 0.18944829192231077,
+        "cosine": 0.9003064523137049
+      }
+    },
+    "pair161": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.000758934470486,
+        "raw_fvu": 5.806125273911885e-05,
+        "calibrated_fvu": 5.748617753962013e-05,
+        "cosine": 0.9999712564981356
+      },
+      "pizza": {
+        "scale": 1.2742285157367104,
+        "raw_fvu": 0.22698976516732575,
+        "calibrated_fvu": 0.18944829192221194,
+        "cosine": 0.9003064523137597
+      }
+    },
+    "pair162": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6362735290280946,
+        "raw_fvu": 0.45482649311472406,
+        "calibrated_fvu": 0.19019406470376887,
+        "cosine": 0.8998921798172441
+      },
+      "pizza": {
+        "scale": 0.999854375225295,
+        "raw_fvu": 0.00014564597743183932,
+        "calibrated_fvu": 0.00014562476776817875,
+        "cosine": 0.9999271849651014
+      }
+    },
+    "pair165": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366277927891567,
+        "raw_fvu": 0.4534676587962062,
+        "calibrated_fvu": 0.1893787073076092,
+        "cosine": 0.9003450964449078
+      },
+      "pizza": {
+        "scale": 0.9999803927377019,
+        "raw_fvu": 4.793292149089805e-07,
+        "calibrated_fvu": 4.78944755282026e-07,
+        "cosine": 0.9999997605275938
+      }
+    },
+    "pair166": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007674083232152,
+        "raw_fvu": 5.810570938922309e-05,
+        "calibrated_fvu": 5.7517730513803655e-05,
+        "cosine": 0.9999712407211949
+      },
+      "pizza": {
+        "scale": 1.2742392804197433,
+        "raw_fvu": 0.2269921326455196,
+        "calibrated_fvu": 0.18944834899043156,
+        "cosine": 0.9003064206199844
+      }
+    },
+    "pair173": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9835716906505177,
+        "raw_fvu": 0.00043397689214057206,
+        "calibrated_fvu": 0.0001550397380870824,
+        "cosine": 0.9999224771260583
+      },
+      "pizza": {
+        "scale": 1.2558488482736103,
+        "raw_fvu": 0.2188119756109427,
+        "calibrated_fvu": 0.18498543711944723,
+        "cosine": 0.9027815698609231
+      }
+    },
+    "pair174": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402565970942,
+        "raw_fvu": 0.45343895390515465,
+        "calibrated_fvu": 0.18937833813269686,
+        "cosine": 0.9003453014634457
+      },
+      "pizza": {
+        "scale": 0.9999999702109091,
+        "raw_fvu": 2.352279912450568e-08,
+        "calibrated_fvu": 2.3522798237115697e-08,
+        "cosine": 0.999999988238601
+      }
+    },
+    "pair177": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708536,
+        "raw_fvu": 5.806125273956301e-05,
+        "calibrated_fvu": 5.748617753950768e-05,
+        "cosine": 0.9999712564981357
+      },
+      "pizza": {
+        "scale": 1.2742285157371005,
+        "raw_fvu": 0.2269897651675039,
+        "calibrated_fvu": 0.18944829192231077,
+        "cosine": 0.9003064523137049
+      }
+    },
+    "pair178": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.636637007595687,
+        "raw_fvu": 0.45344662032333644,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.9003450964449079
+      },
+      "pizza": {
+        "scale": 0.9999948668557932,
+        "raw_fvu": 4.789711047093946e-07,
+        "calibrated_fvu": 4.789447552820556e-07,
+        "cosine": 0.9999997605275937
+      }
+    },
+    "pair185": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366399868545103,
+        "raw_fvu": 0.453439818634117,
+        "calibrated_fvu": 0.18937870730007733,
+        "cosine": 0.9003450964490907
+      },
+      "pizza": {
+        "scale": 0.9999995465138949,
+        "raw_fvu": 4.789356694538183e-07,
+        "calibrated_fvu": 4.789354638040825e-07,
+        "cosine": 0.9999997605322396
+      }
+    },
+    "pair186": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9991448226697407,
+        "raw_fvu": 0.0001276496380026734,
+        "calibrated_fvu": 0.0001269171502764764,
+        "cosine": 0.9999365394112384
+      },
+      "pizza": {
+        "scale": 1.2722340080076884,
+        "raw_fvu": 0.2265416793404301,
+        "calibrated_fvu": 0.1894272530943888,
+        "cosine": 0.9003181364971002
+      }
+    },
+    "pair189": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9999435813509858,
+        "raw_fvu": 1.6313479304442037e-05,
+        "calibrated_fvu": 1.6310295933209302e-05,
+        "cosine": 0.9999918448187798
+      },
+      "pizza": {
+        "scale": 1.273250044157041,
+        "raw_fvu": 0.2266753103730756,
+        "calibrated_fvu": 0.1893389131467332,
+        "cosine": 0.9003671955670458
+      }
+    },
+    "pair190": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278901621164,
+        "raw_fvu": 0.45346743647487264,
+        "calibrated_fvu": 0.18937870730760925,
+        "cosine": 0.9003450964449081
+      },
+      "pizza": {
+        "scale": 0.9999805456858631,
+        "raw_fvu": 4.793232401655056e-07,
+        "calibrated_fvu": 4.789447552820488e-07,
+        "cosine": 0.9999997605275939
+      }
+    },
+    "pair197": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366258880648642,
+        "raw_fvu": 0.45347378787138537,
+        "calibrated_fvu": 0.18938134771829276,
+        "cosine": 0.900343630111141
+      },
+      "pizza": {
+        "scale": 0.9999774009001358,
+        "raw_fvu": 3.7367217960061287e-06,
+        "calibrated_fvu": 3.7362110555153114e-06,
+        "cosine": 0.9999981318927275
+      }
+    },
+    "pair198": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589344708536,
+        "raw_fvu": 5.806125273956301e-05,
+        "calibrated_fvu": 5.748617753950768e-05,
+        "cosine": 0.9999712564981357
+      },
+      "pizza": {
+        "scale": 1.2742285157371005,
+        "raw_fvu": 0.2269897651675039,
+        "calibrated_fvu": 0.18944829192231077,
+        "cosine": 0.9003064523137049
+      }
+    },
+    "pair199": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366370082678835,
+        "raw_fvu": 0.47423113877444933,
+        "calibrated_fvu": 0.2202052926660407,
+        "cosine": 0.8830598548988393
+      },
+      "pizza": {
+        "scale": 0.999994867911643,
+        "raw_fvu": 0.03802880473959305,
+        "calibrated_fvu": 0.03802880471425608,
+        "cosine": 0.9808013026529604
+      }
+    },
+    "pair200": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007673257084988,
+        "raw_fvu": 5.8105608259022916e-05,
+        "calibrated_fvu": 5.751775587651952e-05,
+        "cosine": 0.9999712407085133
+      },
+      "pizza": {
+        "scale": 1.2742391927076626,
+        "raw_fvu": 0.22699209261199071,
+        "calibrated_fvu": 0.1894483267751134,
+        "cosine": 0.9003064329576271
+      }
+    },
+    "pair207": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0014646989189122,
+        "raw_fvu": 0.00013804698594577285,
+        "calibrated_fvu": 0.00013590820452251103,
+        "cosine": 0.9999320435887018
+      },
+      "pizza": {
+        "scale": 1.2751338095028648,
+        "raw_fvu": 0.22723692586177313,
+        "calibrated_fvu": 0.1895033808438743,
+        "cosine": 0.9002758572549449
+      }
+    },
+    "pair208": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366402538328496,
+        "raw_fvu": 0.4534389601264756,
+        "calibrated_fvu": 0.18937833800009995,
+        "cosine": 0.9003453015370825
+      },
+      "pizza": {
+        "scale": 0.9999999658689834,
+        "raw_fvu": 2.335922506021517e-08,
+        "calibrated_fvu": 2.335922389528881e-08,
+        "cosine": 0.9999999883203882
+      }
+    },
+    "pair215": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366278901621164,
+        "raw_fvu": 0.45346743647487253,
+        "calibrated_fvu": 0.1893787073076092,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 0.9999805456858634,
+        "raw_fvu": 4.793232401654979e-07,
+        "calibrated_fvu": 4.789447552820438e-07,
+        "cosine": 0.9999997605275938
+      }
+    },
+    "pair216": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0007589263713879,
+        "raw_fvu": 5.80612429547108e-05,
+        "calibrated_fvu": 5.748618001986527e-05,
+        "cosine": 0.9999712564968954
+      },
+      "pizza": {
+        "scale": 1.2742285071379016,
+        "raw_fvu": 0.22698976124264558,
+        "calibrated_fvu": 0.18944828974430994,
+        "cosine": 0.9003064535232933
+      }
+    },
+    "pair217": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366396538480494,
+        "raw_fvu": 0.453440578889489,
+        "calibrated_fvu": 0.18937870730760922,
+        "cosine": 0.9003450964449082
+      },
+      "pizza": {
+        "scale": 0.999999023445415,
+        "raw_fvu": 4.789457089423002e-07,
+        "calibrated_fvu": 4.789447552820368e-07,
+        "cosine": 0.9999997605275937
+      }
+    },
+    "pair218": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000161388789575,
+        "raw_fvu": 0.00010131660211091338,
+        "calibrated_fvu": 0.00010131634168229467,
+        "cosine": 0.9999493405459688
+      },
+      "pizza": {
+        "scale": 1.2733220116758484,
+        "raw_fvu": 0.22678129644884057,
+        "calibrated_fvu": 0.18943382533263808,
+        "cosine": 0.9003144865364336
+      }
+    },
+    "pair225": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0000882869007333,
+        "raw_fvu": 9.692439909901056e-05,
+        "calibrated_fvu": 9.691660665359587e-05,
+        "cosine": 0.9999515405225128
+      },
+      "pizza": {
+        "scale": 1.2733871805887715,
+        "raw_fvu": 0.22682430207116255,
+        "calibrated_fvu": 0.189464245714671,
+        "cosine": 0.9002975920690498
+      }
+    },
+    "pair226": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366370082678838,
+        "raw_fvu": 0.45344661878868614,
+        "calibrated_fvu": 0.18937870730760917,
+        "cosine": 0.900345096444908
+      },
+      "pizza": {
+        "scale": 0.9999948679116433,
+        "raw_fvu": 4.789710938711632e-07,
+        "calibrated_fvu": 4.789447552825322e-07,
+        "cosine": 0.9999997605275938
+      }
+    },
+    "pair233": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 1.0017446097072928,
+        "raw_fvu": 6.994018080088991e-05,
+        "calibrated_fvu": 6.690731298571446e-05,
+        "cosine": 0.9999665457839148
+      },
+      "pizza": {
+        "scale": 1.2754808815913377,
+        "raw_fvu": 0.22726958165964253,
+        "calibrated_fvu": 0.1894593058172456,
+        "cosine": 0.9003003355451747
+      }
+    },
+    "pair234": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366395499735888,
+        "raw_fvu": 0.4534411771843572,
+        "calibrated_fvu": 0.18937924294221856,
+        "cosine": 0.9003447989841344
+      },
+      "pizza": {
+        "scale": 0.9999988602850489,
+        "raw_fvu": 1.1397162037770927e-06,
+        "calibrated_fvu": 1.1397149048254422e-06,
+        "cosine": 0.9999994301423852
+      }
+    },
+    "pair239": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "agent",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.6366401486690634,
+        "raw_fvu": 0.45343929193206506,
+        "calibrated_fvu": 0.18937847403046587,
+        "cosine": 0.9003452259936373
+      },
+      "pizza": {
+        "scale": 0.9999998006834145,
+        "raw_fvu": 1.9116919162367633e-07,
+        "calibrated_fvu": 1.9116915189656675e-07,
+        "cosine": 0.9999999044154196
+      }
+    },
+    "pair240": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "agent",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9997617760703976,
+        "raw_fvu": 0.00023828069376643403,
+        "calibrated_fvu": 0.00023822392960321675,
+        "cosine": 0.9998808809405233
+      },
+      "pizza": {
+        "scale": 1.273068100323469,
+        "raw_fvu": 0.22674769247325854,
+        "calibrated_fvu": 0.18945571492469032,
+        "cosine": 0.9003023298177729
+      }
+    },
+    "T2-clock": {
+      "target": "T2",
+      "arm": "clock",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "clock",
+      "clock": {
+        "scale": 0.9360993175708634,
+        "raw_fvu": 0.06771559937484045,
+        "calibrated_fvu": 0.06335100380773369,
+        "cosine": 0.967806280302141
+      },
+      "pizza": {
+        "scale": 1.2732805104737477,
+        "raw_fvu": 0.17344819382228097,
+        "calibrated_fvu": 0.13353464538789314,
+        "cosine": 0.9308412080543635
+      }
+    },
+    "T2-pizza": {
+      "target": "T2",
+      "arm": "pizza",
+      "failed": false,
+      "kind": "compiler",
+      "closer": "pizza",
+      "clock": {
+        "scale": 0.63664025523687,
+        "raw_fvu": 0.45343895304004,
+        "calibrated_fvu": 0.1893783322439489,
+        "cosine": 0.9003453047337178
+      },
+      "pizza": {
+        "scale": 0.9999999548749811,
+        "raw_fvu": 4.2657039529117995e-08,
+        "calibrated_fvu": 4.265703749285056e-08,
+        "cosine": 0.9999999786714809
+      }
+    }
+  },
+  "agents": {
+    "T0-clock": {
+      "n": 40,
+      "failed": 0,
+      "undefined": 0,
+      "closer": {
+        "clock": 40
+      },
+      "means": {
+        "clock": {
+          "scale": 0.9997745817938481,
+          "raw_fvu": 0.0005550732032818903,
+          "calibrated_fvu": 0.0005480411238398304,
+          "cosine": 0.9997249199957667
+        },
+        "pizza": {
+          "scale": 1.2730153315429813,
+          "raw_fvu": 0.22706301463056058,
+          "calibrated_fvu": 0.18979487018681798,
+          "cosine": 0.9001132340578577
+        }
+      }
+    },
+    "T0-pizza": {
+      "n": 40,
+      "failed": 1,
+      "undefined": 1,
+      "closer": {
+        "undefined": 1,
+        "pizza": 39
+      },
+      "means": {
+        "clock": {
+          "scale": 0.6365977204284315,
+          "raw_fvu": 0.45356200829934373,
+          "calibrated_fvu": 0.18941600614209467,
+          "cosine": 0.900324374248714
+        },
+        "pizza": {
+          "scale": 0.9999331765533338,
+          "raw_fvu": 4.661061913443334e-05,
+          "calibrated_fvu": 4.645187735475929e-05,
+          "cosine": 0.9999767645440989
+        }
+      }
+    },
+    "T1-clock": {
+      "n": 40,
+      "failed": 0,
+      "undefined": 0,
+      "closer": {
+        "clock": 40
+      },
+      "means": {
+        "clock": {
+          "scale": 1.0000627035597172,
+          "raw_fvu": 4.685520116694005e-06,
+          "calibrated_fvu": 4.676389121872807e-06,
+          "cosine": 0.999997661802369
+        },
+        "pizza": {
+          "scale": 1.2733570219663857,
+          "raw_fvu": 0.22674357002616646,
+          "calibrated_fvu": 0.1893863980534677,
+          "cosine": 0.9003408254294413
+        }
+      }
+    },
+    "T1-pizza": {
+      "n": 40,
+      "failed": 1,
+      "undefined": 1,
+      "closer": {
+        "undefined": 1,
+        "pizza": 39
+      },
+      "means": {
+        "clock": {
+          "scale": 0.6365984615633443,
+          "raw_fvu": 0.4535354268250569,
+          "calibrated_fvu": 0.18937908562385422,
+          "cosine": 0.9003448863487232
+        },
+        "pizza": {
+          "scale": 0.9999343208397422,
+          "raw_fvu": 1.105535167036772e-06,
+          "calibrated_fvu": 9.456436530401893e-07,
+          "cosine": 0.9999995271769202
+        }
+      }
+    },
+    "T2-clock": {
+      "n": 40,
+      "failed": 0,
+      "undefined": 0,
+      "closer": {
+        "clock": 40
+      },
+      "means": {
+        "clock": {
+          "scale": 0.9987876048145112,
+          "raw_fvu": 0.0014985639051122539,
+          "calibrated_fvu": 0.0014218553028661042,
+          "cosine": 0.9992841245397409
+        },
+        "pizza": {
+          "scale": 1.2718569990053257,
+          "raw_fvu": 0.22739248988187788,
+          "calibrated_fvu": 0.19037517003170826,
+          "cosine": 0.8997875955619081
+        }
+      }
+    },
+    "T2-pizza": {
+      "n": 40,
+      "failed": 1,
+      "undefined": 1,
+      "closer": {
+        "undefined": 1,
+        "pizza": 39
+      },
+      "means": {
+        "clock": {
+          "scale": 0.6366015984244326,
+          "raw_fvu": 0.4540754152729247,
+          "calibrated_fvu": 0.19019108442044794,
+          "cosine": 0.8998896914037158
+        },
+        "pizza": {
+          "scale": 0.9999502849940252,
+          "raw_fvu": 0.0009806371355394765,
+          "calibrated_fvu": 0.0009805753478222556,
+          "cosine": 0.9995049867428759
+        }
+      }
+    }
+  }
+}

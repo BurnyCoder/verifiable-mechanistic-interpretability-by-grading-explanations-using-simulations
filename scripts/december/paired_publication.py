@@ -64,6 +64,7 @@ def chart_data(targets,rows):
 
 def detailed(targets,review,rows):
     """Secondary metrics are descriptive and retain the registered denominator for failures."""
+    from .order import summary as order
     data = ["### Output scores and implementation checks","",
             "| Target | Arm | Fail | KL | Accuracy | Neuron r | FVU | q | Gradient | q in bin | USD |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
@@ -105,7 +106,7 @@ def detailed(targets,review,rows):
             cells.append(f"{left} ({a['n']}) / {b['delta']:+.4f}")
         data.append("| "+" | ".join(cells)+" |")
     links = [f"[{name[13:-3].replace('-','–')}]({BASE}/reports/paired/{name})" for name in review["reports"]]
-    data += ["",f"[Decisions]({BASE}/results/paired/adjudication.json) · "+" · ".join(links)]
+    data += ["",f"[Decisions]({BASE}/results/paired/adjudication.json) · "+" · ".join(links),"",order()]
     return "\n".join(data)
 
 
@@ -161,7 +162,9 @@ def generate():
 def figure(chart,folder=Path("reports/figures")):
     """Keep the complete range beside a separate scale for uncertainty in means."""
     import matplotlib.pyplot as plt
-    with plt.rc_context({"font.family":"DejaVu Sans","font.size":11,"figure.facecolor":"white"}):
+    with plt.rc_context():
+        plt.rcdefaults()
+        plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"figure.facecolor":"white"})
         fig,(raw,means) = plt.subplots(1,2,figsize=(11,4.2),gridspec_kw={"width_ratios":[1.25,1]})
         for ax, title in zip((raw,means),("All session pairs","Means and 95% intervals")):
             ax.set_title(title,loc="left",weight="bold",pad=14,color="#162f44")

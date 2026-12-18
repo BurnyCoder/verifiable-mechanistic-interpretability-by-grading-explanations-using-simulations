@@ -6,6 +6,17 @@ import pytest
 from scripts.december import training_plot as plot
 
 
+def test_render_does_not_inherit_other_figure_styles(tmp_path,monkeypatch):
+    import matplotlib as mpl
+    monkeypatch.setattr(plot,"PLOT",tmp_path/"figure.png")
+    with mpl.rc_context({"axes.grid":False,"savefig.facecolor":"white"}):
+        plot.render()
+    expected = plot.PLOT.read_bytes()
+    with mpl.rc_context({"axes.grid":True,"savefig.facecolor":"red"}):
+        plot.render()
+    assert plot.PLOT.read_bytes()==expected
+
+
 def test_unthinned_data_and_replay():
     archive = plot.read()
     assert archive["train_loss"].shape == (2, 3, 40000)

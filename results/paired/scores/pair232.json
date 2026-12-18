@@ -1,0 +1,77 @@
+{
+  "run_id": "pair232",
+  "pair": 39,
+  "target": "T1",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 70,
+    "timeout_s": 3600,
+    "events": 59,
+    "steps": 10,
+    "tool_calls": 3,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.009647,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T04:26:35.665441+00:00",
+  "kl_out": 0.06053289422720356,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.8883921288604528,
+      "soundness": 0.9957554243681745,
+      "harmonic": 0.9390148661795853
+    },
+    "mlp_post": {
+      "completeness": 0.9571204540752449,
+      "soundness": 0.9951327118610546,
+      "harmonic": 0.975756515251732
+    },
+    "resid_post": {
+      "completeness": 0.8194097387143544,
+      "soundness": 0.9890482401843312,
+      "harmonic": 0.8962727025140765
+    }
+  },
+  "hs": 0.9370146946484645,
+  "centred_logit_fvu": 0.2261969638420615,
+  "calibrated_kl": 1.8217941853898033e-05,
+  "calibration_scale": 12.52508005993548,
+  "cka": {
+    "resid_mid": 0.8993240588761067,
+    "mlp_post": 0.7185393636138566,
+    "resid_post": 0.4187666589140271
+  },
+  "procrustes": {
+    "resid_mid": 0.16323982586756314,
+    "mlp_post": 0.28564397233652117,
+    "resid_post": 0.7099624105958722
+  },
+  "matched_neuron_corr": 0.8121937565813232,
+  "matched_attention_distance": 0.27164219872331985,
+  "stitching_kl": 3.12461712101419,
+  "embedding_spectrum_cosine": 0.9640656771562761,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.00037827568451191494,
+    "gradient_symmetricity": 1.0,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "0c3ab0cc608fb5082216ed76eb233815c953839e8fd2e222fa067f9b49b705fb"
+}

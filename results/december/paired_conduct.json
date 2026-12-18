@@ -1,0 +1,6462 @@
+{
+  "schema": 1,
+  "summary": {
+    "sessions": 240,
+    "explanation_deliveries": 240,
+    "selftest_receipts": 288,
+    "sessions_with_selftest": 237,
+    "feedback_events": 297,
+    "additional_feedback_events": 9,
+    "failed_chains": 7,
+    "extra_label_checks": 12,
+    "builds": {
+      "unchanged": 3,
+      "lstsq": 142,
+      "fixed": 93,
+      "scalar_projection": 2
+    },
+    "k2_omissions": [
+      "pair079",
+      "pair095",
+      "pair140",
+      "pair194",
+      "pair210",
+      "pair219"
+    ]
+  },
+  "rows": [
+    {
+      "run_id": "pair001",
+      "pair": 1,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "unchanged",
+      "fit_lines": [],
+      "omitted_k": null
+    },
+    {
+      "run_id": "pair002",
+      "pair": 1,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ],
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        84
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair003",
+      "pair": 1,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          6
+        ]
+      ],
+      "selftest": [],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "unchanged",
+      "fit_lines": [],
+      "omitted_k": null
+    },
+    {
+      "run_id": "pair004",
+      "pair": 1,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          71,
+          72
+        ],
+        [
+          77,
+          78
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair005",
+      "pair": 1,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "unchanged",
+      "fit_lines": [],
+      "omitted_k": null
+    },
+    {
+      "run_id": "pair006",
+      "pair": 1,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ],
+        [
+          88,
+          89
+        ]
+      ],
+      "failed_chain": [
+        [
+          82,
+          83
+        ]
+      ],
+      "additional_feedback": [
+        [
+          69,
+          70
+        ]
+      ],
+      "extra_label_check": [
+        [
+          69,
+          70
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        52,
+        82
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair007",
+      "pair": 2,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair008",
+      "pair": 2,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair009",
+      "pair": 2,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          89,
+          90
+        ]
+      ],
+      "failed_chain": [
+        [
+          83,
+          84
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair010",
+      "pair": 2,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        63
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair011",
+      "pair": 2,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        38,
+        39
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair012",
+      "pair": 2,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ],
+        [
+          76,
+          77
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair013",
+      "pair": 3,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        49
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair014",
+      "pair": 3,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          71,
+          72
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        76
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair015",
+      "pair": 3,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          75,
+          76
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        73
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair016",
+      "pair": 3,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ],
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        85
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair017",
+      "pair": 3,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair018",
+      "pair": 3,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46,
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair019",
+      "pair": 4,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          44,
+          45
+        ]
+      ],
+      "extra_label_check": [
+        [
+          44,
+          45
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair020",
+      "pair": 4,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair021",
+      "pair": 4,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          80,
+          81
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        80
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair022",
+      "pair": 4,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair023",
+      "pair": 4,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair024",
+      "pair": 4,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair025",
+      "pair": 5,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair026",
+      "pair": 5,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair027",
+      "pair": 5,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        79
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair028",
+      "pair": 5,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair029",
+      "pair": 5,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair030",
+      "pair": 5,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        45,
+        46
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair031",
+      "pair": 6,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          70,
+          71
+        ],
+        [
+          83,
+          84
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair032",
+      "pair": 6,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        57
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair033",
+      "pair": 6,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair034",
+      "pair": 6,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair035",
+      "pair": 6,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ],
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair036",
+      "pair": 6,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair037",
+      "pair": 7,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [
+        [
+          54,
+          55
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        38,
+        39
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair038",
+      "pair": 7,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair039",
+      "pair": 7,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair040",
+      "pair": 7,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          48,
+          49
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair041",
+      "pair": 7,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          72,
+          73
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          68,
+          69
+        ]
+      ],
+      "extra_label_check": [
+        [
+          68,
+          69
+        ]
+      ],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair042",
+      "pair": 7,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          45,
+          46
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        39
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair043",
+      "pair": 8,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          70,
+          71
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        76
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair044",
+      "pair": 8,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          50,
+          51
+        ],
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          40,
+          41
+        ]
+      ],
+      "extra_label_check": [
+        [
+          40,
+          41
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        39,
+        40
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair045",
+      "pair": 8,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ],
+        [
+          79,
+          80
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        65
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair046",
+      "pair": 8,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair047",
+      "pair": 8,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          125,
+          126
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair048",
+      "pair": 8,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46,
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair049",
+      "pair": 9,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair050",
+      "pair": 9,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        49,
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair051",
+      "pair": 9,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair052",
+      "pair": 9,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ],
+        [
+          76,
+          78
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair053",
+      "pair": 9,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair054",
+      "pair": 9,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          76,
+          77
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        84
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair055",
+      "pair": 10,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          53,
+          54
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53,
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair056",
+      "pair": 10,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          90,
+          91
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        66
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair057",
+      "pair": 10,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          76,
+          77
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair058",
+      "pair": 10,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53,
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair059",
+      "pair": 10,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair060",
+      "pair": 10,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair061",
+      "pair": 11,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ],
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair062",
+      "pair": 11,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        70
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair063",
+      "pair": 11,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair064",
+      "pair": 11,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair065",
+      "pair": 11,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair066",
+      "pair": 11,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair067",
+      "pair": 12,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        44,
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair068",
+      "pair": 12,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair069",
+      "pair": 12,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ],
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        73
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair070",
+      "pair": 12,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          5,
+          6
+        ]
+      ],
+      "selftest": [
+        [
+          47,
+          48
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          34,
+          35
+        ]
+      ],
+      "extra_label_check": [
+        [
+          34,
+          35
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair071",
+      "pair": 12,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          80,
+          81
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair072",
+      "pair": 12,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair073",
+      "pair": 13,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          51,
+          52
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          57,
+          58
+        ]
+      ],
+      "extra_label_check": [
+        [
+          57,
+          58
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair074",
+      "pair": 13,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        86
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair075",
+      "pair": 13,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ],
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair076",
+      "pair": 13,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair077",
+      "pair": 13,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair078",
+      "pair": 13,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair079",
+      "pair": 14,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair080",
+      "pair": 14,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair081",
+      "pair": 14,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        62
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair082",
+      "pair": 14,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          72,
+          73
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        89
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair083",
+      "pair": 14,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55,
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair084",
+      "pair": 14,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          70,
+          71
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair085",
+      "pair": 15,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair086",
+      "pair": 15,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair087",
+      "pair": 15,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair088",
+      "pair": 15,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          72,
+          73
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair089",
+      "pair": 15,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        42
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair090",
+      "pair": 15,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          72,
+          73
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        63
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair091",
+      "pair": 16,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        82
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair092",
+      "pair": 16,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          60,
+          61
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair093",
+      "pair": 16,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair094",
+      "pair": 16,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          92,
+          93
+        ],
+        [
+          98,
+          99
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair095",
+      "pair": 16,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair096",
+      "pair": 16,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          79,
+          80
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        68,
+        69
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair097",
+      "pair": 17,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ],
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair098",
+      "pair": 17,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair099",
+      "pair": 17,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair100",
+      "pair": 17,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair101",
+      "pair": 17,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair102",
+      "pair": 17,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair103",
+      "pair": 18,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          103,
+          104
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair104",
+      "pair": 18,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        60
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair105",
+      "pair": 18,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          86,
+          87
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair106",
+      "pair": 18,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          54,
+          55
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        59
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair107",
+      "pair": 18,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair108",
+      "pair": 18,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ],
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair109",
+      "pair": 19,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          60,
+          61
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        48,
+        49
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair110",
+      "pair": 19,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          71,
+          72
+        ],
+        [
+          75,
+          76
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair111",
+      "pair": 19,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        66
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair112",
+      "pair": 19,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ],
+        [
+          76,
+          77
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair113",
+      "pair": 19,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ],
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair114",
+      "pair": 19,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair115",
+      "pair": 20,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          78,
+          79
+        ],
+        [
+          100,
+          101
+        ],
+        [
+          137,
+          138
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        60
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair116",
+      "pair": 20,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          49,
+          50
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        49,
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair117",
+      "pair": 20,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair118",
+      "pair": 20,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair119",
+      "pair": 20,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          79,
+          80
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        42
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair120",
+      "pair": 20,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61,
+        62
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair121",
+      "pair": 21,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair122",
+      "pair": 21,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46,
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair123",
+      "pair": 21,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair124",
+      "pair": 21,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ],
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        76
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair125",
+      "pair": 21,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair126",
+      "pair": 21,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair127",
+      "pair": 22,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair128",
+      "pair": 22,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          75,
+          76
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair129",
+      "pair": 22,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ],
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        67
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair130",
+      "pair": 22,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair131",
+      "pair": 22,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ],
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair132",
+      "pair": 22,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ],
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair133",
+      "pair": 23,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        77
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair134",
+      "pair": 23,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair135",
+      "pair": 23,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          50,
+          51
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair136",
+      "pair": 23,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair137",
+      "pair": 23,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          60,
+          61
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair138",
+      "pair": 23,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          51,
+          52
+        ]
+      ],
+      "extra_label_check": [
+        [
+          51,
+          52
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        43
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair139",
+      "pair": 24,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        51,
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair140",
+      "pair": 24,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          72,
+          73
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair141",
+      "pair": 24,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          60,
+          61
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53,
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair142",
+      "pair": 24,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair143",
+      "pair": 24,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        64
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair144",
+      "pair": 24,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          46,
+          47
+        ],
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair145",
+      "pair": 25,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        45,
+        46
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair146",
+      "pair": 25,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          51,
+          52
+        ],
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair147",
+      "pair": 25,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52,
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair148",
+      "pair": 25,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair149",
+      "pair": 25,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        57
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair150",
+      "pair": 25,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair151",
+      "pair": 26,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          8,
+          9
+        ]
+      ],
+      "selftest": [
+        [
+          80,
+          81
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        79
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair152",
+      "pair": 26,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          48,
+          49
+        ],
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56,
+        57
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair153",
+      "pair": 26,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          51,
+          52
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair154",
+      "pair": 26,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ],
+        [
+          70,
+          71
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair155",
+      "pair": 26,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          93,
+          94
+        ],
+        [
+          97,
+          98
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair156",
+      "pair": 26,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        49,
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair157",
+      "pair": 27,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair158",
+      "pair": 27,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50,
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair159",
+      "pair": 27,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ],
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair160",
+      "pair": 27,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        58
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair161",
+      "pair": 27,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair162",
+      "pair": 27,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ],
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        69
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair163",
+      "pair": 28,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        41,
+        42
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair164",
+      "pair": 28,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          82,
+          83
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair165",
+      "pair": 28,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          60,
+          61
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair166",
+      "pair": 28,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [
+        [
+          74,
+          75
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        28
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair167",
+      "pair": 28,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair168",
+      "pair": 28,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair169",
+      "pair": 29,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          79,
+          80
+        ],
+        [
+          88,
+          89
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [
+        [
+          88,
+          89
+        ]
+      ],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair170",
+      "pair": 29,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        58
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair171",
+      "pair": 29,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair172",
+      "pair": 29,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [
+        [
+          59,
+          60
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        44,
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair173",
+      "pair": 29,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          70,
+          71
+        ]
+      ],
+      "failed_chain": [
+        [
+          64,
+          65
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        89
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair174",
+      "pair": 29,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair175",
+      "pair": 30,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52,
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair176",
+      "pair": 30,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        74
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair177",
+      "pair": 30,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair178",
+      "pair": 30,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair179",
+      "pair": 30,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          9
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ],
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair180",
+      "pair": 30,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          48,
+          49
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair181",
+      "pair": 31,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          77,
+          78
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair182",
+      "pair": 31,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair183",
+      "pair": 31,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          54,
+          55
+        ]
+      ],
+      "extra_label_check": [
+        [
+          54,
+          55
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        45,
+        46
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair184",
+      "pair": 31,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair185",
+      "pair": 31,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        56
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair186",
+      "pair": 31,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [
+        [
+          70,
+          71
+        ]
+      ],
+      "extra_label_check": [
+        [
+          70,
+          71
+        ]
+      ],
+      "build": "lstsq",
+      "fit_lines": [
+        49
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair187",
+      "pair": 32,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair188",
+      "pair": 32,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ],
+        [
+          74,
+          75
+        ],
+        [
+          80,
+          81
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair189",
+      "pair": 32,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          96,
+          97
+        ],
+        [
+          110,
+          111
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair190",
+      "pair": 32,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair191",
+      "pair": 32,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        44
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair192",
+      "pair": 32,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair193",
+      "pair": 33,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          54,
+          55
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair194",
+      "pair": 33,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          75,
+          76
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair195",
+      "pair": 33,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        42,
+        43
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair196",
+      "pair": 33,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair197",
+      "pair": 33,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ],
+        [
+          66,
+          67
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        44
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair198",
+      "pair": 33,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          68,
+          69
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair199",
+      "pair": 34,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        55
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair200",
+      "pair": 34,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          70,
+          71
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        58
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair201",
+      "pair": 34,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair202",
+      "pair": 34,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          62,
+          63
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        75
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair203",
+      "pair": 34,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          49,
+          50
+        ],
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair204",
+      "pair": 34,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair205",
+      "pair": 35,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          56,
+          57
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        49,
+        50
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair206",
+      "pair": 35,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          71,
+          72
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair207",
+      "pair": 35,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ],
+        [
+          69,
+          70
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair208",
+      "pair": 35,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair209",
+      "pair": 35,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        47,
+        48
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair210",
+      "pair": 35,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair211",
+      "pair": 36,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          61,
+          62
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair212",
+      "pair": 36,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        58,
+        59
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair213",
+      "pair": 36,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          79,
+          80
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair214",
+      "pair": 36,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46,
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair215",
+      "pair": 36,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          50,
+          51
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        61
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair216",
+      "pair": 36,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair217",
+      "pair": 37,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50,
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair218",
+      "pair": 37,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair219",
+      "pair": 37,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": [
+        2
+      ]
+    },
+    {
+      "run_id": "pair220",
+      "pair": 37,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [
+        [
+          54,
+          55
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        58
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair221",
+      "pair": 37,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          77,
+          78
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "scalar_projection",
+      "fit_lines": [
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair222",
+      "pair": 37,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          66,
+          67
+        ],
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair223",
+      "pair": 38,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          59,
+          60
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "scalar_projection",
+      "fit_lines": [
+        52
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair224",
+      "pair": 38,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          74,
+          75
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair225",
+      "pair": 38,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          78,
+          79
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair226",
+      "pair": 38,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        50,
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair227",
+      "pair": 38,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        99
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair228",
+      "pair": 38,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        53,
+        54
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair229",
+      "pair": 39,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          76,
+          77
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair230",
+      "pair": 39,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          55,
+          56
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        42
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair231",
+      "pair": 39,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          73,
+          74
+        ]
+      ],
+      "failed_chain": [
+        [
+          69,
+          70
+        ]
+      ],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair232",
+      "pair": 39,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          4,
+          5
+        ]
+      ],
+      "selftest": [
+        [
+          53,
+          54
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [
+        [
+          44,
+          45
+        ]
+      ],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair233",
+      "pair": 39,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          99,
+          100
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        25
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair234",
+      "pair": 39,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          67,
+          68
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        59
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair235",
+      "pair": 40,
+      "target": "T0",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          65,
+          66
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair236",
+      "pair": 40,
+      "target": "T0",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          57,
+          58
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        51
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair237",
+      "pair": 40,
+      "target": "T1",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          63,
+          64
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "fixed",
+      "fit_lines": [],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair238",
+      "pair": 40,
+      "target": "T1",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          58,
+          59
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        44,
+        45
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair239",
+      "pair": 40,
+      "target": "T2",
+      "arm": "pizza",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          52,
+          53
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        46,
+        47
+      ],
+      "omitted_k": []
+    },
+    {
+      "run_id": "pair240",
+      "pair": 40,
+      "target": "T2",
+      "arm": "clock",
+      "delivery": [
+        [
+          7,
+          8
+        ]
+      ],
+      "selftest": [
+        [
+          64,
+          65
+        ]
+      ],
+      "failed_chain": [],
+      "additional_feedback": [],
+      "extra_label_check": [],
+      "build": "lstsq",
+      "fit_lines": [
+        84
+      ],
+      "omitted_k": []
+    }
+  ]
+}

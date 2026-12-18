@@ -1,0 +1,77 @@
+{
+  "run_id": "pair230",
+  "pair": 39,
+  "target": "T0",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 69,
+    "timeout_s": 3600,
+    "events": 61,
+    "steps": 10,
+    "tool_calls": 7,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.00816,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T04:26:44.050481+00:00",
+  "kl_out": 0.03858773628954079,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.9035732751259329,
+      "soundness": 0.864544583698263,
+      "harmonic": 0.8836281779361841
+    },
+    "mlp_post": {
+      "completeness": 0.9547229862329571,
+      "soundness": 0.9351212608499059,
+      "harmonic": 0.9448204676407969
+    },
+    "resid_post": {
+      "completeness": 0.8434391673216508,
+      "soundness": 0.8256717684031699,
+      "harmonic": 0.8344609024091587
+    }
+  },
+  "hs": 0.8876365159953798,
+  "centred_logit_fvu": 0.2691322005098899,
+  "calibrated_kl": 1.7585851937349394e-05,
+  "calibration_scale": 8.874078627294596,
+  "cka": {
+    "resid_mid": 0.853379161694839,
+    "mlp_post": 0.8279062609123565,
+    "resid_post": 0.6170727659602192
+  },
+  "procrustes": {
+    "resid_mid": 0.30929701420799294,
+    "mlp_post": 0.2829896891372523,
+    "resid_post": 0.5076035496465039
+  },
+  "matched_neuron_corr": 0.6661768384338652,
+  "matched_attention_distance": 0.2915977033358166,
+  "stitching_kl": 1.418513015120297,
+  "embedding_spectrum_cosine": 0.8944276371811544,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.0010537240562484972,
+    "gradient_symmetricity": 1.0,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "a5b00037b03af300294349baeb4efc7be096216b437eab910551904574866449"
+}

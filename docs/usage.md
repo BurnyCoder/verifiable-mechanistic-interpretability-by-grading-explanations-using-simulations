@@ -32,7 +32,16 @@ uv run --frozen python -m scripts.december.numeric_summary
 ```
 
 <!-- BEGIN matched-restore -->
-The prospective archive is still being collected. Its published progress snapshot cannot substitute for a complete cohort.
+The [closed replication archive](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/43857a830c8bb4b5ca1fae0a0dfa31941550b0b6/paired) holds separate matched submissions. For a combined restore, pass the published revision. The first command also checks the historical files already restored above. The next two programs recover every assigned session and all six deterministic controls.
+
+```powershell
+uv run --frozen python -m scripts.december.restore --archive $archive --paired-revision 43857a830c8bb4b5ca1fae0a0dfa31941550b0b6
+uv run --frozen python -m scripts.december.paired_numeric --archive $archive --live-root $archive --device cuda
+uv run --frozen python -m scripts.december.paired_formula --archive $archive --live-root $archive --device cuda
+uv run --frozen python -m scripts.december.publication
+```
+
+The [adjudication](../results/paired/adjudication.json) binds manual dispositions, transcript screening records and usage receipts. It predates the comparisons. The public transcripts replace private paths and identifiers. Their bytes differ from the original audit digests. Leave the signed evidence in place. The [statistical cross-check](../scripts/december/paired_crosscheck.py) runs during publication.
 <!-- END matched-restore -->
 
 Regrading writes a new set of numerical comparisons and provenance metadata. Use a dedicated checkout to compare them with the publication. All these replay commands are independent of Claude Code. The original builders are untrusted programs. The numerical replay reads arrays without executing the builders. The [training replay](../reports/reviews/training-protocol-2026-12-18.md) uses additional local training histories. It is separate from grading.

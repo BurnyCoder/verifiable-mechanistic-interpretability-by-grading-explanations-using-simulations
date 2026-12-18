@@ -1,0 +1,77 @@
+{
+  "run_id": "pair042",
+  "pair": 7,
+  "target": "T0",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 54,
+    "timeout_s": 3600,
+    "events": 51,
+    "steps": 11,
+    "tool_calls": 7,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.006465,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T02:39:27.516039+00:00",
+  "kl_out": 0.03858794437603212,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.9035732751259329,
+      "soundness": 0.8645445836982586,
+      "harmonic": 0.8836281779361818
+    },
+    "mlp_post": {
+      "completeness": 0.952241076726083,
+      "soundness": 0.935121525205236,
+      "harmonic": 0.9436036584808568
+    },
+    "resid_post": {
+      "completeness": 0.8434394221785331,
+      "soundness": 0.8284409489458276,
+      "harmonic": 0.8358729097560886
+    }
+  },
+  "hs": 0.8877015820577091,
+  "centred_logit_fvu": 0.26913178597261,
+  "calibrated_kl": 1.7586190071018207e-05,
+  "calibration_scale": 8.874086834700355,
+  "cka": {
+    "resid_mid": 0.8533791616948392,
+    "mlp_post": 0.8279062961545228,
+    "resid_post": 0.49780108617129043
+  },
+  "procrustes": {
+    "resid_mid": 0.30929701420798295,
+    "mlp_post": 0.2829933230681929,
+    "resid_post": 0.6241246968130008
+  },
+  "matched_neuron_corr": 0.46466274590215584,
+  "matched_attention_distance": 0.2915977033358166,
+  "stitching_kl": 1.4185130151202996,
+  "embedding_spectrum_cosine": 0.8944276371811544,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.0025795961127652125,
+    "gradient_symmetricity": 1.0,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "f0bc244e99c097314b89d25cc4dfea772d1ff737d01c435e6b0b56da1ab6db7d"
+}
