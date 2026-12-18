@@ -85,6 +85,9 @@ def main():
     inject(REVIEW, "independent-statistics", summary(read(EVIDENCE/"statistics.json")))
     from .integrity import update_review
     update_review(read(EVIDENCE/"integrity.json"))
+    if (EVIDENCE/"compiler_precision.json").is_file():
+        from .compiler_precision import write_report
+        write_report()
     if (EVIDENCE/"numeric_sources.json").is_file() and not (EVIDENCE/"numeric_progress.json").exists():
         subprocess.run([sys.executable,"-m","scripts.december.numeric_summary"],check=True)
     render()

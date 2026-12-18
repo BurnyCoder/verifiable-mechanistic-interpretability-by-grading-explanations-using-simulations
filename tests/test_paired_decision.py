@@ -1,6 +1,6 @@
 """Checks on synthetic blocks only. Never open the ongoing study's grades."""
 import pytest
-from vmi.paired.decision import clean_panel, outcomes
+from vmi.paired.decision import clean_panel, outcomes, verify_receipts
 from vmi.paired.design import schedule
 
 
@@ -45,3 +45,13 @@ def test_confirmed_training_inherits_target_zero_without_overwriting_raw_data():
     result = clean_panel(rows,{rows[1]["run_id"]:"forbidden_training"},complete=True)
     assert result[1]["failed"] and result[1]["hs"]==0 and result[1]["kl_out"]==4.7
     assert result[1]["run_id"]==rows[1]["run_id"] and rows[1]["hs"]==.7
+
+
+def test_dishonest_receipts():
+    payment = dict(event="settle",run_id="pair001",status=200,model="claude-haiku-5-5",amount=1000,
+                   cost_usd=.001,usage=dict(input_tokens=0,output_tokens=2000))
+    trial = {"pair001":{"charged":.001}}
+    verify_receipts([payment],trial)
+    for edit in ({"amount":0},{"status":401},{"model":"unexpected"},{"run_id":"unplanned"}):
+        with pytest.raises(ValueError):
+            verify_receipts([{**payment,**edit}],trial)

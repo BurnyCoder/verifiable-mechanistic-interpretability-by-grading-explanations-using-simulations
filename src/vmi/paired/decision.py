@@ -12,6 +12,7 @@ from statistics import mean
 from .analysis import analyse
 from .design import ARMS, FREEZE, MODEL, REPO_ROOT, ROOT, TARGETS, schedule
 from ..simulator.reservations import balance
+from ..simulator.anthropic_proxy import price
 
 METRICS = ("hs", "kl_out", "accuracy", "matched_neuron_corr", "centred_logit_fvu")
 
@@ -96,6 +97,29 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def verify_receipts(events, trials):
+    """Reprice every settled response and check that all closed sessions actually reached the provider."""
+    paid, reached = Counter(), set()
+    ids = {x["run_id"] for x in schedule()}
+    for event in events:
+        key = event["run_id"]
+        if key not in ids:
+            raise ValueError("unplanned expenditure")
+        if event["event"] != "settle":
+            continue
+        charge = price(MODEL,event["usage"])
+        if (event["model"]!=MODEL or not math.isclose(event["cost_usd"],charge,rel_tol=1e-10)
+                or math.ceil(charge*1e6)!=event["amount"]):
+            raise ValueError("unreconciled token charge")
+        paid[key] += event["amount"]
+        if event["status"]==200:
+            reached.add(key)
+    if sum(paid.values())>10000000 or any(x>2000000 for x in paid.values()):
+        raise ValueError("spend exceeds registration")
+    if any(key not in reached or paid[key]/1e6!=r["charged"] for key,r in trials.items()):
+        raise ValueError("unverified usage")
+
+
 def reviewed_results():
     """Require a signed-off transcript panel and frozen dispositions before accessing grades."""
     review = read(ROOT/"adjudication.json")
@@ -108,6 +132,7 @@ def reviewed_results():
             or balance(journal)!=collection["balance"] or (review["closure"]=="complete" and balance(journal)["held"])):
         raise ValueError("missing or stale adjudication")
     trials = {x["run_id"]:x for x in collection["completed"]}
+    verify_receipts([json.loads(l) for l in journal.read_bytes().splitlines()],trials)
     if len(trials)!=len(collection["completed"]) or trials.keys()!=review["decisions"].keys():
         raise ValueError("trial lacks signed ruling")
     events = read(traces)["rows"]
@@ -115,6 +140,10 @@ def reviewed_results():
     if len(attempts)!=len(events) or not all(attempts[(k,r["attempt"])]["complete"] for k,r in trials.items()):
         raise ValueError("incomplete attempt evidence")
     verified = read(REPO_ROOT/"results/december/numeric_paired.json")
+    if any(err["errors"][k]>1e-7 for err in verified["errors_by_id"].values() for k in ("hs","kl_out")):
+        raise ValueError("independent score discrepancy")
+    if any(not set(keys) <= trials.keys() for keys in review["sensitivity_groups"].values()):
+        raise ValueError("unknown run in sensitivity group")
     if verified["manifest_sha256"]!=digest(FREEZE/"manifest.jsonl"):
         raise ValueError("independent replay covers a different manifest")
     raw = []
