@@ -3,7 +3,7 @@ title: "Grading mechanistic explanations by weights-blind simulation: a preregis
 author:
   - Libor “Burny” Burian (Hypercurious Lab, `burian.lib@gmail.com`)
   - Victor Levoso
-date: 2026-12-06
+date: 2026-12-18
 header-includes:
   - \usepackage{animate}
   - \usepackage{etoolbox}
@@ -18,6 +18,8 @@ colorlinks: true
 ---
 
 ## Abstract
+
+**December research note.** The historical wrong-algorithm condition combines conflicting formulas and differs in length from E3. It cannot isolate algorithm correctness. A [separate prospective experiment](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) compares matched descriptions on three targets. All historical results below retain their original cohorts.
 
 Automatically checking a mechanistic explanation requires a grader that rewards correct detail and can catch a plausible error even when the network still answers correctly. We test this by giving a second agent the explanation, task, architecture, tool instructions and a task-label self-test. Without access to the target weights or the open web, Claude Haiku 5.5 in Claude Code writes every weight of a replacement network. We compare its output probabilities and intermediate states with those of the target using output KL divergence and cross-validated hidden-state similarity (HS). The target is the one-layer modular-addition transformer of Nanda et al. (2023). A script with weights access renders five levels of explanation and wrong controls, with a shorter text for the Pizza condition. An agent-free reference compiler, independent retrains, students distilled on the target's output probabilities, random initialisations, wrong targets and a planted-mechanism model calibrate the score. The main hypotheses, metrics and analyses were registered before the reported agent outcomes (the main simulator was then fixed by a dated amendment after development runs on a
 separate target, before any reported run). Results after two rounds (three runs per condition — not yet the preregistered ten):
