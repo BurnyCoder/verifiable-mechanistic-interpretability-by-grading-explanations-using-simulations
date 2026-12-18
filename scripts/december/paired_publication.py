@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 from vmi.paired.design import ARMS, ROOT, TARGETS
-from vmi.paired.decision import clean_panel, read, reviewed_results
+from vmi.paired.decision import clean_panel, digest, read, reviewed_results
 from vmi.paired.run import write
 from vmi.publish import GITHUB
 
@@ -109,6 +109,40 @@ def detailed(targets,review,rows):
     return "\n".join(data)
 
 
+def formula_fit(records):
+    """Keep actual submission behavior separate from the blinded compliance decision."""
+    roots = ROOT.parent/"december"
+    fit = read(roots/"numeric_formula.json")
+    if (fit["replay_sha256"]!=digest(roots/"numeric_paired.json") or fit["missing"] or
+            fit["answer_classes"]!=113 or set(fit["builds"])!={r["run_id"] for r in records}|set(fit["agents"])):
+        raise ValueError("unverified formula panel")
+    lines = ["### Which equation better describes the submitted logits?", "",
+             "This additional descriptive comparison uses all answer logits after subtracting their "
+             "per-input mean. Each equation uses the disclosed amplitudes. We fit one nonnegative multiplier "
+             "to the model under study. Lower fractions of variance unexplained (FVU) indicate a closer fit. "
+             "The reference for FVU here is the network in each row. The fit and evaluation use the same grid. "
+             "Support for a formula at the output cannot identify an internal circuit. "
+             f"[Definition]({BASE}/reports/paired/formula-diagnostic.md) · "
+             f"[Raw and scaled errors, cosines and coefficients]({BASE}/results/december/numeric_formula.json)",
+             "", "| Model | Closer to Clock | Closer to Pizza | Tied | Undefined | Clock FVU | Pizza FVU |",
+             "|---|---:|---:|---:|---:|---:|---:|"]
+    def row(label,counts,means):
+        counts = [str(counts.get(a,0)) for a in (*ARMS,"tie","undefined")]
+        vals = [means[a]["calibrated_fvu"] for a in ARMS]
+        lines.append("| "+" | ".join([label]+counts+["NA" if v is None else f"{v:.5g}" for v in vals])+" |")
+    for t,target in fit["targets"].items():
+        row(t+" target",{target["closer"]:1},target)
+        for a in ARMS:
+            c = fit["builds"][t+"-"+a]
+            row(t+" compiler "+a,{c["closer"]:1},c)
+        for a in ARMS:
+            x = fit["agents"][t+"-"+a]
+            row(t+" agents "+a,x["closer"],x["means"])
+    lines += ["","Agent rows report arithmetic means over defined fits. Counts include failures. "
+              "The table uses physical submissions before conduct penalties. A zero model has undefined FVU."]
+    return "\n".join(lines)
+
+
 def generate():
     """Require the reviewed panel and a second statistical calculation before publishing any figure."""
     from .adjudicate import collect
@@ -121,7 +155,7 @@ def generate():
     records = [read(f) for f in sorted((ROOT/"scores").glob("*.json"))]
     rows = clean_panel(records,review["decisions"],complete=True)
     targets = result["targets"]
-    return chart_data(targets,rows), describe(targets), detailed(targets,review,rows)
+    return chart_data(targets,rows), describe(targets), detailed(targets,review,rows)+"\n\n"+formula_fit(records)
 
 
 def figure(chart,folder=Path("reports/figures")):
