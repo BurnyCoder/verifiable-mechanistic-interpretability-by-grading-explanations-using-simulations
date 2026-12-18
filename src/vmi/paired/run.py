@@ -206,9 +206,8 @@ def main():
     elif action == "queue":
         queue(settings)
     else:
-        from .analysis import analyse
-        rows = [read(f) for f in sorted(SCORES.glob("*.json"))]
-        write(ROOT/"summary.json", dict(n=len(rows), targets=analyse(rows)))
+        from .decision import reviewed_results
+        write(ROOT/"summary.json", reviewed_results())
 
 
 if __name__ == "__main__":

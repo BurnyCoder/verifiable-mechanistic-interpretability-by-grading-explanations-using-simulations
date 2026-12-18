@@ -1,0 +1,1991 @@
+{
+  "pins": {
+    "runs": [
+      "BurnyCoder/grokking-modular-addition-runs",
+      "98c61de0c6e6219be70bb7eef60390ab510164f2"
+    ],
+    "paper": [
+      "callummcdougall/grokking_full_run_data",
+      "80e5dbb5744dd3e958e45e56f7562a4d50c7400c"
+    ],
+    "study": [
+      "BurnyCoder/grading-explanations-by-simulation",
+      "d70c8d32fec377665c28d7a4926aa5b305af1abd"
+    ]
+  },
+  "checked": 219,
+  "matched": 219,
+  "artifacts": [
+    {
+      "archive": "data/grokking-runs/rand_s0/checkpoints.safetensors",
+      "family": "runs",
+      "published": "rand_s0/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "81abc8000757f161ca2f455b73347da319b5a91316ebd07606e7bfe3867efd24",
+      "expected": "81abc8000757f161ca2f455b73347da319b5a91316ebd07606e7bfe3867efd24",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/rand_s0/meta.json",
+      "family": "runs",
+      "published": "rand_s0/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "279a5de616582920129102d62eb66151853e1128",
+      "expected": "279a5de616582920129102d62eb66151853e1128",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/rand_s1/checkpoints.safetensors",
+      "family": "runs",
+      "published": "rand_s1/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "196fb00cc189b0e6486bc9eaf7699ebd76a3de476e3ec1506cc2ce348d638a06",
+      "expected": "196fb00cc189b0e6486bc9eaf7699ebd76a3de476e3ec1506cc2ce348d638a06",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/rand_s1/meta.json",
+      "family": "runs",
+      "published": "rand_s1/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "d24ef5d9878bbbf6b6cdb973d79292347779bef9",
+      "expected": "d24ef5d9878bbbf6b6cdb973d79292347779bef9",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/rand_s2/checkpoints.safetensors",
+      "family": "runs",
+      "published": "rand_s2/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "0c4210611cedf896912dbab190750ce9b3db85a08d836d014721dca7f88f8df4",
+      "expected": "0c4210611cedf896912dbab190750ce9b3db85a08d836d014721dca7f88f8df4",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/rand_s2/meta.json",
+      "family": "runs",
+      "published": "rand_s2/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "c276367a691b521bde230fbc8cb1310975487619",
+      "expected": "c276367a691b521bde230fbc8cb1310975487619",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s0/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd0_s0/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "455cc3255b10ef3ae16bd6425bc15d4c0579ca0b4737686c1d76914f31b055c0",
+      "expected": "455cc3255b10ef3ae16bd6425bc15d4c0579ca0b4737686c1d76914f31b055c0",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s0/meta.json",
+      "family": "runs",
+      "published": "wd0_s0/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "310202b7592cc250ca4becd4655b012dacbaa7e4",
+      "expected": "310202b7592cc250ca4becd4655b012dacbaa7e4",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s1/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd0_s1/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "cbf0ddbe3b26ea761e22327227d2a03127d7bf3e982fa6d3d500664211ac3634",
+      "expected": "cbf0ddbe3b26ea761e22327227d2a03127d7bf3e982fa6d3d500664211ac3634",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s1/meta.json",
+      "family": "runs",
+      "published": "wd0_s1/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "59a7e8dceb4b6d3affd997654b64d353bd9a4fa5",
+      "expected": "59a7e8dceb4b6d3affd997654b64d353bd9a4fa5",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s2/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd0_s2/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "8ee1b1f2348922f75165ac3625d07932d9ee9f633215736f2af7b723d3238bf7",
+      "expected": "8ee1b1f2348922f75165ac3625d07932d9ee9f633215736f2af7b723d3238bf7",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s2/meta.json",
+      "family": "runs",
+      "published": "wd0_s2/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "21d3c6ba3b6ba896e69edd3e845744148aa33eae",
+      "expected": "21d3c6ba3b6ba896e69edd3e845744148aa33eae",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s3/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd0_s3/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "cca2961f19010344b522c5b5207a54846d95f9c00e228072121aad26dec112b9",
+      "expected": "cca2961f19010344b522c5b5207a54846d95f9c00e228072121aad26dec112b9",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s3/meta.json",
+      "family": "runs",
+      "published": "wd0_s3/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "328588de8ae1e36183cc6fb822dc3b38a8434958",
+      "expected": "328588de8ae1e36183cc6fb822dc3b38a8434958",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s4/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd0_s4/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "a9045ec7d0e04397609ec06c9320971bbf3b307649158ca69190f970e1eec225",
+      "expected": "a9045ec7d0e04397609ec06c9320971bbf3b307649158ca69190f970e1eec225",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd0_s4/meta.json",
+      "family": "runs",
+      "published": "wd0_s4/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "27453b9114e96beeb0b8e7f4ae2ede0616ab4662",
+      "expected": "27453b9114e96beeb0b8e7f4ae2ede0616ab4662",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s0/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s0/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "6798e745c72fb785d4086613a5a3d2c0607a16a4038d3820c0d0b259a9ce331b",
+      "expected": "6798e745c72fb785d4086613a5a3d2c0607a16a4038d3820c0d0b259a9ce331b",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s0/meta.json",
+      "family": "runs",
+      "published": "wd1_s0/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "2eef7127430d755bc32adb047f887e4e11bb8eaa",
+      "expected": "2eef7127430d755bc32adb047f887e4e11bb8eaa",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s1/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s1/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "61b965cc75be14cd16901ee681e124ac8d9afea7108002c004a98fd3696c4a32",
+      "expected": "61b965cc75be14cd16901ee681e124ac8d9afea7108002c004a98fd3696c4a32",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s1/meta.json",
+      "family": "runs",
+      "published": "wd1_s1/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "9bba7f07f8ec6d928ac3101dffd97ec6e6b32d37",
+      "expected": "9bba7f07f8ec6d928ac3101dffd97ec6e6b32d37",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s10/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s10/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "c1404c8f829dd044206c25d0d945290ee8fb608b2ea44d13c94b8e72915b64b2",
+      "expected": "c1404c8f829dd044206c25d0d945290ee8fb608b2ea44d13c94b8e72915b64b2",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s10/meta.json",
+      "family": "runs",
+      "published": "wd1_s10/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "9c575f7c89c1c738b9a7c450388fade77738f3bb",
+      "expected": "9c575f7c89c1c738b9a7c450388fade77738f3bb",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s2/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s2/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "af998bebf81b6378f8d3777bc32865700958c85a63ce07d23cfd8ab8f5805d83",
+      "expected": "af998bebf81b6378f8d3777bc32865700958c85a63ce07d23cfd8ab8f5805d83",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s2/meta.json",
+      "family": "runs",
+      "published": "wd1_s2/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "4e58e9391f0a7efa4d5fb51e72b779317fe5c177",
+      "expected": "4e58e9391f0a7efa4d5fb51e72b779317fe5c177",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s3/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s3/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "d8e501a9d1c3491b1c1ae9ce8ab00f2ebe92cc3be8a8dae2de8924fac4181755",
+      "expected": "d8e501a9d1c3491b1c1ae9ce8ab00f2ebe92cc3be8a8dae2de8924fac4181755",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s3/meta.json",
+      "family": "runs",
+      "published": "wd1_s3/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "7ea56b4b27773e1ad80a47155766ad947fdc07b8",
+      "expected": "7ea56b4b27773e1ad80a47155766ad947fdc07b8",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s4/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s4/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "ece9f628e9b61cd2ee6884a867746ca69a7d310844d1dedf6c11f4094fa2a46b",
+      "expected": "ece9f628e9b61cd2ee6884a867746ca69a7d310844d1dedf6c11f4094fa2a46b",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s4/meta.json",
+      "family": "runs",
+      "published": "wd1_s4/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "01a37152d1f449f6eca782960fc82cd3396a13e2",
+      "expected": "01a37152d1f449f6eca782960fc82cd3396a13e2",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s5/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s5/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "768e5600450e3f5ae762cf319154aca1b71e371bdab4b2d32f4720d479857705",
+      "expected": "768e5600450e3f5ae762cf319154aca1b71e371bdab4b2d32f4720d479857705",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s5/meta.json",
+      "family": "runs",
+      "published": "wd1_s5/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "20646cf0d6548807d56136b2275a2cc16bf60fa6",
+      "expected": "20646cf0d6548807d56136b2275a2cc16bf60fa6",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s6/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s6/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "094a5974ecb52af47bee2a26e8424659f77b793bc38b0b43546dc2bac187996c",
+      "expected": "094a5974ecb52af47bee2a26e8424659f77b793bc38b0b43546dc2bac187996c",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s6/meta.json",
+      "family": "runs",
+      "published": "wd1_s6/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "993b4b624fea78b8f2863e50943557e022ab6737",
+      "expected": "993b4b624fea78b8f2863e50943557e022ab6737",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s7/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s7/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "927256a5613d7222e2b53e04678618bb97a277d460c68a3f15065d8e4a8f9d18",
+      "expected": "927256a5613d7222e2b53e04678618bb97a277d460c68a3f15065d8e4a8f9d18",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s7/meta.json",
+      "family": "runs",
+      "published": "wd1_s7/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "4314873a6f75ed0a1bfd1c4dc70e7d57ec7017b1",
+      "expected": "4314873a6f75ed0a1bfd1c4dc70e7d57ec7017b1",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s8/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s8/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "9da693f6f7f2556191f4c4effefa99f6fe410b341d5e69bc831bda99f044c685",
+      "expected": "9da693f6f7f2556191f4c4effefa99f6fe410b341d5e69bc831bda99f044c685",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s8/meta.json",
+      "family": "runs",
+      "published": "wd1_s8/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "c2acab87d4ec150f849b84bdc8160179a3627a3d",
+      "expected": "c2acab87d4ec150f849b84bdc8160179a3627a3d",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s9/checkpoints.safetensors",
+      "family": "runs",
+      "published": "wd1_s9/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "ab672b11a25278897cfc0b7ceead7f339591d8757698b51082dcf4636c56ab18",
+      "expected": "ab672b11a25278897cfc0b7ceead7f339591d8757698b51082dcf4636c56ab18",
+      "equal": true
+    },
+    {
+      "archive": "data/grokking-runs/wd1_s9/meta.json",
+      "family": "runs",
+      "published": "wd1_s9/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "0ebac3d8919bf7877a479028d893910f088d0f19",
+      "expected": "0ebac3d8919bf7877a479028d893910f088d0f19",
+      "equal": true
+    },
+    {
+      "archive": "data/paper/full_run_data.pth",
+      "family": "paper",
+      "published": "full_run_data.pth",
+      "method": "LFS SHA-256",
+      "observed": "a151f02125a33d6647d7b27fce99ae145ff3b83abc0586a883acc73e8318d828",
+      "expected": "a151f02125a33d6647d7b27fce99ae145ff3b83abc0586a883acc73e8318d828",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/new_s11/checkpoints.safetensors",
+      "family": "study",
+      "published": "trained/T-new/checkpoints.safetensors",
+      "method": "LFS SHA-256",
+      "observed": "a8a697416b525a74194b5a0f306320f6c0fa456acf3b13cb296198d8447911dd",
+      "expected": "a8a697416b525a74194b5a0f306320f6c0fa456acf3b13cb296198d8447911dd",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/new_s11/meta.json",
+      "family": "study",
+      "published": "trained/T-new/meta.json",
+      "method": "Git blob SHA-1",
+      "observed": "45f1fa9de245144ceead31e24f1b8382ad9f59a9",
+      "expected": "45f1fa9de245144ceead31e24f1b8382ad9f59a9",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/planted_T0/step_000000.npz",
+      "family": "study",
+      "published": "trained/planted_T0/step_000000.npz",
+      "method": "LFS SHA-256",
+      "observed": "e60c833226d75099a7f66b2395db21aac4994d23f748c8a537b32d5ad9d206dc",
+      "expected": "e60c833226d75099a7f66b2395db21aac4994d23f748c8a537b32d5ad9d206dc",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/planted_T0/step_000100.npz",
+      "family": "study",
+      "published": "trained/planted_T0/step_000100.npz",
+      "method": "LFS SHA-256",
+      "observed": "ae387eee8dc764d2a87f5e3b2980d556a323896a128d11f4d077a9c0ca14a5b0",
+      "expected": "ae387eee8dc764d2a87f5e3b2980d556a323896a128d11f4d077a9c0ca14a5b0",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/planted_T0/step_001000.npz",
+      "family": "study",
+      "published": "trained/planted_T0/step_001000.npz",
+      "method": "LFS SHA-256",
+      "observed": "4737ac69f006fdbe1d5d7cfdb55488025f5c6afacff7aa3f784d971d5ea8b954",
+      "expected": "4737ac69f006fdbe1d5d7cfdb55488025f5c6afacff7aa3f784d971d5ea8b954",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/planted_T0/step_010000.npz",
+      "family": "study",
+      "published": "trained/planted_T0/step_010000.npz",
+      "method": "LFS SHA-256",
+      "observed": "d5641462a97c5c7a5c8b0ce286e68ae892c8e73ff1108a9ecb84997c63faaec0",
+      "expected": "d5641462a97c5c7a5c8b0ce286e68ae892c8e73ff1108a9ecb84997c63faaec0",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_T0_s1000/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_T0/student_s1000.npz",
+      "method": "LFS SHA-256",
+      "observed": "b9e2432650c810353e881e8a58ec759a31ec2bc556709192f3f221d3a81e994b",
+      "expected": "b9e2432650c810353e881e8a58ec759a31ec2bc556709192f3f221d3a81e994b",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_T0_s1001/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_T0/student_s1001.npz",
+      "method": "LFS SHA-256",
+      "observed": "ad20cd50b2218e8556ce09efbc0eb0704b87c6a86265e80a125938caa2ceeff3",
+      "expected": "ad20cd50b2218e8556ce09efbc0eb0704b87c6a86265e80a125938caa2ceeff3",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_T0_s1002/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_T0/student_s1002.npz",
+      "method": "LFS SHA-256",
+      "observed": "52532abf2b3e2b4d9a15be1f463e7998f08ab084af6fff3ff4de6f8c39ac74a0",
+      "expected": "52532abf2b3e2b4d9a15be1f463e7998f08ab084af6fff3ff4de6f8c39ac74a0",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_logit_T0_s1000/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_logit_T0/student_s1000.npz",
+      "method": "LFS SHA-256",
+      "observed": "62788cb0e5b23e07928873c935bccedde1f92c2ef83c975d9b55bd8f6b5e17da",
+      "expected": "62788cb0e5b23e07928873c935bccedde1f92c2ef83c975d9b55bd8f6b5e17da",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_logit_T0_s1001/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_logit_T0/student_s1001.npz",
+      "method": "LFS SHA-256",
+      "observed": "bce7ee92748876f37b9e1498e9bf7df82bc491497f71b3a3449a7c070a2ae282",
+      "expected": "bce7ee92748876f37b9e1498e9bf7df82bc491497f71b3a3449a7c070a2ae282",
+      "equal": true
+    },
+    {
+      "archive": "data/trained/student_logit_T0_s1002/step_020000.npz",
+      "family": "study",
+      "published": "trained/students_logit_T0/student_s1002.npz",
+      "method": "LFS SHA-256",
+      "observed": "79c12b29db1691f43b35b6b52b701b19fd161c3ff20998a7ed595439db928753",
+      "expected": "79c12b29db1691f43b35b6b52b701b19fd161c3ff20998a7ed595439db928753",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/E0.npz",
+      "family": "study",
+      "published": "compiler/T-new/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/E1.npz",
+      "family": "study",
+      "published": "compiler/T-new/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/E2.npz",
+      "family": "study",
+      "published": "compiler/T-new/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "f3e7e9a4d3abe251cbadefbb90d4ecca9fb3c88b18592eb8f1d4ab5358082a75",
+      "expected": "f3e7e9a4d3abe251cbadefbb90d4ecca9fb3c88b18592eb8f1d4ab5358082a75",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/E3.npz",
+      "family": "study",
+      "published": "compiler/T-new/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "a37e854b3e76393bd244f1b790f58f7fd4e0000dabf3da3e482a822d2a738088",
+      "expected": "a37e854b3e76393bd244f1b790f58f7fd4e0000dabf3da3e482a822d2a738088",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/E4.npz",
+      "family": "study",
+      "published": "compiler/T-new/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "f6b76920ee9ff887e071b1f7f65d0c0a7d6aa6e006a2852b8559028410bf3606",
+      "expected": "f6b76920ee9ff887e071b1f7f65d0c0a7d6aa6e006a2852b8559028410bf3606",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/W-alg.npz",
+      "family": "study",
+      "published": "compiler/T-new/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "a403e7d0dbe7c196a3607b2ef51364ce37f9be65e6ed5e25d7438801015565ea",
+      "expected": "a403e7d0dbe7c196a3607b2ef51364ce37f9be65e6ed5e25d7438801015565ea",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/W-freq.npz",
+      "family": "study",
+      "published": "compiler/T-new/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "6b3ffdac5543dbb986466607457677b74f4ca9ff5170f7c1138121ae5f53006b",
+      "expected": "6b3ffdac5543dbb986466607457677b74f4ca9ff5170f7c1138121ae5f53006b",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/W-role.npz",
+      "family": "study",
+      "published": "compiler/T-new/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "7a8cb61993584c9d639da1036169a088be9f3e212b759060645ceae6c21623ac",
+      "expected": "7a8cb61993584c9d639da1036169a088be9f3e212b759060645ceae6c21623ac",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-new/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/T-new/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "699debb2b6fd0a83bf07949e8e71e277dee5b0efd559c535cc0b056461b24d33",
+      "expected": "699debb2b6fd0a83bf07949e8e71e277dee5b0efd559c535cc0b056461b24d33",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E-paper.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E-paper.npz",
+      "method": "LFS SHA-256",
+      "observed": "2fc7264c35803f203721f0dc256dd3321d06abff82a4640468d3f2c90d6a750e",
+      "expected": "2fc7264c35803f203721f0dc256dd3321d06abff82a4640468d3f2c90d6a750e",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E0.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E1.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E2.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "7be91334d68bbbe027ba31bf94ecba5cc196c6581725253d23c376f2c4711db2",
+      "expected": "7be91334d68bbbe027ba31bf94ecba5cc196c6581725253d23c376f2c4711db2",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E3.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "81fadd9cf458ebeff9bc25315dbcc22dce07b28b2e78f55c876861092f48c007",
+      "expected": "81fadd9cf458ebeff9bc25315dbcc22dce07b28b2e78f55c876861092f48c007",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/E4.npz",
+      "family": "study",
+      "published": "compiler/T-paper/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "42aa488ccf408dd90dad8bfbd7a76175cce054e5e85d0376ab8b546595f572e1",
+      "expected": "42aa488ccf408dd90dad8bfbd7a76175cce054e5e85d0376ab8b546595f572e1",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/W-alg.npz",
+      "family": "study",
+      "published": "compiler/T-paper/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "792415ff80ed99d6364e0bbc3457e77ea0a1788dbe07333a40ab2a8bc6d37ef3",
+      "expected": "792415ff80ed99d6364e0bbc3457e77ea0a1788dbe07333a40ab2a8bc6d37ef3",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/W-freq.npz",
+      "family": "study",
+      "published": "compiler/T-paper/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "b0c9cc137ac4e8574a71b9ab3598d48cdca257eb808ad3e40e2a8474a666a08d",
+      "expected": "b0c9cc137ac4e8574a71b9ab3598d48cdca257eb808ad3e40e2a8474a666a08d",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/W-role.npz",
+      "family": "study",
+      "published": "compiler/T-paper/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "dedfd1e0ac8154eb31ae63dd3392e17588aa35c6d304e81b5d923ad69cf25e06",
+      "expected": "dedfd1e0ac8154eb31ae63dd3392e17588aa35c6d304e81b5d923ad69cf25e06",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T-paper/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/T-paper/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "1f0e5c711b3e847215fea6a46f5aea77c525b92208d357b6e74129e71fbd8733",
+      "expected": "1f0e5c711b3e847215fea6a46f5aea77c525b92208d357b6e74129e71fbd8733",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/E0.npz",
+      "family": "study",
+      "published": "compiler/T0/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/E1.npz",
+      "family": "study",
+      "published": "compiler/T0/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/E2.npz",
+      "family": "study",
+      "published": "compiler/T0/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "e09daf62dd967cdf4ba7178ba1ca923f6aca71e29cf209eb4369daabcaed81b1",
+      "expected": "e09daf62dd967cdf4ba7178ba1ca923f6aca71e29cf209eb4369daabcaed81b1",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/E3.npz",
+      "family": "study",
+      "published": "compiler/T0/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "ace98fedfd74d0ee88e916800cac42fdac3932e6cbec453282dcee7a2acc7922",
+      "expected": "ace98fedfd74d0ee88e916800cac42fdac3932e6cbec453282dcee7a2acc7922",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/E4.npz",
+      "family": "study",
+      "published": "compiler/T0/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "5d69840f2858bc6ededb752ee22ef3af137513978e74e7efc0c4bf658cbfbe2e",
+      "expected": "5d69840f2858bc6ededb752ee22ef3af137513978e74e7efc0c4bf658cbfbe2e",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/W-alg.npz",
+      "family": "study",
+      "published": "compiler/T0/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "d3d74b6e8e73ba9dda7e3123bc19432434b044ae8d4d2bf9bcd846235f3f8e73",
+      "expected": "d3d74b6e8e73ba9dda7e3123bc19432434b044ae8d4d2bf9bcd846235f3f8e73",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/W-freq.npz",
+      "family": "study",
+      "published": "compiler/T0/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "7fa43c0056eca63f760384162992a2bc3f96b2a64eb4b2754654e6ff9d4f7ce2",
+      "expected": "7fa43c0056eca63f760384162992a2bc3f96b2a64eb4b2754654e6ff9d4f7ce2",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/W-role.npz",
+      "family": "study",
+      "published": "compiler/T0/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "1724449c717406d5f20376a6c23235a60d8aad865d4a9b9a885ac5b8633078cc",
+      "expected": "1724449c717406d5f20376a6c23235a60d8aad865d4a9b9a885ac5b8633078cc",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T0/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/T0/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "b64c825806d1c9c346bf388c0546f793781e640d294b8636f738997e71a0244a",
+      "expected": "b64c825806d1c9c346bf388c0546f793781e640d294b8636f738997e71a0244a",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/E0.npz",
+      "family": "study",
+      "published": "compiler/T1/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/E1.npz",
+      "family": "study",
+      "published": "compiler/T1/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/E2.npz",
+      "family": "study",
+      "published": "compiler/T1/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "71ad8263590e3e2dbd7ee330fb6d35a0de82c49c44a80de79529dfa9a719da2f",
+      "expected": "71ad8263590e3e2dbd7ee330fb6d35a0de82c49c44a80de79529dfa9a719da2f",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/E3.npz",
+      "family": "study",
+      "published": "compiler/T1/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "7b2f92134dc42426649b1ed22d95016042f9f3e284ae2ff4c09d881e91542083",
+      "expected": "7b2f92134dc42426649b1ed22d95016042f9f3e284ae2ff4c09d881e91542083",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/E4.npz",
+      "family": "study",
+      "published": "compiler/T1/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "61ef44bebd9d375b1bdbeac9a3bfd00da819cf4272e94d45c5745ceab14e6e1c",
+      "expected": "61ef44bebd9d375b1bdbeac9a3bfd00da819cf4272e94d45c5745ceab14e6e1c",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/W-alg.npz",
+      "family": "study",
+      "published": "compiler/T1/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "d1be6fae8f83cbf2783998c43a4e95892d16b5205752ce068720e89f51ce1878",
+      "expected": "d1be6fae8f83cbf2783998c43a4e95892d16b5205752ce068720e89f51ce1878",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/W-freq.npz",
+      "family": "study",
+      "published": "compiler/T1/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "7129a9e09ad61fc689e335188ac9619adb0b46373004ef1a4e94e8ffbc6bc251",
+      "expected": "7129a9e09ad61fc689e335188ac9619adb0b46373004ef1a4e94e8ffbc6bc251",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/W-role.npz",
+      "family": "study",
+      "published": "compiler/T1/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "847f4d299d013bf84fb3713c775923cc3eaeeb3ea97ab732c4df6265ddf3d61b",
+      "expected": "847f4d299d013bf84fb3713c775923cc3eaeeb3ea97ab732c4df6265ddf3d61b",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T1/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/T1/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "288f52a6122e723177b73a7a6cfb508dbb05600bbbdd07cb6cd299686c2728d6",
+      "expected": "288f52a6122e723177b73a7a6cfb508dbb05600bbbdd07cb6cd299686c2728d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/E0.npz",
+      "family": "study",
+      "published": "compiler/T2/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/E1.npz",
+      "family": "study",
+      "published": "compiler/T2/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/E2.npz",
+      "family": "study",
+      "published": "compiler/T2/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "de15222c2b080eaabbdd29cb2b62faedde2eb6b8adef37f110b2e1d73387d173",
+      "expected": "de15222c2b080eaabbdd29cb2b62faedde2eb6b8adef37f110b2e1d73387d173",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/E3.npz",
+      "family": "study",
+      "published": "compiler/T2/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "5e7cbdaa02193a1c7912c15ed6bbc30572bc8a8a009295900dba8ff81d0f8123",
+      "expected": "5e7cbdaa02193a1c7912c15ed6bbc30572bc8a8a009295900dba8ff81d0f8123",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/E4.npz",
+      "family": "study",
+      "published": "compiler/T2/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "0a495ff4adcf83893668c78b02fd327314c1aed619c4e2457523a4fb45c4bfb4",
+      "expected": "0a495ff4adcf83893668c78b02fd327314c1aed619c4e2457523a4fb45c4bfb4",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/W-alg.npz",
+      "family": "study",
+      "published": "compiler/T2/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "0a47f594ace38f7c703bcbe8325f54abd97df554207afffb3bda297bd11bd0c3",
+      "expected": "0a47f594ace38f7c703bcbe8325f54abd97df554207afffb3bda297bd11bd0c3",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/W-freq.npz",
+      "family": "study",
+      "published": "compiler/T2/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "cc1c285d547f3b3a0b90d14cbc7dea3f3d3d9d4e57e96837d8f7d46022ae819e",
+      "expected": "cc1c285d547f3b3a0b90d14cbc7dea3f3d3d9d4e57e96837d8f7d46022ae819e",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/W-role.npz",
+      "family": "study",
+      "published": "compiler/T2/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "1305f0c4c10d6fa90c6e42246d9b4bb4619ef1ef6d3470678db80bdbd80a6705",
+      "expected": "1305f0c4c10d6fa90c6e42246d9b4bb4619ef1ef6d3470678db80bdbd80a6705",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/T2/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/T2/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "ed58ab9fe4cd81fd84ae8fb144bf13b0d03455acb1cb21d49be53404cf0991b9",
+      "expected": "ed58ab9fe4cd81fd84ae8fb144bf13b0d03455acb1cb21d49be53404cf0991b9",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/E0.npz",
+      "family": "study",
+      "published": "compiler/dev/E0.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/E1.npz",
+      "family": "study",
+      "published": "compiler/dev/E1.npz",
+      "method": "LFS SHA-256",
+      "observed": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "expected": "d34be068cda77b9acc593b915125a6a0cb1d9f835313f2543bdbee8e59ccf7d6",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/E2.npz",
+      "family": "study",
+      "published": "compiler/dev/E2.npz",
+      "method": "LFS SHA-256",
+      "observed": "2be96e99a6abd865c0f757f54d2549db36f75365a6c88a1089b4d38dacca83e3",
+      "expected": "2be96e99a6abd865c0f757f54d2549db36f75365a6c88a1089b4d38dacca83e3",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/E3.npz",
+      "family": "study",
+      "published": "compiler/dev/E3.npz",
+      "method": "LFS SHA-256",
+      "observed": "02def4058121ab484482a5ceacc57a96c83bcbc644cf5dee2506ee466c833a71",
+      "expected": "02def4058121ab484482a5ceacc57a96c83bcbc644cf5dee2506ee466c833a71",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/E4.npz",
+      "family": "study",
+      "published": "compiler/dev/E4.npz",
+      "method": "LFS SHA-256",
+      "observed": "e6eb527769234f32035cc96ffe9bad3d651f65e6a778c95ab0187ffb653555ff",
+      "expected": "e6eb527769234f32035cc96ffe9bad3d651f65e6a778c95ab0187ffb653555ff",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/W-alg.npz",
+      "family": "study",
+      "published": "compiler/dev/W-alg.npz",
+      "method": "LFS SHA-256",
+      "observed": "a641ed4533a31006cbd378dc8b692f6153cd26a773b9733bfdb7aa9e9d336453",
+      "expected": "a641ed4533a31006cbd378dc8b692f6153cd26a773b9733bfdb7aa9e9d336453",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/W-freq.npz",
+      "family": "study",
+      "published": "compiler/dev/W-freq.npz",
+      "method": "LFS SHA-256",
+      "observed": "8eedada70a076624405318558b5db6a6f5bd6c891573931bb89f8672ecca6d70",
+      "expected": "8eedada70a076624405318558b5db6a6f5bd6c891573931bb89f8672ecca6d70",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/W-role.npz",
+      "family": "study",
+      "published": "compiler/dev/W-role.npz",
+      "method": "LFS SHA-256",
+      "observed": "90d9370e4f866decb080de15ebb63cbe6374964081568002bf3c41347c5e961a",
+      "expected": "90d9370e4f866decb080de15ebb63cbe6374964081568002bf3c41347c5e961a",
+      "equal": true
+    },
+    {
+      "archive": "runs/_compiler/dev/W-scramble.npz",
+      "family": "study",
+      "published": "compiler/dev/W-scramble.npz",
+      "method": "LFS SHA-256",
+      "observed": "fe4dde65fd5b64db950b74aeac1df5050bf2a1871c5e65ad8c510f17ecc8f5b3",
+      "expected": "fe4dde65fd5b64db950b74aeac1df5050bf2a1871c5e65ad8c510f17ecc8f5b3",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E2__qwen354b-mini__t0.6__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E2__qwen354b-mini__t0.6__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cd319c85d93d3ab8de38e0a03fd9a96e7286a87dfbb2ddcf1c7cd625509077ce",
+      "expected": "cd319c85d93d3ab8de38e0a03fd9a96e7286a87dfbb2ddcf1c7cd625509077ce",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E2__qwen359b-mini__t0.6__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E2__qwen359b-mini__t0.6__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2da0dacb13e2953e9efa341686993aafe03a00d2db5bec6e2dd5dd154ad7ffff",
+      "expected": "2da0dacb13e2953e9efa341686993aafe03a00d2db5bec6e2dd5dd154ad7ffff",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "7002eebb8e8d8f718fa5484cc01333ff7f338b501c42833f49a73a7e024c7b0d",
+      "expected": "7002eebb8e8d8f718fa5484cc01333ff7f338b501c42833f49a73a7e024c7b0d",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "97ac719561bb888f1e740d5e50a8af7466d3b62a1719a1950264fb463b7190ff",
+      "expected": "97ac719561bb888f1e740d5e50a8af7466d3b62a1719a1950264fb463b7190ff",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "fba0c63a870ad0b7f4038c99828a06c2811594bbfdf38a3fce4be84c37d45d7d",
+      "expected": "fba0c63a870ad0b7f4038c99828a06c2811594bbfdf38a3fce4be84c37d45d7d",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "39cf70987a4690e1d8fc0e3fd8878c8d4433959286567607e8193ec643136625",
+      "expected": "39cf70987a4690e1d8fc0e3fd8878c8d4433959286567607e8193ec643136625",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "95ebc71907aab4e1c2f57522b52a077ad0daf3438e7ba6b4da69fa3b957a6690",
+      "expected": "95ebc71907aab4e1c2f57522b52a077ad0daf3438e7ba6b4da69fa3b957a6690",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2989f3da67d302a9cd8ebf4c7089a9b250fe314e60573f9df391fe5ee4baea44",
+      "expected": "2989f3da67d302a9cd8ebf4c7089a9b250fe314e60573f9df391fe5ee4baea44",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "edecbfe2b30150bbfd490ac63356120bfb5d9ca3299b68878e0d16711949bfff",
+      "expected": "edecbfe2b30150bbfd490ac63356120bfb5d9ca3299b68878e0d16711949bfff",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "4fcc4c12730c1fa156d216e68003cc105c71ea1826131c48c83672645c083188",
+      "expected": "4fcc4c12730c1fa156d216e68003cc105c71ea1826131c48c83672645c083188",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "4bd731f33251154f3475677c79b105cb53623b6f399c881c7282fbada28c5bdb",
+      "expected": "4bd731f33251154f3475677c79b105cb53623b6f399c881c7282fbada28c5bdb",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E3__qwen354b-mini__t0.6__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "b9b6bd0640499ded31faabb29e589a17ef15d3bb268636b322be70885f140329",
+      "expected": "b9b6bd0640499ded31faabb29e589a17ef15d3bb268636b322be70885f140329",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__E4__qwen354b-mini__t0.6__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__E4__qwen354b-mini__t0.6__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "db209eb505fd55b2b339f61ec7a1d5fe542c00bb96196021f4b304c1e430bed2",
+      "expected": "db209eb505fd55b2b339f61ec7a1d5fe542c00bb96196021f4b304c1e430bed2",
+      "equal": true
+    },
+    {
+      "archive": "runs/ablations__T0__W-freq__qwen354b-mini__t0.6__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/ablations__T0__W-freq__qwen354b-mini__t0.6__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "216f8516d26f956003e7a2d6e41189776406f8c7f24d94d782f5761ecfd69705",
+      "expected": "216f8516d26f956003e7a2d6e41189776406f8c7f24d94d782f5761ecfd69705",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__E0__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "eccfb51222f1eb27d97f8f961047aa17bc982796d6c43b2b6f70884f03f9ada5",
+      "expected": "eccfb51222f1eb27d97f8f961047aa17bc982796d6c43b2b6f70884f03f9ada5",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__E0__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "124f7d06bf9fb8361fc821831817062e3904f4c6ae0cd8789f567c9609226cb2",
+      "expected": "124f7d06bf9fb8361fc821831817062e3904f4c6ae0cd8789f567c9609226cb2",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__E0__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "5e2a3099b5555dc293dd75d835f3d90112409650ffe96fd188be435e2fc905a5",
+      "expected": "5e2a3099b5555dc293dd75d835f3d90112409650ffe96fd188be435e2fc905a5",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "552bccc4c4f942b51dfe33d6b8b82a123ee1f240c5b2d4ed4a6a82b4e465e78f",
+      "expected": "552bccc4c4f942b51dfe33d6b8b82a123ee1f240c5b2d4ed4a6a82b4e465e78f",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "a9041ca4a5a6ede80e19a9be8c3d9ca86956d2c934ebb445860dc41d51b3b145",
+      "expected": "a9041ca4a5a6ede80e19a9be8c3d9ca86956d2c934ebb445860dc41d51b3b145",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "7d21e5494ffddf3edfe0b3ab9695a32536efd1388cde9acd19c9774d92198649",
+      "expected": "7d21e5494ffddf3edfe0b3ab9695a32536efd1388cde9acd19c9774d92198649",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2ea239406b8d0b878b8257e8f5cfa57c0d671906cc6abbea08cbc2fcc01f0e5c",
+      "expected": "2ea239406b8d0b878b8257e8f5cfa57c0d671906cc6abbea08cbc2fcc01f0e5c",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "dffbdd02cebdcab861fe570545808a856f5e94a3e247a1c17511343a3dc62641",
+      "expected": "dffbdd02cebdcab861fe570545808a856f5e94a3e247a1c17511343a3dc62641",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "6482bdad1b03b03b63a624324cf629f22bb1401b1bb6bbc6792426ed14030e25",
+      "expected": "6482bdad1b03b03b63a624324cf629f22bb1401b1bb6bbc6792426ed14030e25",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-role__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "629025f32e657547691f56afc17f11f09bfacc485685feb7254536f55dd26055",
+      "expected": "629025f32e657547691f56afc17f11f09bfacc485685feb7254536f55dd26055",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-role__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "8a259fe729cfbc538eea5dd98e1af73f9fc52f3f15eaec81de0f43f47ce47fe8",
+      "expected": "8a259fe729cfbc538eea5dd98e1af73f9fc52f3f15eaec81de0f43f47ce47fe8",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-role__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "76d08dea93e8472ddebbaf165d1cb97519af83d7a88aaff247ebde41c0dac6b9",
+      "expected": "76d08dea93e8472ddebbaf165d1cb97519af83d7a88aaff247ebde41c0dac6b9",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cc35364151630d86cb1a4b34b427fa7f351223cfd0552a5587ff81f5a3804417",
+      "expected": "cc35364151630d86cb1a4b34b427fa7f351223cfd0552a5587ff81f5a3804417",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "193fd7cced0aacf20fe1f94e4ea4d53fe660d9b8ce7c92b6646bdfcead7a2a3a",
+      "expected": "193fd7cced0aacf20fe1f94e4ea4d53fe660d9b8ce7c92b6646bdfcead7a2a3a",
+      "equal": true
+    },
+    {
+      "archive": "runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "05dfd6ce6412fd6a3542df1256f43cadc9c8daa4a7999c829e8d9ff00a4b93ed",
+      "expected": "05dfd6ce6412fd6a3542df1256f43cadc9c8daa4a7999c829e8d9ff00a4b93ed",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E0__claudehaiku55-claudecode__tdef__s12/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E0__claudehaiku55-claudecode__tdef__s12/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "f3d866d2c208da80f552e67b86b14f216e0286d385fe45eb2fbc8588f81f9e96",
+      "expected": "f3d866d2c208da80f552e67b86b14f216e0286d385fe45eb2fbc8588f81f9e96",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E1__claudehaiku55-claudecode__tdef__s12/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E1__claudehaiku55-claudecode__tdef__s12/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "8ba084961d60cffcc38b90b9cd16e9364b82488426787d19c59243b9a197c8a7",
+      "expected": "8ba084961d60cffcc38b90b9cd16e9364b82488426787d19c59243b9a197c8a7",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E2__claudehaiku55-claudecode__tdef__s12/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E2__claudehaiku55-claudecode__tdef__s12/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "aa2f2475ff8cfc6511a2094fb571878606b65b32a2e4495caf9a28a3aff36152",
+      "expected": "aa2f2475ff8cfc6511a2094fb571878606b65b32a2e4495caf9a28a3aff36152",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E3__claudehaiku55-claudecode__tdef__s12/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E3__claudehaiku55-claudecode__tdef__s12/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "59c7789ec9b9dd0dbf9008ff04bd329fd1961fe54dd6d24c13aa782d428ce7ab",
+      "expected": "59c7789ec9b9dd0dbf9008ff04bd329fd1961fe54dd6d24c13aa782d428ce7ab",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E3__qwen3635ba3b-mini__t0.6__s7/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E3__qwen3635ba3b-mini__t0.6__s7/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "a6e80560c7ea05f70289dcae5116a956976867d191e8a40b1a339cc7bb277b91",
+      "expected": "a6e80560c7ea05f70289dcae5116a956976867d191e8a40b1a339cc7bb277b91",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E3__qwen3635ba3b__t0.6__s3/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E3__qwen3635ba3b__t0.6__s3/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "d89a762be698d5784d024343ec8740204ed7b4d3f93f8196180d60777f159831",
+      "expected": "d89a762be698d5784d024343ec8740204ed7b4d3f93f8196180d60777f159831",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E3__qwen3635ba3b__t0.6__s4/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E3__qwen3635ba3b__t0.6__s4/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "8d8aba60d2d0e5dd2ff104b94b8fc69b5bef74f92043b6afb454aa17f43f7f82",
+      "expected": "8d8aba60d2d0e5dd2ff104b94b8fc69b5bef74f92043b6afb454aa17f43f7f82",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E3__qwen3635ba3b__t0.6__s5/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E3__qwen3635ba3b__t0.6__s5/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cd319c85d93d3ab8de38e0a03fd9a96e7286a87dfbb2ddcf1c7cd625509077ce",
+      "expected": "cd319c85d93d3ab8de38e0a03fd9a96e7286a87dfbb2ddcf1c7cd625509077ce",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E4__claudehaiku55-claudecode__tdef__s11/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E4__claudehaiku55-claudecode__tdef__s11/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "a26721c0703731284b1113b17b580c8c3759991cd9de2994f3b8f7f86327b0a4",
+      "expected": "a26721c0703731284b1113b17b580c8c3759991cd9de2994f3b8f7f86327b0a4",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E4__qwen359b-mini__t0.6__s9/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E4__qwen359b-mini__t0.6__s9/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "fa388f420720a02b2d0538d0213919cf6232ba71eb6adf5564e84df703b005c4",
+      "expected": "fa388f420720a02b2d0538d0213919cf6232ba71eb6adf5564e84df703b005c4",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__E4__qwen3635ba3b-mini__t0.6__s8/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__E4__qwen3635ba3b-mini__t0.6__s8/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "6af4f6f4046ad0c5dfc8505f96a99ff8af62d9cea619fbc383878d0eb6f421c5",
+      "expected": "6af4f6f4046ad0c5dfc8505f96a99ff8af62d9cea619fbc383878d0eb6f421c5",
+      "equal": true
+    },
+    {
+      "archive": "runs/dev__dev__W-freq__claudehaiku55-claudecode__tdef__s12/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/dev__dev__W-freq__claudehaiku55-claudecode__tdef__s12/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "4fc7954732943de2bc9c9cf4f9e74cd42460515c09537991d006c79e517fb17e",
+      "expected": "4fc7954732943de2bc9c9cf4f9e74cd42460515c09537991d006c79e517fb17e",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cf078a105d1214b19cfe477d6658e45a80ff1283c22639d3c53cbb8c2e47c947",
+      "expected": "cf078a105d1214b19cfe477d6658e45a80ff1283c22639d3c53cbb8c2e47c947",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "58ae88fb6e76e06c39147df082ab276eb73c068126add1fa15891d4c46fd6989",
+      "expected": "58ae88fb6e76e06c39147df082ab276eb73c068126add1fa15891d4c46fd6989",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "6b71e26ebc85c4e268270daad66e41c64321064ba19b67ef24ad46807ec0cf5a",
+      "expected": "6b71e26ebc85c4e268270daad66e41c64321064ba19b67ef24ad46807ec0cf5a",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cfd1af966d01f6e0eb5834cb9f370fd843fe603a5efc17c75a811abc15291700",
+      "expected": "cfd1af966d01f6e0eb5834cb9f370fd843fe603a5efc17c75a811abc15291700",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "77b31e05bd4e9c7d7d385d6fa59e142ceed26a34d6608fe4dbabc4030012b0d0",
+      "expected": "77b31e05bd4e9c7d7d385d6fa59e142ceed26a34d6608fe4dbabc4030012b0d0",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e8ca9e89fe1ce9d43e8444328a5db071bc63e1081265b5378a0d68eea62e6382",
+      "expected": "e8ca9e89fe1ce9d43e8444328a5db071bc63e1081265b5378a0d68eea62e6382",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "3ac2707a19907b27ea597f6c1740475788ea9308d774583c02075021fe6d0a8e",
+      "expected": "3ac2707a19907b27ea597f6c1740475788ea9308d774583c02075021fe6d0a8e",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "5d490214be38f7facd97e75f5f32f45e0a0620b9e0c5a1345e01166dc4abbdac",
+      "expected": "5d490214be38f7facd97e75f5f32f45e0a0620b9e0c5a1345e01166dc4abbdac",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "b549498a3226c4bf4f06fce527d567afee4cd1c1bda3016dc1c4617d18ccca1b",
+      "expected": "b549498a3226c4bf4f06fce527d567afee4cd1c1bda3016dc1c4617d18ccca1b",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2f4f233c3a695fb3e8ec15216fb45aa5955e45b526424a62a4d5dfec3829bd97",
+      "expected": "2f4f233c3a695fb3e8ec15216fb45aa5955e45b526424a62a4d5dfec3829bd97",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "f39c3d783a7b86955a170f230827844950f2cb50ec463374640c4b43d36f14a3",
+      "expected": "f39c3d783a7b86955a170f230827844950f2cb50ec463374640c4b43d36f14a3",
+      "equal": true
+    },
+    {
+      "archive": "runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "1ea19c2b97e44ce3f76ce53e3a34f27c0f650ae3c97a3fb8643ef088a05984a8",
+      "expected": "1ea19c2b97e44ce3f76ce53e3a34f27c0f650ae3c97a3fb8643ef088a05984a8",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E1__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "5f9e6dd3428a2f63e2db9579f47c9a7f6b41ea083307c8a19ca6c6b12ddbd6b9",
+      "expected": "5f9e6dd3428a2f63e2db9579f47c9a7f6b41ea083307c8a19ca6c6b12ddbd6b9",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E1__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "1918f7d76ab64b1e4b9dea7a1566cc92d92388de344c3818d2581d7e3bd2fefb",
+      "expected": "1918f7d76ab64b1e4b9dea7a1566cc92d92388de344c3818d2581d7e3bd2fefb",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E1__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "3844a963a1bdcdb2219238c59b45354052904db5d0200d7fd2b167227e407d00",
+      "expected": "3844a963a1bdcdb2219238c59b45354052904db5d0200d7fd2b167227e407d00",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E2__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E2__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e65e3128f6325ea5367d627be92cb62628653e5f04e179b552752805352309ce",
+      "expected": "e65e3128f6325ea5367d627be92cb62628653e5f04e179b552752805352309ce",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E2__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E2__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "4e25879e4383ec69c6232bfbf76a540f2b363122480a4af7722dd6aff2dbc066",
+      "expected": "4e25879e4383ec69c6232bfbf76a540f2b363122480a4af7722dd6aff2dbc066",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E2__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E2__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "95ce4abc712d7fceadc72ce8c90d7740a52d7c84291c9226d8659d9fadaea925",
+      "expected": "95ce4abc712d7fceadc72ce8c90d7740a52d7c84291c9226d8659d9fadaea925",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E3__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "3c8759b7d4c69614041111f10f4ac24e76a5cfea524111d8852648325a3bac89",
+      "expected": "3c8759b7d4c69614041111f10f4ac24e76a5cfea524111d8852648325a3bac89",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E3__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "6e98da7ed82689305387f4c93506d4e6634353fa2cf8710986c1fe6af5059b8b",
+      "expected": "6e98da7ed82689305387f4c93506d4e6634353fa2cf8710986c1fe6af5059b8b",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E3__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "ed5dec0a8863f736ee71fe1be977257b086fe525623f5d42bb0f367b6621c658",
+      "expected": "ed5dec0a8863f736ee71fe1be977257b086fe525623f5d42bb0f367b6621c658",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E4__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E4__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cee41e770784cb250fa8b91ddba193154a27192d3f8ec1307d90f4a2e7d80043",
+      "expected": "cee41e770784cb250fa8b91ddba193154a27192d3f8ec1307d90f4a2e7d80043",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E4__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E4__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cacb24871757f925db1b79efb192e2f866bf08adaf8f73ff43ca6e03d9360b1f",
+      "expected": "cacb24871757f925db1b79efb192e2f866bf08adaf8f73ff43ca6e03d9360b1f",
+      "equal": true
+    },
+    {
+      "archive": "runs/main__T0__E4__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/main__T0__E4__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "fb3e8a49ac3b22f21ac73730bdd10612efcd4d0cbf1e894d77839be6deb5a060",
+      "expected": "fb3e8a49ac3b22f21ac73730bdd10612efcd4d0cbf1e894d77839be6deb5a060",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E3__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "d9df1203b4674298427a4958224483cd36d2403eecc2201956ea9186002c69d1",
+      "expected": "d9df1203b4674298427a4958224483cd36d2403eecc2201956ea9186002c69d1",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E3__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2268c897c1f22c444190672e6ff03a7d466ba7ca71ddafcb2c6ad373db752502",
+      "expected": "2268c897c1f22c444190672e6ff03a7d466ba7ca71ddafcb2c6ad373db752502",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E3__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "37a833f42639afabb62d275678d4e77fffa0afbedcf9f092ac880c224f3463d7",
+      "expected": "37a833f42639afabb62d275678d4e77fffa0afbedcf9f092ac880c224f3463d7",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E4__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "c8e050e53716d7c984885a06eb9bd02d45503812c3a7d08402057363e72e5dc9",
+      "expected": "c8e050e53716d7c984885a06eb9bd02d45503812c3a7d08402057363e72e5dc9",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E4__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2108efdd78489bce27eaf9a23aa95872d6a4fb4a293f8732b7e9278e50d4b9a5",
+      "expected": "2108efdd78489bce27eaf9a23aa95872d6a4fb4a293f8732b7e9278e50d4b9a5",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__E4__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "7dce4ba376e320833133c8777fd54a45880c8b43b8e5a1bccf98e553ea03b5b8",
+      "expected": "7dce4ba376e320833133c8777fd54a45880c8b43b8e5a1bccf98e553ea03b5b8",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "2a176bd5324262308f5ba5a468a18af5ca64f5d76185340231146486347cec1a",
+      "expected": "2a176bd5324262308f5ba5a468a18af5ca64f5d76185340231146486347cec1a",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cad400a41dee005d7e5aa11363be4ea30d6321f9172a8384ac3351f4b8a71b0a",
+      "expected": "cad400a41dee005d7e5aa11363be4ea30d6321f9172a8384ac3351f4b8a71b0a",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "28d2879e4c15a1a183f89a71cd79f8c597dff31e638016bc4979b02d1bb46c4f",
+      "expected": "28d2879e4c15a1a183f89a71cd79f8c597dff31e638016bc4979b02d1bb46c4f",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e63a9825d4d2e9541ca1d59abf9faa5faf3f6596dce237b2b23e7dbad3e14c32",
+      "expected": "e63a9825d4d2e9541ca1d59abf9faa5faf3f6596dce237b2b23e7dbad3e14c32",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "dd832dffc18fd2b3d51fa8ddef6a4f120cb73eff826f1a49bb5cf9043455a72b",
+      "expected": "dd832dffc18fd2b3d51fa8ddef6a4f120cb73eff826f1a49bb5cf9043455a72b",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "ec7448b2ca74a25da987f79bd3fb62c225ab4fd5778d38c79517f7457a63a732",
+      "expected": "ec7448b2ca74a25da987f79bd3fb62c225ab4fd5778d38c79517f7457a63a732",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "4caa4621265f66afa6641ebf410f8545da0b6bd1d587817618d8d12a2ce41e30",
+      "expected": "4caa4621265f66afa6641ebf410f8545da0b6bd1d587817618d8d12a2ce41e30",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "1dda542e293ad798b65e0fca69986dc50e7a9f21c3c5f62a7bf31e067668701f",
+      "expected": "1dda542e293ad798b65e0fca69986dc50e7a9f21c3c5f62a7bf31e067668701f",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "9b37bbcec790c6bf053c3b3f0ffe170989804abd4763977fd3feaf5919f8f62d",
+      "expected": "9b37bbcec790c6bf053c3b3f0ffe170989804abd4763977fd3feaf5919f8f62d",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "bf7c490b1149c901ef8e0af130f888a6264cdf24ca055bd64ab57dc8f03c40ca",
+      "expected": "bf7c490b1149c901ef8e0af130f888a6264cdf24ca055bd64ab57dc8f03c40ca",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "52e61fb62d699edeb1e388996db89cd50564f827d823dc41477a2236d251ce93",
+      "expected": "52e61fb62d699edeb1e388996db89cd50564f827d823dc41477a2236d251ce93",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "32d22edeb22b6e021482dcc6ec7f15322f5e9e26ffdafd2a1cd8f4bd885f7b59",
+      "expected": "32d22edeb22b6e021482dcc6ec7f15322f5e9e26ffdafd2a1cd8f4bd885f7b59",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "bf22ec5b446f2ef440199a61f8c513646357b83c40507a55ff168657f9d16a08",
+      "expected": "bf22ec5b446f2ef440199a61f8c513646357b83c40507a55ff168657f9d16a08",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "b79d1146b188116ed50bc75885cd05b43c6021a85872dc60af729aaddbb30a35",
+      "expected": "b79d1146b188116ed50bc75885cd05b43c6021a85872dc60af729aaddbb30a35",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "14c8490845bdcac14571f6960ef9b180d66dfb3416cdc39a45bf5f7e123b852c",
+      "expected": "14c8490845bdcac14571f6960ef9b180d66dfb3416cdc39a45bf5f7e123b852c",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "d68454610d4ae787d431bfccd5ec087896b45b6cf6156b26c713a430a23955cc",
+      "expected": "d68454610d4ae787d431bfccd5ec087896b45b6cf6156b26c713a430a23955cc",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "223df4708218980c27d169b7194d5c53df193447af0d796dc65345f16d97ebaf",
+      "expected": "223df4708218980c27d169b7194d5c53df193447af0d796dc65345f16d97ebaf",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "7c0ebbb3d7366ebff2400df18153e3f4e0c2c7e3c4760f4050fae73ca1e99133",
+      "expected": "7c0ebbb3d7366ebff2400df18153e3f4e0c2c7e3c4760f4050fae73ca1e99133",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E2__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "0094d4f2b23ce3fb011ea777bc18273e62a0f7594e51c585bea2cb4d0a3e67cf",
+      "expected": "0094d4f2b23ce3fb011ea777bc18273e62a0f7594e51c585bea2cb4d0a3e67cf",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E2__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "355776e786ae1fdae165667a15acdff165089a888e7ec63fed3c9d32aeeef124",
+      "expected": "355776e786ae1fdae165667a15acdff165089a888e7ec63fed3c9d32aeeef124",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E2__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e0c46de9b5dbf57d0f9140eb6290feefc56fbb7fc3b4879053eb2a4c96e91a1b",
+      "expected": "e0c46de9b5dbf57d0f9140eb6290feefc56fbb7fc3b4879053eb2a4c96e91a1b",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E3__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "20397f1c7bce8bddbd984f2baf6f11c6fd21250c8ec2499ffc831bbd96cdfa6a",
+      "expected": "20397f1c7bce8bddbd984f2baf6f11c6fd21250c8ec2499ffc831bbd96cdfa6a",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E3__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "9a2fb1e19c8e71b22f30e8cc0c684cb2d6640d2c7fb3624aa994a873a4132ca9",
+      "expected": "9a2fb1e19c8e71b22f30e8cc0c684cb2d6640d2c7fb3624aa994a873a4132ca9",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E3__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "25d64d52c29d42a16cb03c5da369e2ab0bb2712f5e7faae8cb179f8e9b65d25a",
+      "expected": "25d64d52c29d42a16cb03c5da369e2ab0bb2712f5e7faae8cb179f8e9b65d25a",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E4__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "316eeafe23e488c7009d9845f2373fbb452de855d80b34db2ecec32e61e250f1",
+      "expected": "316eeafe23e488c7009d9845f2373fbb452de855d80b34db2ecec32e61e250f1",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E4__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "48e8494208583d0943db0901ebf6e4cae0ac4f7c440926146940d085ec9c9fca",
+      "expected": "48e8494208583d0943db0901ebf6e4cae0ac4f7c440926146940d085ec9c9fca",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__E4__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "a08252916acd3047460357c7fd3d49057fc609d515a2c80e3acc74b82262e594",
+      "expected": "a08252916acd3047460357c7fd3d49057fc609d515a2c80e3acc74b82262e594",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "f7e65bd923279a7418eb8f50c64b9c67773371127a1d3eaf8088cf5bdae1f36d",
+      "expected": "f7e65bd923279a7418eb8f50c64b9c67773371127a1d3eaf8088cf5bdae1f36d",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e7f3d7ee96368d5c5ef88a8f3a8174feb7b592fef6a223868779b1789df1141b",
+      "expected": "e7f3d7ee96368d5c5ef88a8f3a8174feb7b592fef6a223868779b1789df1141b",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "1da8863c34f34f15ef325bf0d9bc28b8bd82be8f9aa94219a61f2a13cd16c658",
+      "expected": "1da8863c34f34f15ef325bf0d9bc28b8bd82be8f9aa94219a61f2a13cd16c658",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E2__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "0295e062141100e08420089865dd2b27bb8dcf68a8353502640a3e035049d0c7",
+      "expected": "0295e062141100e08420089865dd2b27bb8dcf68a8353502640a3e035049d0c7",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E2__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "cae6f0d3296375e1cfa53a5927fcee7d4e9fa27254a07b5193f2c8e39c615ac7",
+      "expected": "cae6f0d3296375e1cfa53a5927fcee7d4e9fa27254a07b5193f2c8e39c615ac7",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E2__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "d5c0e9e3d38a9303f438a3f6e7d7e9d99c3e839ff105bbf17f7be2625283a263",
+      "expected": "d5c0e9e3d38a9303f438a3f6e7d7e9d99c3e839ff105bbf17f7be2625283a263",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "9bdcde46d3f663863e91037e0b5da6ac24c271573c7c37af98406c49e37b9c57",
+      "expected": "9bdcde46d3f663863e91037e0b5da6ac24c271573c7c37af98406c49e37b9c57",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "f126911dc7d5f4936d4fb045714fc386ed178d77c1c03da39a58e570c3249482",
+      "expected": "f126911dc7d5f4936d4fb045714fc386ed178d77c1c03da39a58e570c3249482",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "123820df6c155d7e186e59838efbc88b417bca10ff501d98d20382aa49138f24",
+      "expected": "123820df6c155d7e186e59838efbc88b417bca10ff501d98d20382aa49138f24",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E4__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "d862160ef2d6d48718d3225493f4150a3e4db02328d68b220af08739f4bfe3f5",
+      "expected": "d862160ef2d6d48718d3225493f4150a3e4db02328d68b220af08739f4bfe3f5",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E4__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "e3eb5be37c111843b492d87e42c9f72b573030b14e4e7a2656c2c6c59bde98dc",
+      "expected": "e3eb5be37c111843b492d87e42c9f72b573030b14e4e7a2656c2c6c59bde98dc",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__E4__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "6c9a20d0e8ca275b6366b315fb280fa42a86defc2e0547220df2a29acbd4cea1",
+      "expected": "6c9a20d0e8ca275b6366b315fb280fa42a86defc2e0547220df2a29acbd4cea1",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s0/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s0/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "dfa331cd48f9779a458fa4812be6e3452f83073da9900db718615ffea89fb5bf",
+      "expected": "dfa331cd48f9779a458fa4812be6e3452f83073da9900db718615ffea89fb5bf",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s1/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s1/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "add48d87927d54ee0341308d432568d4113ffb3dfc705a9a32c137b0f1975743",
+      "expected": "add48d87927d54ee0341308d432568d4113ffb3dfc705a9a32c137b0f1975743",
+      "equal": true
+    },
+    {
+      "archive": "runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s2/work_out/weights.npz",
+      "family": "study",
+      "published": "replacements/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s2/weights.npz",
+      "method": "LFS SHA-256",
+      "observed": "5c2de8dff1df787699335652a87bf34598bfe86867bcda52f8c04429ea017a1b",
+      "expected": "5c2de8dff1df787699335652a87bf34598bfe86867bcda52f8c04429ea017a1b",
+      "equal": true
+    }
+  ]
+}

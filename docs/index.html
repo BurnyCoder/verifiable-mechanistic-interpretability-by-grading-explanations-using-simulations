@@ -41,6 +41,11 @@ select { max-width:100%; }
 #paired td, #paired th { white-space:nowrap; }
 #paired .meter { display:inline-block; width:6rem; height:.5rem; border-radius:.2rem; background:var(--grid); margin-right:.6em; }
 #paired .meter span { display:block; height:100%; border-radius:inherit; }
+#ref-labels {font-size:13px; margin:4px 0 10px; color:var(--text-secondary)}
+.chart-scroll {overflow-x:auto;}
+#ladder {min-width:760px;}
+.swipe {display:none;}
+@media(max-width:800px){.swipe{display:block;font-size:13px;color:var(--text-secondary);}}
 #tip { max-width:min(360px,calc(100vw - 48px)); }
 @media (max-width:620px) { .viz-root {padding:16px;} h1 {font-size:22px;} .filters label {min-width:0;} }
 </style>
@@ -70,6 +75,7 @@ and measured how well each network’s hidden states linearly predicted the othe
   <div id="paired-result"></div>
   <details><summary>Inspect all six deterministic reference builds</summary>
     <p>These controls all answer every sum correctly. The distance-irrelevance statistic q is below 0.4 for both prompts on every target. The proposed computation alone does not determine the implementation. Bars span zero to one. KL is in nats.</p>
+    <span class="swipe">Scroll the table sideways to compare every metric.</span>
     <div class="tablewrap"><table id="comparators"></table></div>
   </details>
   <p><a href="paired.json">Source data</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md">Protocol</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md">Interruption in the first block</a></p>
@@ -97,7 +103,10 @@ Drawn from results/ by <code>figures.fig_summary_card</code>.</p>
   <label>Simulator <select id="model"></select></label>
   <label><input type="checkbox" id="variants"> include ablation and effort variants</label>
 </div>
-<svg id="ladder" width="100%" height="380" role="img" aria-label="Scores per explanation"></svg>
+<p id="subset" class="muted" aria-live="polite"></p>
+<span class="swipe">Scroll the chart sideways for the remaining conditions. Tap a point to inspect it.</span>
+<div class="chart-scroll"><svg id="ladder" width="100%" height="380" role="img" aria-label="Scores per explanation"></svg></div>
+<div id="ref-labels"></div>
 <div class="legend">
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--true)"/></svg>agent run, true explanation</span>
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--ctrl)"/></svg>agent run, control explanation</span>
@@ -106,6 +115,7 @@ Drawn from results/ by <code>figures.fig_summary_card</code>.</p>
 </div>
 
 <h2>Output KL and hidden-state similarity</h2>
+<label><input id="show-labels" type="checkbox"> Show individual point labels (may overlap)</label>
 <svg id="scatter" width="100%" height="380" role="img" aria-label="Output KL against HS"></svg>
 <div class="legend">
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--true)"/></svg>true explanation</span>
@@ -146,6 +156,12 @@ function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block";
   tip.style.left = Math.max(6,Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 6)) + "px";
   tip.style.top = Math.max(6,Math.min(ev.clientY + 14,innerHeight - tip.offsetHeight - 6)) + "px"; }
 function hideTip() { tip.style.display = "none"; }
+document.addEventListener("pointerdown", ev => {
+  if(ev.pointerType !== "touch") return;
+  hideTip();
+  if (ev.target.closest("#ladder, #scatter")) ev.target.dispatchEvent(new MouseEvent("mousemove",ev));
+});
+window.addEventListener("scroll",hideTip,true);
 function el(tag, attrs, parent) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 function md(s) { return s.split("\n").filter(l => l.trim()).map(l => {  // an indented line continues the bullet above
@@ -172,22 +188,31 @@ fetch("data.json").then(r => r.json()).then(D => {
   const msel = document.getElementById("model"); msel.add(new Option("all", "all"));
   [...new Set(D.runs.map(r => r.model))].sort().forEach(m => msel.add(new Option(m, m)));
   if ([...msel.options].some(o => o.value === "claude-haiku-5-5")) msel.value = "claude-haiku-5-5";  // main simulator first
-  ["target","metric","model","variants"].forEach(id => document.getElementById(id).addEventListener("change", draw));
+  ["target","metric","model","variants","show-labels"].forEach(id => document.getElementById(id).addEventListener("change", draw));
   drawHyp(D); drawTable(D); draw();
 
   function selected() { const t = tsel.value, m = msel.value, v = document.getElementById("variants").checked;
     return D.runs.filter(r => r.target === t && (m === "all" || r.model === m) && (v || r.variant === "")); }
 
-  function draw() { drawLadder(); drawScatter(); }
+  function draw() {
+    hideTip();
+    const n = selected().length;
+    document.getElementById("subset").textContent = n ? n+" historical agent runs selected. Points can coincide." :
+      "No agent runs match these filters. Available reference builds remain visible.";
+    drawLadder(); drawScatter();
+  }
 
   function drawLadder() {
-    const svg = document.getElementById("ladder"); svg.innerHTML = ""; const W = svg.clientWidth || 900, H = 380, L = 70, R = 20, T = 16, B = 46;
+    const svg = document.getElementById("ladder"); svg.innerHTML = ""; const W = svg.clientWidth || 900, H = 380, L = 61, R = 36, T = 16, B = 46;
+    const labels = document.getElementById("ref-labels");
+    labels.replaceChildren();
     const key = document.getElementById("metric").value, log = key === "kl_out" || key === "centred_logit_fvu", t = tsel.value;
     const runs = selected().filter(r => r[key] != null), comp = D.compiler.filter(c => c.target === t && c[key] != null);
     const levels = ORDER.filter(lv => runs.some(r => r.level === lv) || comp.some(c => c.level === lv));
     const vals = runs.map(r => r[key]).concat(comp.map(c => c[key])).filter(v => !log || v > 0);
     const refs = t === "T0" ? D.references.filter(x => x[key] != null && (!log || x[key] > 0)) : [];
     const pos = vals.concat(refs.map(x => x[key])).filter(v => v > 0);
+    if (log && !pos.length) return;
     let lo = log ? Math.min(...pos) : 0, hi = log ? Math.max(...pos) : 1.02;
     if (log) { lo = Math.pow(10, Math.floor(Math.log10(lo))); hi = Math.pow(10, Math.ceil(Math.log10(hi))); }
     const y = v => log ? T + (H - T - B) * (1 - (Math.log10(Math.max(v, lo)) - Math.log10(lo)) / Math.max(Math.log10(hi) - Math.log10(lo), 1)) : T + (H - T - B) * (1 - (v - lo) / (hi - lo));
@@ -203,12 +228,15 @@ fetch("data.json").then(r => r.json()).then(D => {
       const geometric = log ? Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length) : null;
       return {kind, mean, geometric, count: values.length};
     }).sort((a, b) => y(b.mean) - y(a.mean));
-    let lastLabelY = Infinity;
+    let lastLabelY = Infinity, number=0;
     for (const {kind, mean, geometric, count} of summaries) {
       const lineY = y(mean);  // Same arithmetic mean as the static plot and baseline table, even on a log axis.
-      const labelY = Math.min(lineY - 4, lastLabelY - 12);
+      const labelY = Math.max(12 + 15*(summaries.length-number-1), Math.min(lineY + 4, lastLabelY - 15));
       lastLabelY = labelY;
-      el("text", {x: W - R, y: labelY, "text-anchor": "end"}, svg).textContent = kind + " (no agent)";
+      const id = String.fromCharCode(65+number++);
+      el("text", {x: W - R+18, y: labelY}, svg).textContent = id;
+      el("line", {x1:W-R, x2:W-R+16, y1:lineY, y2:labelY-4, stroke:"var(--ref)"},svg);
+      labels.append((number>1 ? "  |  " : "")+id+" · "+kind+" "+fmt(mean));
       el("line", {x1: L, x2: W - R, y1: lineY, y2: lineY, stroke: "var(--ref)", "stroke-dasharray": "4 3", "stroke-width": 1.5}, svg);
       const hit = el("line", {x1: L, x2: W - R, y1: lineY, y2: lineY, stroke: "transparent", "stroke-width": 10}, svg);
       const details = `<b>${kind}</b> (n=${count}, no agent)<br>arithmetic mean ${fmt(mean)}`
@@ -235,9 +263,10 @@ fetch("data.json").then(r => r.json()).then(D => {
   function drawScatter() {
     const svg = document.getElementById("scatter"); svg.innerHTML = ""; const W = svg.clientWidth || 900, H = 380, L = 70, R = 20, T = 16, B = 46;
     const t = tsel.value, runs = selected().filter(r => r.kl_out > 0 && r.hs != null), refs = t === "T0" ? D.references.filter(r => r.kl_out > 0) : [];
-    const kls = runs.map(r => r.kl_out).concat(refs.map(r => r.kl_out)); if (!kls.length) return;
+    const kls = runs.map(r => r.kl_out).concat(refs.map(r => r.kl_out));
+    if (!kls.length) { el("text",{x:12,y:32},svg).textContent="No positive KL values for this selection."; return; }
     const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...kls)))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...kls))));
-    const x = v => L + (W - L - R) * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)), y = v => T + (H - T - B) * (1 - v / 1.02);
+    const x = v => L + (W - L - R) * (Math.log10(v) - Math.log10(lo)) / Math.max(1,Math.log10(hi) - Math.log10(lo)), y = v => T + (H - T - B) * (1 - v / 1.02);
     for (let e = Math.log10(lo); e <= Math.log10(hi); e++) { el("line", {x1: x(10 ** e), x2: x(10 ** e), y1: T, y2: H - B, stroke: "var(--grid)"}, svg);
       el("text", {x: x(10 ** e), y: H - B + 18, "text-anchor": "middle"}, svg).textContent = "1e" + e; }
     [0, 0.25, 0.5, 0.75, 1].forEach(v => { el("line", {x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)"}, svg);
@@ -249,7 +278,10 @@ fetch("data.json").then(r => r.json()).then(D => {
       hit.addEventListener("mousemove", e => showTip(e, `<b>${r.kind}</b> (no agent)<br>HS ${fmt(r.hs)} · KL ${fmt(r.kl_out)}`)); hit.addEventListener("mouseleave", hideTip); });
     runs.forEach(r => { const col = TRUE_LEVELS.has(r.level) ? "var(--true)" : "var(--ctrl)";
       el("circle", {cx: x(r.kl_out), cy: y(r.hs), r: 5.5, fill: col, stroke: "var(--surface-1)", "stroke-width": 2}, svg);
-      el("text", {x: x(r.kl_out) + 8, y: y(r.hs) - 6}, svg).textContent = r.level + (r.variant ? "·" + r.variant : "");
+      if (document.getElementById("show-labels").checked) {
+        const left = x(r.kl_out)>W*.65;
+        el("text", {x:x(r.kl_out)+(left?-8:8), y:y(r.hs)-6, "text-anchor":left?"end":"start"}, svg).textContent = r.level + (r.variant ? "·" + r.variant : "");
+      }
       const hit = el("circle", {cx: x(r.kl_out), cy: y(r.hs), r: 11, fill: "transparent"}, svg);
       hit.addEventListener("mousemove", e => showTip(e, `<b>${r.run_id}</b><br>HS ${fmt(r.hs)} · KL ${fmt(r.kl_out)} · accuracy ${fmt(r.accuracy)}`)); hit.addEventListener("mouseleave", hideTip); });
   }

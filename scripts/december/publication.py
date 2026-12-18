@@ -22,6 +22,11 @@ DOCS = [Path(p) for p in report.DOCS[:4]+["reports/experiments/04-paired/experim
 
 
 def overview():
+    from .grouped import summary as fold_check
+    panel = read(EVIDENCE/"numeric_panel.json")["rows"]
+    trajectory = read(EVIDENCE/"numeric_trajectory.json")
+    series = trajectory["summary"]
+    precision = [x["delta_rendered_minus_full"] for x in read(EVIDENCE/"compiler_precision.json")["rows"]]
     audit = read(EVIDENCE/"integrity.json")
     r = read(EVIDENCE/"statistics.json")["rounds"]["2"]
     h = r["targets"]["T0"]["H1"]
@@ -39,7 +44,16 @@ def overview():
         f"{counts['reported_multicandidate']} of {counts['reported_haiku']} reported Haiku sessions compared "
         "candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning "
         "would leave those cells empty. These measurements describe reconstruction with task feedback. "
-        f"[Transcript and specification evidence]({BASE}/reports/reviews/integrity-2026-12-18.md)")
+        f"[Transcript and specification evidence]({BASE}/reports/reviews/integrity-2026-12-18.md)\n\n"
+        f"An independent replay of {len(panel)} historical comparisons found a maximum absolute HS discrepancy "
+        f"of {max(x['errors']['hs'] for x in panel):.3g}. The replay covered all "
+        f"{len(series)*len(trajectory['rows']):,} H8 comparisons and reproduced the rank correlations. "
+        f"[Regrading from weights]({BASE}/reports/reviews/numerics-2026-12-18.md)\n\n"
+        f"{fold_check()} [Grouped comparisons]({BASE}/results/december/grouped.json)\n\n"
+        "Using the rounded inputs shown to agents in the E3 and E4 compiler controls "
+        f"changed HS by at most {max(abs(r['hs']) for r in precision):.3g} and KL by at most "
+        f"{max(abs(r['kl_out']) for r in precision):.3g} nats. "
+        f"[Precision sensitivity]({BASE}/reports/reviews/compiler-precision-2026-12-18.md)")
 
 
 def controls():
@@ -81,10 +95,14 @@ def matched(snapshot, table):
 def main():
     validate()
     subprocess.run([sys.executable,"-m","scripts.december.statistics_replay"],check=True)
+    subprocess.run([sys.executable,"-m","scripts.december.grouped"],check=True)
     from .statistics_replay import summary
     inject(REVIEW, "independent-statistics", summary(read(EVIDENCE/"statistics.json")))
     from .integrity import update_review
     update_review(read(EVIDENCE/"integrity.json"))
+    if (EVIDENCE/"compiler_precision.json").is_file():
+        from .compiler_precision import write_report
+        write_report()
     if (EVIDENCE/"numeric_sources.json").is_file() and not (EVIDENCE/"numeric_progress.json").exists():
         subprocess.run([sys.executable,"-m","scripts.december.numeric_summary"],check=True)
     render()
