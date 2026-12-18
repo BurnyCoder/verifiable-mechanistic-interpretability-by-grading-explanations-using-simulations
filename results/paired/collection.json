@@ -1,0 +1,222 @@
+{
+  "utc": "2026-12-18T02:28:39.661371+00:00",
+  "planned": 240,
+  "completed": [
+    {
+      "run_id": "pair001",
+      "pair": 1,
+      "target": "T1",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 198,
+      "time": "2026-12-18T02:16:07.981899+00:00",
+      "charged": 0.000305
+    },
+    {
+      "run_id": "pair002",
+      "pair": 1,
+      "target": "T1",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 114,
+      "time": "2026-12-18T02:19:00.596127+00:00",
+      "charged": 0.012784
+    },
+    {
+      "run_id": "pair003",
+      "pair": 1,
+      "target": "T0",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 197,
+      "time": "2026-12-18T02:16:07.981899+00:00",
+      "charged": 0.000356
+    },
+    {
+      "run_id": "pair004",
+      "pair": 1,
+      "target": "T0",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 94,
+      "time": "2026-12-18T02:19:12.594582+00:00",
+      "charged": 0.012264
+    },
+    {
+      "run_id": "pair005",
+      "pair": 1,
+      "target": "T2",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 194,
+      "time": "2026-12-18T02:16:07.983897+00:00",
+      "charged": 0.000376
+    },
+    {
+      "run_id": "pair006",
+      "pair": 1,
+      "target": "T2",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 108,
+      "time": "2026-12-18T02:19:09.554554+00:00",
+      "charged": 0.013124
+    },
+    {
+      "run_id": "pair007",
+      "pair": 2,
+      "target": "T1",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 68,
+      "time": "2026-12-18T02:20:39.010163+00:00",
+      "charged": 0.009021
+    },
+    {
+      "run_id": "pair008",
+      "pair": 2,
+      "target": "T1",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 77,
+      "time": "2026-12-18T02:22:14.068142+00:00",
+      "charged": 0.010743
+    },
+    {
+      "run_id": "pair009",
+      "pair": 2,
+      "target": "T2",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 104,
+      "time": "2026-12-18T02:21:13.574979+00:00",
+      "charged": 0.013984
+    },
+    {
+      "run_id": "pair010",
+      "pair": 2,
+      "target": "T2",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 79,
+      "time": "2026-12-18T02:22:49.495375+00:00",
+      "charged": 0.010244
+    },
+    {
+      "run_id": "pair011",
+      "pair": 2,
+      "target": "T0",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 70,
+      "time": "2026-12-18T02:20:41.055809+00:00",
+      "charged": 0.00957
+    },
+    {
+      "run_id": "pair012",
+      "pair": 2,
+      "target": "T0",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 97,
+      "time": "2026-12-18T02:22:47.529142+00:00",
+      "charged": 0.011855
+    },
+    {
+      "run_id": "pair013",
+      "pair": 3,
+      "target": "T0",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 70,
+      "time": "2026-12-18T02:24:19.112351+00:00",
+      "charged": 0.008615
+    },
+    {
+      "run_id": "pair014",
+      "pair": 3,
+      "target": "T0",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 87,
+      "time": "2026-12-18T02:26:01.011833+00:00",
+      "charged": 0.010525
+    },
+    {
+      "run_id": "pair015",
+      "pair": 3,
+      "target": "T1",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 86,
+      "time": "2026-12-18T02:24:37.427325+00:00",
+      "charged": 0.011242
+    },
+    {
+      "run_id": "pair016",
+      "pair": 3,
+      "target": "T1",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 84,
+      "time": "2026-12-18T02:26:14.508347+00:00",
+      "charged": 0.010217
+    },
+    {
+      "run_id": "pair017",
+      "pair": 3,
+      "target": "T2",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 80,
+      "time": "2026-12-18T02:24:29.283718+00:00",
+      "charged": 0.010547
+    },
+    {
+      "run_id": "pair018",
+      "pair": 3,
+      "target": "T2",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 90,
+      "time": "2026-12-18T02:26:09.789900+00:00",
+      "charged": 0.011243
+    },
+    {
+      "run_id": "pair019",
+      "pair": 4,
+      "target": "T0",
+      "arm": "pizza",
+      "attempt": 1,
+      "seconds": 108,
+      "time": "2026-12-18T02:28:24.280613+00:00",
+      "charged": 0.011428
+    },
+    {
+      "run_id": "pair021",
+      "pair": 4,
+      "target": "T1",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 107,
+      "time": "2026-12-18T02:28:22.268392+00:00",
+      "charged": 0.012273
+    },
+    {
+      "run_id": "pair023",
+      "pair": 4,
+      "target": "T2",
+      "arm": "clock",
+      "attempt": 1,
+      "seconds": 89,
+      "time": "2026-12-18T02:28:07.300452+00:00",
+      "charged": 0.011509
+    }
+  ],
+  "balance": {
+    "held": 4.5,
+    "spent": 0.202765,
+    "requests": 73,
+    "pending": 3
+  }
+}

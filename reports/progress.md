@@ -2,6 +2,12 @@
 
 ## 18 December 2026
 
+<!-- BEGIN collection -->
+As of 2026-12-18 02:28 UTC, 21 of 240 assignments have a grade. 219 remain. Total recorded charges rounded up per request are USD 0.202765. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 0.61 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
+<!-- END collection -->
+
+Independent checks cover the frozen grades, grouped alignment, original prompts, agent optimization, comparator implementations and checkpoint history. The first cycle lost the first session on each target to an accounting exception after the model replied. The manifest put Pizza first in all three pairs. No assigned response was replaced. The [incident note](paired/incident.md) records the disposition.
+
 Frozen baseline `9400965`. Local archive located. Prospective paired trial registered separately, with [design, budget and status](runs.md). All subsequent model and evidence updates belong to this dated investigation.
 
 ## 6 December 2026 · Independent CPU-only fact-check and audit (deviation 18)
