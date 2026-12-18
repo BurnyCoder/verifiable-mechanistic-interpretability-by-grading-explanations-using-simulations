@@ -1,5 +1,9 @@
 # Plan
 
+## 18 December 2026
+
+Reconstruct the original evidence at Git commit `9400965`, review the treatment received by each agent and recompute every endpoint from frozen records. Independently regrade from archived weights, including reversed-operand grouping, audit the paper, code, UI and citations, then publish the corrections. Preserve all original conditions and figures. A separate [registered study](paired/preregistration.md) uses [this matrix](runs.md) without resuming the old third round.
+
 *Approved plan from the planning session on 2026-11-21. Progress against it: [progress.md](progress.md). Later audits
 added short in-place corrections to the plan text (marked as such, e.g. "corrected by the second audit"); everything
 else below is as approved.*
