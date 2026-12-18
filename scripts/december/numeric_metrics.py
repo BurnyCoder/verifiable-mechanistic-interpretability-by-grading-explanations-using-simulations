@@ -229,7 +229,8 @@ def secondary(m, r, stitched):
         denominator = (x.T @ x).norm() * (y.T @ y).norm()
         out["cka"][site] = float(cross.square().sum()/denominator) if denominator else 0.
         norm = x.norm()*y.norm()
-        out["procrustes"][site] = float(2-2*torch.linalg.svdvals(cross/norm).sum()) if norm else 2.
+        # A small CPU LAPACK SVD avoids intermittent cuSOLVER nonconvergence on rank-deficient maps.
+        out["procrustes"][site] = float(2-2*np.linalg.svd((cross/norm).cpu().numpy(), compute_uv=False).sum()) if norm else 2.
         if site == "mlp_post":
             live = x.norm(dim=0)>0
             denom = torch.outer(x.norm(dim=0)[live], y.norm(dim=0))

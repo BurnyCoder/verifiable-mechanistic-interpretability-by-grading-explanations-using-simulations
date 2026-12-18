@@ -6,14 +6,16 @@ No agent-submitted code is executed. https://docs.pytorch.org/docs/stable/notes/
 """
 
 import hashlib
+from functools import lru_cache, wraps
 import io
 import json
 from pathlib import Path
 import subprocess
 import tarfile
+import time
 
 import numpy as np
-from safetensors import safe_open
+from safetensors import safe_open, SafetensorError
 import torch
 
 from .numeric_metrics import SHAPES
@@ -34,6 +36,22 @@ def frozen():
                 for entry in archive if entry.isfile() and entry.name.endswith(".json")}
 
 
+def retry_io(fn):
+    """Some external-drive reads fail transiently. Retry the same read without substituting a score."""
+    @wraps(fn)
+    def attempt(*args, **kwargs):
+        for delay in (1, 2, 4, 8, 0):
+            try:
+                return fn(*args, **kwargs)
+            except (OSError, SafetensorError) as exc:
+                if not delay:
+                    raise
+                print(f"{fn.__name__} failed ({exc}), retrying in {delay}s", flush=True)
+                time.sleep(delay)
+    return attempt
+
+
+@retry_io
 def digest(path):
     """Avoid reading a full checkpoint stack into memory to compute the provenance key."""
     with path.open("rb") as stream:
@@ -72,6 +90,7 @@ class Archive:
             self.sha[relative] = digest(p)
         return p
 
+    @lru_cache(maxsize=32)
     def checkpoint_path(self, name):
         """The target suite uses the original published runs, never the reproduction attempts."""
         run = IDS.get(name, name)
@@ -82,6 +101,8 @@ class Archive:
             raise ValueError(f"Wrong checkpoint identity or schedule for {name}")
         return self.register(prefix+"/checkpoints.safetensors", alt+"checkpoints.safetensors" if alt else None)
 
+    @lru_cache(maxsize=4)
+    @retry_io
     def target(self, name, index=400):
         """Paper index 400 is the checkpoint labelled epoch 40,000, not its final saved epoch."""
         if name == "T-paper":
@@ -96,8 +117,9 @@ class Archive:
         with safe_open(self.checkpoint_path(name), framework="pt", device="cpu") as f:
             return arrays({key: f.get_slice(key)[index] for key in f.keys()})
 
+    @retry_io
     def weights(self, local, hub):
-        """Load numeric arrays. Report extra keys without treating them as model parameters."""
+        """Only read the numeric schema arrays as model parameters."""
         with np.load(self.register(local, hub), allow_pickle=False) as f:
             if any(f[k].dtype.kind not in "biuf" for k in SHAPES):
                 raise ValueError(f"Non-real weight type in {local}")
