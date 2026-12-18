@@ -2,6 +2,8 @@
 
 ## 18 December 2026
 
+The [training diagnosis](reviews/training-protocol-2026-12-18.md) addresses a mismatch in learned frequencies at fixed seed. Use a short width comparison to isolate vectorized training effects, preserving the original and new runs separately.
+
 Reconstruct the original evidence at Git commit `9400965`, review the treatment received by each agent and recompute every endpoint from frozen records. Independently regrade from archived weights, including reversed-operand grouping, audit the paper, code, UI and citations, then publish the corrections. Preserve all original conditions and figures. A separate [registered study](paired/preregistration.md) uses [this matrix](runs.md) without resuming the old third round.
 
 *Approved plan from the planning session on 2026-11-21. Progress against it: [progress.md](progress.md). Later audits

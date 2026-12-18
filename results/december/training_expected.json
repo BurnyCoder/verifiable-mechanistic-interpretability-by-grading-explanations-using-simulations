@@ -1,0 +1,10 @@
+{
+  "data/trained/wd1_s1/checkpoints.safetensors": "4b9de188d08538c2401ea188ae8c62f8450dcfa7e8d77da7912eaac0b933f5a7",
+  "data/trained/wd1_s1/curves.npz": "3ac22a4edda7cf1b652502d58954238ede30ad8cfda5ef27326bc8ed9ed34862",
+  "data/trained/wd1_s1/meta.json": "c62c31882e226513f10bfe4b36dff1b1b9a373629a4e01f05598f3478cc041ae",
+  "data/trained/wd1_s1/optim.safetensors": "57dcdb6ec257cff8e441197dace180294e2a501fe09e5dea24ca754b9dc546ea",
+  "data/trained/wd1_s10/checkpoints.safetensors": "9f5eaf58bf8dd41b7aadb0a4c30959de16a1404b095a19677ab88b8de76e62ed",
+  "data/trained/wd1_s10/curves.npz": "c7f26530c39c40aa8148963d6b60960b312e4f4a20b53f49f695e51187871384",
+  "data/trained/wd1_s10/meta.json": "0a6b17e28d38a6154bd542b78a1a456033b0e687fd81f40aee828e330941337c",
+  "data/trained/wd1_s10/optim.safetensors": "ce17a99edc00153696552f22c4afb3414dba6cf7fa65696a507481c90c2bceb4"
+}

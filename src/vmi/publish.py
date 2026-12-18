@@ -64,6 +64,8 @@ def _scan(folder: Path) -> list[str]:
 
 
 def _card(n_runs: int, n_dev: int = 0) -> str:
+    replication = RES / "paired/abstract.md"
+    summary = replication.read_text(encoding="utf-8").strip() if replication.exists() else ""
     return f"""---
 license: mit
 tags:
@@ -93,15 +95,20 @@ Target models: [{TARGET_RUNS_REPO}](https://huggingface.co/{TARGET_RUNS_REPO}).
 
 The original wrong-algorithm explanation mixed two formulas and was shorter than the comparison explanation. The [separate preregistration]({GITHUB}/blob/main/reports/paired/preregistration.md) and [run status]({GITHUB}/blob/main/reports/runs.md) cover the new comparison. The inventory below describes the historical collection. Three failed development sessions have no weight file and one also lacks a builder.
 
-## Scientific audit · 26 November 2026
+{summary}
 
-The main target's hidden-state trend passed the registered criterion. The decreasing output-KL trend failed. On the published checkpoint, wrong-frequency KL falls below the observed true-explanation range and E2 is absent. Only the upper-bound reading passes on the measured levels. Every observed E3 build had lower scale-adjusted logit error than every wrong-algorithm build in a post-hoc comparison. The compiler received some explanation coefficients at higher precision than the agent text. The grader estimates bidirectional linear predictability on held-out ordered inputs. Generalization to unseen unordered operand pairs remains unmeasured. Archived example panels and per-input table cells have recorded provenance. [Hypothesis verdicts and measurement limits]({GITHUB}/blob/main/reports/reviews/scientific-audit-2026-11-26.md) · [Machine-readable reconstruction]({GITHUB}/blob/main/results/scientific-audit/reconstruction.json).
+The December [independent review]({GITHUB}/blob/main/reports/reviews/independent-review-2026-12-18.md) separates reliable checkpoint scores from limited causal evidence. Historical E2 combines frequencies and cross-entropy, and the task self-test supplied feedback on the full domain. Historical Haiku agents often tried multiple candidate settings. The no-explanation group outscored the algorithm-only group on T0. [Transcript checks]({GITHUB}/blob/main/reports/reviews/integrity-2026-12-18.md) · [Compiler input precision]({GITHUB}/blob/main/reports/reviews/compiler-precision-2026-12-18.md).
+
+## Historical findings
+
+The main target's hidden-state trend passed the registered criterion. The decreasing output-KL trend failed. On the published checkpoint, wrong-frequency KL falls below the observed true-explanation range and E2 is absent. Only the upper-bound reading passes on the measured levels. Every observed E3 build had lower scale-adjusted logit error than every wrong-algorithm build in a post-hoc comparison. The compiler received some explanation coefficients at higher precision than the agent text. The grader estimates bidirectional linear predictability on held-out ordered inputs. A [grouped-fold replay]({GITHUB}/blob/main/reports/reviews/numerics-2026-12-18.md) held out both input orders during alignment. The task itself remained available during reconstruction. Archived example panels and per-input table cells have recorded provenance. [Hypothesis verdicts and measurement limits]({GITHUB}/blob/main/reports/reviews/scientific-audit-2026-11-26.md) · [Machine-readable reconstruction]({GITHUB}/blob/main/results/scientific-audit/reconstruction.json).
 
 ## Contents
 
 | Folder | What |
 |---|---|
-| `replacements/<run_id>/` | one folder per graded agent run ({n_runs} so far, of which {n_dev} are stage-0 development runs excluded from the reported agent cohort): `weights.npz` (the replacement, 11 floating-point arrays in the paper's layout, validated as float64 by the grader), `build_weights.py` (the agent's script), `transcript.md`, `events.ndjson.gz` (full event stream), `wire.log.gz` (every request and response body between the sandbox and the model; no headers), `result.json` (grader output) |
+| `paired/replacements/pairNNN/pairNNN-a1/` | separate prospective sessions, including redacted event logs and the submitted `work_out/` files when present. See [the collection snapshot](https://huggingface.co/{HF_REPO}/blob/main/paired/collection.json) for membership. The proxy interruption is documented [here]({GITHUB}/blob/main/reports/paired/incident.md). |
+| `replacements/<run_id>/` | one folder per historical graded agent run ({n_runs} so far, of which {n_dev} are stage-0 development runs excluded from the reported agent cohort): `weights.npz` (the replacement, 11 floating-point arrays in the paper's layout, validated as float64 by the grader), `build_weights.py` (the agent's script), `transcript.md`, `events.ndjson.gz` (full event stream), `wire.log.gz` (every request and response body between the sandbox and the model; no headers), `result.json` (grader output) |
 | `compiler/<target>/<explanation>.npz` | the agent-free reference compiler's build for every explanation of every target |
 | `trained/T-new/` | the held-out target trained after the protocol freeze (paper recipe, seed 11): all 401 checkpoints, curves, metadata |
 | `trained/planted_T0/` | the reference-compiled E3 model for T0 and its snapshots after 100, 1,000 and 10,000 further training steps |
@@ -112,7 +119,7 @@ Run IDs read `stage__target__explanation[-variant]__simulator__temperature__seed
 logs are replaced by `user`. Load a replacement with `numpy.load("weights.npz")`; the array names and shapes are in
 [`sandbox_template/ARCHITECTURE.md`]({GITHUB}/blob/main/sandbox_template/ARCHITECTURE.md).
 
-## Runs
+## Historical runs
 
 {tables.runs_table(99)}
 """
