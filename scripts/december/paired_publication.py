@@ -161,7 +161,9 @@ def generate():
 def figure(chart,folder=Path("reports/figures")):
     """Keep the complete range beside a separate scale for uncertainty in means."""
     import matplotlib.pyplot as plt
-    with plt.rc_context({"font.family":"DejaVu Sans","font.size":11,"figure.facecolor":"white"}):
+    with plt.rc_context():
+        plt.rcdefaults()
+        plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"figure.facecolor":"white"})
         fig,(raw,means) = plt.subplots(1,2,figsize=(11,4.2),gridspec_kw={"width_ratios":[1.25,1]})
         for ax, title in zip((raw,means),("All session pairs","Means and 95% intervals")):
             ax.set_title(title,loc="left",weight="bold",pad=14,color="#162f44")
