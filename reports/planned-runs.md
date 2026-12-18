@@ -1,5 +1,7 @@
 # Planned runs
 
+Historical matrix. See the [December run matrix](runs.md) for the separate paired study.
+
 *Written 2026-11-21 before any run; updated after each round with what actually ran (last update 2026-11-23).
 Hypotheses and tests: [preregistration.md](preregistration.md).*
 

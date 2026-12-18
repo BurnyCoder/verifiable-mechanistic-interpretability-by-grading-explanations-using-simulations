@@ -2608,7 +2608,7 @@
    "id": "H2",
    "verdict": "E3>W-freq: not supported (Holm p 0.20); E3>W-alg: not supported (Holm p 0.70); E3>W-role: not supported (Holm p 0.20); E4>W-scramble: not supported (Holm p 0.70) \u2014 preregistered \u00a75 criterion; at N = 3 even complete separation gives Holm p 0.20, so these tests could not reach \u03b1. Post-hoc rule of deviation 1 (applied at this N by deviation 7): all read \"cannot tell at this N\"",
    "evidence": "at N=3 \u2014 not yet N=10",
-   "predicted": "true explanations beat length-matched false ones on HS: E3 > W-freq, W-alg, W-role; E4 > W-scramble",
+   "predicted": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter and mixed two formulas)",
    "observed": "HS difference E3>W-freq +0.859 [+0.835, +0.880]; E3>W-alg +0.020 [-0.008, +0.045]; E3>W-role +0.725 [+0.661, +0.768]; E4>W-scramble +0.007 [-0.025, +0.037]",
    "matches": "partly (E3>W-alg direction uncertain (CI includes 0); E4>W-scramble direction uncertain (CI includes 0))"
   },
@@ -2617,7 +2617,7 @@
    "verdict": "supported",
    "evidence": "at N=3 \u2014 not yet N=10",
    "predicted": "W-freq: argmax agreement \u2265 0.99, KL within the E2\u2013E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound",
-   "observed": "W-freq: agreement 1.000, KL 0.003 (true 2.12e-04\u20130.060), HS 0.070 (true 0.894\u20130.943); HS \u2212 E2 -0.824 [-0.840, -0.801], E3 -0.859 [-0.880, -0.835], E4 -0.873 [-0.904, -0.841]",
+   "observed": "W-freq: agreement 0.999948, KL 0.003 (true 2.12e-04\u20130.060), HS 0.070 (true 0.894\u20130.943); HS \u2212 E2 -0.824 [-0.840, -0.801], E3 -0.859 [-0.880, -0.835], E4 -0.873 [-0.904, -0.841]",
    "matches": "yes"
   },
   {
@@ -2633,7 +2633,7 @@
    "verdict": "not supported",
    "evidence": "deterministic",
    "predicted": "planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises",
-   "observed": "HS 1.000 \u2192 0.998 \u2192 0.957 \u2192 0.888 (step 0 unrounded: 0.999999966590); KL 0.000 \u2192 0.371 \u2192 0.040 \u2192 4.25e-04",
+   "observed": "HS 1.000 \u2192 0.998 \u2192 0.957 \u2192 0.888 (step 0 to 12 decimal places: 0.999999966590); KL 0.000 \u2192 0.371 \u2192 0.040 \u2192 4.25e-04",
    "matches": "partly (step-zero HS differs from exact identity; KL not strictly rising)"
   },
   {
@@ -2656,7 +2656,7 @@
    "id": "H7",
    "verdict": "supported",
    "evidence": "6 E3/E4 replacements (at N=3 \u2014 not yet N=10)",
-   "predicted": "a T0 replacement fits T0 better than any other trained or no-mechanism model (HS)",
+   "predicted": "a T0 replacement fits T0 better than each tested comparison target (HS)",
    "observed": "E3: HS 0.939 vs best other 0.274 (T2); E3: HS 0.932 vs best other 0.240 (T2); E3: HS 0.915 vs best other 0.290 (T2); E4: HS 0.912 vs best other 0.226 (T2); E4: HS 0.953 vs best other 0.227 (T2); E4: HS 0.965 vs best other 0.258 (T2)",
    "matches": "yes"
   },
@@ -2664,7 +2664,7 @@
    "id": "H8",
    "verdict": "supported",
    "evidence": "6 E3/E4 replacements \u00d7 401 checkpoints",
-   "predicted": "HS against T0's checkpoints rises as restricted loss falls (circuit formation)",
+   "predicted": "HS correlates positively with decreasing restricted loss across T0 checkpoints (descriptive)",
    "observed": "Historical round 2: one selected replacement, 41 checkpoints, \u03c1 0.856. Retrospective full-checkpoint analysis: Spearman \u03c1(HS, \u2212log restricted loss) per replacement: median 0.774, min 0.751 (6 E3/E4 replacements \u00d7 401 checkpoints); negative controls (post hoc), \u03c1 per replacement: E0 -0.83, -0.45, +0.14; W-freq -0.40, -0.24, -0.38; E1 -0.58, -0.58, -0.57; reference networks (post hoc, audit 4): final T0 itself +0.59, Fourier-restricted T0 +0.99, compiler E3 +0.88, a retrain -0.53; during circuit formation (steps \u2264 14,900) every network with T0's frequencies has \u03c1 \u2265 0.996",
    "matches": "yes"
   }
@@ -2699,6 +2699,18 @@
    "h2_difference": 0.8587022155497118,
    "h2_p": 0.05,
    "h2_registered": "not supported",
+   "h2_rank_biserial": 1.0,
+   "h2_ci": [
+    0.8345809470760193,
+    0.8797909847039116
+   ],
+   "h1_available_levels": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "h1_full_available": false,
+   "h2_full_available": true,
    "target": "T0 (E2\u2013E4 only; post hoc, for comparison)",
    "hs_by_level": "E2 0.894, E3 0.929, E4 0.943",
    "h1": "means rise E2\u2192E3\u2192E4; supported (JT p 0.011, \u03c1 0.79)",
@@ -2708,7 +2720,31 @@
    "kl_at_or_below_observed_max": true,
    "h3_interval": true,
    "h3_upper": true,
-   "h3_observed": "agreement 1.000, KL 0.003 (true 2.12e-04\u20130.060), HS 0.070",
+   "h3_full_available": true,
+   "h3_hs_differences": {
+    "E2": {
+     "diff": -0.8238332033622494,
+     "ci": [
+      -0.8404817995002558,
+      -0.8013429607321882
+     ]
+    },
+    "E3": {
+     "diff": -0.8587022155497118,
+     "ci": [
+      -0.8797909847039116,
+      -0.8345809470760193
+     ]
+    },
+    "E4": {
+     "diff": -0.8729281625374529,
+     "ci": [
+      -0.9039576767378011,
+      -0.8411382421128705
+     ]
+    }
+   },
+   "h3_observed": "agreement 0.999948, KL 0.003 (true 2.12e-04\u20130.060), HS 0.070",
    "h3": "interval passes, upper-bound reading passes"
   },
   {
@@ -2740,6 +2776,18 @@
    "h2_difference": 0.8852729422016767,
    "h2_p": 0.05,
    "h2_registered": "not supported",
+   "h2_rank_biserial": 1.0,
+   "h2_ci": [
+    0.8569251141297923,
+    0.9106982718721094
+   ],
+   "h1_available_levels": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "h1_full_available": false,
+   "h2_full_available": false,
    "target": "T1",
    "hs_by_level": "E2 0.957, E3 0.936, E4 0.960",
    "h1": "means do not rise E2\u2192E3\u2192E4; not supported (JT p 0.500, \u03c1 0.05)",
@@ -2749,6 +2797,30 @@
    "kl_at_or_below_observed_max": false,
    "h3_interval": false,
    "h3_upper": false,
+   "h3_full_available": true,
+   "h3_hs_differences": {
+    "E2": {
+     "diff": -0.9061776295988307,
+     "ci": [
+      -0.9230042916006167,
+      -0.8778298015269463
+     ]
+    },
+    "E3": {
+     "diff": -0.8852729422016767,
+     "ci": [
+      -0.9106542314769549,
+      -0.8569251141297923
+     ]
+    },
+    "E4": {
+     "diff": -0.9094438245825245,
+     "ci": [
+      -0.9281946563273676,
+      -0.8810959965106401
+     ]
+    }
+   },
    "h3_observed": "agreement 0.854, KL 0.537 (true 0.001\u20130.498), HS 0.051",
    "h3": "interval fails, upper-bound reading fails. agreement below 0.99 (also E3, E4). KL above observed maximum."
   },
@@ -2781,6 +2853,18 @@
    "h2_difference": 0.8640600835359714,
    "h2_p": 0.05,
    "h2_registered": "not supported",
+   "h2_rank_biserial": 1.0,
+   "h2_ci": [
+    0.846712739648359,
+    0.8797670358116569
+   ],
+   "h1_available_levels": [
+    "E2",
+    "E3",
+    "E4"
+   ],
+   "h1_full_available": false,
+   "h2_full_available": false,
    "target": "T2",
    "hs_by_level": "E2 0.900, E3 0.962, E4 0.951",
    "h1": "means do not rise E2\u2192E3\u2192E4; not supported (JT p 0.500, \u03c1 0.05)",
@@ -2790,6 +2874,30 @@
    "kl_at_or_below_observed_max": true,
    "h3_interval": true,
    "h3_upper": true,
+   "h3_full_available": true,
+   "h3_hs_differences": {
+    "E2": {
+     "diff": -0.802700247121147,
+     "ci": [
+      -0.866640860516442,
+      -0.6922721222576963
+     ]
+    },
+    "E3": {
+     "diff": -0.8640600835359714,
+     "ci": [
+      -0.8797670358116569,
+      -0.846712739648359
+     ]
+    },
+    "E4": {
+     "diff": -0.8531006117055966,
+     "ci": [
+      -0.869479569359263,
+      -0.8366887233343264
+     ]
+    }
+   },
    "h3_observed": "agreement 0.999, KL 0.006 (true 3.41e-05\u20130.049), HS 0.098",
    "h3": "interval passes, upper-bound reading passes"
   },
@@ -2822,6 +2930,17 @@
    "h2_difference": 0.8158842610622218,
    "h2_p": 0.05,
    "h2_registered": "not supported",
+   "h2_rank_biserial": 1.0,
+   "h2_ci": [
+    0.729369583210318,
+    0.9023989389141258
+   ],
+   "h1_available_levels": [
+    "E3",
+    "E4"
+   ],
+   "h1_full_available": false,
+   "h2_full_available": false,
    "target": "T-new",
    "hs_by_level": "E3 0.910, E4 0.984",
    "h1": "means rise E3\u2192E4; not supported (JT p 0.050, \u03c1 0.88; post-hoc rule: cannot tell at this N)",
@@ -2831,6 +2950,23 @@
    "kl_at_or_below_observed_max": false,
    "h3_interval": false,
    "h3_upper": false,
+   "h3_full_available": false,
+   "h3_hs_differences": {
+    "E3": {
+     "diff": -0.8158842610622218,
+     "ci": [
+      -0.900410318884578,
+      -0.729369583210318
+     ]
+    },
+    "E4": {
+     "diff": -0.8899479857529594,
+     "ci": [
+      -0.955024115217689,
+      -0.8178034665369134
+     ]
+    }
+   },
    "h3_observed": "agreement 0.907, KL 0.432 (true 0.012\u20130.328), HS 0.094",
    "h3": "interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum."
   },
@@ -2863,6 +2999,18 @@
    "h2_difference": 0.8227691380930128,
    "h2_p": 0.05,
    "h2_registered": "not supported",
+   "h2_rank_biserial": 1.0,
+   "h2_ci": [
+    0.7786565340763896,
+    0.8627066606089026
+   ],
+   "h1_available_levels": [
+    "E1",
+    "E3",
+    "E4"
+   ],
+   "h1_full_available": false,
+   "h2_full_available": false,
    "target": "T-paper (flagged: memorisation)",
    "hs_by_level": "E1 0.590, E3 0.940, E4 0.937",
    "h1": "means do not rise E1\u2192E3\u2192E4; not supported (JT p 0.061, \u03c1 0.63)",
@@ -2872,9 +3020,26 @@
    "kl_at_or_below_observed_max": true,
    "h3_interval": false,
    "h3_upper": true,
+   "h3_full_available": false,
+   "h3_hs_differences": {
+    "E3": {
+     "diff": -0.8227691380930128,
+     "ci": [
+      -0.8627066606089026,
+      -0.7786565340763896
+     ]
+    },
+    "E4": {
+     "diff": -0.8203432949662649,
+     "ci": [
+      -0.8490237888916521,
+      -0.7787136226596072
+     ]
+    }
+   },
    "h3_observed": "agreement 0.998, KL 0.007 (true 0.141\u20130.413), HS 0.117",
    "h3": "interval fails, upper-bound reading passes (E2 missing; full comparison unavailable). KL below observed minimum."
   }
  ],
- "key_results_md": "*Round 2, N = 3 run(s) per condition \u2014 not yet N=10*\n\n- **Model-specific detail raises hidden-state similarity:** HS on T0 is 0.05 (E1, algorithm only), 0.89 (E2), 0.93 (E3) and 0.94 (E4); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.\n- **Correct behaviour from the wrong key frequencies is caught by HS, not by output KL:** the wrong-frequency replacement reaches KL 0.003 nats (true E3: 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq against 0.12\u20130.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.\n- **Small output KL coexists with low hidden-state similarity:** independent retrains (HS 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.\n\n  Neither copies T0's logits (centred-logit FVU: students 0.94\u20131.37, retrains 1.38\u20135.39; E3 replacements 0.12\u20130.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023\u20130.165) reach HS 0.778\u20130.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).\n- **Negative result:** at N = 3 the primary HS does not separate the Pizza explanation (W-alg, HS 0.91; E3 \u2212 W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble, HS 0.94; E4 \u2212 W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).\n\n  The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0, mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within \u00b10.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1\u2013E3 are Pizza-like too (means 0.13\u20130.18), and E4's are split (mean 0.41).\n\n  Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50\u20130.66) score HS 0.91\u20130.95 and the Pizza-side ones (E2, E3, E4, W-alg) 0.89\u20130.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).\n- **Memorisation (post hoc):** E0 and E1 contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 and on the published checkpoint are replicates of one condition.\n\n  When the explanation gives no frequencies, the simulator often builds most of the published paper's frequencies {14, 35, 41, 42, 52} into its replacement (possible cues include the sandbox description of the paper's architecture and, for E1, the paper's own algorithm; only E0's text also outlines the training setup; no sandbox file names a frequency or the paper; audit 8).\n\n  E1 (6 runs on T0 and T-paper): 5 of 6 build scripts list at least four of the paper's five frequencies (3 of 6 replacements build at least four by the key-frequency rule, a lower bound); on average 68% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.08 against T0 but 0.70 against the published checkpoint (target swap: same weights, other target; range 0.24\u20130.95); E0 (3 runs on T0): 1 of 3 build scripts list at least four of the paper's five frequencies (1 of 3 replacements build at least four by the key-frequency rule, a lower bound); on average 36% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.13 against T0 but 0.28 against the published checkpoint (target swap: same weights, other target; range 0.03\u20130.63).\n\n  On a published model, a high score can therefore come from the simulator's memory rather than the explanation. The origin of the simulator's prior knowledge is unknown (one published model and one simulator tested).\n- **Exploratory logit comparison:** all 3 E3 builds had lower scale-adjusted logit error (0.123\u20130.210) than all 3 W-alg builds (0.232\u20130.232). E4 and W-scramble overlapped. These within-sample ranges add a descriptive result alongside the inconclusive registered HS comparisons.\n- **Cost:** the 96 reported Claude Haiku 5.5 runs cost $2.20 ($2.33 including development runs and plumbing checks)."
+ "key_results_md": "*Round 2, N = 3 run(s) per condition \u2014 not yet N=10*\n\n- **Mean HS across the historical ladder.** HS on T0 is 0.05 (E1, algorithm only), 0.89 (E2), 0.93 (E3) and 0.94 (E4); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.\n- **Wrong frequencies give nearly correct answers and low HS.** The wrong-frequency replacement reaches KL 0.003 nats (true E3: 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq against 0.12\u20130.21 for E3; low KL can occur when a model's output probabilities are nearly one-hot.\n- **Small output KL coexists with low hidden-state similarity:** independent retrains (HS 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.\n\n  Neither copies T0's logits (centred-logit FVU: students 0.94\u20131.37, retrains 1.38\u20135.39; E3 replacements 0.12\u20130.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023\u20130.165) reach HS 0.778\u20130.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).\n- **Negative result:** at N = 3 the primary HS comparison was inconclusive for the mixed prompt (W-alg, HS 0.91; E3 \u2212 W-alg +0.020, bootstrap CI [-0.008, +0.045]) and the scrambled neuron table (W-scramble, HS 0.94; E4 \u2212 W-scramble +0.007, CI [-0.025, +0.037]) against the intended positive controls. Equivalence remains untested. The secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).\n\n  The compiler's fit to the scrambled neuron inputs scores 0.09 below its E4 build on T0, mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within \u00b10.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the W-alg compiler build is in the Pizza-typical range (0.003); the agents' replacements from the true E1\u2013E3 are Pizza-like too (means 0.13\u20130.18), and E4's are split (mean 0.41).\n\n  Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50\u20130.66) score HS 0.91\u20130.95 and the Pizza-side ones (E2, E3, E4, W-alg) 0.89\u20130.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).\n- **Memorisation (post hoc):** E0 and E1 contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 and on the published checkpoint are replicates of one condition.\n\n  When the explanation gives no frequencies, the simulator often builds most of the published paper's frequencies {14, 35, 41, 42, 52} into its replacement (possible cues include the sandbox description of the paper's architecture and, for E1, the paper's own algorithm; only E0's text also outlines the training setup; no sandbox file names a frequency or the paper; audit 8).\n\n  E1 (6 runs on T0 and T-paper): 5 of 6 build scripts list at least four of the paper's five frequencies (3 of 6 replacements build at least four by the key-frequency rule, a lower bound); on average 68% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.08 against T0 but 0.70 against the published checkpoint (target swap: same weights, other target; range 0.24\u20130.95); E0 (3 runs on T0): 1 of 3 build scripts list at least four of the paper's five frequencies (1 of 3 replacements build at least four by the key-frequency rule, a lower bound); on average 36% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.13 against T0 but 0.28 against the published checkpoint (target swap: same weights, other target; range 0.03\u20130.63).\n\n  On a published model, a high score can therefore come from the simulator's memory rather than the explanation. The origin of the simulator's prior knowledge is unknown (one published model and one simulator tested).\n- **Exploratory logit comparison:** all 3 E3 builds had lower scale-adjusted logit error (0.123\u20130.210) than all 3 W-alg builds (0.232\u20130.232). E4 and W-scramble overlapped. These within-sample ranges add a descriptive result alongside the inconclusive registered HS comparisons.\n- **Cost:** the 96 reported Claude Haiku 5.5 runs cost $2.20 ($2.33 including development runs and plumbing checks)."
 }

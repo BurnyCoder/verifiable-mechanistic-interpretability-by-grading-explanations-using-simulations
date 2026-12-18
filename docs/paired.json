@@ -1,0 +1,66 @@
+{
+  "overview": "**What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1\u2013E4 met the registered criterion (one-sided p = 9.47e-05). The decreasing output-divergence trend failed (KL p = 0.931). The group given no explanation (E0) scored higher than the group given the algorithm alone (E1). H1 therefore has mixed results. E2 disclosed both frequencies and target loss. [Decisions and sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/statistics-2026-12-18.md)\n\nThe original W-alg text had 2,224 characters versus 3,712 for E3. It mixed two formulas. At least 66 of 96 reported Haiku sessions compared candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning would leave those cells empty. These measurements describe reconstruction with task feedback. [Transcript and specification evidence](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md)",
+  "progress": "As of 2026-12-18 02:41 UTC, 42 of 240 assignments have a grade. 198 remain. Total recorded charges rounded up per request are USD 0.418623. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 1.07 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.",
+  "controls": [
+    {
+      "target": "T0",
+      "arm": "clock",
+      "chars": 1564,
+      "tokens": 611,
+      "hs": 0.9337054404309263,
+      "kl": 0.0011137029043036659,
+      "accuracy": 1.0,
+      "q": 0.03557164613004571
+    },
+    {
+      "target": "T0",
+      "arm": "pizza",
+      "chars": 1564,
+      "tokens": 612,
+      "hs": 0.9205857895408814,
+      "kl": 0.03957694417716417,
+      "accuracy": 1.0,
+      "q": 0.002627280827510168
+    },
+    {
+      "target": "T1",
+      "arm": "clock",
+      "chars": 1534,
+      "tokens": 591,
+      "hs": 0.9308302148992903,
+      "kl": 0.0004105296748624158,
+      "accuracy": 1.0,
+      "q": 0.039548621310346144
+    },
+    {
+      "target": "T1",
+      "arm": "pizza",
+      "chars": 1534,
+      "tokens": 592,
+      "hs": 0.9359498036437968,
+      "kl": 0.06053289326784871,
+      "accuracy": 1.0,
+      "q": 7.403561588140369e-05
+    },
+    {
+      "target": "T2",
+      "arm": "clock",
+      "chars": 1579,
+      "tokens": 618,
+      "hs": 0.846929400004672,
+      "kl": 7.147460359927346e-05,
+      "accuracy": 1.0,
+      "q": 0.20730888274632492
+    },
+    {
+      "target": "T2",
+      "arm": "pizza",
+      "chars": 1579,
+      "tokens": 619,
+      "hs": 0.9481098514382943,
+      "kl": 0.009181282150742907,
+      "accuracy": 1.0,
+      "q": 0.00043988682971680656
+    }
+  ]
+}

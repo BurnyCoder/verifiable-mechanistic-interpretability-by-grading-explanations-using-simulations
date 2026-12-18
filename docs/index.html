@@ -31,7 +31,18 @@ th { cursor:pointer; color:var(--text-secondary); font-weight:600; } td.num { fo
 .legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--text-secondary); margin:4px 0 0; }
 .legend span { display:inline-flex; align-items:center; gap:6px; }
 .tablewrap { max-height:460px; overflow:auto; }
-.fig { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--border); border-radius:8px; }
+.fig { display:block; width:100%; height:auto; background:#fff; border:1px solid var(--border); border-radius:8px; box-sizing:border-box; }
+.viz-root { overflow-wrap:anywhere; }
+select { max-width:100%; }
+#paired { margin-top:1rem; }
+#paired h2 { margin-top:0; }
+#paired p { max-width:85ch; }
+#paired th { cursor:default; }
+#paired td, #paired th { white-space:nowrap; }
+#paired .meter { display:inline-block; width:6rem; height:.5rem; border-radius:.2rem; background:var(--grid); margin-right:.6em; }
+#paired .meter span { display:block; height:100%; border-radius:inherit; }
+#tip { max-width:min(360px,calc(100vw - 48px)); }
+@media (max-width:620px) { .viz-root {padding:16px;} h1 {font-size:22px;} .filters label {min-width:0;} }
 </style>
 </head>
 <body>
@@ -53,7 +64,20 @@ and measured how well each network’s hidden states linearly predicted the othe
 <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/figures/poster.pdf">poster (PDF)</a> ·
 <a href="https://huggingface.co/BurnyCoder/grading-explanations-by-simulation">replacement networks and transcripts</a></p>
 
-<h2>The study in one image</h2>
+<section class="card" id="paired" aria-labelledby="paired-title">
+  <h2 id="paired-title">Matched prompts · December 2026</h2>
+  <p id="paired-status" aria-live="polite">Loading the last saved progress report…</p>
+  <div id="paired-result"></div>
+  <details><summary>Inspect all six deterministic reference builds</summary>
+    <p>These controls all answer every sum correctly. The distance-irrelevance statistic q is below 0.4 for both prompts on every target. The proposed computation alone does not determine the implementation. Bars span zero to one. KL is in nats.</p>
+    <div class="tablewrap"><table id="comparators"></table></div>
+  </details>
+  <p><a href="paired.json">Source data</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md">Protocol</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md">Interruption in the first block</a></p>
+</section>
+<h2>Independent review of the historical rounds</h2>
+<a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-review-2026-12-18.md">Read the December review and hypothesis decisions</a>
+<div id="reassessment"></div>
+<h2>The historical study in one image</h2>
 <img class="fig" src="figures/summary_card.png" width="2400" height="1350" alt="The study in one image: the method as a flow, hidden-state similarity of every main-simulator run per explanation on T0 with the no-agent networks as dashed lines, and what works and what does not">
 <p class="muted">Left: the method as a flow. Middle: hidden-state similarity (HS) of every main-simulator run per
 explanation on T0, with the means of the networks built without an agent as dashed lines. Right: the ✓/✗ titles of the
@@ -106,7 +130,7 @@ task accuracy, HS and output KL.
 <div class="tablewrap"><table id="replications"></table></div>
 <p><a href="data_round1.json">Round-one evidence</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md">Independent scientific audit</a></p>
 
-<h2>All agent runs (table view)</h2>
+<h2>Historical agent runs (table view)</h2>
 <div class="tablewrap"><table id="runs"></table></div>
 
 <h2>Static figures</h2>
@@ -116,10 +140,11 @@ task accuracy, HS and output KL.
 <script>
 const TRUE_LEVELS = new Set(["E1","E2","E3","E4","E-paper"]);
 const ORDER = ["E0","E1","E2","E3","E4","E-paper","W-freq","W-alg","W-role","W-scramble"];
-const fmt = v => v == null ? "–" : (Math.abs(v) > 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e4) ? v.toExponential(2) : v.toFixed(3));
+const fmt = v => v == null ? "–" : (Math.abs(v) > 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e4) ? v.toExponential(2) : v<1 && v>0.9995 ? v.toFixed(6) : v.toFixed(3));
 const tip = document.getElementById("tip");
 function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block";
-  tip.style.left = Math.min(ev.clientX + 14, innerWidth - 380) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+  tip.style.left = Math.max(6,Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 6)) + "px";
+  tip.style.top = Math.max(6,Math.min(ev.clientY + 14,innerHeight - tip.offsetHeight - 6)) + "px"; }
 function hideTip() { tip.style.display = "none"; }
 function el(tag, attrs, parent) { const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
@@ -249,5 +274,6 @@ fetch("data.json").then(r => r.json()).then(D => {
   addEventListener("resize", draw);
 });
 </script>
+<script src="paired.js"></script>
 </body>
 </html>

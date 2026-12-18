@@ -1,5 +1,32 @@
 # Experiments — summary of everything run so far
 
+[December reconstruction and separate paired comparison](04-paired/experiment.md) · [Interpretation](04-paired/learnings.md)
+
+<!-- BEGIN december -->
+**What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1–E4 met the registered criterion (one-sided p = 9.47e-05). The decreasing output-divergence trend failed (KL p = 0.931). The group given no explanation (E0) scored higher than the group given the algorithm alone (E1). H1 therefore has mixed results. E2 disclosed both frequencies and target loss. [Decisions and sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/statistics-2026-12-18.md)
+
+The original W-alg text had 2,224 characters versus 3,712 for E3. It mixed two formulas. At least 66 of 96 reported Haiku sessions compared candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning would leave those cells empty. These measurements describe reconstruction with task feedback. [Transcript and specification evidence](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md)
+<!-- END december -->
+
+<!-- BEGIN paired -->
+**Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
+
+As of 2026-12-18 02:41 UTC, 42 of 240 assignments have a grade. 198 remain. Total recorded charges rounded up per request are USD 0.418623. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 1.07 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+
+The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
+
+| Target | Compiler input | Characters | Tokens | HS | KL (nats) | q |
+|---|---|---:|---:|---:|---:|---:|
+| T0 | Clock | 1564 | 611 | 0.9337 | 0.0011137 | 0.0356 |
+| T0 | Pizza | 1564 | 612 | 0.9206 | 0.039577 | 0.0026 |
+| T1 | Clock | 1534 | 591 | 0.9308 | 0.00041053 | 0.0395 |
+| T1 | Pizza | 1534 | 592 | 0.9359 | 0.060533 | 0.0001 |
+| T2 | Clock | 1579 | 618 | 0.8469 | 7.1475e-05 | 0.2073 |
+| T2 | Pizza | 1579 | 619 | 0.9481 | 0.0091813 | 0.0004 |
+
+Lengths refer to the associated agent prompts. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
+<!-- END paired -->
+
 *Every number in the marked (generated) tables below comes from `results/` via `vmi analyse <round>`
 (`src/vmi/analysis/report.py`); nothing in a marked block is typed by hand (the simulator settings table is a fixed
 description of the setup, not a result). Verdicts carry their N: the current ones are at
@@ -95,16 +122,16 @@ try several values of one constant and keep the best, none in a T0 run that a hy
 |---|---|---|---|---|---|---|---|---|---|---|
 | ablations | T0 | E2 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | E2 | qwen3.5-9b | 0.6 | – | 1 | 0 | 0.009 | 7.63 | 0.000 |
-| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 3 | 0 | 1.000 | 0.00175 ± 0.000396 | 0.897 ± 0.0301 |
+| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 3 | 0 | 0.999896 | 0.00175 ± 0.000396 | 0.897 ± 0.0301 |
 | ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-math | 3 | 0 | 0.999 | 0.00322 ± 0.00379 | 0.915 ± 0.00311 |
-| ablations | T0 | E3 | claude-haiku-5-5 | default | noselftest | 3 | 0 | 1.000 | 0.00376 ± 0.00218 | 0.942 ± 0.0253 |
+| ablations | T0 | E3 | claude-haiku-5-5 | default | noselftest | 3 | 0 | 0.999791 | 0.00376 ± 0.00218 | 0.942 ± 0.0253 |
 | ablations | T0 | E3 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | E4 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | W-freq | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 6.07 | 0.000 |
 | controls | T0 | E0 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00455 ± 0.00431 | 0.130 ± 0.109 |
-| controls | T0 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00293 ± 0.00195 | 0.070 ± 0.0211 |
+| controls | T0 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.999948 | 0.00293 ± 0.00195 | 0.070 ± 0.0211 |
 | controls | T0 | W-alg | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.024 ± 0.0171 | 0.909 ± 0.0268 |
-| controls | T0 | W-role | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00098 ± 0.00076 | 0.204 ± 0.06 |
+| controls | T0 | W-role | claude-haiku-5-5 | default | – | 3 | 0 | 0.999843 | 0.00098 ± 0.00076 | 0.204 ± 0.06 |
 | controls | T0 | W-scramble | claude-haiku-5-5 | default | – | 3 | 0 | 0.998 | 0.0062 ± 0.00838 | 0.936 ± 0.0183 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-high | 3 | 0 | 1.000 | 0.00102 ± 0.000717 | 0.936 ± 0.0344 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-low | 3 | 0 | 0.853 | 0.661 ± 1.14 | 0.921 ± 0.0033 |
@@ -112,7 +139,7 @@ try several values of one constant and keep the best, none in a T0 run that a hy
 | hyper | T0 | W-freq | claude-haiku-5-5 | default | effort-low | 3 | 0 | 0.923 | 0.344 ± 0.594 | 0.088 ± 0.0252 |
 | main | T0 | E1 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.0969 ± 0.152 | 0.046 ± 0.00177 |
 | main | T0 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.000212 ± 0.000178 | 0.894 ± 0.00542 |
-| main | T0 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00972 ± 0.0115 | 0.929 ± 0.0124 |
+| main | T0 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.999530 | 0.00972 ± 0.0115 | 0.929 ± 0.0124 |
 | main | T0 | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.986 | 0.06 ± 0.0455 | 0.943 ± 0.0282 |
 | seed | T-new | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.910 | 0.328 ± 0.237 | 0.910 ± 0.0613 |
 | seed | T-new | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.997 | 0.0124 ± 0.0214 | 0.984 ± 0.000181 |
@@ -122,7 +149,7 @@ try several values of one constant and keep the best, none in a T0 run that a hy
 | seed | T-paper | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.894 | 0.413 ± 0.18 | 0.937 ± 0.00801 |
 | seed | T-paper | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.998 | 0.00677 ± 0.0116 | 0.117 ± 0.0384 |
 | seed | T-paper | E-paper | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00115 ± 0.00196 | 0.950 ± 0.041 |
-| seed | T1 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00127 ± 0.00161 | 0.957 ± 0.00305 |
+| seed | T1 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 0.999791 | 0.00127 ± 0.00161 | 0.957 ± 0.00305 |
 | seed | T1 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.908 | 0.384 ± 0.143 | 0.936 ± 0.0167 |
 | seed | T1 | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.901 | 0.498 ± 0.245 | 0.960 ± 0.00558 |
 | seed | T1 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.854 | 0.537 ± 0.136 | 0.051 ± 0.0247 |
