@@ -1,0 +1,7 @@
+# Collection incident on 18 December 2026
+
+Three assigned sessions had started and no sessions had been graded at the time of this note. In pair001, pair003 and pair005 the proxy sent a complete provider stream to the client and then failed before closing the HTTP response. Two copies of the time and run identifier went to the journal. The budget guard denied further requests. Each log records one upstream HTTP 200, one real assistant message ID and a final Claude Code result with per-model token counts. The proxy had already received message_stop to reach the failing call.
+
+[Recovery](../../scripts/december/reconcile_initial.py) appends settlements using the final modelUsage record checked against both cost fields and recomputed list prices. The overall usage field in pair003 has a smaller output count than modelUsage, so the latter and the associated higher charge take precedence. The [journal](../../results/paired/charges.jsonl) retains all holds and their settlement sources. This is list-price accounting, independent of provider credits.
+
+The [rule](preregistration.md) precludes retrying these sessions after a response. Keep each assigned session and score its actual submitted files. Also report descriptively the contrast after dropping the entire first cycle on each target as a post hoc sensitivity check. The registered tests, conditions, block order and budget are unchanged. A local mock upstream now exercises both complete and incomplete streams.
