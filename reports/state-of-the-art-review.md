@@ -35,26 +35,26 @@ Formulas and invariance classes follow Kornblith et al. 2019 (Table 1), Klabunde
 
 | Metric | Invariant to | Notes |
 |---|---|---|
-| Linear regression R² (cross-validated) | invertible linear maps of the predictor ([Kornblith et al. 2019](https://arxiv.org/abs/1905.00414), Table 1, "Y only"); orthogonal maps, isotropic scaling, translation (Klabunde et al. Table 1) | asymmetric → compute both directions |
+| Ordinary least squares R² | invertible predictor maps for the training projection, and for identifiable held-out predictions ([Kornblith et al. 2019](https://arxiv.org/abs/1905.00414), Table 1, "Y only"); orthogonal maps, isotropic scaling, translation (Klabunde et al. Table 1) | asymmetric → compute both directions |
 | Linear CKA ([Kornblith et al. 2019](https://arxiv.org/abs/1905.00414)) | orthogonal maps, isotropic scaling | dominated by top PCs ([Ding et al.](https://arxiv.org/abs/2108.01661) §5: insensitive to differences in smaller singular values); manipulable ([Davari et al.](https://arxiv.org/abs/2210.16156)) |
 | Orthogonal Procrustes (Ding et al.; their eq. 7 is the squared distance) | orthogonal maps, and isotropic scaling and translation after centring and normalisation | consistently good baseline in Ding et al. |
 | Hard neuron matching ([Li et al. 2016, ICLR; arXiv 2015](https://arxiv.org/abs/1511.07543)) | permutation, positive per-neuron scaling | optimal one-to-one assignment on correlations (scipy [`linear_sum_assignment`](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html), modified Jonker–Volgenant) |
-| Model stitching ([Bansal et al. 2021](https://arxiv.org/abs/2106.07682)) | whatever the stitch class allows | functional (causal) test; Bansal et al. train the stitch on the task loss, this project fits an affine stitch by least squares to M's activations (the variant in Klabunde et al. §4.5) |
+| Model stitching ([Bansal et al. 2021](https://arxiv.org/abs/2106.07682)) | whatever the stitch class allows | functional (causal) test; Bansal et al. train the stitch on the task loss, this project fits an affine stitch by ridge regression to M's activations (the variant in Klabunde et al. §4.5) |
 | Shape metrics ([Williams et al. 2021](https://arxiv.org/abs/2110.14739)) | chosen group | true metrics |
 
 **Matching the metric to the model's symmetries.** The target has no LayerNorm, so the residual stream is defined
 only up to GL(128) (literature review §1). CKA and Procrustes are *not* invariant to that group: a functionally
 identical replacement written in a different residual basis would be penalised. Hence the **primary** hidden-state
 score is cross-validated linear-regression variance explained in both directions; the alignment class is linear maps.
-Unregularized regression absorbs invertible changes to the predictor basis. The implemented isotropic ridge
+Unregularized regression preserves its training projection under invertible changes to the predictor basis. Held-out predictions require identifiability. The implemented isotropic ridge
 breaks this general invariance. Squared errors pooled over the response coordinates also depend on their scale.
 Completeness predicts the target from its replacement. Soundness predicts the replacement from the target. An extra high-variance feature in the replacement can lower soundness even when the target features are recoverable. The post-hoc variant whitens the replacement’s response directions in the soundness fit. In ordinary least squares on the same centred observations, whitening all response directions of positive variance gives a pooled R² equal to the sum of squared canonical correlations divided by the response rank. This follows by projecting an orthonormal basis for the response onto the predictor column space. Our held-out ridge calculation uses an eigenvalue cutoff that can change the retained subspace. Appendix B reports what the variant actually did to the rankings. [Kornblith et al., §4, eq. 7](https://arxiv.org/pdf/1905.00414) · [Raghu et al. on subspace selection and CCA](https://arxiv.org/abs/1706.05806) · [Grading code](../src/vmi/grader/metrics.py) · [Whitening code](../src/vmi/sensitivity.py) · [Paper](paper/paper.md).
 Restricting the alignment to linear maps is this project's assumption, motivated by
 [Sutter et al. 2025](https://arxiv.org/abs/2507.08802): their Theorem 1 is an existence result — with unrestricted
 non-linear alignment maps, and under assumptions such as countable inputs and input-injective hidden states, any
 network can be mapped to any algorithm. They leave the map class to be decided case by case, noting that linear maps
-"may be advised" if one accepts the linear representation hypothesis. With N = 12,769 inputs ≫ 128 dimensions, the
-regression is well-determined; 5-fold cross-validation guards against over-fitting. MLP neurons are compared by
+"may be advised" if one accepts the linear representation hypothesis. The input count exceeds the feature dimension, but the
+design can be rank deficient. Five-fold cross-validation measures held-out prediction on ordered inputs. MLP neurons are compared by
 correlation after optimal one-to-one assignment (permutation and scale invariant), attention patterns directly after
 head matching. The GL(128) argument covers the residual sites only: the primary HS also regresses at `mlp_post`,
 where the neurons' symmetry is permutation and positive scaling, so the linear alignment there is wider than the
@@ -80,13 +80,13 @@ test) and `scipy.linalg.orthogonal_procrustes`; netrep was not used in the end (
 - **Substitution-based scores** (Bills' ablation score; [Paulo & Belrose 2025](https://arxiv.org/abs/2501.18838);
   Gao's downstream-KL proposal) replace activations by explanation-driven predictions and measure output damage.
 - **Whole-model rebuilds** exist for agent-written models (iWSP, [arXiv:2611.18114](https://arxiv.org/abs/2611.18114))
-  and for compiled programs (Tracr, [arXiv:2301.05062](https://arxiv.org/abs/2301.05062)), not for gradient-trained models
+  and for compiled programs (Tracr, [arXiv:2301.05062](https://arxiv.org/abs/2301.05062)). Neither example tests rebuilding gradient-trained models
   from explanations.
 - **Length accounting** is acknowledged as missing ([Paulo et al. 2024](https://arxiv.org/abs/2410.13928)) and handled
   in proofs by FLOPs
   ([Gross et al.](https://arxiv.org/abs/2406.11779)) and in SAEs by MDL ([Ayonrinde et al.](https://arxiv.org/abs/2410.11179)).
-  Here every score is plotted against explanation length (characters, gzip bytes, number count), with the weights
-  dump as the degenerate endpoint.
+  Here the [length figure](figures/length_T0.png) plots HS against characters on a log scale. Length records also include gzip bytes and number counts. The weights
+  dump serves as an identity control.
 
 ## 4. Agent harness: OpenCode, offline
 

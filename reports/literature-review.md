@@ -77,7 +77,7 @@ not name the key frequencies cannot reproduce a specific model's hidden states.
 | Gross et al. 2024, *Compact proofs of model performance* — [arXiv:2406.11779](https://arxiv.org/abs/2406.11779) | Explanation quality as a trade-off between proof length (asymptotic cost, estimated FLOPs) and bound tightness; brute force = exact but the longest of their strategies. Max-of-K, not modular addition. | The degenerate "explanation = the weights" endpoint; we report every score against explanation length. |
 | Wu, Jaburi, Drori, Gross 2024 — [arXiv:2410.07476](https://arxiv.org/abs/2410.07476) | Builds an idealized model from the interpretation plus trained parameters to obtain accuracy bounds for group-operation networks. | Closest construction-from-interpretation; uses trained parameters, which our simulator is forbidden to see. |
 | Chughtai, Chan, Nanda 2023 — [arXiv:2302.03025](https://arxiv.org/abs/2302.03025); Stander et al. 2023 — [arXiv:2312.06581](https://arxiv.org/abs/2312.06581) | Group-representation explanation; Stander et al. (ICML 2024) argue the models implement coset circuits instead, and Wu et al. 2024 find both accounts incomplete and partly reconcile them. | Cautionary tale: plausible explanations can be wrong — motivates wrong-explanation controls (W-*). |
-| Morwani et al. 2023 — [arXiv:2311.07568](https://arxiv.org/abs/2311.07568) | Max-margin solutions of one-hidden-layer quadratic-activation networks use single-frequency cosine neurons with θ_u + θ_v = θ_w (Theorem 7). | Theory for the phase constraint the explainer reports. |
+| Morwani et al. 2023 — [arXiv:2311.07568](https://arxiv.org/abs/2311.07568) | Theorem 7 concerns the full cyclic dataset at prime p > 2 and a quadratic network with at least 4(p−1) hidden units. At maximal L₂,₃ margin, the neurons have frequency and phase structure with θ_u + θ_v = θ_w and coverage of all positive frequencies. | A motivation for testing the phase constraint. The result gives no guarantee for a ReLU transformer. |
 
 A targeted search found **no prior work that writes all weights of the Nanda transformer from a text explanation
 alone and measures closeness to the trained model** (searched 2026-11-20; absence is not proof).
@@ -86,8 +86,8 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
 
 - **Bills et al. 2023 (OpenAI)**, *Language models can explain neurons in language models*
   ([paper page](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)): explainer → simulator
-  → score = correlation between simulated and true activations; an *ablation score* replaces the neuron by simulated
-  activations and measures output Jensen–Shannon divergence normalised by mean ablation.
+  → score = correlation between simulated and true activations; the [ablation score](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html#sec-ablation-scoring) is one minus the ratio of mean output Jensen–Shannon divergences for linearly calibrated simulated
+  activations and mean ablation, each measured against the original outputs.
 - **Paulo, Mallen, Juang, Belrose 2024**, *Automatically Interpreting Millions of Features in LLMs*
   ([arXiv:2410.13928](https://arxiv.org/abs/2410.13928); code [EleutherAI/delphi](https://github.com/EleutherAI/delphi)):
   five new scorers (detection, fuzzing, surprisal, embedding, intervention), compared against the earlier simulation

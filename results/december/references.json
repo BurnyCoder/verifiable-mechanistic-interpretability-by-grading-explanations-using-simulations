@@ -1,0 +1,3237 @@
+{
+  "arxiv_query": "https://export.arxiv.org/api/query?id_list=1411.5279,1503.02531,1511.07543,1706.05806,1807.03341,1905.00414,2106.07682,2108.01661,2108.02497,2110.14739,2210.16156,2301.02679,2301.04709,2301.05062,2301.05217,2302.03025,2304.14997,2305.06329,2306.17844,2309.03886,2309.10312,2311.07568,2312.06581,2402.05110,2404.14394,2405.20331,2406.11779,2407.14494,2408.06292,2410.07476,2410.11179,2410.13928,2411.15124,2412.03773,2501.12948,2501.14926,2501.16496,2501.17727,2501.18838,2502.16994,2503.09532,2504.07831,2504.13151,2506.13131,2506.20790,2507.08802,2603.20101,2604.11061,2606.24026,2609.08585,2610.07334,2611.08070,2611.09382,2611.11604,2611.12066,2611.12954,2611.14704,2611.16981,2611.18114&max_results=59",
+  "arxiv_records": {
+    "1411.5279": {
+      "authors": [
+        "Tim Hesterberg"
+      ],
+      "submitted": "2014-11-19T16:22:18Z",
+      "title": "What Teachers Should Know about the Bootstrap: Resampling in the Undergraduate Statistics Curriculum",
+      "updated": "2014-11-19T16:22:18Z",
+      "version": "1411.5279v1"
+    },
+    "1503.02531": {
+      "authors": [
+        "Geoffrey Hinton",
+        "Oriol Vinyals",
+        "Jeff Dean"
+      ],
+      "submitted": "2015-03-09T15:44:49Z",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "updated": "2015-03-09T15:44:49Z",
+      "version": "1503.02531v1"
+    },
+    "1511.07543": {
+      "authors": [
+        "Yixuan Li",
+        "Jason Yosinski",
+        "Jeff Clune",
+        "Hod Lipson",
+        "John Hopcroft"
+      ],
+      "submitted": "2015-11-24T02:31:46Z",
+      "title": "Convergent Learning: Do different neural networks learn the same representations?",
+      "updated": "2016-02-28T22:04:54Z",
+      "version": "1511.07543v3"
+    },
+    "1706.05806": {
+      "authors": [
+        "Maithra Raghu",
+        "Justin Gilmer",
+        "Jason Yosinski",
+        "Jascha Sohl-Dickstein"
+      ],
+      "submitted": "2017-06-19T07:09:20Z",
+      "title": "SVCCA: Singular Vector Canonical Correlation Analysis for Deep Learning Dynamics and Interpretability",
+      "updated": "2017-11-08T08:36:27Z",
+      "version": "1706.05806v2"
+    },
+    "1807.03341": {
+      "authors": [
+        "Zachary C. Lipton",
+        "Jacob Steinhardt"
+      ],
+      "submitted": "2018-07-09T18:59:17Z",
+      "title": "Troubling Trends in Machine Learning Scholarship",
+      "updated": "2018-07-26T12:54:30Z",
+      "version": "1807.03341v2"
+    },
+    "1905.00414": {
+      "authors": [
+        "Simon Kornblith",
+        "Mohammad Norouzi",
+        "Honglak Lee",
+        "Geoffrey Hinton"
+      ],
+      "submitted": "2019-05-01T17:57:26Z",
+      "title": "Similarity of Neural Network Representations Revisited",
+      "updated": "2019-07-19T14:59:45Z",
+      "version": "1905.00414v4"
+    },
+    "2106.07682": {
+      "authors": [
+        "Yamini Bansal",
+        "Preetum Nakkiran",
+        "Boaz Barak"
+      ],
+      "submitted": "2021-06-14T18:05:10Z",
+      "title": "Revisiting Model Stitching to Compare Neural Representations",
+      "updated": "2021-06-14T18:05:10Z",
+      "version": "2106.07682v1"
+    },
+    "2108.01661": {
+      "authors": [
+        "Frances Ding",
+        "Jean-Stanislas Denain",
+        "Jacob Steinhardt"
+      ],
+      "submitted": "2021-08-03T17:58:16Z",
+      "title": "Grounding Representation Similarity with Statistical Testing",
+      "updated": "2021-11-03T16:55:19Z",
+      "version": "2108.01661v2"
+    },
+    "2108.02497": {
+      "authors": [
+        "Michael A. Lones"
+      ],
+      "submitted": "2021-08-05T10:15:17Z",
+      "title": "How to avoid machine learning pitfalls: a guide for academic researchers",
+      "updated": "2024-08-29T10:12:35Z",
+      "version": "2108.02497v5"
+    },
+    "2110.14739": {
+      "authors": [
+        "Alex H. Williams",
+        "Erin Kunz",
+        "Simon Kornblith",
+        "Scott W. Linderman"
+      ],
+      "submitted": "2021-10-27T19:48:55Z",
+      "title": "Generalized Shape Metrics on Neural Representations",
+      "updated": "2022-01-13T01:28:59Z",
+      "version": "2110.14739v2"
+    },
+    "2210.16156": {
+      "authors": [
+        "MohammadReza Davari",
+        "Stefan Horoi",
+        "Amine Natik",
+        "Guillaume Lajoie",
+        "Guy Wolf",
+        "Eugene Belilovsky"
+      ],
+      "submitted": "2022-10-28T14:32:52Z",
+      "title": "Reliability of CKA as a Similarity Measure in Deep Learning",
+      "updated": "2022-11-16T14:01:09Z",
+      "version": "2210.16156v2"
+    },
+    "2301.02679": {
+      "authors": [
+        "Andrey Gromov"
+      ],
+      "submitted": "2023-01-06T19:00:01Z",
+      "title": "Grokking modular arithmetic",
+      "updated": "2023-01-06T19:00:01Z",
+      "version": "2301.02679v1"
+    },
+    "2301.04709": {
+      "authors": [
+        "Atticus Geiger",
+        "Duligur Ibeling",
+        "Amir Zur",
+        "Maheep Chaudhary",
+        "Sonakshi Chauhan",
+        "Jing Huang",
+        "Aryaman Arora",
+        "Zhengxuan Wu",
+        "Noah Goodman",
+        "Christopher Potts",
+        "Thomas Icard"
+      ],
+      "submitted": "2023-01-11T20:42:41Z",
+      "title": "Causal Abstraction: A Theoretical Foundation for Mechanistic Interpretability",
+      "updated": "2025-05-08T23:00:37Z",
+      "version": "2301.04709v4"
+    },
+    "2301.05062": {
+      "authors": [
+        "David Lindner",
+        "János Kramár",
+        "Sebastian Farquhar",
+        "Matthew Rahtz",
+        "Thomas McGrath",
+        "Vladimir Mikulik"
+      ],
+      "submitted": "2023-01-12T14:59:19Z",
+      "title": "Tracr: Compiled Transformers as a Laboratory for Interpretability",
+      "updated": "2023-11-03T15:11:02Z",
+      "version": "2301.05062v5"
+    },
+    "2301.05217": {
+      "authors": [
+        "Neel Nanda",
+        "Lawrence Chan",
+        "Tom Lieberum",
+        "Jess Smith",
+        "Jacob Steinhardt"
+      ],
+      "submitted": "2023-01-12T18:56:49Z",
+      "title": "Progress measures for grokking via mechanistic interpretability",
+      "updated": "2023-10-19T21:25:32Z",
+      "version": "2301.05217v3"
+    },
+    "2302.03025": {
+      "authors": [
+        "Bilal Chughtai",
+        "Lawrence Chan",
+        "Neel Nanda"
+      ],
+      "submitted": "2023-02-06T18:59:20Z",
+      "title": "A Toy Model of Universality: Reverse Engineering How Networks Learn Group Operations",
+      "updated": "2023-05-24T22:13:13Z",
+      "version": "2302.03025v2"
+    },
+    "2304.14997": {
+      "authors": [
+        "Arthur Conmy",
+        "Augustine N. Mavor-Parker",
+        "Aengus Lynch",
+        "Stefan Heimersheim",
+        "Adrià Garriga-Alonso"
+      ],
+      "submitted": "2023-04-28T17:36:53Z",
+      "title": "Towards Automated Circuit Discovery for Mechanistic Interpretability",
+      "updated": "2023-10-28T20:05:52Z",
+      "version": "2304.14997v4"
+    },
+    "2305.06329": {
+      "authors": [
+        "Max Klabunde",
+        "Tobias Schumacher",
+        "Markus Strohmaier",
+        "Florian Lemmerich"
+      ],
+      "submitted": "2023-05-10T17:33:48Z",
+      "title": "Similarity of Neural Network Models: A Survey of Functional and Representational Measures",
+      "updated": "2025-04-09T12:54:43Z",
+      "version": "2305.06329v4"
+    },
+    "2306.17844": {
+      "authors": [
+        "Ziqian Zhong",
+        "Ziming Liu",
+        "Max Tegmark",
+        "Jacob Andreas"
+      ],
+      "submitted": "2023-06-30T17:59:13Z",
+      "title": "The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks",
+      "updated": "2023-11-21T17:08:34Z",
+      "version": "2306.17844v2"
+    },
+    "2309.03886": {
+      "authors": [
+        "Sarah Schwettmann",
+        "Tamar Rott Shaham",
+        "Joanna Materzynska",
+        "Neil Chowdhury",
+        "Shuang Li",
+        "Jacob Andreas",
+        "David Bau",
+        "Antonio Torralba"
+      ],
+      "submitted": "2023-09-07T17:47:26Z",
+      "title": "FIND: A Function Description Benchmark for Evaluating Interpretability Methods",
+      "updated": "2023-12-08T05:18:40Z",
+      "version": "2309.03886v3"
+    },
+    "2309.10312": {
+      "authors": [
+        "Jing Huang",
+        "Atticus Geiger",
+        "Karel D'Oosterlinck",
+        "Zhengxuan Wu",
+        "Christopher Potts"
+      ],
+      "submitted": "2023-09-19T04:49:45Z",
+      "title": "Rigorously Assessing Natural Language Explanations of Neurons",
+      "updated": "2023-09-19T04:49:45Z",
+      "version": "2309.10312v1"
+    },
+    "2311.07568": {
+      "authors": [
+        "Depen Morwani",
+        "Benjamin L. Edelman",
+        "Costin-Andrei Oncescu",
+        "Rosie Zhao",
+        "Sham Kakade"
+      ],
+      "submitted": "2023-11-13T18:56:33Z",
+      "title": "Feature emergence via margin maximization: case studies in algebraic tasks",
+      "updated": "2024-02-19T17:59:29Z",
+      "version": "2311.07568v2"
+    },
+    "2312.06581": {
+      "authors": [
+        "Dashiell Stander",
+        "Qinan Yu",
+        "Honglu Fan",
+        "Stella Biderman"
+      ],
+      "submitted": "2023-12-11T18:12:18Z",
+      "title": "Grokking Group Multiplication with Cosets",
+      "updated": "2024-06-17T17:44:44Z",
+      "version": "2312.06581v2"
+    },
+    "2402.05110": {
+      "authors": [
+        "Eric J. Michaud",
+        "Isaac Liao",
+        "Vedang Lad",
+        "Ziming Liu",
+        "Anish Mudide",
+        "Chloe Loughridge",
+        "Zifan Carl Guo",
+        "Tara Rezaei Kheirkhah",
+        "Mateja Vukelić",
+        "Max Tegmark"
+      ],
+      "submitted": "2024-02-07T18:59:12Z",
+      "title": "Opening the AI black box: program synthesis via mechanistic interpretability",
+      "updated": "2024-02-07T18:59:12Z",
+      "version": "2402.05110v1"
+    },
+    "2404.14394": {
+      "authors": [
+        "Tamar Rott Shaham",
+        "Sarah Schwettmann",
+        "Franklin Wang",
+        "Achyuta Rajaram",
+        "Evan Hernandez",
+        "Jacob Andreas",
+        "Antonio Torralba"
+      ],
+      "submitted": "2024-04-22T17:55:11Z",
+      "title": "A Multimodal Automated Interpretability Agent",
+      "updated": "2025-02-11T19:35:42Z",
+      "version": "2404.14394v2"
+    },
+    "2405.20331": {
+      "authors": [
+        "Laura Kopf",
+        "Philine Lou Bommer",
+        "Anna Hedström",
+        "Sebastian Lapuschkin",
+        "Marina M. -C. Höhne",
+        "Kirill Bykov"
+      ],
+      "submitted": "2024-05-30T17:59:04Z",
+      "title": "CoSy: Evaluating Textual Explanations of Neurons",
+      "updated": "2024-12-05T15:48:24Z",
+      "version": "2405.20331v2"
+    },
+    "2406.11779": {
+      "authors": [
+        "Jason Gross",
+        "Rajashree Agrawal",
+        "Thomas Kwa",
+        "Euan Ong",
+        "Chun Hei Yip",
+        "Alex Gibson",
+        "Soufiane Noubir",
+        "Lawrence Chan"
+      ],
+      "submitted": "2024-06-17T17:34:25Z",
+      "title": "Compact Proofs of Model Performance via Mechanistic Interpretability",
+      "updated": "2024-12-24T07:17:37Z",
+      "version": "2406.11779v14"
+    },
+    "2407.14494": {
+      "authors": [
+        "Rohan Gupta",
+        "Iván Arcuschin",
+        "Thomas Kwa",
+        "Adrià Garriga-Alonso"
+      ],
+      "submitted": "2024-07-19T17:46:51Z",
+      "title": "InterpBench: Semi-Synthetic Transformers for Evaluating Mechanistic Interpretability Techniques",
+      "updated": "2025-10-11T14:06:15Z",
+      "version": "2407.14494v3"
+    },
+    "2408.06292": {
+      "authors": [
+        "Chris Lu",
+        "Cong Lu",
+        "Robert Tjarko Lange",
+        "Jakob Foerster",
+        "Jeff Clune",
+        "David Ha"
+      ],
+      "submitted": "2024-08-12T16:58:11Z",
+      "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+      "updated": "2024-09-01T00:41:18Z",
+      "version": "2408.06292v3"
+    },
+    "2410.07476": {
+      "authors": [
+        "Wilson Wu",
+        "Louis Jaburi",
+        "Jacob Drori",
+        "Jason Gross"
+      ],
+      "submitted": "2024-10-09T23:02:00Z",
+      "title": "Towards a unified and verified understanding of group-operation networks",
+      "updated": "2025-01-24T23:41:37Z",
+      "version": "2410.07476v3"
+    },
+    "2410.11179": {
+      "authors": [
+        "Kola Ayonrinde",
+        "Michael T. Pearce",
+        "Lee Sharkey"
+      ],
+      "submitted": "2024-10-15T01:38:03Z",
+      "title": "Interpretability as Compression: Reconsidering SAE Explanations of Neural Activations with MDL-SAEs",
+      "updated": "2024-10-15T01:38:03Z",
+      "version": "2410.11179v1"
+    },
+    "2410.13928": {
+      "authors": [
+        "Gonçalo Paulo",
+        "Alex Mallen",
+        "Caden Juang",
+        "Nora Belrose"
+      ],
+      "submitted": "2024-10-17T17:56:01Z",
+      "title": "Automatically Interpreting Millions of Features in Large Language Models",
+      "updated": "2025-08-06T13:47:10Z",
+      "version": "2410.13928v3"
+    },
+    "2411.15124": {
+      "authors": [
+        "Nathan Lambert",
+        "Jacob Morrison",
+        "Valentina Pyatkin",
+        "Shengyi Huang",
+        "Hamish Ivison",
+        "Faeze Brahman",
+        "Lester James V. Miranda",
+        "Alisa Liu",
+        "Nouha Dziri",
+        "Shane Lyu",
+        "Yuling Gu",
+        "Saumya Malik",
+        "Victoria Graf",
+        "Jena D. Hwang",
+        "Jiangjiang Yang",
+        "Ronan Le Bras",
+        "Oyvind Tafjord",
+        "Chris Wilhelm",
+        "Luca Soldaini",
+        "Noah A. Smith",
+        "Yizhong Wang",
+        "Pradeep Dasigi",
+        "Hannaneh Hajishirzi"
+      ],
+      "submitted": "2024-11-22T18:44:04Z",
+      "title": "Tulu 3: Pushing Frontiers in Open Language Model Post-Training",
+      "updated": "2025-04-14T22:39:09Z",
+      "version": "2411.15124v5"
+    },
+    "2412.03773": {
+      "authors": [
+        "Chun Hei Yip",
+        "Rajashree Agrawal",
+        "Lawrence Chan",
+        "Jason Gross"
+      ],
+      "submitted": "2024-12-04T23:29:07Z",
+      "title": "Modular addition without black-boxes: Compressing explanations of MLPs that compute numerical integration",
+      "updated": "2024-12-04T23:29:07Z",
+      "version": "2412.03773v1"
+    },
+    "2501.12948": {
+      "authors": [
+        "DeepSeek-AI",
+        "Daya Guo",
+        "Dejian Yang",
+        "Haowei Zhang",
+        "Junxiao Song",
+        "Peiyi Wang",
+        "Qihao Zhu",
+        "Runxin Xu",
+        "Ruoyu Zhang",
+        "Shirong Ma",
+        "Xiao Bi",
+        "Xiaokang Zhang",
+        "Xingkai Yu",
+        "Yu Wu",
+        "Z. F. Wu",
+        "Zhibin Gou",
+        "Zhihong Shao",
+        "Zhuoshu Li",
+        "Ziyi Gao",
+        "Aixin Liu",
+        "Bing Xue",
+        "Bingxuan Wang",
+        "Bochao Wu",
+        "Bei Feng",
+        "Chengda Lu",
+        "Chenggang Zhao",
+        "Chengqi Deng",
+        "Chenyu Zhang",
+        "Chong Ruan",
+        "Damai Dai",
+        "Deli Chen",
+        "Dongjie Ji",
+        "Erhang Li",
+        "Fangyun Lin",
+        "Fucong Dai",
+        "Fuli Luo",
+        "Guangbo Hao",
+        "Guanting Chen",
+        "Guowei Li",
+        "H. Zhang",
+        "Han Bao",
+        "Hanwei Xu",
+        "Haocheng Wang",
+        "Honghui Ding",
+        "Huajian Xin",
+        "Huazuo Gao",
+        "Hui Qu",
+        "Hui Li",
+        "Jianzhong Guo",
+        "Jiashi Li",
+        "Jiawei Wang",
+        "Jingchang Chen",
+        "Jingyang Yuan",
+        "Junjie Qiu",
+        "Junlong Li",
+        "J. L. Cai",
+        "Jiaqi Ni",
+        "Jian Liang",
+        "Jin Chen",
+        "Kai Dong",
+        "Kai Hu",
+        "Kaige Gao",
+        "Kang Guan",
+        "Kexin Huang",
+        "Kuai Yu",
+        "Lean Wang",
+        "Lecong Zhang",
+        "Liang Zhao",
+        "Litong Wang",
+        "Liyue Zhang",
+        "Lei Xu",
+        "Leyi Xia",
+        "Mingchuan Zhang",
+        "Minghua Zhang",
+        "Minghui Tang",
+        "Meng Li",
+        "Miaojun Wang",
+        "Mingming Li",
+        "Ning Tian",
+        "Panpan Huang",
+        "Peng Zhang",
+        "Qiancheng Wang",
+        "Qinyu Chen",
+        "Qiushi Du",
+        "Ruiqi Ge",
+        "Ruisong Zhang",
+        "Ruizhe Pan",
+        "Runji Wang",
+        "R. J. Chen",
+        "R. L. Jin",
+        "Ruyi Chen",
+        "Shanghao Lu",
+        "Shangyan Zhou",
+        "Shanhuang Chen",
+        "Shengfeng Ye",
+        "Shiyu Wang",
+        "Shuiping Yu",
+        "Shunfeng Zhou",
+        "Shuting Pan",
+        "S. S. Li",
+        "Shuang Zhou",
+        "Shaoqing Wu",
+        "Shengfeng Ye",
+        "Tao Yun",
+        "Tian Pei",
+        "Tianyu Sun",
+        "T. Wang",
+        "Wangding Zeng",
+        "Wanjia Zhao",
+        "Wen Liu",
+        "Wenfeng Liang",
+        "Wenjun Gao",
+        "Wenqin Yu",
+        "Wentao Zhang",
+        "W. L. Xiao",
+        "Wei An",
+        "Xiaodong Liu",
+        "Xiaohan Wang",
+        "Xiaokang Chen",
+        "Xiaotao Nie",
+        "Xin Cheng",
+        "Xin Liu",
+        "Xin Xie",
+        "Xingchao Liu",
+        "Xinyu Yang",
+        "Xinyuan Li",
+        "Xuecheng Su",
+        "Xuheng Lin",
+        "X. Q. Li",
+        "Xiangyue Jin",
+        "Xiaojin Shen",
+        "Xiaosha Chen",
+        "Xiaowen Sun",
+        "Xiaoxiang Wang",
+        "Xinnan Song",
+        "Xinyi Zhou",
+        "Xianzu Wang",
+        "Xinxia Shan",
+        "Y. K. Li",
+        "Y. Q. Wang",
+        "Y. X. Wei",
+        "Yang Zhang",
+        "Yanhong Xu",
+        "Yao Li",
+        "Yao Zhao",
+        "Yaofeng Sun",
+        "Yaohui Wang",
+        "Yi Yu",
+        "Yichao Zhang",
+        "Yifan Shi",
+        "Yiliang Xiong",
+        "Ying He",
+        "Yishi Piao",
+        "Yisong Wang",
+        "Yixuan Tan",
+        "Yiyang Ma",
+        "Yiyuan Liu",
+        "Yongqiang Guo",
+        "Yuan Ou",
+        "Yuduan Wang",
+        "Yue Gong",
+        "Yuheng Zou",
+        "Yujia He",
+        "Yunfan Xiong",
+        "Yuxiang Luo",
+        "Yuxiang You",
+        "Yuxuan Liu",
+        "Yuyang Zhou",
+        "Y. X. Zhu",
+        "Yanhong Xu",
+        "Yanping Huang",
+        "Yaohui Li",
+        "Yi Zheng",
+        "Yuchen Zhu",
+        "Yunxian Ma",
+        "Ying Tang",
+        "Yukun Zha",
+        "Yuting Yan",
+        "Z. Z. Ren",
+        "Zehui Ren",
+        "Zhangli Sha",
+        "Zhe Fu",
+        "Zhean Xu",
+        "Zhenda Xie",
+        "Zhengyan Zhang",
+        "Zhewen Hao",
+        "Zhicheng Ma",
+        "Zhigang Yan",
+        "Zhiyu Wu",
+        "Zihui Gu",
+        "Zijia Zhu",
+        "Zijun Liu",
+        "Zilin Li",
+        "Ziwei Xie",
+        "Ziyang Song",
+        "Zizheng Pan",
+        "Zhen Huang",
+        "Zhipeng Xu",
+        "Zhongyu Zhang",
+        "Zhen Zhang"
+      ],
+      "submitted": "2025-01-22T15:19:35Z",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "updated": "2026-01-04T03:57:36Z",
+      "version": "2501.12948v2"
+    },
+    "2501.14926": {
+      "authors": [
+        "Dan Braun",
+        "Lucius Bushnaq",
+        "Stefan Heimersheim",
+        "Jake Mendel",
+        "Lee Sharkey"
+      ],
+      "submitted": "2025-01-24T21:31:12Z",
+      "title": "Interpretability in Parameter Space: Minimizing Mechanistic Description Length with Attribution-based Parameter Decomposition",
+      "updated": "2025-02-07T19:22:32Z",
+      "version": "2501.14926v4"
+    },
+    "2501.16496": {
+      "authors": [
+        "Lee Sharkey",
+        "Bilal Chughtai",
+        "Joshua Batson",
+        "Jack Lindsey",
+        "Jeff Wu",
+        "Lucius Bushnaq",
+        "Nicholas Goldowsky-Dill",
+        "Stefan Heimersheim",
+        "Alejandro Ortega",
+        "Joseph Bloom",
+        "Stella Biderman",
+        "Adria Garriga-Alonso",
+        "Arthur Conmy",
+        "Neel Nanda",
+        "Jessica Rumbelow",
+        "Martin Wattenberg",
+        "Nandi Schoots",
+        "Joseph Miller",
+        "Eric J. Michaud",
+        "Stephen Casper",
+        "Max Tegmark",
+        "William Saunders",
+        "David Bau",
+        "Eric Todd",
+        "Atticus Geiger",
+        "Mor Geva",
+        "Jesse Hoogland",
+        "Daniel Murfet",
+        "Tom McGrath"
+      ],
+      "submitted": "2025-01-27T20:57:18Z",
+      "title": "Open Problems in Mechanistic Interpretability",
+      "updated": "2025-01-27T20:57:18Z",
+      "version": "2501.16496v1"
+    },
+    "2501.17727": {
+      "authors": [
+        "Thomas Heap",
+        "Tim Lawson",
+        "Lucy Farnik",
+        "Laurence Aitchison"
+      ],
+      "submitted": "2025-01-29T16:11:12Z",
+      "title": "Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers",
+      "updated": "2026-01-27T12:21:36Z",
+      "version": "2501.17727v2"
+    },
+    "2501.18838": {
+      "authors": [
+        "Gonçalo Paulo",
+        "Nora Belrose"
+      ],
+      "submitted": "2025-01-31T01:12:50Z",
+      "title": "Partially Rewriting a Transformer in Natural Language",
+      "updated": "2025-01-31T01:12:50Z",
+      "version": "2501.18838v1"
+    },
+    "2502.16994": {
+      "authors": [
+        "Bruno Puri",
+        "Aakriti Jain",
+        "Elena Golimblevskaia",
+        "Patrick Kahardipraja",
+        "Thomas Wiegand",
+        "Wojciech Samek",
+        "Sebastian Lapuschkin"
+      ],
+      "submitted": "2025-02-24T09:28:35Z",
+      "title": "FADE: Why Bad Descriptions Happen to Good Features",
+      "updated": "2025-07-16T13:35:23Z",
+      "version": "2502.16994v2"
+    },
+    "2503.09532": {
+      "authors": [
+        "Adam Karvonen",
+        "Can Rager",
+        "Johnny Lin",
+        "Curt Tigges",
+        "Joseph Bloom",
+        "David Chanin",
+        "Yeu-Tong Lau",
+        "Eoin Farrell",
+        "Callum McDougall",
+        "Kola Ayonrinde",
+        "Demian Till",
+        "Matthew Wearden",
+        "Arthur Conmy",
+        "Samuel Marks",
+        "Neel Nanda"
+      ],
+      "submitted": "2025-03-12T16:49:02Z",
+      "title": "SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability",
+      "updated": "2025-06-04T13:27:28Z",
+      "version": "2503.09532v4"
+    },
+    "2504.07831": {
+      "authors": [
+        "Simon Lermen",
+        "Mateusz Dziemian",
+        "Natalia Pérez-Campanero Antolín"
+      ],
+      "submitted": "2025-04-10T15:07:10Z",
+      "title": "Deceptive Automated Interpretability: Language Models Coordinating to Fool Oversight Systems",
+      "updated": "2025-04-10T15:07:10Z",
+      "version": "2504.07831v1"
+    },
+    "2504.13151": {
+      "authors": [
+        "Aaron Mueller",
+        "Atticus Geiger",
+        "Sarah Wiegreffe",
+        "Dana Arad",
+        "Iván Arcuschin",
+        "Adam Belfki",
+        "Yik Siu Chan",
+        "Jaden Fiotto-Kaufman",
+        "Tal Haklay",
+        "Michael Hanna",
+        "Jing Huang",
+        "Rohan Gupta",
+        "Yaniv Nikankin",
+        "Hadas Orgad",
+        "Nikhil Prakash",
+        "Anja Reusch",
+        "Aruna Sankaranarayanan",
+        "Shun Shao",
+        "Alessandro Stolfo",
+        "Martin Tutek",
+        "Amir Zur",
+        "David Bau",
+        "Yonatan Belinkov"
+      ],
+      "submitted": "2025-04-17T17:55:45Z",
+      "title": "MIB: A Mechanistic Interpretability Benchmark",
+      "updated": "2025-06-09T17:44:50Z",
+      "version": "2504.13151v2"
+    },
+    "2506.13131": {
+      "authors": [
+        "Alexander Novikov",
+        "Ngân Vũ",
+        "Marvin Eisenberger",
+        "Emilien Dupont",
+        "Po-Sen Huang",
+        "Adam Zsolt Wagner",
+        "Sergey Shirobokov",
+        "Borislav Kozlovskii",
+        "Francisco J. R. Ruiz",
+        "Abbas Mehrabian",
+        "M. Pawan Kumar",
+        "Abigail See",
+        "Swarat Chaudhuri",
+        "George Holland",
+        "Alex Davies",
+        "Sebastian Nowozin",
+        "Pushmeet Kohli",
+        "Matej Balog"
+      ],
+      "submitted": "2025-06-16T06:37:18Z",
+      "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+      "updated": "2025-06-16T06:37:18Z",
+      "version": "2506.13131v1"
+    },
+    "2506.20790": {
+      "authors": [
+        "Lucius Bushnaq",
+        "Dan Braun",
+        "Lee Sharkey"
+      ],
+      "submitted": "2025-06-25T19:26:31Z",
+      "title": "Stochastic Parameter Decomposition",
+      "updated": "2025-09-04T11:41:34Z",
+      "version": "2506.20790v2"
+    },
+    "2507.08802": {
+      "authors": [
+        "Denis Sutter",
+        "Julian Minder",
+        "Thomas Hofmann",
+        "Tiago Pimentel"
+      ],
+      "submitted": "2025-07-11T17:59:55Z",
+      "title": "The Non-Linear Representation Dilemma: Is Causal Abstraction Enough for Mechanistic Interpretability?",
+      "updated": "2025-11-12T15:53:01Z",
+      "version": "2507.08802v2"
+    },
+    "2603.20101": {
+      "authors": [
+        "Tal Haklay",
+        "Nikhil Prakash",
+        "Sana Pandey",
+        "Antonio Torralba",
+        "Aaron Mueller",
+        "Jacob Andreas",
+        "Tamar Rott Shaham",
+        "Yonatan Belinkov"
+      ],
+      "submitted": "2026-03-20T16:27:17Z",
+      "title": "Pitfalls in Evaluating Interpretability Agents",
+      "updated": "2026-03-20T16:27:17Z",
+      "version": "2603.20101v1"
+    },
+    "2604.11061": {
+      "authors": [
+        "Ziqian Zhong",
+        "Aashiq Muhamed",
+        "Mona T. Diab",
+        "Virginia Smith",
+        "Aditi Raghunathan"
+      ],
+      "submitted": "2026-04-13T06:42:24Z",
+      "title": "Pando: Do Interpretability Methods Work When Models Won't Explain Themselves?",
+      "updated": "2026-04-13T06:42:24Z",
+      "version": "2604.11061v1"
+    },
+    "2606.24026": {
+      "authors": [
+        "Ayan Antik Khan",
+        "Harsh Kohli",
+        "Yuekun Yao",
+        "Huan Sun",
+        "Ziyu Yao"
+      ],
+      "submitted": "2026-06-23T00:04:31Z",
+      "title": "Can Language Model Agents be Helpful Circuit Explainers in Mechanistic Interpretability?",
+      "updated": "2026-09-02T04:14:25Z",
+      "version": "2606.24026v2"
+    },
+    "2609.08585": {
+      "authors": [
+        "Antonin Poché",
+        "Fanny Jourdan",
+        "Nils Feldhus",
+        "Qianli Wang",
+        "Jing Yang",
+        "Simon Ostermann",
+        "Nicholas Asher",
+        "Philippe Muller",
+        "Vera Schmitt"
+      ],
+      "submitted": "2026-09-08T11:21:55Z",
+      "title": "Limitations of Automated Simulatability: LLM Simulators Can Bypass Explanations",
+      "updated": "2026-09-10T08:02:41Z",
+      "version": "2609.08585v2"
+    },
+    "2610.07334": {
+      "authors": [
+        "Krishna Kabra",
+        "Constantin Venhoff",
+        "Christian Schroeder de Witt"
+      ],
+      "submitted": "2026-10-05T20:08:29Z",
+      "title": "Weight Oracles: Reading Neural Network Weights with Language Models",
+      "updated": "2026-10-05T20:08:29Z",
+      "version": "2610.07334v1"
+    },
+    "2611.08070": {
+      "authors": [
+        "Nazmus Sakib Ahmed"
+      ],
+      "submitted": "2026-11-05T14:23:07Z",
+      "title": "Can an LLM Actually Reason and Program about Neural Network's Weights or is it just memorization on steroids? Exploring \"Weight-Space Programming\"",
+      "updated": "2026-11-05T14:23:07Z",
+      "version": "2611.08070v1"
+    },
+    "2611.09382": {
+      "authors": [
+        "Junru Hu",
+        "Cheng Tang",
+        "Wei Li",
+        "Hongze Zhu",
+        "Chun-Mei Feng",
+        "Qi Zhang",
+        "Yirong Chen",
+        "Ming Hu"
+      ],
+      "submitted": "2026-11-06T12:22:24Z",
+      "title": "Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations",
+      "updated": "2026-11-06T12:22:24Z",
+      "version": "2611.09382v1"
+    },
+    "2611.11604": {
+      "authors": [
+        "Dennis Gross"
+      ],
+      "submitted": "2026-11-08T20:33:35Z",
+      "title": "Weight-Space Programming of Policies and Their Verification via Model Checking",
+      "updated": "2026-11-08T20:33:35Z",
+      "version": "2611.11604v1"
+    },
+    "2611.12066": {
+      "authors": [
+        "Maximilian Lindholz",
+        "Richard Ruppel",
+        "Annette Milnik",
+        "Sebastian Halskov",
+        "Semil Eminovic",
+        "Charlie A. Hamm",
+        "Robin Schmidt",
+        "Anika Knupfer",
+        "Jana Hutter",
+        "Johanna P. Müller",
+        "Carolina Dominguez Aleixo",
+        "Jawed Nawabi",
+        "Jens Vogel-Claussen",
+        "Tobias Penzkofer"
+      ],
+      "submitted": "2026-11-09T08:41:33Z",
+      "title": "Weight-Space Programming for Medical Imaging: Do We Still Need Training Data?",
+      "updated": "2026-11-09T08:41:33Z",
+      "version": "2611.12066v1"
+    },
+    "2611.12954": {
+      "authors": [
+        "Shogo Sato",
+        "Tomoyasu Shimada",
+        "Kazuhiko Murasaki",
+        "Takashi Sano"
+      ],
+      "submitted": "2026-11-07T05:39:53Z",
+      "title": "Physics2Weight: Direct Neural Network Architecture and Weight Generation from Physical Laws Using Large Language Models",
+      "updated": "2026-11-07T05:39:53Z",
+      "version": "2611.12954v1"
+    },
+    "2611.14704": {
+      "authors": [
+        "Nhi Nguyen",
+        "Shauli Ravfogel",
+        "Rajesh Ranganath"
+      ],
+      "submitted": "2026-11-10T20:13:21Z",
+      "title": "Code as Explanations: Executable and Verifiable LLM Explanations",
+      "updated": "2026-11-10T20:13:21Z",
+      "version": "2611.14704v1"
+    },
+    "2611.16981": {
+      "authors": [
+        "Jens Lehmann"
+      ],
+      "submitted": "2026-11-12T15:49:00Z",
+      "title": "Compiling Known Rules into Compact Neural Agents: Weight-Space Programming on Unseen Games",
+      "updated": "2026-11-12T15:49:00Z",
+      "version": "2611.16981v1"
+    },
+    "2611.18114": {
+      "authors": [
+        "Yash Mehta",
+        "Chandan Singh",
+        "Weijia Xu",
+        "Richard J. Antonello",
+        "Adeen Flinker",
+        "Nima Mesgarani",
+        "Michael F. Bonner",
+        "Nebojsa Jojic",
+        "Jianfeng Gao"
+      ],
+      "submitted": "2026-11-13T12:36:05Z",
+      "title": "Interpretable weight-space programming builds transparent transformers and brain encoding models",
+      "updated": "2026-11-13T12:36:05Z",
+      "version": "2611.18114v1"
+    }
+  },
+  "crossref": {
+    "https://doi.org/10.1016/S1385-7258(52)50043-X": {
+      "api": "https://api.crossref.org/works/10.1016/S1385-7258(52)50043-X",
+      "authors": [
+        "Terpstra"
+      ],
+      "journal": "Indagationes Mathematicae (Proceedings)",
+      "pages": "327-333",
+      "status": "doi_metadata",
+      "title": "The asymptotic normality and consistency of kendall’s test against trend, when ties are present in one ranking",
+      "volume": "55",
+      "year": 1952
+    },
+    "https://doi.org/10.1093/biomet/41.1-2.133": {
+      "api": "https://api.crossref.org/works/10.1093/biomet/41.1-2.133",
+      "authors": [
+        "JONCKHEERE"
+      ],
+      "journal": "Biometrika",
+      "pages": "133-145",
+      "status": "doi_metadata",
+      "title": "A DISTRIBUTION-FREE k -SAMPLE TEST AGAINST ORDERED ALTERNATIVES",
+      "volume": "41",
+      "year": 1954
+    },
+    "https://doi.org/10.1214/aoms/1177732186": {
+      "api": "https://api.crossref.org/works/10.1214/aoms/1177732186",
+      "authors": [
+        "Kendall",
+        "Smith"
+      ],
+      "journal": "The Annals of Mathematical Statistics",
+      "pages": "275-287",
+      "status": "doi_metadata",
+      "title": "The Problem of $m$ Rankings",
+      "volume": "10",
+      "year": 1939
+    },
+    "https://doi.org/10.2466/11.IT.3.1": {
+      "api": "https://api.crossref.org/works/10.2466/11.IT.3.1",
+      "authors": [
+        "Kerby"
+      ],
+      "journal": "Comprehensive Psychology",
+      "pages": "11.IT.3.1",
+      "status": "doi_metadata",
+      "title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation",
+      "volume": "3",
+      "year": 2014
+    }
+  },
+  "distinct_urls": 165,
+  "files": {
+    "README.md": {
+      "occurrences": 44,
+      "status": "checked"
+    },
+    "reports/literature-review.md": {
+      "occurrences": 63,
+      "status": "checked"
+    },
+    "reports/paper/paper.md": {
+      "occurrences": 124,
+      "status": "checked"
+    },
+    "reports/standardized-methods-review.md": {
+      "status": "absent_at_revision"
+    },
+    "reports/state-of-the-art-review.md": {
+      "occurrences": 50,
+      "status": "checked"
+    }
+  },
+  "links": {
+    "https://arxiv.org/abs/1411.5279": {
+      "arxiv_id": "1411.5279",
+      "lines": {
+        "reports/paper/paper.md": [
+          889
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/1503.02531": {
+      "arxiv_id": "1503.02531",
+      "lines": {
+        "reports/paper/paper.md": [
+          270,
+          890
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/1511.07543": {
+      "arxiv_id": "1511.07543",
+      "lines": {
+        "reports/paper/paper.md": [
+          257,
+          900
+        ],
+        "reports/state-of-the-art-review.md": [
+          37
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/1706.05806": {
+      "arxiv_id": "1706.05806",
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          47
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/1807.03341": {
+      "arxiv_id": "1807.03341",
+      "lines": {
+        "reports/literature-review.md": [
+          208
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/1905.00414": {
+      "arxiv_id": "1905.00414",
+      "lines": {
+        "reports/paper/paper.md": [
+          257,
+          898
+        ],
+        "reports/state-of-the-art-review.md": [
+          34,
+          35
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2106.07682": {
+      "arxiv_id": "2106.07682",
+      "lines": {
+        "reports/paper/paper.md": [
+          257,
+          876
+        ],
+        "reports/state-of-the-art-review.md": [
+          38
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2108.01661": {
+      "arxiv_id": "2108.01661",
+      "lines": {
+        "reports/paper/paper.md": [
+          257,
+          881
+        ],
+        "reports/state-of-the-art-review.md": [
+          30,
+          35
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2108.02497": {
+      "arxiv_id": "2108.02497",
+      "lines": {
+        "reports/literature-review.md": [
+          209
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2110.14739": {
+      "arxiv_id": "2110.14739",
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          39
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2210.16156": {
+      "arxiv_id": "2210.16156",
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          35
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2301.02679": {
+      "arxiv_id": "2301.02679",
+      "lines": {
+        "reports/literature-review.md": [
+          71
+        ],
+        "reports/paper/paper.md": [
+          115,
+          884
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2301.04709": {
+      "arxiv_id": "2301.04709",
+      "lines": {
+        "reports/literature-review.md": [
+          116
+        ],
+        "reports/paper/paper.md": [
+          123,
+          883
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2301.05062": {
+      "arxiv_id": "2301.05062",
+      "lines": {
+        "reports/literature-review.md": [
+          111
+        ],
+        "reports/paper/paper.md": [
+          122,
+          902
+        ],
+        "reports/state-of-the-art-review.md": [
+          82
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2301.05217": {
+      "arxiv_id": "2301.05217",
+      "lines": {
+        "README.md": [
+          77,
+          940
+        ],
+        "reports/literature-review.md": [
+          20
+        ],
+        "reports/paper/paper.md": [
+          107,
+          904
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2302.03025": {
+      "arxiv_id": "2302.03025",
+      "lines": {
+        "reports/literature-review.md": [
+          75
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2304.14997": {
+      "arxiv_id": "2304.14997",
+      "lines": {
+        "reports/paper/paper.md": [
+          248,
+          880
+        ],
+        "reports/state-of-the-art-review.md": [
+          10
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2305.06329": {
+      "arxiv_id": "2305.06329",
+      "lines": {
+        "reports/literature-review.md": [
+          56
+        ],
+        "reports/paper/paper.md": [
+          257,
+          897
+        ],
+        "reports/state-of-the-art-review.md": [
+          29
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2306.17844": {
+      "arxiv_id": "2306.17844",
+      "lines": {
+        "README.md": [
+          81
+        ],
+        "reports/literature-review.md": [
+          70
+        ],
+        "reports/paper/paper.md": [
+          113,
+          912
+        ],
+        "reports/state-of-the-art-review.md": [
+          23
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2309.03886": {
+      "arxiv_id": "2309.03886",
+      "lines": {
+        "reports/literature-review.md": [
+          159
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2309.10312": {
+      "arxiv_id": "2309.10312",
+      "lines": {
+        "reports/literature-review.md": [
+          96
+        ],
+        "reports/paper/paper.md": [
+          82,
+          893
+        ],
+        "reports/state-of-the-art-review.md": [
+          73
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2311.07568": {
+      "arxiv_id": "2311.07568",
+      "lines": {
+        "reports/literature-review.md": [
+          76
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2312.06581": {
+      "arxiv_id": "2312.06581",
+      "lines": {
+        "reports/literature-review.md": [
+          75
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2402.05110": {
+      "arxiv_id": "2402.05110",
+      "lines": {
+        "reports/literature-review.md": [
+          124
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2404.14394": {
+      "arxiv_id": "2404.14394",
+      "lines": {
+        "README.md": [
+          21
+        ],
+        "reports/literature-review.md": [
+          172
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2405.20331": {
+      "arxiv_id": "2405.20331",
+      "lines": {
+        "reports/literature-review.md": [
+          98
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2406.11779": {
+      "arxiv_id": "2406.11779",
+      "lines": {
+        "reports/literature-review.md": [
+          73
+        ],
+        "reports/paper/paper.md": [
+          132,
+          886
+        ],
+        "reports/state-of-the-art-review.md": [
+          86
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2407.14494": {
+      "arxiv_id": "2407.14494",
+      "lines": {
+        "reports/literature-review.md": [
+          114
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2408.06292": {
+      "arxiv_id": "2408.06292",
+      "lines": {
+        "README.md": [
+          19
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2410.07476": {
+      "arxiv_id": "2410.07476",
+      "lines": {
+        "reports/literature-review.md": [
+          74
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2410.11179": {
+      "arxiv_id": "2410.11179",
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          86
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2410.13928": {
+      "arxiv_id": "2410.13928",
+      "lines": {
+        "reports/literature-review.md": [
+          88
+        ],
+        "reports/paper/paper.md": [
+          79,
+          905
+        ],
+        "reports/state-of-the-art-review.md": [
+          71,
+          84
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2411.15124": {
+      "arxiv_id": "2411.15124",
+      "lines": {
+        "README.md": [
+          20
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2412.03773": {
+      "arxiv_id": "2412.03773",
+      "lines": {
+        "reports/literature-review.md": [
+          72
+        ],
+        "reports/paper/paper.md": [
+          116,
+          911
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2501.12948": {
+      "arxiv_id": "2501.12948",
+      "lines": {
+        "README.md": [
+          20
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2501.14926": {
+      "arxiv_id": "2501.14926",
+      "lines": {
+        "reports/literature-review.md": [
+          138
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2501.16496": {
+      "arxiv_id": "2501.16496",
+      "lines": {
+        "reports/literature-review.md": [
+          129
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2501.17727": {
+      "arxiv_id": "2501.17727",
+      "lines": {
+        "README.md": [
+          105
+        ],
+        "reports/literature-review.md": [
+          179
+        ],
+        "reports/paper/paper.md": [
+          89,
+          888
+        ],
+        "reports/state-of-the-art-review.md": [
+          74
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2501.18838": {
+      "arxiv_id": "2501.18838",
+      "lines": {
+        "reports/literature-review.md": [
+          92
+        ],
+        "reports/state-of-the-art-review.md": [
+          79
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2502.16994": {
+      "arxiv_id": "2502.16994",
+      "lines": {
+        "reports/literature-review.md": [
+          99
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2503.09532": {
+      "arxiv_id": "2503.09532",
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          16
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2504.07831": {
+      "arxiv_id": "2504.07831",
+      "lines": {
+        "reports/literature-review.md": [
+          187
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2504.13151": {
+      "arxiv_id": "2504.13151",
+      "lines": {
+        "reports/literature-review.md": [
+          126
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2506.13131": {
+      "arxiv_id": "2506.13131",
+      "lines": {
+        "README.md": [
+          19
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2506.20790": {
+      "arxiv_id": "2506.20790",
+      "lines": {
+        "reports/literature-review.md": [
+          140
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2507.08802": {
+      "arxiv_id": "2507.08802",
+      "lines": {
+        "README.md": [
+          93
+        ],
+        "reports/literature-review.md": [
+          119
+        ],
+        "reports/paper/paper.md": [
+          125,
+          253,
+          908
+        ],
+        "reports/state-of-the-art-review.md": [
+          49
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2603.20101": {
+      "arxiv_id": "2603.20101",
+      "lines": {
+        "reports/literature-review.md": [
+          174
+        ],
+        "reports/paper/paper.md": [
+          142,
+          636,
+          887
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2604.11061": {
+      "arxiv_id": "2604.11061",
+      "lines": {
+        "reports/literature-review.md": [
+          176
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2606.24026": {
+      "arxiv_id": "2606.24026",
+      "lines": {
+        "reports/literature-review.md": [
+          173
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2609.08585": {
+      "arxiv_id": "2609.08585",
+      "lines": {
+        "README.md": [
+          108
+        ],
+        "reports/literature-review.md": [
+          180
+        ],
+        "reports/paper/paper.md": [
+          88,
+          906
+        ],
+        "reports/state-of-the-art-review.md": [
+          78
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2610.07334": {
+      "arxiv_id": "2610.07334",
+      "lines": {
+        "reports/literature-review.md": [
+          155
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.08070": {
+      "arxiv_id": "2611.08070",
+      "lines": {
+        "reports/literature-review.md": [
+          165
+        ],
+        "reports/paper/paper.md": [
+          145,
+          875
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.09382": {
+      "arxiv_id": "2611.09382",
+      "lines": {
+        "reports/literature-review.md": [
+          163
+        ],
+        "reports/paper/paper.md": [
+          144,
+          892
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.11604": {
+      "arxiv_id": "2611.11604",
+      "lines": {
+        "reports/literature-review.md": [
+          168
+        ],
+        "reports/paper/paper.md": [
+          147,
+          885
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.12066": {
+      "arxiv_id": "2611.12066",
+      "lines": {
+        "reports/literature-review.md": [
+          167
+        ],
+        "reports/paper/paper.md": [
+          148,
+          901
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.12954": {
+      "arxiv_id": "2611.12954",
+      "lines": {
+        "reports/literature-review.md": [
+          169
+        ],
+        "reports/paper/paper.md": [
+          148,
+          907
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.14704": {
+      "arxiv_id": "2611.14704",
+      "lines": {
+        "reports/literature-review.md": [
+          157
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.16981": {
+      "arxiv_id": "2611.16981",
+      "lines": {
+        "reports/literature-review.md": [
+          166
+        ],
+        "reports/paper/paper.md": [
+          146,
+          899
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/abs/2611.18114": {
+      "arxiv_id": "2611.18114",
+      "lines": {
+        "README.md": [
+          1202
+        ],
+        "reports/literature-review.md": [
+          146
+        ],
+        "reports/paper/paper.md": [
+          136,
+          903
+        ],
+        "reports/state-of-the-art-review.md": [
+          81
+        ]
+      },
+      "status": "arxiv_metadata"
+    },
+    "https://arxiv.org/html/2306.17844": {
+      "arxiv_id": "2306.17844",
+      "http": 200,
+      "lines": {
+        "README.md": [
+          70
+        ]
+      },
+      "page_title": "The Clock and the Pizza: Two Stories in Mechanistic Explanation of Neural Networks",
+      "resolved": "https://arxiv.org/html/2306.17844",
+      "status": "http_success"
+    },
+    "https://arxiv.org/pdf/1411.5279": {
+      "arxiv_id": "1411.5279",
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1102
+        ],
+        "reports/paper/paper.md": [
+          276
+        ]
+      },
+      "resolved": "https://arxiv.org/pdf/1411.5279",
+      "status": "http_success"
+    },
+    "https://arxiv.org/pdf/1503.02531": {
+      "arxiv_id": "1503.02531",
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          335
+        ]
+      },
+      "resolved": "https://arxiv.org/pdf/1503.02531",
+      "status": "http_success"
+    },
+    "https://arxiv.org/pdf/1905.00414": {
+      "arxiv_id": "1905.00414",
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          47
+        ]
+      },
+      "resolved": "https://arxiv.org/pdf/1905.00414",
+      "status": "http_success"
+    },
+    "https://arxiv.org/pdf/2301.05217": {
+      "arxiv_id": "2301.05217",
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          333
+        ]
+      },
+      "resolved": "https://arxiv.org/pdf/2301.05217",
+      "status": "http_success"
+    },
+    "https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          28,
+          241
+        ]
+      },
+      "page_title": "Grading mechanistic explanations by weights-blind simulation — results explorer",
+      "resolved": "https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/",
+      "status": "http_success"
+    },
+    "https://code.claude.com/docs/en/sandboxing": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          112
+        ]
+      },
+      "page_title": "Bash sandboxing overview - Claude Code Docs",
+      "resolved": "https://code.claude.com/docs/en/sandboxing",
+      "status": "http_success"
+    },
+    "https://ctan.org/pkg/animate": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1236
+        ],
+        "reports/paper/paper.md": [
+          378
+        ]
+      },
+      "page_title": "CTAN: Package animate",
+      "resolved": "https://ctan.org/pkg/animate",
+      "status": "http_success"
+    },
+    "https://distill.pub/2020/circuits/curve-circuits/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1207
+        ],
+        "reports/literature-review.md": [
+          135
+        ],
+        "reports/paper/paper.md": [
+          130,
+          878
+        ]
+      },
+      "page_title": "Curve Circuits",
+      "resolved": "https://distill.pub/2020/circuits/curve-circuits/",
+      "status": "http_success"
+    },
+    "https://distill.pub/2020/circuits/curve-detectors/": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          131
+        ]
+      },
+      "page_title": "Curve Detectors",
+      "resolved": "https://distill.pub/2020/circuits/curve-detectors/",
+      "status": "http_success"
+    },
+    "https://docs.astral.sh/uv/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1258
+        ]
+      },
+      "page_title": "uv",
+      "resolved": "https://docs.astral.sh/uv/",
+      "status": "http_success"
+    },
+    "https://docs.ollama.com/api/openai-compatibility": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          121
+        ]
+      },
+      "page_title": "OpenAI compatibility - Ollama",
+      "resolved": "https://docs.ollama.com/api/openai-compatibility",
+      "status": "http_success"
+    },
+    "https://docs.ollama.com/context-length": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          122
+        ]
+      },
+      "page_title": "Context length - Ollama",
+      "resolved": "https://docs.ollama.com/context-length",
+      "status": "http_success"
+    },
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          37
+        ]
+      },
+      "page_title": "linear_sum_assignment — SciPy v1.18.0 Manual",
+      "resolved": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html",
+      "status": "http_success"
+    },
+    "https://doi.org/10.1016/S1385-7258(52)50043-X": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          910
+        ]
+      },
+      "page_title": "Redirecting",
+      "resolved": "https://linkinghub.elsevier.com/retrieve/pii/S138572585250043X",
+      "status": "title_warning"
+    },
+    "https://doi.org/10.1093/biomet/41.1-2.133": {
+      "http": 403,
+      "lines": {
+        "reports/paper/paper.md": [
+          894
+        ]
+      },
+      "resolved": "https://academic.oup.com/biomet/article-lookup/doi/10.1093/biomet/41.1-2.133",
+      "status": "http_unconfirmed"
+    },
+    "https://doi.org/10.1214/aoms/1177732186": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          895
+        ]
+      },
+      "resolved": "https://projecteuclid.org/euclid.aoms/1177732186",
+      "status": "http_success"
+    },
+    "https://doi.org/10.2466/11.IT.3.1": {
+      "http": 403,
+      "lines": {
+        "reports/paper/paper.md": [
+          896
+        ]
+      },
+      "resolved": "https://cop.sagepub.com/lookup/doi/10.2466/11.IT.3.1",
+      "status": "http_unconfirmed"
+    },
+    "https://github.com/ARENA-education/ARENA_materials": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          203
+        ]
+      },
+      "page_title": "GitHub - ARENA-education/ARENA_materials · GitHub",
+      "resolved": "https://github.com/ARENA-education/ARENA_materials",
+      "status": "http_success"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/reports/preregistration.md": {
+      "git_kind": "blob",
+      "git_ref": "801edf013db7239f8994e6780c5873e1890f5103",
+      "lines": {
+        "README.md": [
+          30
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/src/vmi/grader/metrics.py": {
+      "git_kind": "blob",
+      "git_ref": "801edf013db7239f8994e6780c5873e1890f5103",
+      "lines": {
+        "reports/paper/paper.md": [
+          259
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/figures/conditions_T0.gif": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          380
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/literature-review.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          155
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/preregistration.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/audit-10-2026-12-06.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          866
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/agent_behaviour.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          1074
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/audit5/checks.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          201
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/audit6": {
+      "git_kind": "tree",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_kind_mismatch"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/audit8/verify.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          423
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/claude/ledger.jsonl": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          864
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/controls/logit_fvu_T0.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          337,
+          866
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/environment.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          1075
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E0/EXPLANATION.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          822
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E1/EXPLANATION.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          822
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E3/EXPLANATION.md": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          211
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E3/spec.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          211,
+          333
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/runs": {
+      "git_kind": "tree",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          864
+        ]
+      },
+      "status": "git_kind_mismatch"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/scientific-audit/reconstruction.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/targets_selection.json": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          166
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit4/h8_positive_control.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          428
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit5/hypotheses_check.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit7/build_script_searches.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          229
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit7/verdicts.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit8/verify.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280,
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit9/verify.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          280
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/analysis/agent_behaviour.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          1074
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/analysis/clock_pizza.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          704
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/sensitivity.py": {
+      "git_kind": "blob",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          257
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/runs": {
+      "git_kind": "tree",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          752
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit4": {
+      "git_kind": "tree",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          257
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit7": {
+      "git_kind": "tree",
+      "git_ref": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+      "lines": {
+        "reports/paper/paper.md": [
+          257
+        ]
+      },
+      "status": "git_object"
+    },
+    "https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          943,
+          1248
+        ],
+        "reports/literature-review.md": [
+          201
+        ],
+        "reports/paper/paper.md": [
+          187
+        ],
+        "reports/state-of-the-art-review.md": [
+          143
+        ]
+      },
+      "page_title": "GitHub - BurnyCoder/visualizing-grokking-modular-addition-in-transformer: Mechanistic interpretability of one-layer transformer that groks addition modulo 113 visualized in an explorable website, with a the reproducible pipeline behind it. The network was reverse-engineered by Nanda, Chan, Lieberum, Smith & Steinhardt (2023), Progress measures for ",
+      "resolved": "https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer",
+      "status": "http_success"
+    },
+    "https://github.com/EleutherAI/delphi": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          88
+        ]
+      },
+      "page_title": "GitHub - EleutherAI/delphi: Delphi was the home of a temple to Phoebus Apollo, which famously had the inscription, 'Know Thyself.' This library lets language models know themselves through automated interpretability. · GitHub",
+      "resolved": "https://github.com/EleutherAI/delphi",
+      "status": "http_success"
+    },
+    "https://github.com/SWE-agent/mini-swe-agent": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1224
+        ],
+        "reports/paper/paper.md": [
+          239
+        ],
+        "reports/state-of-the-art-review.md": [
+          93
+        ]
+      },
+      "page_title": "GitHub - SWE-agent/mini-swe-agent: The 100 line AI agent that solves GitHub issues or helps you in your command line. Radically simple, no huge configs, no giant monorepo—but scores >74% on SWE-bench verified! · GitHub",
+      "resolved": "https://github.com/SWE-agent/mini-swe-agent",
+      "status": "http_success"
+    },
+    "https://github.com/ahwillia/netrep": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          204
+        ],
+        "reports/state-of-the-art-review.md": [
+          60
+        ]
+      },
+      "page_title": "GitHub - ahwillia/netrep: Some methods for comparing network representations in deep learning and neuroscience. · GitHub",
+      "resolved": "https://github.com/ahwillia/netrep",
+      "status": "http_success"
+    },
+    "https://github.com/anthropics/sandbox-runtime": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          112
+        ]
+      },
+      "page_title": "GitHub - anthropics/sandbox-runtime: A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container. · GitHub",
+      "resolved": "https://github.com/anthropics/sandbox-runtime",
+      "status": "http_success"
+    },
+    "https://github.com/csinva/weight-space-programming-autoresearch": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          147
+        ]
+      },
+      "page_title": "GitHub - csinva/weight-space-programming-autoresearch: 🧠 Let the agent write the weights, why not? · GitHub",
+      "resolved": "https://github.com/csinva/weight-space-programming-autoresearch",
+      "status": "http_success"
+    },
+    "https://github.com/ggml-org/llama.cpp/releases": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          117
+        ]
+      },
+      "page_title": "Releases · ggml-org/llama.cpp · GitHub",
+      "resolved": "https://github.com/ggml-org/llama.cpp/releases",
+      "status": "http_success"
+    },
+    "https://github.com/google-research/google-research/tree/master/representation_similarity": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          204
+        ],
+        "reports/state-of-the-art-review.md": [
+          61
+        ]
+      },
+      "page_title": "google-research/representation_similarity at master · google-research/google-research · GitHub",
+      "resolved": "https://github.com/google-research/google-research/tree/master/representation_similarity",
+      "status": "http_success"
+    },
+    "https://github.com/jbloomAus/SAELens/blob/main/sae_lens/evals.py": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          11
+        ]
+      },
+      "page_title": "SAELens/sae_lens/evals.py at main · decoderesearch/SAELens · GitHub",
+      "resolved": "https://github.com/decoderesearch/SAELens/blob/main/sae_lens/evals.py",
+      "status": "http_success"
+    },
+    "https://github.com/mechanistic-interpretability-grokking/progress-measures-paper": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          21
+        ]
+      },
+      "page_title": "GitHub - mechanistic-interpretability-grokking/progress-measures-paper · GitHub",
+      "resolved": "https://github.com/mechanistic-interpretability-grokking/progress-measures-paper",
+      "status": "http_success"
+    },
+    "https://github.com/ollama/ollama/issues?q=is%3Aissue+expert+offload": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          124
+        ]
+      },
+      "page_title": "Issues · ollama/ollama · GitHub",
+      "resolved": "https://github.com/ollama/ollama/issues?q=is%3Aissue+expert+offload",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          30,
+          1335
+        ]
+      },
+      "page_title": "BurnyCoder/grading-explanations-by-simulation · Hugging Face",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          849
+        ]
+      },
+      "page_title": "replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/ablations__T0__E3__qwen354b-mini__t0.6__s0",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          777,
+          846
+        ]
+      },
+      "page_title": "replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          848
+        ]
+      },
+      "page_title": "replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          847
+        ]
+      },
+      "page_title": "replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E1__claudehaiku55-claudecode__tdef__s0",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          607,
+          844
+        ]
+      },
+      "page_title": "replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/main__T0__E3__claudehaiku55-claudecode__tdef__s0",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          845
+        ]
+      },
+      "page_title": "replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/ · BurnyCoder/grading-explanations-by-simulation at main",
+      "resolved": "https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/main/replacements/seed__T2__E3__claudehaiku55-claudecode__tdef__s1",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          200
+        ],
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "BurnyCoder/grokking-modular-addition-runs · Hugging Face",
+      "resolved": "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/blob/98c61de0c6e6219be70bb7eef60390ab510164f2/wd1_s1/analysis/key_freqs.json": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "wd1_s1/analysis/key_freqs.json · BurnyCoder/grokking-modular-addition-runs at 98c61de",
+      "resolved": "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/blob/98c61de0c6e6219be70bb7eef60390ab510164f2/wd1_s1/analysis/key_freqs.json",
+      "status": "http_success"
+    },
+    "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/commits/98c61de0c6e6219be70bb7eef60390ab510164f2": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "Commit history · BurnyCoder/grokking-modular-addition-runs at 98c61de",
+      "resolved": "https://huggingface.co/BurnyCoder/grokking-modular-addition-runs/commits/98c61de0c6e6219be70bb7eef60390ab510164f2",
+      "status": "http_success"
+    },
+    "https://huggingface.co/Qwen/Qwen3.6-35B-A3B": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          125
+        ]
+      },
+      "page_title": "Qwen/Qwen3.6-35B-A3B · Hugging Face",
+      "resolved": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "status": "http_success"
+    },
+    "https://huggingface.co/Qwen/Qwen3.8-27B": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          133
+        ]
+      },
+      "page_title": "Qwen/Qwen3.8-27B · Hugging Face",
+      "resolved": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "status": "http_success"
+    },
+    "https://huggingface.co/Qwen/Qwen3.8-Flash-Next": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          134
+        ]
+      },
+      "page_title": "Qwen/Qwen3.8-Flash-Next · Hugging Face",
+      "resolved": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "status": "http_success"
+    },
+    "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          135
+        ]
+      },
+      "page_title": "agentionai/Qwen3.8-Flash-Next-Gyro-GGUF · Hugging Face",
+      "resolved": "https://huggingface.co/agentionai/Qwen3.8-Flash-Next-Gyro-GGUF",
+      "status": "http_success"
+    },
+    "https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-24GB-GGUF": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          136
+        ]
+      },
+      "page_title": "anik-jha/Qwen3.8-Flash-Next-24GB-GGUF · Hugging Face",
+      "resolved": "https://huggingface.co/anik-jha/Qwen3.8-Flash-Next-24GB-GGUF",
+      "status": "http_success"
+    },
+    "https://huggingface.co/arena-education/grokking_full_run_data": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          202
+        ]
+      },
+      "page_title": "arena-education/grokking_full_run_data · Hugging Face",
+      "resolved": "https://huggingface.co/arena-education/grokking_full_run_data",
+      "status": "http_success"
+    },
+    "https://huggingface.co/callummcdougall/grokking_full_run_data": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          202
+        ],
+        "reports/paper/paper.md": [
+          170
+        ]
+      },
+      "page_title": "callummcdougall/grokking_full_run_data · Hugging Face",
+      "resolved": "https://huggingface.co/callummcdougall/grokking_full_run_data",
+      "status": "http_success"
+    },
+    "https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation-6b01ab93022d76813a8b5c02": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          30
+        ]
+      },
+      "page_title": "Grading mechanistic explanations by simulation - a BurnyCoder Collection",
+      "resolved": "https://huggingface.co/collections/BurnyCoder/grading-mechanistic-explanations-by-simulation",
+      "status": "http_success"
+    },
+    "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          126
+        ]
+      },
+      "page_title": "unsloth/Qwen3.6-35B-A3B-GGUF · Hugging Face",
+      "resolved": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF",
+      "status": "http_success"
+    },
+    "https://ir.cwi.nl/pub/8258/": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          910
+        ]
+      },
+      "page_title": "Centrum Wiskunde & Informatica: The asymptotic normality and consistency of Kendall's test against trend, when ties are present in one ranking",
+      "resolved": "https://ir.cwi.nl/pub/8258/",
+      "status": "http_success"
+    },
+    "https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          51
+        ]
+      },
+      "page_title": "Fonts & Posters | Knight Alzheimer Disease Research Center | Washington University in St. Louis",
+      "resolved": "https://knightadrc.wustl.edu/professionals-clinicians/poster-printing/fonts-posters/",
+      "status": "http_success"
+    },
+    "https://llmrun.dev/benchmark/terminalbench": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          129
+        ]
+      },
+      "page_title": "Terminal-Bench Leaderboard — LLM Scores | llmrun",
+      "resolved": "https://llmrun.dev/benchmark/terminalbench",
+      "status": "http_success"
+    },
+    "https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1248
+        ]
+      },
+      "page_title": "matplotlib.animation.PillowWriter — Matplotlib 3.11.2 documentation",
+      "resolved": "https://matplotlib.org/stable/api/_as_gen/matplotlib.animation.PillowWriter.html",
+      "status": "http_success"
+    },
+    "https://mechinterp.com/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          26
+        ],
+        "reports/paper/paper.md": [
+          103,
+          871
+        ]
+      },
+      "page_title": "mechinterp",
+      "resolved": "https://mechinterp.com/",
+      "status": "http_success"
+    },
+    "https://neurips.cc/Conferences/2026/PosterInstructions": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          42
+        ]
+      },
+      "page_title": "2026 Poster Information",
+      "resolved": "https://neurips.cc/Conferences/2026/PosterInstructions",
+      "status": "http_success"
+    },
+    "https://neurips.cc/public/guides/PaperChecklist": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          211
+        ]
+      },
+      "page_title": "PaperInformation / PaperChecklist",
+      "resolved": "https://neurips.cc/public/guides/PaperChecklist",
+      "status": "http_success"
+    },
+    "https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          21,
+          102
+        ],
+        "reports/literature-review.md": [
+          84
+        ],
+        "reports/paper/paper.md": [
+          78,
+          877
+        ]
+      },
+      "page_title": "Language models can explain neurons in language models",
+      "resolved": "https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html",
+      "status": "http_success"
+    },
+    "https://opencode.ai/docs": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          99
+        ]
+      },
+      "page_title": "Intro | OpenCode",
+      "resolved": "https://opencode.ai/docs",
+      "status": "http_success"
+    },
+    "https://platform.claude.com/docs/en/build-with-claude/thinking": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          95
+        ]
+      },
+      "page_title": "Thinking - Claude Platform Docs",
+      "resolved": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "status": "http_success"
+    },
+    "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide": {
+      "http": 200,
+      "lines": {
+        "reports/state-of-the-art-review.md": [
+          96
+        ]
+      },
+      "page_title": "Claude Haiku 5.5 migration guide - Claude Platform Docs",
+      "resolved": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+      "status": "http_success"
+    },
+    "https://platform.claude.com/docs/en/models/haiku-5-5/overview": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          216
+        ],
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "Claude Haiku 5.5 - Claude Platform Docs",
+      "resolved": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "status": "http_success"
+    },
+    "https://platform.claude.com/docs/en/models/overview": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          215
+        ],
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "Models overview - Claude Platform Docs",
+      "resolved": "https://platform.claude.com/docs/en/models/overview",
+      "status": "http_success"
+    },
+    "https://proceedings.mlr.press/v97/kornblith19a.html": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          257
+        ]
+      },
+      "page_title": "Similarity of Neural Network Representations Revisited",
+      "resolved": "https://proceedings.mlr.press/v97/kornblith19a.html",
+      "status": "http_success"
+    },
+    "https://rikiyat.github.io/blog/weight-space-programming/": {
+      "http": 200,
+      "lines": {
+        "reports/literature-review.md": [
+          153
+        ],
+        "reports/paper/paper.md": [
+          140,
+          909
+        ]
+      },
+      "page_title": "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights",
+      "resolved": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "status": "http_success"
+    },
+    "https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          23
+        ]
+      },
+      "page_title": "Victor Levoso - Google Scholar",
+      "resolved": "https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en",
+      "status": "http_success"
+    },
+    "https://segno.readthedocs.io/": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          1248
+        ]
+      },
+      "page_title": "Segno documentation",
+      "resolved": "https://segno.readthedocs.io/en/latest/",
+      "status": "http_success"
+    },
+    "https://urc.ucdavis.edu/sites/g/files/dgvnsk3561/files/inline-files/General%20Poster%20Design%20Principles%20-%20Handout.pdf": {
+      "http": 200,
+      "lines": {
+        "README.md": [
+          51
+        ]
+      },
+      "resolved": "https://urc.ucdavis.edu/sites/g/files/dgvnsk3561/files/inline-files/General%20Poster%20Design%20Principles%20-%20Handout.pdf",
+      "status": "http_success"
+    },
+    "https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing-interpretability-hypotheses": {
+      "http": 429,
+      "lines": {
+        "reports/paper/paper.md": [
+          124,
+          879
+        ],
+        "reports/state-of-the-art-review.md": [
+          17
+        ]
+      },
+      "resolved": "https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing-interpretability-hypotheses",
+      "status": "http_unconfirmed"
+    },
+    "https://www.alignmentforum.org/s/5GT3yoYM9gRmMEKqL": {
+      "http": 429,
+      "lines": {
+        "reports/literature-review.md": [
+          210
+        ]
+      },
+      "resolved": "https://www.alignmentforum.org/s/5GT3yoYM9gRmMEKqL",
+      "status": "http_unconfirmed"
+    },
+    "https://www.anthropic.com/claude-haiku-5-5": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          169
+        ]
+      },
+      "page_title": "Introducing Claude Haiku 5.5 \\ Anthropic",
+      "resolved": "https://www.anthropic.com/claude-haiku-5-5",
+      "status": "http_success"
+    },
+    "https://www.jstor.org/stable/4615733": {
+      "http": 200,
+      "lines": {
+        "reports/paper/paper.md": [
+          891
+        ]
+      },
+      "page_title": "Client Challenge",
+      "resolved": "https://www.jstor.org/stable/4615733",
+      "status": "title_warning"
+    },
+    "https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean": {
+      "http": 429,
+      "lines": {
+        "README.md": [
+          1205
+        ],
+        "reports/literature-review.md": [
+          102
+        ],
+        "reports/paper/paper.md": [
+          89,
+          882
+        ],
+        "reports/state-of-the-art-review.md": [
+          14
+        ]
+      },
+      "resolved": "https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean",
+      "status": "http_unconfirmed"
+    },
+    "https://www.lesswrong.com/posts/kcZZAsEjwrbczxN2i/causal-scrubbing-appendix": {
+      "http": 429,
+      "lines": {
+        "reports/literature-review.md": [
+          117
+        ],
+        "reports/state-of-the-art-review.md": [
+          18
+        ]
+      },
+      "resolved": "https://www.lesswrong.com/posts/kcZZAsEjwrbczxN2i/causal-scrubbing-appendix",
+      "status": "http_unconfirmed"
+    }
+  },
+  "manuscript_arxiv_bibliography": [
+    {
+      "arxiv_id": "2611.08070",
+      "label_matches": true,
+      "line": 875,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2106.07682",
+      "label_matches": true,
+      "line": 876,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2304.14997",
+      "label_matches": true,
+      "line": 880,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2108.01661",
+      "label_matches": true,
+      "line": 881,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2301.04709",
+      "label_matches": true,
+      "line": 883,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2301.02679",
+      "label_matches": true,
+      "line": 884,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.11604",
+      "label_matches": true,
+      "line": 885,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2406.11779",
+      "label_matches": true,
+      "line": 886,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2603.20101",
+      "label_matches": true,
+      "line": 887,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2501.17727",
+      "label_matches": true,
+      "line": 888,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "1411.5279",
+      "label_matches": true,
+      "line": 889,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "1503.02531",
+      "label_matches": true,
+      "line": 890,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.09382",
+      "label_matches": true,
+      "line": 892,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2309.10312",
+      "label_matches": true,
+      "line": 893,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2305.06329",
+      "label_matches": true,
+      "line": 897,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "1905.00414",
+      "label_matches": true,
+      "line": 898,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.16981",
+      "label_matches": true,
+      "line": 899,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "1511.07543",
+      "label_matches": true,
+      "line": 900,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.12066",
+      "label_matches": true,
+      "line": 901,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2301.05062",
+      "label_matches": true,
+      "line": 902,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.18114",
+      "label_matches": true,
+      "line": 903,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2301.05217",
+      "label_matches": true,
+      "line": 904,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2410.13928",
+      "label_matches": true,
+      "line": 905,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2609.08585",
+      "label_matches": true,
+      "line": 906,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2611.12954",
+      "label_matches": true,
+      "line": 907,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2507.08802",
+      "label_matches": true,
+      "line": 908,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2412.03773",
+      "label_matches": true,
+      "line": 911,
+      "named_surnames_match": true,
+      "title_matches": true
+    },
+    {
+      "arxiv_id": "2306.17844",
+      "label_matches": true,
+      "line": 912,
+      "named_surnames_match": true,
+      "title_matches": true
+    }
+  ],
+  "revision": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+  "scope": [
+    "All literal outbound HTTP(S) references in the listed frozen texts.",
+    "arxiv_metadata verifies the identifier via the official API, without a separate GET per abstract.",
+    "Crossref DOI metadata and direct link responses are checked separately.",
+    "Project GitHub links use local object type checks, resolving main against the frozen revision.",
+    "Other links use an HTTP GET with redirects and partial content inspection. Access failures can be transient.",
+    "A resolved URL or matching bibliographic record does not verify claims or replicate experiments."
+  ],
+  "started_utc": "2026-12-18T02:26:11+00:00",
+  "status_counts": {
+    "arxiv_metadata": 59,
+    "git_kind_mismatch": 2,
+    "git_object": 31,
+    "http_success": 65,
+    "http_unconfirmed": 6,
+    "title_warning": 2
+  }
+}
