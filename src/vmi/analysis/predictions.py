@@ -25,29 +25,28 @@ RES = REPO_ROOT / "results"
 SEED_TARGETS = ["T1", "T2", "T-new", "T-paper"]  # T-paper is contamination-flagged (memorisation, see frequencies)
 PREDICTED = {  # wording follows preregistration §5; thresholds are the preregistered constants
     "H1": "HS rises and output KL falls from E1 to E4 on T0; E0 lies below E1",
-    "H2": "true explanations beat length-matched false ones on HS: E3 > W-freq, W-alg, W-role; E4 > W-scramble",
+    "H2": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter than planned)",
     "H3": "W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound",
     "H4": "E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction)",
     "H4b": "planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises",
     "H5": "agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability",
     "H6": "the local simulators rank E2, E3, E4, W-freq the same way",
-    "H7": "a T0 replacement fits T0 better than any other trained or no-mechanism model (HS)",
-    "H8": "HS against T0's checkpoints rises as restricted loss falls (circuit formation)",
+    "H7": "a T0 replacement fits T0 better than each tested comparison target (HS)",
+    "H8": "HS correlates positively with decreasing restricted loss across T0 checkpoints (descriptive)",
 }
 
 
 PLAIN = {  # the same predictions in plain words, for readers outside the field (README top)
     "H1": "The more true detail an explanation gives, the more faithfully the rebuilt network should match the original.",
     "H2": "A true explanation should beat a wrong explanation of the same length.",
-    "H3": "A wrong explanation can still give all the right answers; checking only the answers is fooled, checking the "
-          "insides (HS) should not be.",
+    "H3": "A wrong-frequency explanation can produce almost all the right answers while scoring low on HS.",
     "H4": "Rebuilding from an explanation should match the original's insides better than training a fresh network the "
           "same way does.",
     "H4b": "On a network whose mechanism we planted ourselves, the score should start perfect and drop as further "
            "training moves the network away from it.",
     "H5": "The AI should not beat our automatic, AI-free compiler, and stronger AIs should come closer to it.",
     "H6": "Different AIs should put the explanations in the same order.",
-    "H7": "An explanation of one network should not fit a different network.",
+    "H7": "A rebuild should fit the original network better than the other networks in the comparison.",
     "H8": "The score should rise while the original network learns its mechanism during training.",
 }
 
@@ -58,6 +57,11 @@ def _f(x, nd: int = 3) -> str:
     if isinstance(x, int):
         return str(x)
     return f"{x:.2e}" if x != 0 and (abs(x) < 1e-3 or abs(x) >= 1e4) else f"{x:.{nd}f}"
+
+
+def agreement_text(value: float) -> str:
+    """Keep near-perfect agreement distinguishable from a perfect match on the finite input grid."""
+    return _f(float(value), 6 if 0.9995 <= value < 1 else 3)
 
 
 def _mono(xs, increasing: bool = True) -> bool:
@@ -184,7 +188,7 @@ def prediction_rows(max_round: int) -> list[dict]:
         dd = h.get("hs_diff", {})  # deviation 8: §5's HS difference to each of E2–E4 with bootstrap CI
         gap = ("; HS − " + ", ".join(f"{lv} {v['diff']:+.3f}" + (f" [{v['ci'][0]:+.3f}, {v['ci'][1]:+.3f}]" if v.get("ci") else "")
                                      for lv, v in dd.items())) if dd else ""
-        add("H3", f"W-freq: agreement {_f(w['argmax_agreement'])}, KL {_f(w['kl'])} (true {_f(min(tk))}–{_f(max(tk))}), "
+        add("H3", f"W-freq: agreement {agreement_text(w['argmax_agreement'])}, KL {_f(w['kl'])} (true {_f(min(tk))}–{_f(max(tk))}), "
                   f"HS {_f(w['hs'])} (true {_f(min(th))}–{_f(max(th))})" + gap,
             _match({"agreement < 0.99": w["argmax_agreement"] >= 0.99, "KL outside the true range": h["kl_within_range"],
                     "HS not below every true explanation": h["hs_catches"]}))
@@ -267,18 +271,20 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
 
     def add(ok, title, evidence, means):
         if None not in evidence[1]:
-            out.append({"ok": ok, "title": title, "evidence": evidence[0].format(*[_f(x) for x in evidence[1]]), "means": means})
+            values = [agreement_text(x) if 0.9995 <= x < 1 else _f(x) for x in evidence[1]]
+            out.append({"ok": ok, "title": title, "evidence": evidence[0].format(*values), "means": means})
 
-    c = {lv: compiler(target, lv) for lv in ("E2", "E3", "E4")}
-    lv9 = logit_fit.inline_values()  # audit 9: logit-level output comparison (post hoc)
-    add(True, "Naming the key frequencies is what raises HS",  # audit 8: not "faithful" — E1–E3 rebuilds are Pizza-like
+    c = {lv: compiler(target, lv) for lv in ("E2", "E3", "E4", "W-scramble")}
+    lv9 = logit_fit.inline_values() if max_round >= 2 else {}
+    add(True, "HS rose most when the explanation named the frequencies",
         ("HS {} with the algorithm only (E1) → {} once the frequencies are named (E2); the AI-free compiler gets {} from E2",
          [m("E1"), m("E2"), c["E2"] and c["E2"]["hs"]]),
-        "The score rewards the part of the explanation that pins down which frequencies this network uses.")
-    add(True, "Right answers from the wrong key frequencies: caught by HS, missed by output KL",
+        "E2 adds the list, a claim about its use in all four steps and the target's mean cross-entropy. "
+        "These builds cannot isolate their effects.")
+    add(True, "Wrong frequencies gave low HS despite near-perfect accuracy",
         ("wrong-frequency explanation: accuracy {}, output KL {} (true E3: {}), but HS {} (true E3: {})",
          [m("W-freq", "accuracy"), m("W-freq", "kl_out"), m("E3", "kl_out"), m("W-freq"), m("E3")]),
-        "Checking only the answers would rate a wrong explanation as good as a true one."
+        "The wrong-frequency builds had lower mean output KL than E3 and E4, and higher mean output KL than E2."
         + (" The output logits do show it (post hoc): after one fitted scale, their centred-logit FVU is "
            f"{lv9['a9-cal-w-freq']} for W-freq against {lv9['a9-cal-e3']} for E3." if "a9-cal-w-freq" in lv9 else ""))
     b = RES / "baselines" / f"{target}.json"
@@ -290,7 +296,7 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         # (earlier versions took the minimum over every T0 run, which was a wrong-explanation W-freq variant)
         true_kl = [r["kl_out"] for lv in ("E2", "E3", "E4") for r in _select(runs, target=target, level=lv, stage="main")
                    if not r.get("failed")]
-        ls = bd.get("students_logit")
+        ls = bd.get("students_logit") if max_round >= 2 else None
         add(True, "Probability-distilled students achieved small output KL with low HS",
             ("networks trained to copy the target's output probabilities: KL {} (true explanations E2–E4: mean {}), HS {}; "
              "random networks: HS {}; networks trained on the task from other seeds: HS {}"
@@ -299,7 +305,7 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
               np.mean([x["hs"] for x in rnd]), np.mean([x["hs"] for x in rt])] + ([np.mean([x["hs"] for x in ls])] if ls else [])),
             "Mean HS for these students was close to the random-initialisation mean. HS measures cross-validated "
             "linear predictability. Random networks had positive scores."
-            + (f" Matching the logits (pre-specified reading): {lv9['a9-ls-reading']}." if "a9-ls-reading" in lv9 else ""))
+            + (f" Matching the logits (pre-specified reading): {lv9['a9-ls-reading']}." if ls and "a9-ls-reading" in lv9 else ""))
     p = RES / f"hypotheses_round{max_round}.json"
     H = json.loads(p.read_text())["hypotheses"] if p.exists() else {}
     if "H7" in H and H["H7"]["rows"]:
@@ -317,28 +323,26 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         "Prompts and templates were frozen before this network was trained, so they cannot have been tuned to it. "
         "Descriptive: with three runs per condition its preregistered replication tests cannot reach significance.")
     # Audit 5: "cannot tell" read as a demonstrated inability; at N = 3 the data show only that HS did not separate them.
-    add(False, "Did not separate the Clock algorithm from the Pizza algorithm",
+    add(False, "The Clock and Pizza comparison was inconclusive",
         ("Pizza explanation (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
-        "Both builds use the same frequency features; HS, a linear fit over whole layers, did not separate what is "
-        "computed from them (difference within noise at N = 3). Post hoc, Zhong et al.'s output diagnostic finds T0 "
+        "The Pizza prompt was shorter. The small comparison cannot establish equivalent scores. "
+        "Post hoc, Zhong et al.'s output diagnostic finds T0 "
         "Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side "
         "score no higher HS than the Pizza-side ones (paper §5).")
-    a5 = (RES / "audit5" / "checks.json")
-    gap = json.loads(a5.read_text(encoding="utf-8"))["compiler_gaps"].get(target) if a5.exists() else None
+    gap = c["E4"]["hs"] - c["W-scramble"]["hs"] if c.get("E4") and c.get("W-scramble") else None
     add(False, "The HS comparison with a redrawn neuron table was inconclusive",
-        ("redrawn table (W-scramble): HS {}; true table (E4): HS {}; matched-neuron correlation {} vs {} does separate them",
+        ("redrawn table (W-scramble): HS {}; true table (E4): HS {}; matched-neuron correlation {} vs {}",
          [m("W-scramble"), m("E4"), m("W-scramble", "matched_neuron_corr"), m("E4", "matched_neuron_corr")]),
-        "Neuron-level detail needs a neuron-level metric. The agents' builds did not follow the shuffled table into a "
-        "lower HS"
-        + (f"; the AI-free compiler's literal build of it does score {gap['E4_minus_Wscramble']:.2f} lower on this "
-           f"target (not on the other targets; audit 5)." if gap else "."))
+        "The observed mean difference in whole-layer HS was small. The matched-neuron measure showed a larger gap."
+        + (f" For the compiler, the HS difference between the true and redrawn tables was {gap:+.2f} on this target."
+           if gap is not None else ""))
     kls = [m(lv, "kl_out") for lv in ("E2", "E3", "E4")]
     backwards = None not in kls and _mono(kls)  # the title states only what the numbers show
     add(False, "Output KL rises from E2 to E4 (post hoc)" if backwards else "Output KL does not rank the explanations",
         ("E2 → E3 → E4: output KL {} → {} → {}, while HS {} → {} → {}",
          [m("E2", "kl_out"), m("E3", "kl_out"), m("E4", "kl_out"), m("E2"), m("E3"), m("E4")]),
-         "Grading by output KL alone would have ranked the most detailed true explanation lowest of these three (a post "
-         "hoc reading, untested; the preregistered KL trend over E1–E4 is not supported, and E1's KL is the highest).")
+         "Grading by output KL alone would have ranked the most detailed true explanation lowest of these three. "
+         "The registered decreasing KL trend over E1–E4 is unsupported.")
     fq = RES / f"frequencies_round{max_round}.json"
     if fq.exists():
         F = json.loads(fq.read_text())
@@ -359,7 +363,7 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
                 "(one simulator, one published model).")
     local = [r for r in runs if r["model"] in LOCAL_MODELS]
     if local:
-        add(False, "Small local AI models cannot do the task at all",
+        add(False, "The completed local runs scored at chance",
             ("{} local runs (Qwen3.5-4B, 9B): task accuracy {} (chance = 1/113), HS {}",
              [len(local), np.mean([r["accuracy"] for r in local]), np.mean([r["hs"] for r in local])]),
             "In this harness, with 4-bit weights and a 60-step, 60-minute budget, the small local models never built a "
@@ -442,6 +446,10 @@ def replication_rows(max_round: int) -> list[dict]:
         out.append({
             "target_id": t, "hs_test": hs_test, "kl_test": kl_test,
             "h2_difference": hs["E3"]-w_hs if "E3" in hs else None, "h2_p": mw["p"], "h2_registered": h2v,
+            "h2_rank_biserial": mw.get("r_rb"),
+            "h2_ci": st.bootstrap_mean_diff(e3, wfv)["ci"] if len(e3) else None,
+            "h1_available_levels": trend_lv, "h1_full_available": len(trend_lv) == 4,
+            "h2_full_available": t == "T0",
             "target": t + (" (flagged: memorisation)" if t == "T-paper" else
                            " (E2–E4 only; post hoc, for comparison)" if t == "T0" else ""),
             "hs_by_level": ", ".join(f"{lv} {_f(v)}" for lv, v in hs.items()),
@@ -452,7 +460,10 @@ def replication_rows(max_round: int) -> list[dict]:
             "h1_kl": _trend_text(kl_test),
             "kl_within_observed_range": within, "kl_at_or_below_observed_max": upper,
             "h3_interval": within and other, "h3_upper": upper and other,
-            "h3_observed": f"agreement {_f(w_agree)}, KL {_f(w_kl)} (true {_f(min(kl_true))}–{_f(max(kl_true))}), HS {_f(w_hs)}",
+            "h3_full_available": not missing,
+            "h3_hs_differences": {lv: st.bootstrap_mean_diff(wfv, np.array([r["hs"] for r in _select(runs, target=t, level=lv)]))
+                                  for lv in true_lv},
+            "h3_observed": f"agreement {agreement_text(w_agree)}, KL {_f(w_kl)} (true {_f(min(kl_true))}–{_f(max(kl_true))}), HS {_f(w_hs)}",
             "h3": h3,
         })
     return out

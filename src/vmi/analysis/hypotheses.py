@@ -12,7 +12,7 @@ read that file (no hand-typed numbers).
 from __future__ import annotations  # postponed annotations
 
 import json  # results files
-from collections import defaultdict  # grouping
+from collections import Counter, defaultdict  # duplicate cells and grouping
 from pathlib import Path  # paths
 
 import numpy as np  # arrays
@@ -24,6 +24,7 @@ RES = REPO_ROOT / "results"
 MAIN_MODEL, MAIN_TEMP = "claude-haiku-5-5", None  # amendment 2: Claude Haiku 5.5 at its default sampling
 LOCAL_MODELS = ["qwen3.5-4b", "qwen3.5-9b", "qwen3.6-35b-a3b"]  # capability ablation, smallest first
 ALPHA = 0.05
+WRONG_TARGETS = {"T1", "T2", "dev", "T-paper", *(f"wd0_s{i}" for i in range(5)), *(f"rand_s{i}" for i in range(3))}
 
 
 def load_runs(max_round: int) -> list[dict]:
@@ -32,8 +33,49 @@ def load_runs(max_round: int) -> list[dict]:
     for p in sorted((RES / "runs").glob("*.json")):
         r = json.loads(p.read_text(encoding="utf-8"))
         if r.get("stage") != "dev" and 1 <= int(r.get("round", 0)) <= max_round:
+            if p.stem != r["run_id"]:
+                raise ValueError(f"Run ID does not match {p.name}")
             out.append(r)
     return out
+
+
+def validate_cohort(runs: list[dict], max_round: int) -> None:
+    """Reconcile the archived rounds with the manifest, including the seven stopped local cells.
+
+    The manifest uses round_ and omits defaults. Construct the expected IDs without importing
+    the model pipeline. Checking both IDs and settings prevents silent relabeling of a build.
+    """
+    def key(r):
+        return tuple(r[k] for k in ("run_id", "round", "stage", "target", "level", "model", "seed",
+                                    "harness", "temperature", "variant", "selftest", "effort"))
+
+    expected = []
+    for number in range(1, min(max_round, 2) + 1):
+        for stage in ("main", "controls", "ablations", "hyper", "seed"):
+            manifest = RES / "manifests" / f"round{number}_{stage}.jsonl"
+            for line in manifest.read_text(encoding="utf-8").splitlines():
+                m = json.loads(line)
+                if m["round_"] != number or m["stage"] != stage:
+                    raise ValueError(f"Misplaced cell in {manifest}")
+                model, level = m["model"], m["level"]
+                if number == 1 and (model == LOCAL_MODELS[2] or (model == LOCAL_MODELS[1] and level != "E2")):
+                    continue  # interrupted / never run under deviation 5, distinct from a graded failure
+                variant = m.get("variant", "")
+                tag = model.replace(".", "").replace("-", "") + "-" + m["harness"]
+                temp = "tdef" if model == MAIN_MODEL else "t0.6"
+                rid = f"{stage}__{m['target']}__{level}{'-' + variant if variant else ''}__{tag}__{temp}__s{m['seed']}"
+                expected.append(key(dict(m, run_id=rid, round=number, temperature=None if model == MAIN_MODEL else 0.6,
+                                         variant=variant, selftest=m.get("selftest", True),
+                                         effort=m.get("effort", "medium" if model == MAIN_MODEL else None))))
+    archived = [r for r in runs if r["round"] <= 2]
+    if len(set(expected)) != len(expected) or Counter(map(key, archived)) != Counter(expected):
+        raise ValueError("Archived graded runs do not match completed manifest cells")
+    if len({r["run_id"] for r in runs}) != len(runs):
+        raise ValueError("Duplicate run ID")
+    for r in runs:
+        if not (0 <= r["hs"] <= 1 and 0 <= r["argmax_agreement"] <= 1 and 0 <= r["accuracy"] <= 1
+                and 0 <= r["kl_out"] < np.inf):
+            raise ValueError(f"Invalid grade for {r['run_id']}")
 
 
 def _same_temp(a, b) -> bool:
@@ -61,22 +103,58 @@ def compiler(target: str, level: str) -> dict | None:
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def round_trajectory(data: dict, run_ids: set[str]) -> dict:
+def _panel(rows, registry, ids, levels):
+    """Require one row for every selected run, allowing later rounds only in the same arm."""
+    eligible = {rid for rid, r in registry.items() if r["target"] == "T0" and r["model"] == MAIN_MODEL
+                and not r["variant"] and r["level"] in levels and r["stage"] in {"main", "controls"}}
+    seen = [row["run_id"] for row in rows]
+    if len(seen) != len(set(seen)) or set(seen) - eligible or (eligible & ids) - set(seen):
+        raise ValueError(f"Unexpected, duplicate or missing control run in {levels}")
+    return [row for row in rows if row["run_id"] in ids]
+
+
+def _wrong_targets(data, registry, ids):
+    """H7 is a paired comparison against the largest score in the entire fixed wrong-target panel."""
+    rows = []
+    for row in _panel(data["rows"], registry, ids, {"E3", "E4"}):
+        r, panel = registry[row["run_id"]], row["hs_wrong"]
+        if (row["level"] != r["level"] or row["hs_T0"] != r["hs"] or set(panel) != WRONG_TARGETS
+                or not all(0 <= x <= 1 for x in panel.values())):
+            raise ValueError(f"Invalid H7 panel for {r['run_id']}")
+        margin = r["hs"] - max(panel.values())
+        if not np.isclose(margin, row["d"], rtol=0, atol=1e-12):
+            raise ValueError(f"Inconsistent H7 margin for {r['run_id']}")
+        rows.append({**row, "d": margin})
+    return rows
+
+
+def round_trajectory(data: dict, run_ids: set[str], registry: dict | None = None) -> dict:
     """Reconstruct the requested cohort from archived HS vectors on one training trajectory."""
+    if registry is None:
+        registry = {r["run_id"]: r for r in load_runs(99)}
     steps = data["steps"]
     loss = np.asarray(data["restricted_loss"], dtype=float)
-    if len(steps) != len(loss) or not np.all(np.isfinite(loss) & (loss > 0)):
+    if steps != list(range(0, 40001, 100)) or loss.shape != (len(steps),) or not np.all(np.isfinite(loss) & (loss > 0)):
         raise ValueError("Invalid checkpoint or restricted-loss series")
     series = -np.log(loss)
-    def selected(name):
+
+    def selected(name, levels):
         rows = []
-        for row in data[name]:
-            if row["run_id"] in run_ids:
-                if len(row["hs"]) != len(steps):
-                    raise ValueError(f"Incomplete HS trajectory for {row['run_id']}")
-                rows.append({**row, "rho": float(st.stats.spearmanr(row["hs"], series).statistic)})
+        for row in _panel(data[name], registry, run_ids, levels):
+            run = registry[row["run_id"]]
+            vec = np.asarray(row["hs"], dtype=float)
+            if (vec.shape != loss.shape or not np.all((0 <= vec) & (vec <= 1))
+                    or not np.isclose(vec[-1], run["hs"], rtol=0, atol=1e-10)
+                    or row.get("level", run["level"]) != run["level"]):
+                raise ValueError(f"Invalid HS trajectory for {row['run_id']}")
+            rho = float(st.stats.spearmanr(vec, series).statistic)
+            if not np.isfinite(rho):
+                raise ValueError(f"Undefined trajectory correlation for {row['run_id']}")
+            rows.append({**row, "rho": rho})
         return rows
-    reps, controls = selected("replacements"), selected("negative_controls")
+
+    reps = selected("replacements", {"E3", "E4"})
+    controls = selected("negative_controls", {"E0", "E1", "W-freq"})
     if not reps:
         return {}
     by_level = defaultdict(list)
@@ -95,6 +173,12 @@ def round_trajectory(data: dict, run_ids: set[str]) -> dict:
 def evaluate(max_round: int) -> dict:
     """All hypothesis verdicts using runs up to round max_round."""
     runs = load_runs(max_round)
+    validate_cohort(runs, max_round)
+    if max_round in (1, 2):
+        for panel in ("baselines/T0.json", "controls/planted_calibration_T0.json", "controls/wrong_targets_T0.json",
+                      "controls/trajectory_T0.json"):
+            if not (RES / panel).is_file():
+                raise ValueError(f"Missing archived panel {panel}")
     out: dict = {"round": max_round, "n_runs": len(runs), "hypotheses": {}}
     H = out["hypotheses"]
     levels = ["E1", "E2", "E3", "E4"]
@@ -110,7 +194,7 @@ def evaluate(max_round: int) -> dict:
         sp_kl = st.spearman_ci(lv_idx, np.concatenate(kl_groups), kl_groups)
 
         def trend_ok(jt, s):  # §5: one-sided trend p < α and Spearman ρ > 0 with its CI above 0
-            return jt["p"] < ALPHA and s["rho"] > 0 and (s["ci"] is None or s["ci"][0] > 0)
+            return jt["p"] < ALPHA and s["rho"] > 0 and (n == 1 or (s["ci"] is not None and s["ci"][0] > 0))
         # §5 tests HS and KL_out "separately, same rule" (deviation 7: both parts are reported, as preregistered).
         # H1's hypothesis also states "E0 … lies below E1"; §5 preregisters no test for that clause, but "supported
         # requires the stated direction", so the clause gets its own direction-only verdict (deviation 10, audit 3).
@@ -124,7 +208,7 @@ def evaluate(max_round: int) -> dict:
                    "jt_hs": jt_hs, "jt_neg_kl": jt_kl, "spearman_hs": sp, "spearman_neg_kl": sp_kl,
                    "means_hs": {lv: float(g.mean()) for lv, g in zip(levels, groups)},
                    "means_kl": {lv: float(-g.mean()) for lv, g in zip(levels, kl_groups)}}
-    # H2 — true vs length-matched false explanations on HS
+    # H2 — the planned length match failed for W-alg. Preserve that contrast and report the confound.
     pairs = {"E3>W-freq": ("E3", "W-freq"), "E3>W-alg": ("E3", "W-alg"), "E3>W-role": ("E3", "W-role"), "E4>W-scramble": ("E4", "W-scramble")}
     tests, effects, nmin = {}, {}, 10**9
     for name, (a, b) in pairs.items():
@@ -144,7 +228,7 @@ def evaluate(max_round: int) -> dict:
             prereg = {k: st.verdict_prereg(adj[k], effects[k]["diff"] > 0) for k in pairs}  # §5 as written (audit 8)
         H["H2"] = {"N": nmin, "label": _n_label(nmin), "verdicts": verdicts, "verdicts_prereg": prereg, "tests": tests,
                    "holm_p": adj, "effects": effects}
-    # H3 — W-freq fools output KL but not HS
+    # H3 — compare the observed agreement, KL and HS means against the specified criteria.
     wf = _select(runs, level="W-freq")
     trues = {lv: _select(runs, level=lv) for lv in ("E2", "E3", "E4")}
     if wf and all(trues.values()):
@@ -168,12 +252,17 @@ def evaluate(max_round: int) -> dict:
     rb = RES / "baselines" / "T0.json"
     if rb.exists():
         base = json.loads(rb.read_text())
+        if (base["target"] != "T0" or sorted(x["run"] for x in base["retrains"]) !=
+                [f"wd1_s{i}" for i in range(10) if i != 1] or sorted(x["seed"] for x in base["students"]) != [1000, 1001, 1002]
+                or not all(0 <= x["hs"] <= 1 for x in base["retrains"] + base["students"])):
+            raise ValueError("Incomplete or inconsistent H4 baseline panel")
         retr = np.array([x["hs"] for x in base.get("retrains", [])], float)
         stud = np.array([x["hs"] for x in base.get("students", [])], float)
         tests = {lv: st.mann_whitney_greater(_vals(_select(runs, level=lv)), retr) for lv in ("E3", "E4")}
         adj = st.holm({k: v["p"] for k, v in tests.items()})
         n4 = min(len(_select(runs, level="E3")), len(_select(runs, level="E4")))
-        verd = {lv: st.verdict(adj[lv], True, st.min_p_mann_whitney(len(_select(runs, level=lv)), len(retr))) for lv in tests}
+        verd = {lv: st.verdict(adj[lv], (t["r_rb"] or 0) > 0,
+                               st.min_p_mann_whitney(len(_select(runs, level=lv)), len(retr))) for lv, t in tests.items()}
         # §5 secondary, two-sided, no predicted direction: E3/E4 vs the distilled students (deviation 8; they match output probabilities, audit 9), Holm over both
         two = {lv: st.mann_whitney_two_sided(_vals(_select(runs, level=lv)), stud) for lv in ("E3", "E4")} if len(stud) else {}
         adj2 = st.holm({k: v["p"] for k, v in two.items()})
@@ -195,9 +284,13 @@ def evaluate(max_round: int) -> dict:
     # H4b — planted calibration (deterministic)
     pc = RES / "controls" / "planted_calibration_T0.json"
     if pc.exists():
-        rows = json.loads(pc.read_text())["rows"]
+        planted = json.loads(pc.read_text())
+        rows = planted["rows"]
         hs = [r["hs"] for r in rows]
         kl = [r["kl_out"] for r in rows]
+        if (planted["target"] != "T0" or [r["step"] for r in rows] != [0, 100, 1000, 10000]
+                or not all(0 <= x <= 1 for x in hs) or not all(0 <= x < np.inf for x in kl)):
+            raise ValueError("Invalid H4b planted calibration snapshots")
         ok = hs[0] == 1 and kl[0] == 0 and all(a > b for a, b in zip(hs, hs[1:])) and all(a < b for a, b in zip(kl, kl[1:]))
         H["H4b"] = {"N": "deterministic", "verdict": "supported" if ok else "not supported", "rows": rows,
                     "identity_exact": hs[0] == 1 and kl[0] == 0,
@@ -242,27 +335,37 @@ def evaluate(max_round: int) -> dict:
             H[k] = {"N": len(local), "label": label, "verdict": "not evaluable (local simulators stopped at chance, deviation 5)",
                     "local": desc, "agent_minus_compiler_main": main_gap}
     # H7 — specificity (wrong targets), H8 — trajectory
+    registry = {r["run_id"]: r for r in load_runs(99)}
     for key, name in (("H7", "wrong_targets_T0.json"), ("H8", "trajectory_T0.json")):
         p = RES / "controls" / name
         if p.exists():
             data = json.loads(p.read_text())
             ids = {r["run_id"] for r in runs}
             if key == "H7":
-                rows = [r for r in data["rows"] if r["run_id"] in ids]
+                rows = _wrong_targets(data, registry, ids)
                 H[key] = {**data, "N_runs": len(rows), "rows": rows}
             elif "replacements" in data:
-                cohort = round_trajectory(data, ids)
+                cohort = round_trajectory(data, ids, registry)
                 if cohort:
                     H[key] = cohort
                     archive = RES / ("controls/trajectory_T0_round1_historical.json" if max_round == 1 else "controls/trajectory_T0_superseded.json")
                     if archive.exists():
                         hist = json.loads(archive.read_text())
+                        sample = hist["rows"]
+                        if (hist["replacement"] not in {r["run_id"] for r in cohort["replacements"]}
+                                or [r["step"] for r in sample] != cohort["steps"][::10]
+                                or not all(0 <= r["hs"] <= 1 and 0 < r["restricted_loss"] < np.inf for r in sample)):
+                            raise ValueError("Invalid historical H8 sample")
+                        historical_rho = st.stats.spearmanr([r["hs"] for r in sample],
+                                                            [-r["restricted_loss"] for r in sample]).statistic
+                        if not np.isclose(historical_rho, hist["spearman_hs_vs_neglog_restricted_loss"], atol=1e-12, rtol=0):
+                            raise ValueError("Inconsistent historical H8 correlation")
                         H[key]["historical"] = {"source": hist.get("source", archive.relative_to(RES).as_posix()),
                                                "checkpoints": len(hist["rows"]), "replacement": hist["replacement"],
                                                "rho": hist["spearman_hs_vs_neglog_restricted_loss"]}
-            elif data.get("replacement") in ids:
-                H[key] = {**data, "N": f"one replacement × {len(data['rows'])} sampled checkpoints"}
-    if "H7" in H:  # verdict from the stored rows, with the power check (Wilcoxon over n runs: smallest p = 1/2^n)
+            else:
+                raise ValueError("A historical single-build trajectory cannot replace the registered H8 panel")
+    if "H7" in H:  # verdict from recomputed margins (Wilcoxon over n runs: smallest p = 1/2^n)
         d = np.array([row["d"] for row in H["H7"]["rows"]], float)
         w = st.wilcoxon_greater(d)
         n_cond = min(len(_select(runs, level="E3")), len(_select(runs, level="E4")))  # runs per condition, not replacements
