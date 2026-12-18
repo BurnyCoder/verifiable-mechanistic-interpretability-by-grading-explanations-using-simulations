@@ -19,10 +19,13 @@ colorlinks: true
 
 ## Abstract
 
-**December research note.** The historical wrong-algorithm condition combines conflicting formulas and differs in length from E3. It cannot isolate algorithm correctness. A [separate prospective experiment](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) compares matched descriptions on three targets. All historical results below retain their original cohorts.
-
 Automatically checking a mechanistic explanation requires a grader that rewards correct detail and can catch a plausible error even when the network still answers correctly. We test this by giving a second agent the explanation, task, architecture, tool instructions and a task-label self-test. Without access to the target weights or the open web, Claude Haiku 5.5 in Claude Code writes every weight of a replacement network. We compare its output probabilities and intermediate states with those of the target using output KL divergence and cross-validated hidden-state similarity (HS). The target is the one-layer modular-addition transformer of Nanda et al. (2023). A script with weights access renders five levels of explanation and wrong controls, with a shorter text for the Pizza condition. An agent-free reference compiler, independent retrains, students distilled on the target's output probabilities, random initialisations, wrong targets and a planted-mechanism model calibrate the score. The main hypotheses, metrics and analyses were registered before the reported agent outcomes (the main simulator was then fixed by a dated amendment after development runs on a
 separate target, before any reported run). The historical HS trend met its criterion. The KL trend and prediction for the no-explanation control failed. The evidence supports a narrow finding about predictability between representations. The design leaves open whether the simulator builds the stated algorithm.
+
+The historical wrong-algorithm explanation combined conflicting formulas and differed in length from its comparator. A [separate preregistered experiment](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) held the numerical table fixed and matched prompt lengths. It compared complex multiplication (Clock) with midpoint angle doubling (Pizza). The original cohorts remain separate.
+
+<!-- BEGIN matched-summary -->
+<!-- END matched-summary -->
 
 ## Historical results at a glance
 
@@ -703,7 +706,7 @@ The [source comparison](https://github.com/BurnyCoder/verifiable-mechanistic-int
 <!-- BEGIN paired -->
 **Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
 
-As of 2026-12-18 03:58 UTC, 180 of 240 assignments have a grade. 60 remain. Total recorded charges rounded up per request are USD 1.878497. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 4.24 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+As of 2026-12-18 04:30 UTC, 240 of 240 assignments have a grade. 0 remain. Total recorded charges rounded up per request are USD 2.495765. Outstanding reservations are USD 0.00 against the USD 10 ceiling. Closed sessions account for 5.58 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
 
 The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
 
@@ -717,6 +720,28 @@ The deterministic references for both descriptions answer every sum correctly. A
 | T2 | Pizza | 1579 | 619 | 0.9481 | 0.0091813 | 0.0004 |
 
 Lengths refer to the associated agent prompts. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
+
+Positive differences favor Clock. The table gives mean hidden-state similarity (HS), Clock minus Pizza, with a paired percentile bootstrap interval. Each one-sided p uses 99,999 within-pair random sign changes and the plus-one correction. The decision uses the raw p for T0 and Holm adjustment over T1 and T2. The intervals are marginal and approximate.
+
+| Target | Pairs | Clock | Pizza | Difference | 95% CI | Raw p | Decision p | Prediction |
+|---|---:|---:|---:|---:|---|---:|---:|---|
+| T0 | 40 | 0.6574 | 0.8699 | -0.2124 | [-0.2451, -0.1616] | 1.00000 | 1.00000 | nonpositive |
+| T1 | 40 | 0.6955 | 0.9131 | -0.2176 | [-0.2446, -0.1680] | 1.00000 | 1.00000 | nonpositive |
+| T2 | 40 | 0.6896 | 0.9246 | -0.2350 | [-0.2664, -0.1821] | 1.00000 | 1.00000 | nonpositive |
+
+The three first-cycle interruptions all affected Pizza. The registered comparison keeps their zero scores. Removing the entire first cycle gives mean differences of T0 -0.2341, T1 -0.2408, T2 -0.2585. This sensitivity is descriptive. Even with randomized assignment, a shared operational failure can materially affect the observed difference. The bootstrap assumes independent cycles.
+
+[Full results and conduct sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/experiments/04-paired/experiment.md) · [All computed comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/summary.json)
+
+Pizza had higher HS in all 117 pairs after the interrupted first cycle. All 237 valid builds answered every sum correctly, including those with poorer probability estimates. The one-sided tests asked whether Clock improved HS. Their p-values cannot be used to claim a significant effect in the opposite direction.
+
+The registered distance-irrelevance check passed on every target. In a separate descriptive fit, each target’s answer logits were closer to the supplied Clock equation, and every valid agent build was closer to its assigned equation after fitting one nonnegative multiplier. The deterministic references retained common hidden features and both fell on the Pizza-like side of the diagnostic. Output agreement and a threshold on one statistic do not identify a circuit. These results challenge using HS alone to grade a proposed algorithm. They concern these texts, construction tools and fixed targets. Prompting can change attention, feature allocation, choice of solver and susceptibility to feedback together. [Equation check](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/formula-diagnostic.md) · [Fits](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/december/numeric_formula.json)
+
+On each target, in 39 of 39 pairs with two successful builds, Pizza had higher hidden-state similarity while Clock had lower output KL, lower calibrated KL and lower centred-logit error. A post hoc breakdown shows why the direction of prediction matters. Clock states predicted target states better on average. Target states predicted Pizza states better on average. [Directional scores and construction choices](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/direction-2026-12-18.md)
+
+The shared amplitudes came from a Clock fit on the full grid. Allowing each equation to refit every amplitude separately left Clock closer to each target in sample. [Amplitude sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/refit-2026-12-18.md) · [Independent numerical checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/paired-numerics-2026-12-18.md)
+
+![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. Diamonds show the first cycle.](../figures/paired-differences.png)
 <!-- END paired -->
 
 ## 5 Discussion
@@ -890,6 +915,8 @@ them and Haiku is not located.
   whether the agent–compiler gap shrinks with capability (H5) and whether simulators agree on rankings (H6) is untested.
 
 ## 7 Conclusion
+
+The corrected prompts exposed a conflict between metrics. The Clock descriptions led to more accurate probability estimates, while the Pizza descriptions led to higher bidirectional alignment scores on average (§4.9). Choosing a reconstruction objective therefore affects which explanation is rewarded. The experiment identifies a prompt contrast in this setup. It cannot certify a unique implementation in the target.
 
 On the main modular-addition target, a second agent built gradable replacements at a mean hosted API cost of <!-- v:mean-api-cents -->2.3 US cents<!-- /v --> per reported hosted run. HS rose as explanations supplied the target frequencies and further detail. The output-KL trend failed its registered criterion. An embedding-spectrum comparison recovered much of the frequency-level ordering, and the scaled logit comparison separated all observed E3 builds from the wrong-algorithm builds. The registered HS comparisons for that algorithm and the redrawn neuron table were inconclusive. For the neuron table, a one-to-one neuron comparison picked up a difference that the whole-layer score obscured. [Measured comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/runs) · [API ledger](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/claude/ledger.jsonl).
 
