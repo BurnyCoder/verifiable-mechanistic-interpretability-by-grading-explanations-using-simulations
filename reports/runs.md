@@ -1,7 +1,7 @@
 # December run matrix
 
 <!-- BEGIN collection -->
-As of 2026-12-18 03:25 UTC, 120 of 240 assignments have a grade. 120 remain. Total recorded charges rounded up per request are USD 1.258165. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.91 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
+As of 2026-12-18 03:58 UTC, 180 of 240 assignments have a grade. 60 remain. Total recorded charges rounded up per request are USD 1.878497. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 4.24 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
 <!-- END collection -->
 
 The local RTX 5070 Laptop GPU is shared by the historical replay and scoring. Concurrent GPU memory usage was about 6.5 GiB during collection. The agent itself runs through the API. Per-session host RAM, CPU load and provider hardware costs were not instrumented.
