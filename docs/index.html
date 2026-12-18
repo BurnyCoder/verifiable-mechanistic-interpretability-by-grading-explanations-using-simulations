@@ -60,7 +60,7 @@ select { max-width:100%; }
 <body>
 <div class="viz-root">
 <h1>Grading mechanistic explanations by weights-blind simulation</h1>
-<p class="card">December 2026 · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md">Matched Clock and Pizza replication</a>. The original control mixed two formulas. Its results remain separate below.</p>
+<p class="card">December 2026 · <a href="#paired">Matched Clock and Pizza replication</a>. Pizza produced higher hidden-state similarity. Clock produced closer answer probabilities. Compare the two metrics for each cycle below.</p>
 <p><a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md">Independent scientific audit · 26 November 2026</a></p>
 <div class="muted">Libor "Burny" Burian, <a href="https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en">Victor Levoso</a>.
 Developed in a mechanistic interpretability hackathon on automatically evaluating mechanistic interpretability explanations,
@@ -78,14 +78,14 @@ and measured how well each network’s hidden states linearly predicted the othe
 
 <section class="card" id="paired" aria-labelledby="paired-title">
   <h2 id="paired-title">Matched prompts · December 2026</h2>
-  <p id="paired-status" aria-live="polite">Loading the last saved progress report…</p>
   <div id="paired-result" hidden>
     <div class="filters">
       <label>Target <select id="paired-target"><option>T0</option><option>T1</option><option>T2</option></select></label>
+      <label>Metric <select id="paired-metric"><option value="hs">HS · higher is better</option><option value="kl">Output KL · lower is better</option></select></label>
       <span id="paired-role" class="muted"></span>
     </div>
     <p id="paired-estimate" aria-live="polite"></p>
-    <div><i class="dot"></i> Clock &nbsp; <i class="square"></i> Pizza &nbsp; · &nbsp; Hidden-state similarity (HS)</div>
+    <div><i class="dot"></i> Clock &nbsp; <i class="square"></i> Pizza &nbsp; · &nbsp; <span id="paired-axis"></span></div>
     <svg id="paired-plot" role="img" aria-label="One Clock and one Pizza score in each cycle. Use the slider to inspect each pair."></svg>
     <div class="filters"><label for="pair-number">Cycle <output id="pair-label"></output></label>
       <input id="pair-number" type="range" min="1" max="40" value="1"></div>
@@ -94,6 +94,7 @@ and measured how well each network’s hidden states linearly predicted the othe
     <p>All three Pizza sessions in cycle 1 were interrupted after a response and received the registered zero score.
       <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/experiments/04-paired/experiment.md">Read the estimates without that cycle and the conduct review</a>.</p>
   </div>
+  <p id="paired-status" class="muted" aria-live="polite">Loading the last saved progress report…</p>
   <details><summary>Inspect all six deterministic reference builds</summary>
     <p>These controls all answer every sum correctly. The distance-irrelevance statistic q is below 0.4 for both prompts on every target. The proposed computation alone does not determine the implementation. Bars span zero to one. KL is in nats.</p>
     <span class="swipe">Scroll the table sideways to compare every metric.</span>
@@ -327,6 +328,6 @@ fetch("data.json").then(r => r.json()).then(D => {
   addEventListener("resize", draw);
 });
 </script>
-<script src="paired.js"></script>
+<script src="paired.js?v=20261218-results"></script>
 </body>
 </html>
