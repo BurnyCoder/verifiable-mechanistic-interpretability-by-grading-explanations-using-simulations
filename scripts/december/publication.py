@@ -124,7 +124,18 @@ def main():
     view = dict(overview=overview(), progress=narrative(snapshot), controls=table)
     if (ROOT/"adjudication.json").is_file() and (EVIDENCE/"numeric_paired.json").is_file():
         from .paired_publication import generate, figure
-        chart, results, metrics = generate()
+        chart, results, metrics, brief = generate()
+        subprocess.run([sys.executable,"-m","scripts.december.paired_numerics_report"],check=True)
+        from .paired_refit import write_report as refit_report
+        refit_report()
+        from .paired_direction import write_report as direction_report, summary as direction_summary
+        direction_report()
+        results += (f"\n\n{direction_summary()} [Directional scores and construction choices]"
+                    f"({BASE}/reports/reviews/direction-2026-12-18.md)\n\n"
+                    "The shared amplitudes came from a Clock fit on the full grid. Allowing each equation "
+                    "to refit every amplitude separately left Clock closer to each target in sample. "
+                    f"[Amplitude sensitivity]({BASE}/reports/reviews/refit-2026-12-18.md) · "
+                    f"[Independent numerical checks]({BASE}/reports/reviews/paired-numerics-2026-12-18.md)")
         figure(chart)
         view["results"] = chart
     elif (ROOT/"summary.json").exists():
@@ -134,6 +145,8 @@ def main():
         inject(path, "december", overview())
         body = matched(snapshot,table)
         if "results" in view:
+            if path.name!="experiment.md":
+                inject(path,"matched-summary",brief)
             relative = Path("reports/figures/paired-differences.png").relative_to(path.parent,walk_up=True)
             plot = ("![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. "
                     f"Diamonds show the first cycle.]({relative.as_posix()})")

@@ -1,6 +1,6 @@
 {
   "overview": "**What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1\u2013E4 met the registered criterion (one-sided p = 9.47e-05). The decreasing output-divergence trend failed (KL p = 0.931). The group given no explanation (E0) scored higher than the group given the algorithm alone (E1). H1 therefore has mixed results. E2 disclosed both frequencies and target loss. [Decisions and sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/statistics-2026-12-18.md)\n\nThe original W-alg text had 2,224 characters versus 3,712 for E3. It mixed two formulas. At least 66 of 96 reported Haiku sessions compared candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning would leave those cells empty. These measurements describe reconstruction with task feedback. [Transcript and specification evidence](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md)\n\nAn independent replay of 193 historical comparisons found a maximum absolute HS discrepancy of 1.08e-10. The replay covered all 6,015 H8 comparisons and reproduced the rank correlations. [Regrading from weights](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/numerics-2026-12-18.md)\n\nGrouping both orders of each operand pair in one alignment fold moved individual T0 HS scores by at most 0.0277 across 27 main and control builds. The grouped HS trend had J = 51 and p = 9.47e-05. E0 still exceeded E1 (0.124 versus 0.023). The smallest adjusted H2 p was 0.2. For E3 and E4 the largest adjusted p against retrains was 0.009091 and the smallest against probability students was 0.2. These post-hoc checks change the alignment folds only. Agents could still use all task labels. [Grouped comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/december/grouped.json)\n\nUsing the rounded inputs shown to agents in the E3 and E4 compiler controls changed HS by at most 0.00393 and KL by at most 1.41e-05 nats. [Precision sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/compiler-precision-2026-12-18.md)\n\nThe first 100 updates matched all archived weights and curves for 22/22 published and 2/2 local runs. Changing the number of models trained together altered both controlled weight trajectories at a fixed batch of 3,830 examples per model. The stricter attribution rule failed because a same-width control differed in recorded losses. Over 40,000 updates, 2/2 local repeats matched every saved parameter, curve and Adam moment. The published group was replayed only through update 100. [Training reproducibility](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/training-2026-12-18.md)",
-  "progress": "As of 2026-12-18 03:58 UTC, 180 of 240 assignments have a grade. 60 remain. Total recorded charges rounded up per request are USD 1.878497. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 4.24 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.",
+  "progress": "As of 2026-12-18 04:30 UTC, 240 of 240 assignments have a grade. 0 remain. Total recorded charges rounded up per request are USD 2.495765. Outstanding reservations are USD 0.00 against the USD 10 ceiling. Closed sessions account for 5.58 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.",
   "controls": [
     {
       "target": "T0",
@@ -62,5 +62,2689 @@
       "accuracy": 1.0,
       "q": 0.00043988682971680656
     }
-  ]
+  ],
+  "results": {
+    "T0": {
+      "delta": -0.21240692934331848,
+      "p": 1.0,
+      "adjusted_p": 1.0,
+      "ci": [
+        -0.2451006732093233,
+        -0.1615831563460152
+      ],
+      "manipulation_passed": true,
+      "arms": {
+        "clock": {
+          "n": 40,
+          "failures": 0,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.657447067829839
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 7.963742483553623e-07
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 1.0
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.36552244792911315
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.06736874284561287
+            },
+            "distance_irrelevance": {
+              "n": 40,
+              "mean": 0.9306922571334784
+            },
+            "gradient_symmetricity": {
+              "n": 40,
+              "mean": -0.008682441708774916
+            }
+          },
+          "q_defined": 40,
+          "sides": {
+            "clock": 40
+          },
+          "expected_side": 40
+        },
+        "pizza": {
+          "n": 40,
+          "failures": 1,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.8698539971731575
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 0.15591540498273
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 0.9752212389380531
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.5438274483517815
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.2874375717425808
+            },
+            "distance_irrelevance": {
+              "n": 39,
+              "mean": 0.004144821757754359
+            },
+            "gradient_symmetricity": {
+              "n": 39,
+              "mean": -0.4972581665005113
+            }
+          },
+          "q_defined": 39,
+          "sides": {
+            "undefined": 1,
+            "pizza": 39
+          },
+          "expected_side": 39
+        }
+      },
+      "verdict": "nonpositive",
+      "pairs": [
+        {
+          "number": 1,
+          "clock": {
+            "id": "pair004",
+            "hs": 0.6346033311124514,
+            "failed": false,
+            "kl": 7.808495959923258e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013509
+          },
+          "pizza": {
+            "id": "pair003",
+            "hs": 0.0,
+            "failed": true,
+            "kl": 4.727384480759269,
+            "accuracy": 0.008849557522123894,
+            "q": null
+          },
+          "delta": 0.6346033311124514
+        },
+        {
+          "number": 2,
+          "clock": {
+            "id": "pair012",
+            "hs": 0.6346033311125113,
+            "failed": false,
+            "kl": 7.808495959905216e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018733
+          },
+          "pizza": {
+            "id": "pair011",
+            "hs": 0.8880586606112345,
+            "failed": false,
+            "kl": 0.03858769519679526,
+            "accuracy": 1.0,
+            "q": 0.0011454426020569724
+          },
+          "delta": -0.2534553294987232
+        },
+        {
+          "number": 3,
+          "clock": {
+            "id": "pair014",
+            "hs": 0.6345429447469457,
+            "failed": false,
+            "kl": 7.79410068948615e-07,
+            "accuracy": 1.0,
+            "q": 0.8937908785655648
+          },
+          "pizza": {
+            "id": "pair013",
+            "hs": 0.888106959793847,
+            "failed": false,
+            "kl": 0.03858773628954081,
+            "accuracy": 1.0,
+            "q": 0.0010537240562484985
+          },
+          "delta": -0.2535640150469013
+        },
+        {
+          "number": 4,
+          "clock": {
+            "id": "pair020",
+            "hs": 0.6346033311125053,
+            "failed": false,
+            "kl": 7.808495959907371e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018117
+          },
+          "pizza": {
+            "id": "pair019",
+            "hs": 0.8881403912927461,
+            "failed": false,
+            "kl": 0.03858766562016317,
+            "accuracy": 1.0,
+            "q": 0.0009359933526205286
+          },
+          "delta": -0.2535370601802408
+        },
+        {
+          "number": 5,
+          "clock": {
+            "id": "pair025",
+            "hs": 0.631193932350644,
+            "failed": false,
+            "kl": 2.0683076378388424e-06,
+            "accuracy": 1.0,
+            "q": 0.9208217357527595
+          },
+          "pizza": {
+            "id": "pair026",
+            "hs": 0.8877016404781103,
+            "failed": false,
+            "kl": 0.03858783933692117,
+            "accuracy": 1.0,
+            "q": 0.002512101983911107
+          },
+          "delta": -0.25650770812746626
+        },
+        {
+          "number": 6,
+          "clock": {
+            "id": "pair036",
+            "hs": 0.6346069963717691,
+            "failed": false,
+            "kl": 7.807590770863055e-07,
+            "accuracy": 1.0,
+            "q": 0.9353343019347242
+          },
+          "pizza": {
+            "id": "pair035",
+            "hs": 0.8877015820577241,
+            "failed": false,
+            "kl": 0.03858794437671151,
+            "accuracy": 1.0,
+            "q": 0.002579596112765356
+          },
+          "delta": -0.253094585685955
+        },
+        {
+          "number": 7,
+          "clock": {
+            "id": "pair041",
+            "hs": 0.63460333234196,
+            "failed": false,
+            "kl": 7.808495656274787e-07,
+            "accuracy": 1.0,
+            "q": 0.9353060016524032
+          },
+          "pizza": {
+            "id": "pair042",
+            "hs": 0.8877015820577091,
+            "failed": false,
+            "kl": 0.03858794437603212,
+            "accuracy": 1.0,
+            "q": 0.0025795961127652125
+          },
+          "delta": -0.2530982497157491
+        },
+        {
+          "number": 8,
+          "clock": {
+            "id": "pair046",
+            "hs": 0.6346033311125053,
+            "failed": false,
+            "kl": 7.808495959907371e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018117
+          },
+          "pizza": {
+            "id": "pair045",
+            "hs": 0.911324103403202,
+            "failed": false,
+            "kl": 0.0385876676180037,
+            "accuracy": 1.0,
+            "q": 0.0009591119275872256
+          },
+          "delta": -0.2767207722906967
+        },
+        {
+          "number": 9,
+          "clock": {
+            "id": "pair052",
+            "hs": 0.7270232385486226,
+            "failed": false,
+            "kl": 7.808495656274776e-07,
+            "accuracy": 1.0,
+            "q": 0.9353060016524023
+          },
+          "pizza": {
+            "id": "pair051",
+            "hs": 0.8870926906082901,
+            "failed": false,
+            "kl": 0.03859155968273809,
+            "accuracy": 1.0,
+            "q": 0.010408564842075715
+          },
+          "delta": -0.1600694520596675
+        },
+        {
+          "number": 10,
+          "clock": {
+            "id": "pair057",
+            "hs": 0.727023237440136,
+            "failed": false,
+            "kl": 7.80849595992325e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013514
+          },
+          "pizza": {
+            "id": "pair058",
+            "hs": 0.8870926906082901,
+            "failed": false,
+            "kl": 0.03859155968273806,
+            "accuracy": 1.0,
+            "q": 0.010408564842075719
+          },
+          "delta": -0.16006945316815413
+        },
+        {
+          "number": 11,
+          "clock": {
+            "id": "pair061",
+            "hs": 0.6346033311124515,
+            "failed": false,
+            "kl": 7.808495959923246e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013516
+          },
+          "pizza": {
+            "id": "pair062",
+            "hs": 0.9175465680542648,
+            "failed": false,
+            "kl": 0.038587730832761485,
+            "accuracy": 1.0,
+            "q": 0.00036616727307678696
+          },
+          "delta": -0.28294323694181334
+        },
+        {
+          "number": 12,
+          "clock": {
+            "id": "pair071",
+            "hs": 0.6346033311177002,
+            "failed": false,
+            "kl": 7.808495958657306e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915447105
+          },
+          "pizza": {
+            "id": "pair072",
+            "hs": 0.9111746406473604,
+            "failed": false,
+            "kl": 0.03858764500263457,
+            "accuracy": 1.0,
+            "q": 0.0010557024230655773
+          },
+          "delta": -0.27657130952966025
+        },
+        {
+          "number": 13,
+          "clock": {
+            "id": "pair077",
+            "hs": 0.6346033311124525,
+            "failed": false,
+            "kl": 7.808495959923246e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013511
+          },
+          "pizza": {
+            "id": "pair078",
+            "hs": 0.9111746397400381,
+            "failed": false,
+            "kl": 0.0385877362895453,
+            "accuracy": 1.0,
+            "q": 0.0010537240562484593
+          },
+          "delta": -0.2765713086275856
+        },
+        {
+          "number": 14,
+          "clock": {
+            "id": "pair079",
+            "hs": 0.6834838138438317,
+            "failed": false,
+            "kl": 6.715049309790022e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929739751528
+          },
+          "pizza": {
+            "id": "pair080",
+            "hs": 0.8877015807710419,
+            "failed": false,
+            "kl": 0.03858788588559575,
+            "accuracy": 1.0,
+            "q": 0.0025817942588740187
+          },
+          "delta": -0.20421776692721016
+        },
+        {
+          "number": 15,
+          "clock": {
+            "id": "pair088",
+            "hs": 0.6346033323419599,
+            "failed": false,
+            "kl": 7.808495656274778e-07,
+            "accuracy": 1.0,
+            "q": 0.9353060016524026
+          },
+          "pizza": {
+            "id": "pair087",
+            "hs": 0.8881403744740944,
+            "failed": false,
+            "kl": 0.03858768642240952,
+            "accuracy": 1.0,
+            "q": 0.0009546179939421319
+          },
+          "delta": -0.25353704213213457
+        },
+        {
+          "number": 16,
+          "clock": {
+            "id": "pair095",
+            "hs": 0.6834838138438317,
+            "failed": false,
+            "kl": 6.715049309790022e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929739751528
+          },
+          "pizza": {
+            "id": "pair096",
+            "hs": 0.911315899953485,
+            "failed": false,
+            "kl": 0.03858772450790581,
+            "accuracy": 1.0,
+            "q": 0.0010557024230657135
+          },
+          "delta": -0.22783208610965333
+        },
+        {
+          "number": 17,
+          "clock": {
+            "id": "pair101",
+            "hs": 0.634603332341961,
+            "failed": false,
+            "kl": 7.808495656274773e-07,
+            "accuracy": 1.0,
+            "q": 0.9353060016524027
+          },
+          "pizza": {
+            "id": "pair102",
+            "hs": 0.888140374615805,
+            "failed": false,
+            "kl": 0.03858767142360408,
+            "accuracy": 1.0,
+            "q": 0.0009546243550209771
+          },
+          "delta": -0.253537042273844
+        },
+        {
+          "number": 18,
+          "clock": {
+            "id": "pair105",
+            "hs": 0.6346033311124514,
+            "failed": false,
+            "kl": 7.808495959923246e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013511
+          },
+          "pizza": {
+            "id": "pair106",
+            "hs": 0.8877015823466795,
+            "failed": false,
+            "kl": 0.03858794328922909,
+            "accuracy": 1.0,
+            "q": 0.0025792348734019616
+          },
+          "delta": -0.25309825123422813
+        },
+        {
+          "number": 19,
+          "clock": {
+            "id": "pair112",
+            "hs": 0.6346033311125054,
+            "failed": false,
+            "kl": 7.808495959907384e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018119
+          },
+          "pizza": {
+            "id": "pair111",
+            "hs": 0.8880586682501854,
+            "failed": false,
+            "kl": 0.03858767233910098,
+            "accuracy": 1.0,
+            "q": 0.001030465538503109
+          },
+          "delta": -0.25345533713768
+        },
+        {
+          "number": 20,
+          "clock": {
+            "id": "pair119",
+            "hs": 0.6441820087638118,
+            "failed": false,
+            "kl": 7.724935255455298e-07,
+            "accuracy": 1.0,
+            "q": 0.920609499247487
+          },
+          "pizza": {
+            "id": "pair120",
+            "hs": 0.8877015820577084,
+            "failed": false,
+            "kl": 0.04263046151328572,
+            "accuracy": 1.0,
+            "q": 0.06902516366441133
+          },
+          "delta": -0.24351957329389662
+        },
+        {
+          "number": 21,
+          "clock": {
+            "id": "pair121",
+            "hs": 0.6346033311124514,
+            "failed": false,
+            "kl": 7.808495959923258e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013511
+          },
+          "pizza": {
+            "id": "pair122",
+            "hs": 0.8877015801305258,
+            "failed": false,
+            "kl": 0.03858783273094762,
+            "accuracy": 1.0,
+            "q": 0.0025817036593899128
+          },
+          "delta": -0.25309824901807443
+        },
+        {
+          "number": 22,
+          "clock": {
+            "id": "pair130",
+            "hs": 0.6346033311125066,
+            "failed": false,
+            "kl": 7.808495959907372e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018119
+          },
+          "pizza": {
+            "id": "pair129",
+            "hs": 0.8881092937642553,
+            "failed": false,
+            "kl": 0.03858766747182024,
+            "accuracy": 1.0,
+            "q": 0.0009596979045189135
+          },
+          "delta": -0.25350596265174874
+        },
+        {
+          "number": 23,
+          "clock": {
+            "id": "pair133",
+            "hs": 0.6345427168130644,
+            "failed": false,
+            "kl": 7.810766924886364e-07,
+            "accuracy": 1.0,
+            "q": 0.8895619607220928
+          },
+          "pizza": {
+            "id": "pair134",
+            "hs": 0.8881069597939785,
+            "failed": false,
+            "kl": 0.03858773639036989,
+            "accuracy": 1.0,
+            "q": 0.001053724056248564
+          },
+          "delta": -0.25356424298091407
+        },
+        {
+          "number": 24,
+          "clock": {
+            "id": "pair140",
+            "hs": 0.6834838125935221,
+            "failed": false,
+            "kl": 6.715049566968192e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929484755427
+          },
+          "pizza": {
+            "id": "pair139",
+            "hs": 0.8877015820577084,
+            "failed": false,
+            "kl": 0.03858794437603205,
+            "accuracy": 1.0,
+            "q": 0.002579596112765057
+          },
+          "delta": -0.20421776946418635
+        },
+        {
+          "number": 25,
+          "clock": {
+            "id": "pair148",
+            "hs": 0.6346033311124525,
+            "failed": false,
+            "kl": 7.808495959923246e-07,
+            "accuracy": 1.0,
+            "q": 0.935305991501351
+          },
+          "pizza": {
+            "id": "pair147",
+            "hs": 0.9104973928865457,
+            "failed": false,
+            "kl": 0.038587733949573814,
+            "accuracy": 1.0,
+            "q": 0.0010528229893450643
+          },
+          "delta": -0.27589406177409326
+        },
+        {
+          "number": 26,
+          "clock": {
+            "id": "pair155",
+            "hs": 0.8807375230229614,
+            "failed": false,
+            "kl": 7.82363311724884e-07,
+            "accuracy": 1.0,
+            "q": 0.9280844301785525
+          },
+          "pizza": {
+            "id": "pair156",
+            "hs": 0.8877015801443559,
+            "failed": false,
+            "kl": 0.03858783273581402,
+            "accuracy": 1.0,
+            "q": 0.0025816790723641164
+          },
+          "delta": -0.0069640571213944735
+        },
+        {
+          "number": 27,
+          "clock": {
+            "id": "pair157",
+            "hs": 0.6346033311124509,
+            "failed": false,
+            "kl": 7.808495959923248e-07,
+            "accuracy": 1.0,
+            "q": 0.935305991501351
+          },
+          "pizza": {
+            "id": "pair158",
+            "hs": 0.888106962936698,
+            "failed": false,
+            "kl": 0.03858790591829923,
+            "accuracy": 1.0,
+            "q": 0.001055702423065674
+          },
+          "delta": -0.25350363182424707
+        },
+        {
+          "number": 28,
+          "clock": {
+            "id": "pair164",
+            "hs": 0.6346033311125066,
+            "failed": false,
+            "kl": 7.808495959907372e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018116
+          },
+          "pizza": {
+            "id": "pair163",
+            "hs": 0.8881403724661471,
+            "failed": false,
+            "kl": 0.03858767182880941,
+            "accuracy": 1.0,
+            "q": 0.0009552342044807233
+          },
+          "delta": -0.2535370413536405
+        },
+        {
+          "number": 29,
+          "clock": {
+            "id": "pair169",
+            "hs": 0.6346033311124525,
+            "failed": false,
+            "kl": 7.808495959923246e-07,
+            "accuracy": 1.0,
+            "q": 0.935305991501351
+          },
+          "pizza": {
+            "id": "pair170",
+            "hs": 0.8880586682503934,
+            "failed": false,
+            "kl": 0.03858767244240322,
+            "accuracy": 1.0,
+            "q": 0.0010304655385032031
+          },
+          "delta": -0.2534553371379409
+        },
+        {
+          "number": 30,
+          "clock": {
+            "id": "pair176",
+            "hs": 0.634542732082184,
+            "failed": false,
+            "kl": 7.810676476099219e-07,
+            "accuracy": 1.0,
+            "q": 0.8895024262327694
+          },
+          "pizza": {
+            "id": "pair175",
+            "hs": 0.8887893020315588,
+            "failed": false,
+            "kl": 0.03858811240020316,
+            "accuracy": 1.0,
+            "q": 0.0011389730725228388
+          },
+          "delta": -0.2542465699493748
+        },
+        {
+          "number": 31,
+          "clock": {
+            "id": "pair184",
+            "hs": 0.7270232374401843,
+            "failed": false,
+            "kl": 7.808495959907381e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018125
+          },
+          "pizza": {
+            "id": "pair183",
+            "hs": 0.8878072579422375,
+            "failed": false,
+            "kl": 0.03858775565735996,
+            "accuracy": 1.0,
+            "q": 0.002037330097264557
+          },
+          "delta": -0.1607840205020532
+        },
+        {
+          "number": 32,
+          "clock": {
+            "id": "pair192",
+            "hs": 0.6346033311125053,
+            "failed": false,
+            "kl": 7.808495959907372e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915018119
+          },
+          "pizza": {
+            "id": "pair191",
+            "hs": 0.8870926906082901,
+            "failed": false,
+            "kl": 0.038591559682738044,
+            "accuracy": 1.0,
+            "q": 0.010408564842075741
+          },
+          "delta": -0.25248935949578477
+        },
+        {
+          "number": 33,
+          "clock": {
+            "id": "pair194",
+            "hs": 0.6834838125935216,
+            "failed": false,
+            "kl": 6.715049566968123e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929484755454
+          },
+          "pizza": {
+            "id": "pair193",
+            "hs": 0.8877015803563207,
+            "failed": false,
+            "kl": 0.038587843204487444,
+            "accuracy": 1.0,
+            "q": 0.002581424770141881
+          },
+          "delta": -0.2042177677627991
+        },
+        {
+          "number": 34,
+          "clock": {
+            "id": "pair201",
+            "hs": 0.6387053034116981,
+            "failed": false,
+            "kl": 7.82169219152865e-07,
+            "accuracy": 1.0,
+            "q": 0.943215720377532
+          },
+          "pizza": {
+            "id": "pair202",
+            "hs": 0.8880586682501277,
+            "failed": false,
+            "kl": 0.03883148301018423,
+            "accuracy": 1.0,
+            "q": 0.0010304655385031639
+          },
+          "delta": -0.24935336483842963
+        },
+        {
+          "number": 35,
+          "clock": {
+            "id": "pair210",
+            "hs": 0.6834838125935822,
+            "failed": false,
+            "kl": 6.715049566956285e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929484766841
+          },
+          "pizza": {
+            "id": "pair209",
+            "hs": 0.8877015829362053,
+            "failed": false,
+            "kl": 0.03858805938512892,
+            "accuracy": 1.0,
+            "q": 0.002581794258874024
+          },
+          "delta": -0.20421777034262312
+        },
+        {
+          "number": 36,
+          "clock": {
+            "id": "pair213",
+            "hs": 0.6346033311124519,
+            "failed": false,
+            "kl": 7.808495959923169e-07,
+            "accuracy": 1.0,
+            "q": 0.9353059915013534
+          },
+          "pizza": {
+            "id": "pair214",
+            "hs": 0.8877015829362135,
+            "failed": false,
+            "kl": 0.0385880593851341,
+            "accuracy": 1.0,
+            "q": 0.002581794258874032
+          },
+          "delta": -0.25309825182376156
+        },
+        {
+          "number": 37,
+          "clock": {
+            "id": "pair219",
+            "hs": 0.6834838138438317,
+            "failed": false,
+            "kl": 6.715049309790033e-07,
+            "accuracy": 1.0,
+            "q": 0.9269929739751528
+          },
+          "pizza": {
+            "id": "pair220",
+            "hs": 0.8870940663288147,
+            "failed": false,
+            "kl": 0.03859766232576873,
+            "accuracy": 1.0,
+            "q": 0.007510500075866884
+          },
+          "delta": -0.203610252484983
+        },
+        {
+          "number": 38,
+          "clock": {
+            "id": "pair227",
+            "hs": 0.6329500417649635,
+            "failed": false,
+            "kl": 7.795668338127504e-07,
+            "accuracy": 1.0,
+            "q": 0.9592973034347688
+          },
+          "pizza": {
+            "id": "pair228",
+            "hs": 0.888106959793828,
+            "failed": false,
+            "kl": 0.03858773628954534,
+            "accuracy": 1.0,
+            "q": 0.0010537240562488047
+          },
+          "delta": -0.25515691802886453
+        },
+        {
+          "number": 39,
+          "clock": {
+            "id": "pair229",
+            "hs": 0.6365100948440051,
+            "failed": false,
+            "kl": 7.783360747644853e-07,
+            "accuracy": 1.0,
+            "q": 0.9381704248553245
+          },
+          "pizza": {
+            "id": "pair230",
+            "hs": 0.8876365159953798,
+            "failed": false,
+            "kl": 0.03858773628954079,
+            "accuracy": 1.0,
+            "q": 0.0010537240562484972
+          },
+          "delta": -0.25112642115137473
+        },
+        {
+          "number": 40,
+          "clock": {
+            "id": "pair235",
+            "hs": 0.7213292003372542,
+            "failed": false,
+            "kl": 7.808495959908206e-07,
+            "accuracy": 1.0,
+            "q": 0.935305991501935
+          },
+          "pizza": {
+            "id": "pair236",
+            "hs": 0.9107690754948973,
+            "failed": false,
+            "kl": 0.03858794339005422,
+            "accuracy": 1.0,
+            "q": 0.0025792348734019485
+          },
+          "delta": -0.18943987515764305
+        }
+      ]
+    },
+    "T1": {
+      "delta": -0.2175701570286212,
+      "p": 1.0,
+      "adjusted_p": 1.0,
+      "ci": [
+        -0.24455085945196842,
+        -0.16798525992805866
+      ],
+      "manipulation_passed": true,
+      "arms": {
+        "clock": {
+          "n": 40,
+          "failures": 0,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.6954874497832556
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 2.519756984299036e-07
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 1.0
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.39693012954293483
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.014688801187335336
+            },
+            "distance_irrelevance": {
+              "n": 40,
+              "mean": 0.9414299212039283
+            },
+            "gradient_symmetricity": {
+              "n": 40,
+              "mean": 0.02813716182629579
+            }
+          },
+          "q_defined": 40,
+          "sides": {
+            "clock": 40
+          },
+          "expected_side": 40
+        },
+        "pizza": {
+          "n": 40,
+          "failures": 1,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.9130576068118768
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 0.17721252463177858
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 0.9752212389380531
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.5620683406064517
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.24556039903086715
+            },
+            "distance_irrelevance": {
+              "n": 39,
+              "mean": 0.001432944100505871
+            },
+            "gradient_symmetricity": {
+              "n": 39,
+              "mean": -0.5675152777708755
+            }
+          },
+          "q_defined": 39,
+          "sides": {
+            "undefined": 1,
+            "pizza": 39
+          },
+          "expected_side": 39
+        }
+      },
+      "verdict": "nonpositive",
+      "pairs": [
+        {
+          "number": 1,
+          "clock": {
+            "id": "pair002",
+            "hs": 0.6901580365091696,
+            "failed": false,
+            "kl": 2.5187347866853675e-07,
+            "accuracy": 1.0,
+            "q": 0.9407842218306414
+          },
+          "pizza": {
+            "id": "pair001",
+            "hs": 0.0,
+            "failed": true,
+            "kl": 4.7273854292384065,
+            "accuracy": 0.008849557522123894,
+            "q": null
+          },
+          "delta": 0.6901580365091696
+        },
+        {
+          "number": 2,
+          "clock": {
+            "id": "pair008",
+            "hs": 0.7566366638994985,
+            "failed": false,
+            "kl": 2.520415174407728e-07,
+            "accuracy": 1.0,
+            "q": 0.943557380762704
+          },
+          "pizza": {
+            "id": "pair007",
+            "hs": 0.9369978042179631,
+            "failed": false,
+            "kl": 0.06053298156417239,
+            "accuracy": 1.0,
+            "q": 0.0005912129724242237
+          },
+          "delta": -0.18036114031846462
+        },
+        {
+          "number": 3,
+          "clock": {
+            "id": "pair016",
+            "hs": 0.6901598959617562,
+            "failed": false,
+            "kl": 2.519060926994173e-07,
+            "accuracy": 1.0,
+            "q": 0.9401078959414575
+          },
+          "pizza": {
+            "id": "pair015",
+            "hs": 0.9335790120329438,
+            "failed": false,
+            "kl": 0.060537863627589776,
+            "accuracy": 1.0,
+            "q": 0.009552756653205286
+          },
+          "delta": -0.2434191160711876
+        },
+        {
+          "number": 4,
+          "clock": {
+            "id": "pair021",
+            "hs": 0.6901443960389075,
+            "failed": false,
+            "kl": 2.5164840821804497e-07,
+            "accuracy": 1.0,
+            "q": 0.9313767720129997
+          },
+          "pizza": {
+            "id": "pair022",
+            "hs": 0.9351926166580017,
+            "failed": false,
+            "kl": 0.060533311024337344,
+            "accuracy": 1.0,
+            "q": 0.002368914159637775
+          },
+          "delta": -0.24504822061909415
+        },
+        {
+          "number": 5,
+          "clock": {
+            "id": "pair029",
+            "hs": 0.6901279413635296,
+            "failed": false,
+            "kl": 2.523054596855601e-07,
+            "accuracy": 1.0,
+            "q": 0.9214613920670591
+          },
+          "pizza": {
+            "id": "pair030",
+            "hs": 0.9369978035143235,
+            "failed": false,
+            "kl": 0.06053291132161913,
+            "accuracy": 1.0,
+            "q": 0.0005911668778873305
+          },
+          "delta": -0.24686986215079387
+        },
+        {
+          "number": 6,
+          "clock": {
+            "id": "pair033",
+            "hs": 0.6901279413635296,
+            "failed": false,
+            "kl": 2.523054596855601e-07,
+            "accuracy": 1.0,
+            "q": 0.9214613920670592
+          },
+          "pizza": {
+            "id": "pair034",
+            "hs": 0.9370146946049728,
+            "failed": false,
+            "kl": 0.06053290997391906,
+            "accuracy": 1.0,
+            "q": 0.00037819252696146184
+          },
+          "delta": -0.24688675324144316
+        },
+        {
+          "number": 7,
+          "clock": {
+            "id": "pair038",
+            "hs": 0.6901639329928195,
+            "failed": false,
+            "kl": 2.5204151744077823e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627019
+          },
+          "pizza": {
+            "id": "pair037",
+            "hs": 0.9362693973859472,
+            "failed": false,
+            "kl": 0.06053331102433138,
+            "accuracy": 1.0,
+            "q": 0.002368914159637752
+          },
+          "delta": -0.24610546439312764
+        },
+        {
+          "number": 8,
+          "clock": {
+            "id": "pair043",
+            "hs": 0.6901444053955826,
+            "failed": false,
+            "kl": 2.5164002066765113e-07,
+            "accuracy": 1.0,
+            "q": 0.9301696901858598
+          },
+          "pizza": {
+            "id": "pair044",
+            "hs": 0.9362693934541532,
+            "failed": false,
+            "kl": 0.060533462440480905,
+            "accuracy": 1.0,
+            "q": 0.0023700979514347065
+          },
+          "delta": -0.24612498805857053
+        },
+        {
+          "number": 9,
+          "clock": {
+            "id": "pair054",
+            "hs": 0.6901580365091506,
+            "failed": false,
+            "kl": 2.518734786678345e-07,
+            "accuracy": 1.0,
+            "q": 0.9407842218306052
+          },
+          "pizza": {
+            "id": "pair053",
+            "hs": 0.9359233668156711,
+            "failed": false,
+            "kl": 0.06053289710904888,
+            "accuracy": 1.0,
+            "q": 0.0005912129724242106
+          },
+          "delta": -0.24576533030652048
+        },
+        {
+          "number": 10,
+          "clock": {
+            "id": "pair060",
+            "hs": 0.7566366638994982,
+            "failed": false,
+            "kl": 2.5204151744077913e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627037
+          },
+          "pizza": {
+            "id": "pair059",
+            "hs": 0.9362693934541092,
+            "failed": false,
+            "kl": 0.06053346244048685,
+            "accuracy": 1.0,
+            "q": 0.0023700979514347034
+          },
+          "delta": -0.17963272955461096
+        },
+        {
+          "number": 11,
+          "clock": {
+            "id": "pair066",
+            "hs": 0.6901639329928818,
+            "failed": false,
+            "kl": 2.520415174400423e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632607
+          },
+          "pizza": {
+            "id": "pair065",
+            "hs": 0.9362693973859019,
+            "failed": false,
+            "kl": 0.06053331102433729,
+            "accuracy": 1.0,
+            "q": 0.0023689141596377958
+          },
+          "delta": -0.24610546439302006
+        },
+        {
+          "number": 12,
+          "clock": {
+            "id": "pair068",
+            "hs": 0.6901639329928809,
+            "failed": false,
+            "kl": 2.520415174400921e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632304
+          },
+          "pizza": {
+            "id": "pair067",
+            "hs": 0.9362693973859472,
+            "failed": false,
+            "kl": 0.06053331102433138,
+            "accuracy": 1.0,
+            "q": 0.002368914159637752
+          },
+          "delta": -0.24610546439306624
+        },
+        {
+          "number": 13,
+          "clock": {
+            "id": "pair074",
+            "hs": 0.6901580365091696,
+            "failed": false,
+            "kl": 2.518734786685376e-07,
+            "accuracy": 1.0,
+            "q": 0.9407842218306276
+          },
+          "pizza": {
+            "id": "pair073",
+            "hs": 0.9370146954126506,
+            "failed": false,
+            "kl": 0.060532976814499095,
+            "accuracy": 1.0,
+            "q": 0.0003782756845121233
+          },
+          "delta": -0.24685665890348096
+        },
+        {
+          "number": 14,
+          "clock": {
+            "id": "pair084",
+            "hs": 0.6901559960855153,
+            "failed": false,
+            "kl": 2.517629669403271e-07,
+            "accuracy": 1.0,
+            "q": 0.9480377097364502
+          },
+          "pizza": {
+            "id": "pair083",
+            "hs": 0.936997804217469,
+            "failed": false,
+            "kl": 0.060532981695696125,
+            "accuracy": 1.0,
+            "q": 0.0005912129724242316
+          },
+          "delta": -0.24684180813195378
+        },
+        {
+          "number": 15,
+          "clock": {
+            "id": "pair090",
+            "hs": 0.7045099549114541,
+            "failed": false,
+            "kl": 2.5227075512476076e-07,
+            "accuracy": 1.0,
+            "q": 0.9519795551131855
+          },
+          "pizza": {
+            "id": "pair089",
+            "hs": 0.9362693911059404,
+            "failed": false,
+            "kl": 0.06053333203623381,
+            "accuracy": 1.0,
+            "q": 0.002369918974218913
+          },
+          "delta": -0.23175943619448636
+        },
+        {
+          "number": 16,
+          "clock": {
+            "id": "pair091",
+            "hs": 0.6901166537367502,
+            "failed": false,
+            "kl": 2.519632287657477e-07,
+            "accuracy": 1.0,
+            "q": 0.9085208890374523
+          },
+          "pizza": {
+            "id": "pair092",
+            "hs": 0.9351948384509159,
+            "failed": false,
+            "kl": 0.06053317646344477,
+            "accuracy": 1.0,
+            "q": 0.002324765062656158
+          },
+          "delta": -0.24507818471416565
+        },
+        {
+          "number": 17,
+          "clock": {
+            "id": "pair099",
+            "hs": 0.6901639329928179,
+            "failed": false,
+            "kl": 2.5204151744077834e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627019
+          },
+          "pizza": {
+            "id": "pair100",
+            "hs": 0.9367550694349731,
+            "failed": false,
+            "kl": 0.06053300927618854,
+            "accuracy": 1.0,
+            "q": 0.0015150966341638998
+          },
+          "delta": -0.24659113644215525
+        },
+        {
+          "number": 18,
+          "clock": {
+            "id": "pair103",
+            "hs": 0.689644524298841,
+            "failed": false,
+            "kl": 2.516201549168814e-07,
+            "accuracy": 1.0,
+            "q": 0.9977472341075719
+          },
+          "pizza": {
+            "id": "pair104",
+            "hs": 0.936848937694228,
+            "failed": false,
+            "kl": 0.06053294442138613,
+            "accuracy": 1.0,
+            "q": 0.000981498756331902
+          },
+          "delta": -0.2472044133953869
+        },
+        {
+          "number": 19,
+          "clock": {
+            "id": "pair110",
+            "hs": 0.6901639329928807,
+            "failed": false,
+            "kl": 2.520415174400423e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632607
+          },
+          "pizza": {
+            "id": "pair109",
+            "hs": 0.9370147003084955,
+            "failed": false,
+            "kl": 0.060533506084394104,
+            "accuracy": 1.0,
+            "q": 0.0003782756845119664
+          },
+          "delta": -0.24685076731561484
+        },
+        {
+          "number": 20,
+          "clock": {
+            "id": "pair115",
+            "hs": 0.6901640568872262,
+            "failed": false,
+            "kl": 2.5204472399647963e-07,
+            "accuracy": 1.0,
+            "q": 0.9435584064472093
+          },
+          "pizza": {
+            "id": "pair116",
+            "hs": 0.9362693973859458,
+            "failed": false,
+            "kl": 0.06053331102433146,
+            "accuracy": 1.0,
+            "q": 0.002368914159637711
+          },
+          "delta": -0.24610534049871968
+        },
+        {
+          "number": 21,
+          "clock": {
+            "id": "pair126",
+            "hs": 0.6901559960855138,
+            "failed": false,
+            "kl": 2.517629669399114e-07,
+            "accuracy": 1.0,
+            "q": 0.9480377097364556
+          },
+          "pizza": {
+            "id": "pair125",
+            "hs": 0.936269389276945,
+            "failed": false,
+            "kl": 0.06053301103522926,
+            "accuracy": 1.0,
+            "q": 0.002370097951434674
+          },
+          "delta": -0.24611339319143122
+        },
+        {
+          "number": 22,
+          "clock": {
+            "id": "pair132",
+            "hs": 0.6901639329928179,
+            "failed": false,
+            "kl": 2.5204151744077845e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627038
+          },
+          "pizza": {
+            "id": "pair131",
+            "hs": 0.9362693973859494,
+            "failed": false,
+            "kl": 0.060533311024525895,
+            "accuracy": 1.0,
+            "q": 0.0023689141596375386
+          },
+          "delta": -0.24610546439313152
+        },
+        {
+          "number": 23,
+          "clock": {
+            "id": "pair137",
+            "hs": 0.6901639342576363,
+            "failed": false,
+            "kl": 2.520415006946619e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573933364815
+          },
+          "pizza": {
+            "id": "pair138",
+            "hs": 0.9359233603803382,
+            "failed": false,
+            "kl": 0.06053293141774977,
+            "accuracy": 1.0,
+            "q": 0.0005906667154966513
+          },
+          "delta": -0.24575942612270185
+        },
+        {
+          "number": 24,
+          "clock": {
+            "id": "pair144",
+            "hs": 0.6901279413635275,
+            "failed": false,
+            "kl": 2.523054596856598e-07,
+            "accuracy": 1.0,
+            "q": 0.9214613920670209
+          },
+          "pizza": {
+            "id": "pair143",
+            "hs": 0.935921272883265,
+            "failed": false,
+            "kl": 0.06053291000012689,
+            "accuracy": 1.0,
+            "q": 0.0005453634680889416
+          },
+          "delta": -0.24579333151973748
+        },
+        {
+          "number": 25,
+          "clock": {
+            "id": "pair150",
+            "hs": 0.6901639342273626,
+            "failed": false,
+            "kl": 2.5204150109609665e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573930354801
+          },
+          "pizza": {
+            "id": "pair149",
+            "hs": 0.9369978217745708,
+            "failed": false,
+            "kl": 0.060532910000126845,
+            "accuracy": 1.0,
+            "q": 0.0005453634680887297
+          },
+          "delta": -0.24683388754720825
+        },
+        {
+          "number": 26,
+          "clock": {
+            "id": "pair151",
+            "hs": 0.6901444044524322,
+            "failed": false,
+            "kl": 2.5164043850243924e-07,
+            "accuracy": 1.0,
+            "q": 0.9301946885610504
+          },
+          "pizza": {
+            "id": "pair152",
+            "hs": 0.9368471620621057,
+            "failed": false,
+            "kl": 0.0605335492264888,
+            "accuracy": 1.0,
+            "q": 0.0010516493462992159
+          },
+          "delta": -0.24670275760967353
+        },
+        {
+          "number": 27,
+          "clock": {
+            "id": "pair159",
+            "hs": 0.6901559960855126,
+            "failed": false,
+            "kl": 2.5176296693991147e-07,
+            "accuracy": 1.0,
+            "q": 0.9480377097364553
+          },
+          "pizza": {
+            "id": "pair160",
+            "hs": 0.9369978217742553,
+            "failed": false,
+            "kl": 0.06053291000013285,
+            "accuracy": 1.0,
+            "q": 0.0005453634680887494
+          },
+          "delta": -0.2468418256887427
+        },
+        {
+          "number": 28,
+          "clock": {
+            "id": "pair168",
+            "hs": 0.6901509766641257,
+            "failed": false,
+            "kl": 2.523497913423873e-07,
+            "accuracy": 1.0,
+            "q": 0.9435381081895163
+          },
+          "pizza": {
+            "id": "pair167",
+            "hs": 0.9359233668264294,
+            "failed": false,
+            "kl": 0.06053320707427664,
+            "accuracy": 1.0,
+            "q": 0.0005912129724240947
+          },
+          "delta": -0.24577239016230368
+        },
+        {
+          "number": 29,
+          "clock": {
+            "id": "pair171",
+            "hs": 0.6901639329928807,
+            "failed": false,
+            "kl": 2.5204151744004116e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632601
+          },
+          "pizza": {
+            "id": "pair172",
+            "hs": 0.9369978034454504,
+            "failed": false,
+            "kl": 0.06053294387290591,
+            "accuracy": 1.0,
+            "q": 0.0005909171931011008
+          },
+          "delta": -0.24683387045256966
+        },
+        {
+          "number": 30,
+          "clock": {
+            "id": "pair179",
+            "hs": 0.690139703274616,
+            "failed": false,
+            "kl": 2.5152615567697436e-07,
+            "accuracy": 1.0,
+            "q": 0.9299658580296265
+          },
+          "pizza": {
+            "id": "pair180",
+            "hs": 0.9377268462332689,
+            "failed": false,
+            "kl": 0.06053290686173412,
+            "accuracy": 1.0,
+            "q": 0.00034547835172599146
+          },
+          "delta": -0.2475871429586528
+        },
+        {
+          "number": 31,
+          "clock": {
+            "id": "pair181",
+            "hs": 0.6901641162138089,
+            "failed": false,
+            "kl": 2.520390923573975e-07,
+            "accuracy": 1.0,
+            "q": 0.9435591628505896
+          },
+          "pizza": {
+            "id": "pair182",
+            "hs": 0.9370187076290769,
+            "failed": false,
+            "kl": 0.060532899180904244,
+            "accuracy": 1.0,
+            "q": 0.0003313103299967591
+          },
+          "delta": -0.246854591415268
+        },
+        {
+          "number": 32,
+          "clock": {
+            "id": "pair188",
+            "hs": 0.6901639329928807,
+            "failed": false,
+            "kl": 2.520415174400415e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632608
+          },
+          "pizza": {
+            "id": "pair187",
+            "hs": 0.9370202933582474,
+            "failed": false,
+            "kl": 0.060532897382092596,
+            "accuracy": 1.0,
+            "q": 0.0003430505007700511
+          },
+          "delta": -0.24685636036536673
+        },
+        {
+          "number": 33,
+          "clock": {
+            "id": "pair196",
+            "hs": 0.6901639329928179,
+            "failed": false,
+            "kl": 2.5204151744077845e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627001
+          },
+          "pizza": {
+            "id": "pair195",
+            "hs": 0.9362693973859012,
+            "failed": false,
+            "kl": 0.06053331102433732,
+            "accuracy": 1.0,
+            "q": 0.0023689141596377524
+          },
+          "delta": -0.24610546439308334
+        },
+        {
+          "number": 34,
+          "clock": {
+            "id": "pair204",
+            "hs": 0.6901639342273627,
+            "failed": false,
+            "kl": 2.5204150109609665e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573930354818
+          },
+          "pizza": {
+            "id": "pair203",
+            "hs": 0.9359212587578614,
+            "failed": false,
+            "kl": 0.060532981603262766,
+            "accuracy": 1.0,
+            "q": 0.0005912129724243837
+          },
+          "delta": -0.2457573245304987
+        },
+        {
+          "number": 35,
+          "clock": {
+            "id": "pair206",
+            "hs": 0.6901639329928813,
+            "failed": false,
+            "kl": 2.520415174400415e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632625
+          },
+          "pizza": {
+            "id": "pair205",
+            "hs": 0.9368471620621032,
+            "failed": false,
+            "kl": 0.06053354922648869,
+            "accuracy": 1.0,
+            "q": 0.0010516493462991768
+          },
+          "delta": -0.2466832290692219
+        },
+        {
+          "number": 36,
+          "clock": {
+            "id": "pair211",
+            "hs": 0.7566366638995564,
+            "failed": false,
+            "kl": 2.520415174400414e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807632609
+          },
+          "pizza": {
+            "id": "pair212",
+            "hs": 0.9369978034454504,
+            "failed": false,
+            "kl": 0.06053294387290591,
+            "accuracy": 1.0,
+            "q": 0.0005909171931011013
+          },
+          "delta": -0.18036113954589394
+        },
+        {
+          "number": 37,
+          "clock": {
+            "id": "pair222",
+            "hs": 0.6901559960854525,
+            "failed": false,
+            "kl": 2.5176296694064855e-07,
+            "accuracy": 1.0,
+            "q": 0.9480377097348286
+          },
+          "pizza": {
+            "id": "pair221",
+            "hs": 0.9363921171836388,
+            "failed": false,
+            "kl": 0.06053351853056642,
+            "accuracy": 1.0,
+            "q": 0.0010516493462991488
+          },
+          "delta": -0.24623612109818627
+        },
+        {
+          "number": 38,
+          "clock": {
+            "id": "pair224",
+            "hs": 0.690163995209541,
+            "failed": false,
+            "kl": 2.5204312761206054e-07,
+            "accuracy": 1.0,
+            "q": 0.9435580161915522
+          },
+          "pizza": {
+            "id": "pair223",
+            "hs": 0.9365336703902191,
+            "failed": false,
+            "kl": 0.060533048659403677,
+            "accuracy": 1.0,
+            "q": 0.00221324784709878
+          },
+          "delta": -0.2463696751806781
+        },
+        {
+          "number": 39,
+          "clock": {
+            "id": "pair231",
+            "hs": 0.6901639329928181,
+            "failed": false,
+            "kl": 2.520415174407784e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627003
+          },
+          "pizza": {
+            "id": "pair232",
+            "hs": 0.9370146946484645,
+            "failed": false,
+            "kl": 0.06053289422720356,
+            "accuracy": 1.0,
+            "q": 0.00037827568451191494
+          },
+          "delta": -0.24685076165564646
+        },
+        {
+          "number": 40,
+          "clock": {
+            "id": "pair237",
+            "hs": 0.6901639329928182,
+            "failed": false,
+            "kl": 2.520415174407732e-07,
+            "accuracy": 1.0,
+            "q": 0.9435573807627038
+          },
+          "pizza": {
+            "id": "pair238",
+            "hs": 0.9369978146509771,
+            "failed": false,
+            "kl": 0.060851951421446546,
+            "accuracy": 1.0,
+            "q": 0.0005912129724243086
+          },
+          "delta": -0.2468338816581589
+        }
+      ]
+    },
+    "T2": {
+      "delta": -0.2350204099916387,
+      "p": 1.0,
+      "adjusted_p": 1.0,
+      "ci": [
+        -0.26635568977759605,
+        -0.18210734941687007
+      ],
+      "manipulation_passed": true,
+      "arms": {
+        "clock": {
+          "n": 40,
+          "failures": 0,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.6895970737598455
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 5.9290947005369905e-06
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 1.0
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.40961375519968185
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.0526508436489997
+            },
+            "distance_irrelevance": {
+              "n": 40,
+              "mean": 0.9267822465598526
+            },
+            "gradient_symmetricity": {
+              "n": 40,
+              "mean": 0.035359749669580914
+            }
+          },
+          "q_defined": 40,
+          "sides": {
+            "clock": 40
+          },
+          "expected_side": 40
+        },
+        "pizza": {
+          "n": 40,
+          "failures": 1,
+          "metrics": {
+            "hs": {
+              "n": 40,
+              "mean": 0.9246174837514841
+            },
+            "kl_out": {
+              "n": 40,
+              "mean": 0.1277468113845507
+            },
+            "accuracy": {
+              "n": 40,
+              "mean": 0.9752212389380531
+            },
+            "matched_neuron_corr": {
+              "n": 40,
+              "mean": 0.765329766726619
+            },
+            "centred_logit_fvu": {
+              "n": 40,
+              "mean": 0.24717049694701818
+            },
+            "distance_irrelevance": {
+              "n": 39,
+              "mean": 0.010683198916443131
+            },
+            "gradient_symmetricity": {
+              "n": 39,
+              "mean": -0.7781288831422344
+            }
+          },
+          "q_defined": 39,
+          "sides": {
+            "undefined": 1,
+            "pizza": 39
+          },
+          "expected_side": 39
+        }
+      },
+      "verdict": "nonpositive",
+      "pairs": [
+        {
+          "number": 1,
+          "clock": {
+            "id": "pair006",
+            "hs": 0.6820118077680378,
+            "failed": false,
+            "kl": 5.810937256192504e-06,
+            "accuracy": 1.0,
+            "q": 0.8193783802539628
+          },
+          "pizza": {
+            "id": "pair005",
+            "hs": 0.0,
+            "failed": true,
+            "kl": 4.727376072199709,
+            "accuracy": 0.008849557522123894,
+            "q": null
+          },
+          "delta": 0.6820118077680378
+        },
+        {
+          "number": 2,
+          "clock": {
+            "id": "pair009",
+            "hs": 0.7727106897197564,
+            "failed": false,
+            "kl": 5.844895085059699e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641431802504
+          },
+          "pizza": {
+            "id": "pair010",
+            "hs": 0.9485781435530961,
+            "failed": false,
+            "kl": 0.009181277454186888,
+            "accuracy": 1.0,
+            "q": 0.0013940817747087758
+          },
+          "delta": -0.17586745383333968
+        },
+        {
+          "number": 3,
+          "clock": {
+            "id": "pair017",
+            "hs": 0.6821277807398567,
+            "failed": false,
+            "kl": 5.844895080351416e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641464321572
+          },
+          "pizza": {
+            "id": "pair018",
+            "hs": 0.9484929817077399,
+            "failed": false,
+            "kl": 0.009182074164772255,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126063
+          },
+          "delta": -0.2663652009678832
+        },
+        {
+          "number": 4,
+          "clock": {
+            "id": "pair023",
+            "hs": 0.6821428459289081,
+            "failed": false,
+            "kl": 5.8305762176622546e-06,
+            "accuracy": 1.0,
+            "q": 0.899271746659872
+          },
+          "pizza": {
+            "id": "pair024",
+            "hs": 0.9480779375767668,
+            "failed": false,
+            "kl": 0.009181339162005607,
+            "accuracy": 1.0,
+            "q": 0.0024194433258675338
+          },
+          "delta": -0.2659350916478588
+        },
+        {
+          "number": 5,
+          "clock": {
+            "id": "pair027",
+            "hs": 0.6820118145459088,
+            "failed": false,
+            "kl": 5.810891728783971e-06,
+            "accuracy": 1.0,
+            "q": 0.8196090132685656
+          },
+          "pizza": {
+            "id": "pair028",
+            "hs": 0.9484929462770335,
+            "failed": false,
+            "kl": 0.00918126131910094,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126255
+          },
+          "delta": -0.26648113173112475
+        },
+        {
+          "number": 6,
+          "clock": {
+            "id": "pair031",
+            "hs": 0.6815664273414729,
+            "failed": false,
+            "kl": 5.831249817675229e-06,
+            "accuracy": 1.0,
+            "q": 0.996416886843908
+          },
+          "pizza": {
+            "id": "pair032",
+            "hs": 0.9485781435532207,
+            "failed": false,
+            "kl": 0.009181277496977036,
+            "accuracy": 1.0,
+            "q": 0.0013940817747089584
+          },
+          "delta": -0.2670117162117478
+        },
+        {
+          "number": 7,
+          "clock": {
+            "id": "pair039",
+            "hs": 0.6821277793718608,
+            "failed": false,
+            "kl": 5.8448952516373325e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743130183
+          },
+          "pizza": {
+            "id": "pair040",
+            "hs": 0.9484929817078417,
+            "failed": false,
+            "kl": 0.009182074164774137,
+            "accuracy": 1.0,
+            "q": 0.0015999263858129241
+          },
+          "delta": -0.26636520233598093
+        },
+        {
+          "number": 8,
+          "clock": {
+            "id": "pair047",
+            "hs": 0.6749360773964526,
+            "failed": false,
+            "kl": 9.487116533509153e-06,
+            "accuracy": 1.0,
+            "q": 0.9478043721870807
+          },
+          "pizza": {
+            "id": "pair048",
+            "hs": 0.9484929817077411,
+            "failed": false,
+            "kl": 0.009182074164772257,
+            "accuracy": 1.0,
+            "q": 0.0015999263858129597
+          },
+          "delta": -0.27355690431128854
+        },
+        {
+          "number": 9,
+          "clock": {
+            "id": "pair049",
+            "hs": 0.682127780739857,
+            "failed": false,
+            "kl": 5.8448950803514175e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641464321564
+          },
+          "pizza": {
+            "id": "pair050",
+            "hs": 0.9484929557846168,
+            "failed": false,
+            "kl": 0.009181479433300471,
+            "accuracy": 1.0,
+            "q": 0.001599926385812768
+          },
+          "delta": -0.26636517504475976
+        },
+        {
+          "number": 10,
+          "clock": {
+            "id": "pair056",
+            "hs": 0.6820161397842193,
+            "failed": false,
+            "kl": 6.212805631325721e-06,
+            "accuracy": 1.0,
+            "q": 0.9989359501963534
+          },
+          "pizza": {
+            "id": "pair055",
+            "hs": 0.9484929471567339,
+            "failed": false,
+            "kl": 0.009181282174203737,
+            "accuracy": 1.0,
+            "q": 0.0015998737444378654
+          },
+          "delta": -0.26647680737251467
+        },
+        {
+          "number": 11,
+          "clock": {
+            "id": "pair064",
+            "hs": 0.6821277793718613,
+            "failed": false,
+            "kl": 5.8448952516373325e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743130183
+          },
+          "pizza": {
+            "id": "pair063",
+            "hs": 0.9480779258507755,
+            "failed": false,
+            "kl": 0.009181384661014874,
+            "accuracy": 1.0,
+            "q": 0.0025013305767591964
+          },
+          "delta": -0.26595014647891424
+        },
+        {
+          "number": 12,
+          "clock": {
+            "id": "pair069",
+            "hs": 0.6820902015758326,
+            "failed": false,
+            "kl": 5.8318236440653685e-06,
+            "accuracy": 1.0,
+            "q": 0.9413426819154951
+          },
+          "pizza": {
+            "id": "pair070",
+            "hs": 0.9490077011431856,
+            "failed": false,
+            "kl": 0.009181249150978687,
+            "accuracy": 1.0,
+            "q": 0.00034224248250953356
+          },
+          "delta": -0.266917499567353
+        },
+        {
+          "number": 13,
+          "clock": {
+            "id": "pair075",
+            "hs": 0.6821277793718609,
+            "failed": false,
+            "kl": 5.844895251637338e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743130183
+          },
+          "pizza": {
+            "id": "pair076",
+            "hs": 0.9480779258507637,
+            "failed": false,
+            "kl": 0.009181384661015146,
+            "accuracy": 1.0,
+            "q": 0.0025013305767592315
+          },
+          "delta": -0.2659501464789028
+        },
+        {
+          "number": 14,
+          "clock": {
+            "id": "pair082",
+            "hs": 0.6820118145459894,
+            "failed": false,
+            "kl": 5.810891728783429e-06,
+            "accuracy": 1.0,
+            "q": 0.8196090132686938
+          },
+          "pizza": {
+            "id": "pair081",
+            "hs": 0.9484625347608259,
+            "failed": false,
+            "kl": 0.0091812467168113,
+            "accuracy": 1.0,
+            "q": 6.06101282146314e-06
+          },
+          "delta": -0.2664507202148365
+        },
+        {
+          "number": 15,
+          "clock": {
+            "id": "pair085",
+            "hs": 0.6821277793718611,
+            "failed": false,
+            "kl": 5.844895251637332e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743130185
+          },
+          "pizza": {
+            "id": "pair086",
+            "hs": 0.9484929817078375,
+            "failed": false,
+            "kl": 0.009182074207567769,
+            "accuracy": 1.0,
+            "q": 0.001599926385812791
+          },
+          "delta": -0.2663652023359764
+        },
+        {
+          "number": 16,
+          "clock": {
+            "id": "pair094",
+            "hs": 0.6821277793717958,
+            "failed": false,
+            "kl": 5.844895251644997e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142848
+          },
+          "pizza": {
+            "id": "pair093",
+            "hs": 0.9480779375767668,
+            "failed": false,
+            "kl": 0.00918133916200561,
+            "accuracy": 1.0,
+            "q": 0.0024194433258675502
+          },
+          "delta": -0.26595015820497103
+        },
+        {
+          "number": 17,
+          "clock": {
+            "id": "pair098",
+            "hs": 0.681566427341473,
+            "failed": false,
+            "kl": 5.831249817675235e-06,
+            "accuracy": 1.0,
+            "q": 0.9964168868439072
+          },
+          "pizza": {
+            "id": "pair097",
+            "hs": 0.9475326224239624,
+            "failed": false,
+            "kl": 0.009181384062569402,
+            "accuracy": 1.0,
+            "q": 0.0024957764220453365
+          },
+          "delta": -0.2659661950824894
+        },
+        {
+          "number": 18,
+          "clock": {
+            "id": "pair108",
+            "hs": 0.6821281694030095,
+            "failed": false,
+            "kl": 5.845026532140914e-06,
+            "accuracy": 1.0,
+            "q": 0.9442806721746466
+          },
+          "pizza": {
+            "id": "pair107",
+            "hs": 0.9484928978314732,
+            "failed": false,
+            "kl": 0.009181284857845988,
+            "accuracy": 1.0,
+            "q": 0.0015494723438375067
+          },
+          "delta": -0.2663647284284637
+        },
+        {
+          "number": 19,
+          "clock": {
+            "id": "pair113",
+            "hs": 0.6821579128142874,
+            "failed": false,
+            "kl": 5.841123618277192e-06,
+            "accuracy": 1.0,
+            "q": 0.9435964505712237
+          },
+          "pizza": {
+            "id": "pair114",
+            "hs": 0.9470767415143052,
+            "failed": false,
+            "kl": 0.009181887196509487,
+            "accuracy": 1.0,
+            "q": 0.006370444735137216
+          },
+          "delta": -0.2649188287000178
+        },
+        {
+          "number": 20,
+          "clock": {
+            "id": "pair118",
+            "hs": 0.6821277793717963,
+            "failed": false,
+            "kl": 5.844895251645002e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142856
+          },
+          "pizza": {
+            "id": "pair117",
+            "hs": 0.9485781390707256,
+            "failed": false,
+            "kl": 0.00918127866351598,
+            "accuracy": 1.0,
+            "q": 0.0014503027840179472
+          },
+          "delta": -0.2664503596989294
+        },
+        {
+          "number": 21,
+          "clock": {
+            "id": "pair124",
+            "hs": 0.6820905898063955,
+            "failed": false,
+            "kl": 5.8301847335722225e-06,
+            "accuracy": 1.0,
+            "q": 0.9298757954003104
+          },
+          "pizza": {
+            "id": "pair123",
+            "hs": 0.9467735679236466,
+            "failed": false,
+            "kl": 0.009182910264110448,
+            "accuracy": 1.0,
+            "q": 0.010097416791967807
+          },
+          "delta": -0.26468297811725117
+        },
+        {
+          "number": 22,
+          "clock": {
+            "id": "pair128",
+            "hs": 0.6821006743657194,
+            "failed": false,
+            "kl": 5.8392107564057715e-06,
+            "accuracy": 1.0,
+            "q": 0.9881112872247007
+          },
+          "pizza": {
+            "id": "pair127",
+            "hs": 0.9484957390383997,
+            "failed": false,
+            "kl": 0.009245539977811324,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126269
+          },
+          "delta": -0.26639506467268026
+        },
+        {
+          "number": 23,
+          "clock": {
+            "id": "pair136",
+            "hs": 0.6820909404312293,
+            "failed": false,
+            "kl": 5.855605297120349e-06,
+            "accuracy": 1.0,
+            "q": 0.9033850770420226
+          },
+          "pizza": {
+            "id": "pair135",
+            "hs": 0.94865508611388,
+            "failed": false,
+            "kl": 0.009181286052072487,
+            "accuracy": 1.0,
+            "q": 0.0009839241299196954
+          },
+          "delta": -0.26656414568265074
+        },
+        {
+          "number": 24,
+          "clock": {
+            "id": "pair142",
+            "hs": 0.6821277793718609,
+            "failed": false,
+            "kl": 5.844895251637331e-06,
+            "accuracy": 1.0,
+            "q": 0.944264174313019
+          },
+          "pizza": {
+            "id": "pair141",
+            "hs": 0.9484929557846153,
+            "failed": false,
+            "kl": 0.009181479433300437,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126234
+          },
+          "delta": -0.2663651764127545
+        },
+        {
+          "number": 25,
+          "clock": {
+            "id": "pair146",
+            "hs": 0.6821277793717955,
+            "failed": false,
+            "kl": 5.844895251644997e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142854
+          },
+          "pizza": {
+            "id": "pair145",
+            "hs": 0.946773560988624,
+            "failed": false,
+            "kl": 0.009183010779693461,
+            "accuracy": 1.0,
+            "q": 0.010093067628110226
+          },
+          "delta": -0.2646457816168285
+        },
+        {
+          "number": 26,
+          "clock": {
+            "id": "pair154",
+            "hs": 0.6821277793717955,
+            "failed": false,
+            "kl": 5.844895251644997e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142847
+          },
+          "pizza": {
+            "id": "pair153",
+            "hs": 0.9480779219971778,
+            "failed": false,
+            "kl": 0.009181341700876644,
+            "accuracy": 1.0,
+            "q": 0.0025015989065603917
+          },
+          "delta": -0.2659501426253823
+        },
+        {
+          "number": 27,
+          "clock": {
+            "id": "pair161",
+            "hs": 0.6821277793718608,
+            "failed": false,
+            "kl": 5.8448952516373325e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743130183
+          },
+          "pizza": {
+            "id": "pair162",
+            "hs": 0.9509595690800811,
+            "failed": false,
+            "kl": 0.009380435291973443,
+            "accuracy": 1.0,
+            "q": 0.024202626056551036
+          },
+          "delta": -0.2688317897082203
+        },
+        {
+          "number": 28,
+          "clock": {
+            "id": "pair166",
+            "hs": 0.6821281689964328,
+            "failed": false,
+            "kl": 5.845026583054539e-06,
+            "accuracy": 1.0,
+            "q": 0.9442806804577293
+          },
+          "pizza": {
+            "id": "pair165",
+            "hs": 0.9479477099823157,
+            "failed": false,
+            "kl": 0.00918208051619641,
+            "accuracy": 1.0,
+            "q": 0.00159992638581222
+          },
+          "delta": -0.2658195409858829
+        },
+        {
+          "number": 29,
+          "clock": {
+            "id": "pair173",
+            "hs": 0.6847857821162142,
+            "failed": false,
+            "kl": 5.4649515985006585e-06,
+            "accuracy": 1.0,
+            "q": 0.615062115384461
+          },
+          "pizza": {
+            "id": "pair174",
+            "hs": 0.9490076985963354,
+            "failed": false,
+            "kl": 0.009181248864360064,
+            "accuracy": 1.0,
+            "q": 0.0003453310217839984
+          },
+          "delta": -0.26422191648012117
+        },
+        {
+          "number": 30,
+          "clock": {
+            "id": "pair177",
+            "hs": 0.682127779371796,
+            "failed": false,
+            "kl": 5.844895251644997e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142847
+          },
+          "pizza": {
+            "id": "pair178",
+            "hs": 0.9484929557845597,
+            "failed": false,
+            "kl": 0.00918147947714114,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126216
+          },
+          "delta": -0.2663651764127637
+        },
+        {
+          "number": 31,
+          "clock": {
+            "id": "pair186",
+            "hs": 0.6819775273401983,
+            "failed": false,
+            "kl": 5.799236595906465e-06,
+            "accuracy": 1.0,
+            "q": 0.8322130537347288
+          },
+          "pizza": {
+            "id": "pair185",
+            "hs": 0.948492948027889,
+            "failed": false,
+            "kl": 0.009181285159755448,
+            "accuracy": 1.0,
+            "q": 0.0015995870697185072
+          },
+          "delta": -0.26651542068769063
+        },
+        {
+          "number": 32,
+          "clock": {
+            "id": "pair189",
+            "hs": 0.8971334497483198,
+            "failed": false,
+            "kl": 5.8246804902663695e-06,
+            "accuracy": 1.0,
+            "q": 0.9774079477120852
+          },
+          "pizza": {
+            "id": "pair190",
+            "hs": 0.9484929817077399,
+            "failed": false,
+            "kl": 0.009182074164772255,
+            "accuracy": 1.0,
+            "q": 0.0015999263858126063
+          },
+          "delta": -0.05135953195942011
+        },
+        {
+          "number": 33,
+          "clock": {
+            "id": "pair198",
+            "hs": 0.6821277793717955,
+            "failed": false,
+            "kl": 5.844895251644997e-06,
+            "accuracy": 1.0,
+            "q": 0.9442641743142847
+          },
+          "pizza": {
+            "id": "pair197",
+            "hs": 0.9473008777890314,
+            "failed": false,
+            "kl": 0.009182337753311195,
+            "accuracy": 1.0,
+            "q": 0.004458932310249821
+          },
+          "delta": -0.2651730984172359
+        },
+        {
+          "number": 34,
+          "clock": {
+            "id": "pair200",
+            "hs": 0.6821281829496129,
+            "failed": false,
+            "kl": 5.845024835861011e-06,
+            "accuracy": 1.0,
+            "q": 0.9442803961842078
+          },
+          "pizza": {
+            "id": "pair199",
+            "hs": 0.9484929557845141,
+            "failed": false,
+            "kl": 0.03333248377723875,
+            "accuracy": 1.0,
+            "q": 0.309796717281188
+          },
+          "delta": -0.26636477283490123
+        },
+        {
+          "number": 35,
+          "clock": {
+            "id": "pair207",
+            "hs": 0.6815690345409472,
+            "failed": false,
+            "kl": 5.855605297128123e-06,
+            "accuracy": 1.0,
+            "q": 0.9033850770413024
+          },
+          "pizza": {
+            "id": "pair208",
+            "hs": 0.9490077044979667,
+            "failed": false,
+            "kl": 0.009181249034212313,
+            "accuracy": 1.0,
+            "q": 0.0003422252485892117
+          },
+          "delta": -0.2674386699570195
+        },
+        {
+          "number": 36,
+          "clock": {
+            "id": "pair216",
+            "hs": 0.6821277807398566,
+            "failed": false,
+            "kl": 5.8448950803514175e-06,
+            "accuracy": 1.0,
+            "q": 0.944264146432157
+          },
+          "pizza": {
+            "id": "pair215",
+            "hs": 0.9479501337073999,
+            "failed": false,
+            "kl": 0.009182074164772248,
+            "accuracy": 1.0,
+            "q": 0.0015999263858127984
+          },
+          "delta": -0.2658223529675433
+        },
+        {
+          "number": 37,
+          "clock": {
+            "id": "pair218",
+            "hs": 0.6827199308815678,
+            "failed": false,
+            "kl": 5.835151357161312e-06,
+            "accuracy": 1.0,
+            "q": 0.9314424901982148
+          },
+          "pizza": {
+            "id": "pair217",
+            "hs": 0.9484929482631689,
+            "failed": false,
+            "kl": 0.009181306882797873,
+            "accuracy": 1.0,
+            "q": 0.0015999263858122584
+          },
+          "delta": -0.2657730173816011
+        },
+        {
+          "number": 38,
+          "clock": {
+            "id": "pair225",
+            "hs": 0.681566427341473,
+            "failed": false,
+            "kl": 5.831249817675231e-06,
+            "accuracy": 1.0,
+            "q": 0.9964168868439075
+          },
+          "pizza": {
+            "id": "pair226",
+            "hs": 0.9484929557845015,
+            "failed": false,
+            "kl": 0.009181479433298534,
+            "accuracy": 1.0,
+            "q": 0.00159992638581254
+          },
+          "delta": -0.26692652844302855
+        },
+        {
+          "number": 39,
+          "clock": {
+            "id": "pair233",
+            "hs": 0.6821727332144999,
+            "failed": false,
+            "kl": 5.859926536518134e-06,
+            "accuracy": 1.0,
+            "q": 0.9502923906138672
+          },
+          "pizza": {
+            "id": "pair234",
+            "hs": 0.9480779375767666,
+            "failed": false,
+            "kl": 0.009181339162005617,
+            "accuracy": 1.0,
+            "q": 0.0024194433258675823
+          },
+          "delta": -0.2659052043622667
+        },
+        {
+          "number": 40,
+          "clock": {
+            "id": "pair240",
+            "hs": 0.6821524858143512,
+            "failed": false,
+            "kl": 5.815918250410532e-06,
+            "accuracy": 1.0,
+            "q": 0.9202479361323158
+          },
+          "pizza": {
+            "id": "pair239",
+            "hs": 0.948151714875341,
+            "failed": false,
+            "kl": 0.009181288418691426,
+            "accuracy": 1.0,
+            "q": 0.0009610336899207535
+          },
+          "delta": -0.26599922906098983
+        }
+      ]
+    }
+  }
 }

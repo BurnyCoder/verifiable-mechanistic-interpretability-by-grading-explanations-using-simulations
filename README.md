@@ -6,6 +6,12 @@ A neural network can add two numbers correctly using different internal calculat
 
 A reliable score could help researchers screen proposed explanations or supply feedback for automated search and reinforcement learning. A score that rewards the right answer alone can miss a different computation. Here the agent could also adapt its construction to the task. This affects what the score can tell us about the explanation.
 
+<!-- BEGIN matched-summary -->
+**The matched comparison reversed the prediction.** Across 240 sessions in randomized pairs on three targets, the Pizza prompt produced higher hidden-state similarity (HS) on average. On T0, Clock minus Pizza was -0.212 (95% paired bootstrap interval -0.245 to -0.162). Clock produced closer answer probabilities on average on every target. [Results and design limits](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/experiments/04-paired/experiment.md)
+<!-- END matched-summary -->
+
+Clock and Pizza are names for two ways to combine points on a circle. Clock multiplies two complex numbers. Pizza combines the points at their midpoint and doubles the angle, keeping a length that depends on their separation. They can choose the same answer and disagree about its probability. [Equations and examples](reports/paired/formula-diagnostic.md) · [Source papers and limits](reports/reviews/algorithm-sources-2026-12-18.md)
+
 <!-- BEGIN december -->
 **What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1–E4 met the registered criterion (one-sided p = 9.47e-05). The decreasing output-divergence trend failed (KL p = 0.931). The group given no explanation (E0) scored higher than the group given the algorithm alone (E1). H1 therefore has mixed results. E2 disclosed both frequencies and target loss. [Decisions and sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/statistics-2026-12-18.md)
 
@@ -25,7 +31,7 @@ The [training diagnosis](reports/reviews/training-protocol-2026-12-18.md) checks
 <!-- BEGIN paired -->
 **Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
 
-As of 2026-12-18 03:58 UTC, 180 of 240 assignments have a grade. 60 remain. Total recorded charges rounded up per request are USD 1.878497. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 4.24 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+As of 2026-12-18 04:30 UTC, 240 of 240 assignments have a grade. 0 remain. Total recorded charges rounded up per request are USD 2.495765. Outstanding reservations are USD 0.00 against the USD 10 ceiling. Closed sessions account for 5.58 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
 
 The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
 
@@ -39,6 +45,28 @@ The deterministic references for both descriptions answer every sum correctly. A
 | T2 | Pizza | 1579 | 619 | 0.9481 | 0.0091813 | 0.0004 |
 
 Lengths refer to the associated agent prompts. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
+
+Positive differences favor Clock. The table gives mean hidden-state similarity (HS), Clock minus Pizza, with a paired percentile bootstrap interval. Each one-sided p uses 99,999 within-pair random sign changes and the plus-one correction. The decision uses the raw p for T0 and Holm adjustment over T1 and T2. The intervals are marginal and approximate.
+
+| Target | Pairs | Clock | Pizza | Difference | 95% CI | Raw p | Decision p | Prediction |
+|---|---:|---:|---:|---:|---|---:|---:|---|
+| T0 | 40 | 0.6574 | 0.8699 | -0.2124 | [-0.2451, -0.1616] | 1.00000 | 1.00000 | nonpositive |
+| T1 | 40 | 0.6955 | 0.9131 | -0.2176 | [-0.2446, -0.1680] | 1.00000 | 1.00000 | nonpositive |
+| T2 | 40 | 0.6896 | 0.9246 | -0.2350 | [-0.2664, -0.1821] | 1.00000 | 1.00000 | nonpositive |
+
+The three first-cycle interruptions all affected Pizza. The registered comparison keeps their zero scores. Removing the entire first cycle gives mean differences of T0 -0.2341, T1 -0.2408, T2 -0.2585. This sensitivity is descriptive. Even with randomized assignment, a shared operational failure can materially affect the observed difference. The bootstrap assumes independent cycles.
+
+[Full results and conduct sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/experiments/04-paired/experiment.md) · [All computed comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/summary.json)
+
+The first cycle was the only one with a failed session on each target. All 237 valid builds answered every sum correctly, including those with poorer probability estimates. The one-sided tests asked whether Clock improved HS. Their p-values cannot be used to claim a significant effect in the opposite direction.
+
+The registered distance-irrelevance check passed on every target. In a separate descriptive fit, each target’s answer logits were closer to the supplied Clock equation, and every valid agent build was closer to its assigned equation after fitting one nonnegative multiplier. In each pair of deterministic references, features through the MLP activation were shared. The fitted readouts also change the final residual stream. Both references fell on the Pizza-like side of the diagnostic. Output agreement and a threshold on one statistic do not identify a circuit. These results challenge using HS alone to grade a proposed algorithm. They concern these texts, construction tools and fixed targets. Prompting can change attention, feature allocation, choice of solver and susceptibility to feedback together. [Equation check](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/formula-diagnostic.md) · [Fits](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/december/numeric_formula.json)
+
+On each target, in 39 of 39 pairs with two successful builds, Pizza had higher hidden-state similarity while Clock had lower output KL, lower calibrated KL and lower centred-logit error. A post hoc breakdown shows why the direction of prediction matters. Clock states predicted target states better on average. Target states predicted Pizza states better on average. [Directional scores and construction choices](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/direction-2026-12-18.md)
+
+The shared amplitudes came from a Clock fit on the full grid. Allowing each equation to refit every amplitude separately left Clock closer to each target in sample. [Amplitude sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/refit-2026-12-18.md) · [Independent numerical checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/paired-numerics-2026-12-18.md)
+
+![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. Diamonds show the first cycle.](reports/figures/paired-differences.png)
 <!-- END paired -->
 
 *Context and sources for the paragraphs above:*
@@ -60,13 +88,13 @@ server, [mechinterp.com](https://mechinterp.com/).
 
 ![The study in one image: the method, hidden-state similarity per explanation, what works and what does not](reports/figures/summary_card.png)
 
-A 16:9 summary for sharing, for example on X. Left: the method as a flow. Middle: hidden-state similarity of every main-simulator run per explanation on T0, with the no-agent networks as dashed lines. Right: the ✓/✗ titles of the [highlights table](#highlights-what-works-and-what-doesnt). `vmi analyse` draws it from `results/` (`figures.fig_summary_card`).
+This 16:9 summary covers the historical study. It shows the method on the left, the original T0 hidden-state comparisons in the middle and the [highlights](#highlights-what-works-and-what-doesnt) on the right. Dashed lines represent networks built without an agent. The [matched comparison](reports/figures/paired-differences.png) is separate. `vmi analyse` draws it from `results/` (`figures.fig_summary_card`).
 
 ## The paper as a conference poster
 
-[![The whole paper as a NeurIPS conference poster: question, method, scores, hidden-state similarity per explanation, output KL against HS, an eval-score table, what works and what does not, limitations and output examples](reports/figures/poster.png)](reports/figures/poster.pdf)
+[![The historical study as a conference poster: question, method, scores, hidden-state similarity per explanation, output KL against HS, an eval-score table, what works and what does not, limitations and output examples](reports/figures/poster.png)](reports/figures/poster.pdf)
 
-A poster at the NeurIPS 2026 main-conference print size, 140 × 90 cm landscape ([poster instructions](https://neurips.cc/Conferences/2026/PosterInstructions)). Click it for the print-ready vector PDF ([poster.pdf](reports/figures/poster.pdf)); the PNG above is 60 dpi.
+This poster summarizes the historical cohort at the NeurIPS 2026 main-conference print size, 140 × 90 cm landscape ([poster instructions](https://neurips.cc/Conferences/2026/PosterInstructions)). Click it for the print-ready vector PDF ([poster.pdf](reports/figures/poster.pdf)); the PNG above is 60 dpi.
 
 It reads left to right:
 
@@ -234,6 +262,10 @@ flowchart TB
 Progress, plan and learnings files are written by hand.
 
 ## Visual overview
+
+[Explore the matched sessions](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/#paired) or [open the phone view](docs/figures/paired-mobile.png). Select a target and switch between hidden-state similarity and output divergence. Each vertical line joins two sessions in the same cycle. The first cycle includes an interrupted Pizza session on each target.
+
+![Desktop explorer with a matched pair selected on T0](docs/figures/paired-explorer.png)
 
 ![Training and test curves for T0 and the development seed, with their final spectra](reports/figures/training-replay.png)
 

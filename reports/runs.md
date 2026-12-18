@@ -1,5 +1,7 @@
 # December run matrix
 
+Both secondary cohorts and the primary cohort are closed. [Paired results](experiments/04-paired/experiment.md) · [Disposition of every session](../results/paired/adjudication.json) · [Archived submissions](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/43857a830c8bb4b5ca1fae0a0dfa31941550b0b6/paired) · [Independent regrade](reviews/paired-numerics-2026-12-18.md). The historical third round remains postponed.
+
 <!-- BEGIN collection -->
 As of 2026-12-18 04:30 UTC, 240 of 240 assignments have a grade. 0 remain. Total recorded charges rounded up per request are USD 2.495765. Outstanding reservations are USD 0.00 against the USD 10 ceiling. Closed sessions account for 5.58 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
 <!-- END collection -->

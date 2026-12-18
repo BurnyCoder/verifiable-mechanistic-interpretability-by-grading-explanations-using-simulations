@@ -1,0 +1,307 @@
+{
+  "replay_sha256": "c5c0a31fc35c21ea28d2af7ea36106a2b00b886719d42c52cc47cefb40892124",
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "sampled_triples": 100,
+  "rows": {
+    "pair012": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451647858e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451647858e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 0.0,
+        "gradient_symmetricity_fixed_attention": 0.0
+      }
+    },
+    "pair017": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 2.220446049250313e-16,
+      "initial": {
+        "gradient_symmetricity": 5.724238167016671e-05,
+        "gradient_symmetricity_fixed_attention": 5.724238167017365e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 6.938893903907228e-18,
+        "gradient_symmetricity_fixed_attention": 6.938893903907228e-18
+      }
+    },
+    "pair020": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451647858e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451647858e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 0.0,
+        "gradient_symmetricity_fixed_attention": 0.0
+      }
+    },
+    "pair039": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0106721329027069e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721329027069e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 1.3877787807814457e-17
+      }
+    },
+    "pair046": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451647858e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451647858e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 0.0,
+        "gradient_symmetricity_fixed_attention": 0.0
+      }
+    },
+    "pair049": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 5.724238167016671e-05,
+        "gradient_symmetricity_fixed_attention": 5.7242381670194464e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 6.938893903907228e-18,
+        "gradient_symmetricity_fixed_attention": 2.7755575615628914e-17
+      }
+    },
+    "pair064": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 5.551115123125783e-17,
+      "initial": {
+        "gradient_symmetricity": 1.0106721329027069e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721329027069e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 1.3877787807814457e-17
+      }
+    },
+    "pair071": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 0.00016608664141378945,
+        "gradient_symmetricity_fixed_attention": 0.00016608664141378945
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.734723475976807e-17,
+        "gradient_symmetricity_fixed_attention": 1.734723475976807e-17
+      }
+    },
+    "pair075": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0106721328985435e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721328985435e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 2.7755575615628914e-17,
+        "gradient_symmetricity_fixed_attention": 2.7755575615628914e-17
+      }
+    },
+    "pair085": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0106721328992374e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721328992374e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 2.0816681711721685e-17,
+        "gradient_symmetricity_fixed_attention": 2.0816681711721685e-17
+      }
+    },
+    "pair112": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451653063e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451653063e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 8.673617379884035e-18,
+        "gradient_symmetricity_fixed_attention": 8.673617379884035e-18
+      }
+    },
+    "pair124": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 8.665812915323312e-06,
+        "gradient_symmetricity_fixed_attention": 8.665812915323312e-06
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 1.3877787807814457e-17
+      }
+    },
+    "pair130": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 5.551115123125783e-17,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451644389e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451644389e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 3.469446951953614e-18,
+        "gradient_symmetricity_fixed_attention": 3.469446951953614e-18
+      }
+    },
+    "pair136": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 6.782343039129016e-05,
+        "gradient_symmetricity_fixed_attention": 6.782343039129016e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 6.938893903907228e-18,
+        "gradient_symmetricity_fixed_attention": 6.938893903907228e-18
+      }
+    },
+    "pair142": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0106721329006252e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721329006252e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 1.3877787807814457e-17
+      }
+    },
+    "pair161": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0106721329027069e-05,
+        "gradient_symmetricity_fixed_attention": 1.0106721329027069e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 1.3877787807814457e-17
+      }
+    },
+    "pair164": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 5.551115123125783e-17,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451639185e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451639185e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 8.673617379884035e-18,
+        "gradient_symmetricity_fixed_attention": 8.673617379884035e-18
+      }
+    },
+    "pair166": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.0108301423096544e-05,
+        "gradient_symmetricity_fixed_attention": 1.0108301423096544e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 2.0816681711721685e-17,
+        "gradient_symmetricity_fixed_attention": 2.0816681711721685e-17
+      }
+    },
+    "pair184": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451639185e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451639185e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 8.673617379884035e-18,
+        "gradient_symmetricity_fixed_attention": 8.673617379884035e-18
+      }
+    },
+    "pair192": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 1.2177303451644389e-05,
+        "gradient_symmetricity_fixed_attention": 1.2177303451644389e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 3.469446951953614e-18,
+        "gradient_symmetricity_fixed_attention": 3.469446951953614e-18
+      }
+    },
+    "pair200": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 2.220446049250313e-16,
+      "initial": {
+        "gradient_symmetricity": 5.7248655198703646e-05,
+        "gradient_symmetricity_fixed_attention": 5.724865519882161e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 0.0,
+        "gradient_symmetricity_fixed_attention": 6.938893903907228e-18
+      }
+    },
+    "pair216": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 2.220446049250313e-16,
+      "initial": {
+        "gradient_symmetricity": 5.724238167015283e-05,
+        "gradient_symmetricity_fixed_attention": 5.724238167017365e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 1.3877787807814457e-17,
+        "gradient_symmetricity_fixed_attention": 6.938893903907228e-18
+      }
+    },
+    "pair233": {
+      "changed_gates": 1,
+      "affected_triples": 1,
+      "max_abs_at_changed_gates": 1.1102230246251565e-16,
+      "initial": {
+        "gradient_symmetricity": 5.668348429261477e-05,
+        "gradient_symmetricity_fixed_attention": 5.668348431183551e-05
+      },
+      "with_cpu_mask": {
+        "gradient_symmetricity": 0.0,
+        "gradient_symmetricity_fixed_attention": 6.938893903907228e-18
+      }
+    }
+  }
+}

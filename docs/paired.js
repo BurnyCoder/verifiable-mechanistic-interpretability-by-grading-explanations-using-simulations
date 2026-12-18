@@ -13,26 +13,34 @@ function showPaired(panel) {
   function draw() {
     const t = selector.value, r = panel[t], main = t === "T0";
     const w = Math.max(240,plot.clientWidth), h = Math.min(325,150+w*.17);
-    const x = n => 36 + (n-1)*(w-50)/39, y = score => 14+(1-score)*(h-46);
+    const metric = el("paired-metric").value, kl = metric==="kl";
+    const x = n => 36 + (n-1)*(w-50)/39;
+    const y = score => 14+(kl ? (1-Math.log10(score))/8 : 1-score)*(h-46);
+    const show = n => kl ? n.toExponential(3) : n.toFixed(4);
+    const difference = p => kl ? (p.clock.kl-p.pizza.kl).toExponential(3) : signed(p.delta);
     const selected = Number(slider.value), pair = r.pairs[selected-1];
-    el("paired-role").textContent = main ? "Primary test" : "Secondary test · Holm correction";
-    el("paired-estimate").textContent = "Clock minus Pizza, mean HS difference " + signed(r.delta) +
+    el("paired-axis").textContent = kl ? "KL in nats · log scale" : "Hidden-state similarity (HS)";
+    el("paired-role").textContent = kl ? "Descriptive comparison" : main ? "Primary test" : "Secondary test · Holm correction";
+    el("paired-estimate").textContent = kl ?
+      "Mean target-to-replacement KL was "+show(r.arms.clock.metrics.kl_out.mean)+" for Clock and "+
+      show(r.arms.pizza.metrics.kl_out.mean)+" for Pizza, including failed builds. Lower values mean closer probabilities." :
+      "Clock minus Pizza, mean HS difference " + signed(r.delta) +
       " (95% paired bootstrap CI " + r.ci.map(signed).join(" to ") + "). " +
       (main ? "One-sided" : "Holm-adjusted") + " p = " + r.adjusted_p.toFixed(5) +
       ". Registered prediction " + (r.verdict === "nonpositive" ? "contradicted by the direction of the estimate" : r.verdict) + ".";
-    el("pair-gate").textContent = "Scores on the expected side of the q threshold included " +
+    el("pair-gate").textContent = "Builds on the expected side of the distance-irrelevance threshold (q = 0.4) included " +
       r.arms.clock.expected_side + "/40 Clock and " + r.arms.pizza.expected_side +
       "/40 Pizza builds. The diagnostic requirement " + (r.manipulation_passed ? "passed" : "failed") +
       ". This threshold alone cannot identify a circuit.";
     plot.replaceChildren();
     plot.setAttribute("viewBox","0 0 "+w+" "+h);
-    for (const n of [0,.25,.5,.75,1]) {
+    for (const n of (kl ? [1e-7,1e-5,1e-3,.1,10] : [0,.25,.5,.75,1])) {
       svg("line",{x1:30,x2:w-6,y1:y(n),y2:y(n),stroke:"var(--border)"});
-      svg("text",{x:0,y:y(n)+4}).textContent = n;
+      svg("text",{x:0,y:y(n)+4}).textContent = kl && n<.1 ? n.toExponential(0) : n;
     }
     for (const n of [1,10,20,30,40]) svg("text",{x:x(n),y:h-9,"text-anchor":"middle"}).textContent=n;
     for (const p of r.pairs) {
-      const col = x(p.number), a = y(p.clock.hs), b = y(p.pizza.hs);
+      const col = x(p.number), a = y(p.clock[metric]), b = y(p.pizza[metric]);
       const group = svg("g",{class:"pair-mark"});
       const pick = () => {
         if (Number(slider.value) !== p.number) {slider.value = p.number; draw();}
@@ -45,12 +53,12 @@ function showPaired(panel) {
       const size = Math.min(4,side*.35);
       svg("rect",{x:col-size,y:b-size,width:size*2,height:size*2,fill:"var(--ctrl)"},group);
       svg("circle",{cx:col,cy:a,r:size*.82,fill:"var(--true)"},group);
-      svg("title",{},group).textContent = "Cycle "+p.number+" · difference "+signed(p.delta);
+      svg("title",{},group).textContent = "Cycle "+p.number+" · difference "+difference(p);
     }
     el("pair-label").textContent = selected;
-    const score = row => row.hs.toFixed(4)+(row.failed ? " (failure)" : "");
+    const score = row => show(row[metric])+(row.failed ? " (failure)" : "");
     el("pair-detail").textContent = "Clock "+score(pair.clock)+" · Pizza "+score(pair.pizza)+
-      " · difference "+signed(pair.delta)+". ";
+      " · Clock minus Pizza "+difference(pair)+". ";
     for (const row of [pair.clock,pair.pizza]) {
       const link = document.createElement("a");
       link.href = "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/scores/"+row.id+".json";
@@ -59,13 +67,14 @@ function showPaired(panel) {
     }
   }
   selector.addEventListener("change",draw);
+  el("paired-metric").addEventListener("change",draw);
   slider.addEventListener("input",draw);
   window.addEventListener("resize",draw);
   draw();
 }
 
 async function pairedStudy() {
-  const snapshot = await fetch("paired.json").then(response => response.json());
+  const snapshot = await fetch("paired.json",{cache:"no-cache"}).then(response => response.json());
   document.getElementById("paired-status").textContent = snapshot.progress;
   const links = snapshot.overview.replace(/\[([^\]]+)\]\((https:\/\/github.com\/[^)]+)\)/g, '<a href="$2">$1</a>');
   document.getElementById("reassessment").innerHTML = md(links);

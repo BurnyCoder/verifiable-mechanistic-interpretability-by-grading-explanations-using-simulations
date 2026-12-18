@@ -1,5 +1,7 @@
 # Learnings
 
+The [matched replication](04-paired/learnings.md) found that the proposed joint alignment score and output error favored different prompts. The [training diagnosis](../reviews/training-2026-12-18.md) separately established the importance of preserving how many networks were trained together.
+
 **December 2026 correction.** [The treatment review](../reviews/integrity-2026-12-18.md) documents a mixed W-alg text, unequal information in format variants and task-feedback searches in primary conditions. Earlier interpretations below are historical. See [the new comparison](04-paired/learnings.md) for what the matched prompts test.
 
 Running log of what was learned from the literature, from errors and from development, and why each fix was chosen.
