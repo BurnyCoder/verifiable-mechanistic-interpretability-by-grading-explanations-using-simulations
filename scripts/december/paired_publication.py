@@ -2,6 +2,7 @@
 import subprocess
 import sys
 from pathlib import Path
+from statistics import mean
 
 from vmi.paired.design import ARMS, ROOT, TARGETS
 from vmi.paired.decision import clean_panel, digest, read, reviewed_results
@@ -140,7 +141,83 @@ def formula_fit(records):
             x = fit["agents"][t+"-"+a]
             row(t+" agents "+a,x["closer"],x["means"])
     lines += ["","Agent rows report arithmetic means over defined fits. Counts include failures. "
-              "The table uses physical submissions before conduct penalties. A zero model has undefined FVU."]
+              "The table uses physical submissions before conduct penalties. A zero model has undefined FVU. "
+              "Both prompts disclose amplitudes fitted to a cosine basis without the Pizza distance factor "
+              f"on the entire target grid. [Explainer]({BASE}/src/vmi/explainer/analysis.py#L76) · "
+              f"[Prompt parameters]({BASE}/src/vmi/paired/design.py). Equal information need not give the "
+              "two ideal formulas equally favorable coefficients."]
+    return "\n".join(lines)
+
+
+def conclusions(chart,records):
+    """Tie the interpretation to every target, control and successful block in this release."""
+    out = read(ROOT.parent/"december/numeric_formula.json")
+    trials = [r for r in records if not r["failed"]]
+    blocks = [p for x in chart.values() for p in x["pairs"] if p["number"]>1]
+    x = chart["T0"]
+    checks = [
+        all(p["delta"]<0 and not p["clock"]["failed"] and not p["pizza"]["failed"] for p in blocks),
+        all(r["accuracy"]==1 for r in trials),
+        all(v["manipulation_passed"] and v["verdict"]=="nonpositive" for v in chart.values()),
+        all(out["targets"][t]["closer"]=="clock" for t in TARGETS),
+        all(out["builds"][r["run_id"]]["closer"]==r["arm"] for r in trials),
+        all(v["arms"]["pizza"]["metrics"]["kl_out"]["mean"]>v["arms"]["clock"]["metrics"]["kl_out"]["mean"]
+            for v in chart.values())]
+    if not all(checks):
+        raise ValueError("the interpretation no longer matches the experiment")
+    brief = (f"**The matched comparison reversed the prediction.** Across {len(records)} sessions in randomized pairs "
+             "on three targets, the Pizza prompt produced higher hidden-state similarity (HS) on average. "
+             f"On T0, Clock minus Pizza was {x['delta']:+.3f} "
+             f"(95% paired bootstrap interval {x['ci'][0]:+.3f} to {x['ci'][1]:+.3f}). "
+             "Clock produced closer answer probabilities on average on every target. "
+             f"[Results and design limits]({DETAIL})")
+    interpretation = (
+        "The first cycle was the only one with a failed session on each target. "
+        f"All {len(trials)} valid builds answered every sum correctly, including those with poorer "
+        "probability estimates. The one-sided tests asked whether Clock improved HS. Their p-values "
+        "cannot be used to claim a significant effect in the opposite direction.\n\n"
+        "The registered distance-irrelevance check passed on every target. In a separate descriptive fit, "
+        "each target’s answer logits were closer to the supplied Clock equation, and every valid agent "
+        "build was closer to its assigned equation after fitting one nonnegative multiplier. "
+        "In each pair of deterministic references, features through the MLP activation were shared. "
+        "The fitted readouts also change the final residual stream. Both references fell on the Pizza-like "
+        "side of the diagnostic. Output agreement and a threshold on one statistic do not identify a circuit. "
+        "These results challenge using HS alone to grade a proposed algorithm. They concern these texts, "
+        "construction tools and fixed targets. Prompting can change attention, feature allocation, "
+        "choice of solver and susceptibility to feedback together. "
+        f"[Equation check]({BASE}/reports/paired/formula-diagnostic.md) · "
+        f"[Fits]({BASE}/results/december/numeric_formula.json)")
+    return brief,interpretation
+
+
+def mechanisms(records):
+    """Break down alignment and probability error within the 39 unaffected cycles per target."""
+    c = read(ROOT.parent/"december/paired_conduct.json")["summary"]
+    b = c["builds"]
+    lines = ["### Where the scores disagree","",
+        "The following post-hoc means use only whole pairs after cycle one. Mid is the residual stream "
+        "after attention, MLP the activated hidden units, and Post the final residual stream. Each site "
+        "uses the harmonic mean of held-out prediction in both directions. FVU measures unexplained "
+        "variance in the target’s centered logits. The original denominators remain in the tables above.",
+        "", "| Target | Prompt | n | Mid | MLP | Post | KL in nats | FVU | Accuracy |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for t in TARGETS:
+        for a in ARMS:
+            sub = [r for r in records if r["target"]==t and r["arm"]==a and r["pair"]!=1]
+            site = [mean(r["sites"][k]["harmonic"] for r in sub) for k in ("resid_mid","mlp_post","resid_post")]
+            scores = site+[mean(r[k] for r in sub) for k in ("kl_out","centred_logit_fvu","accuracy")]
+            lines.append(f"| {t} | {a} | {len(sub)} | "+" | ".join(f"{n:.5g}" for n in scores)+" |")
+    lines += ["",f"All {c['explanation_deliveries']} sessions received their assigned explanation in tool output. "
+              f"{c['sessions_with_selftest']} sessions received {c['selftest_receipts']} self-test results. "
+              f"The broader screen counted {c['feedback_events']} responses including "
+              f"{c['additional_feedback_events']} separate formula checks. {c['failed_chains']} chained "
+              "commands failed before their self-test. A broken command need not mean a failed session. "
+              f"The builders used least squares in {b['lstsq']} sessions and explicit scalar projections in "
+              f"{b['scalar_projection']}. We classified {b['fixed']} as fixed constructions and "
+              f"{b['unchanged']} as unchanged starters. {len(c['k2_omissions'])} T0 Clock submissions explicitly "
+              "omitted the weak frequency k = 2. A delivered prompt does not guarantee literal adherence. "
+              f"[Session evidence]({BASE}/results/december/paired_conduct.json) · "
+              f"[Reconstruction]({BASE}/scripts/december/paired_conduct.py)"]
     return "\n".join(lines)
 
 
@@ -156,7 +233,11 @@ def generate():
     records = [read(f) for f in sorted((ROOT/"scores").glob("*.json"))]
     rows = clean_panel(records,review["decisions"],complete=True)
     targets = result["targets"]
-    return chart_data(targets,rows), describe(targets), detailed(targets,review,rows)+"\n\n"+formula_fit(records)
+    chart = chart_data(targets,rows)
+    brief,discussion = conclusions(chart,records)
+    (ROOT/"abstract.md").write_text(brief+"\n",encoding="utf-8",newline="\n")
+    metrics = "\n\n".join([detailed(targets,review,rows),mechanisms(records),formula_fit(records)])
+    return chart, describe(targets)+"\n\n"+discussion, metrics, brief
 
 
 def figure(chart,folder=Path("reports/figures")):
