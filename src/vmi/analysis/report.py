@@ -153,8 +153,14 @@ def build_paper() -> Path:
     """reports/paper/paper.md → reports/paper.pdf with pandoc and XeLaTeX (fonts are set in the paper's YAML header)."""
     import os
     import subprocess  # pandoc CLI: https://pandoc.org/MANUAL.html
+    from datetime import datetime, timezone
     src = REPO_ROOT / "reports" / "paper"
     out = REPO_ROOT / "reports" / "paper.pdf"
+    # https://pandoc.org/MANUAL.html#reproducible-builds — use the edition date for the PDF timestamp.
+    edition = next(line[6:] for line in (src/"paper.md").read_text(encoding="utf-8").splitlines()
+                   if line.startswith("date: "))
+    stamp = datetime.fromisoformat(edition).replace(tzinfo=timezone.utc)
+    env = {**os.environ,"SOURCE_DATE_EPOCH":str(int(stamp.timestamp()))}
     subprocess.run(["pandoc", "paper.md", "-o", str(out), "--pdf-engine=xelatex", "--resource-path=" + os.pathsep.join((".", "..", "../figures"))],
-                   cwd=src, check=True)
+                   cwd=src, env=env, check=True)
     return out

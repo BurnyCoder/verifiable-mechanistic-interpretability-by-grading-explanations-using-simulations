@@ -80,3 +80,26 @@ def test_saved_prefix_and_adam_moments(tmp_path):
     row = tr.compare(left, right, 100, optimizer=True)
     assert row["initial_equal"] and row["moments_equal"] and not row["weights_equal"]
     assert row["weights"]["w"]["first_step"] == 100
+
+
+def test_report_rechecks_raw_decision_flags():
+    from copy import deepcopy
+    from scripts.december.training_report import load, verify_comparison
+
+    short, _ = load()
+    row = deepcopy(short["pair_tiled"]["wd1_s1"])
+    row["weights_equal"] = not row["weights_equal"]
+    with pytest.raises(ValueError, match="flag"):
+        verify_comparison(row, moments=True)
+
+
+def test_spectrum_threshold_includes_the_boundary():
+    from scripts.december.training_report import changed_frequencies
+
+    public = {"key": [1, 2], "norm_over_max": [1., .25] + [0.] * 54}
+    local = {"key": [1], "norm_over_max": [1., .24] + [0.] * 54}
+    data = {"frequencies": {"s": {"published": public, "local": local, "new_local": local}}}
+    assert "| s | 2 | 0.25 | 0.24 | 0.24 |" in changed_frequencies(data)
+    public["key"] = [1]
+    with pytest.raises(ValueError, match="Incorrect"):
+        changed_frequencies(data)
