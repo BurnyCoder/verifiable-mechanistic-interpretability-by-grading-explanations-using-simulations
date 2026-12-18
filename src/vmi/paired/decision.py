@@ -93,6 +93,19 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_replay(verified, trial_ids, *, complete):
+    """Require the six reference controls and scores from exactly the signed trials."""
+    controls = {f"{t}-{a}" for t in TARGETS for a in ARMS}
+    checks = verified["errors_by_id"]
+    if set(checks)!=set(trial_ids)|controls or (complete and verified["missing"]):
+        raise ValueError("unverified regrade panel")
+    for k in controls:
+        if checks[k]["record_sha256"]!=digest(ROOT/"compiler"/f"{k}.json"):
+            raise ValueError("unverified compiler score")
+    if any(not 0<=err["errors"][k]<=1e-7 for err in checks.values() for k in ("hs","kl_out")):
+        raise ValueError("independent score discrepancy")
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -140,8 +153,7 @@ def reviewed_results():
     if len(attempts)!=len(events) or not all(attempts[(k,r["attempt"])]["complete"] for k,r in trials.items()):
         raise ValueError("incomplete attempt evidence")
     verified = read(REPO_ROOT/"results/december/numeric_paired.json")
-    if any(err["errors"][k]>1e-7 for err in verified["errors_by_id"].values() for k in ("hs","kl_out")):
-        raise ValueError("independent score discrepancy")
+    verify_replay(verified,trials,complete=review["closure"]=="complete")
     if any(not set(keys) <= trials.keys() for keys in review["sensitivity_groups"].values()):
         raise ValueError("unknown run in sensitivity group")
     if verified["manifest_sha256"]!=digest(FREEZE/"manifest.jsonl"):
@@ -155,6 +167,8 @@ def reviewed_results():
         if r["run_id"]!=key or r["attempt"]!=trials[key]["attempt"] or r["cost_usd"]!=trials[key]["charged"]:
             raise ValueError("receipt mismatch")
         raw.append(r)
+    if {r["run_id"] for r in raw}!=trials.keys():
+        raise ValueError("incomplete signed panel")
     rows = clean_panel(raw,review["decisions"],complete=review["closure"]=="complete")
     targets = {r["name"]:r["distance_irrelevance"]>=.4
                for r in read(REPO_ROOT/"results/controls/clock_pizza.json")["rows"] if r["kind"]=="target"}
