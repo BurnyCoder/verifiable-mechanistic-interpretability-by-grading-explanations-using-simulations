@@ -37,6 +37,7 @@ The [closed replication archive](https://huggingface.co/BurnyCoder/grading-expla
 ```powershell
 uv run --frozen python -m scripts.december.restore --archive $archive --paired-revision 43857a830c8bb4b5ca1fae0a0dfa31941550b0b6
 uv run --frozen python -m scripts.december.paired_numeric --archive $archive --live-root $archive --device cuda
+uv run --frozen python -m scripts.december.completion_replay --archive $archive --live-root $archive --device cuda
 uv run --frozen python -m scripts.december.paired_formula --archive $archive --live-root $archive --device cuda
 uv run --frozen python -m scripts.december.publication
 ```

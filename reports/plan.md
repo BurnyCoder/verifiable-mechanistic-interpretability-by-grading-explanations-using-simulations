@@ -4,7 +4,9 @@
 
 The [independent review](reviews/independent-review-2026-12-18.md) and [separate replication](experiments/04-paired/experiment.md) are complete. No further paid sessions are scheduled.
 
-The [training diagnosis](reviews/training-protocol-2026-12-18.md) addresses a mismatch in learned frequencies at fixed seed. Use a short width comparison to isolate vectorized training effects, preserving the original and new runs separately.
+The [training diagnosis](reviews/training-protocol-2026-12-18.md) addressed a mismatch in learned frequencies at fixed seed. Changing the number of models trained together altered the learned weights. The [training replay](reviews/training-2026-12-18.md) did not establish that this alone explains the mismatch.
+
+The [completion check](../scripts/december/completion_replay.py) extends the independent replay to four descriptive H8 reference networks and grouped folds for the paired study. Both checks are retrospective. Keep the original decisions and all failures.
 
 Reconstruct the original evidence at Git commit `9400965`, review the treatment received by each agent and recompute every endpoint from frozen records. Independently regrade from archived weights, including reversed-operand grouping, audit the paper, code, UI and citations, then publish the corrections. Preserve all original conditions and figures. A separate [registered study](paired/preregistration.md) uses [this matrix](runs.md) without resuming the old third round.
 

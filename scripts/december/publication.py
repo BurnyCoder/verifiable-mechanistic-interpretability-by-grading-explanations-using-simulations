@@ -50,7 +50,7 @@ def overview():
         "would leave those cells empty. These measurements describe reconstruction with task feedback. "
         f"[Transcript and specification evidence]({BASE}/reports/reviews/integrity-2026-12-18.md)\n\n"
         f"An independent replay of {len(panel)} historical comparisons found a maximum absolute HS discrepancy "
-        f"of {max(x['errors']['hs'] for x in panel):.3g}. The replay covered all "
+        f"of {max(x['errors']['hs'] for x in panel):.3g}. For the E3 and E4 builds and negative controls, the replay covered "
         f"{len(series)*len(trajectory['rows']):,} H8 comparisons and reproduced the rank correlations. "
         f"[Regrading from weights]({BASE}/reports/reviews/numerics-2026-12-18.md)\n\n"
         f"{fold_check()} [Grouped comparisons]({BASE}/results/december/grouped.json)\n\n"
@@ -90,7 +90,7 @@ def matched(snapshot, table):
                 "|---|---|---:|---:|---:|---:|---:|\n" +
                 "\n".join(f"| {r['target']} | {r['arm'].title()} | {r['chars']} | {r['tokens']} | "
                           f"{r['hs']:.4f} | {r['kl']:.5g} | {r['q']:.4f} |" for r in table))
-    text.append("Lengths refer to the associated agent prompts. Tokens are provider estimates. "
+    text.append("Lengths cover the explanation files alone. Tokens are provider estimates. "
                 f"The compiler uses structured inputs. [Prompt checks]({BASE}/reports/paired/matching.json) · "
                 f"[Saved compiler measurements]({GITHUB}/tree/main/results/paired/compiler)")
     return "\n\n".join(text)
@@ -102,6 +102,9 @@ def main():
     subprocess.run([sys.executable,"-m","scripts.december.grouped"],check=True)
     from .statistics_replay import summary
     inject(REVIEW, "independent-statistics", summary(read(EVIDENCE/"statistics.json")))
+    if (EVIDENCE/"numeric_completion.json").exists():
+        from .completion_replay import summary as supplementary
+        inject(REVIEW, "supplementary-replay", supplementary())
     from .integrity import update_review
     update_review(read(EVIDENCE/"integrity.json"))
     if (EVIDENCE/"compiler_precision.json").is_file():
