@@ -1,0 +1,77 @@
+{
+  "run_id": "pair221",
+  "pair": 37,
+  "target": "T1",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 112,
+    "timeout_s": 3600,
+    "events": 83,
+    "steps": 16,
+    "tool_calls": 5,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.013511,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T04:19:03.588815+00:00",
+  "kl_out": 0.06053351853056642,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.8883921288604527,
+      "soundness": 0.9957554243681686,
+      "harmonic": 0.9390148661795825
+    },
+    "mlp_post": {
+      "completeness": 0.9561540848622675,
+      "soundness": 0.9951327015482383,
+      "harmonic": 0.9752540776599079
+    },
+    "resid_post": {
+      "completeness": 0.8194095793794889,
+      "soundness": 0.9857294248999363,
+      "harmonic": 0.8949074077114256
+    }
+  },
+  "hs": 0.9363921171836388,
+  "centred_logit_fvu": 0.2261982810205812,
+  "calibrated_kl": 1.8217834263755553e-05,
+  "calibration_scale": 12.525152299998629,
+  "cka": {
+    "resid_mid": 0.8993240588761069,
+    "mlp_post": 0.7185393612722933,
+    "resid_post": 0.5330128474078383
+  },
+  "procrustes": {
+    "resid_mid": 0.16323982586757801,
+    "mlp_post": 0.28564518502059544,
+    "resid_post": 0.5612828000664991
+  },
+  "matched_neuron_corr": 0.5258284201413952,
+  "matched_attention_distance": 0.27164219872331985,
+  "stitching_kl": 3.124617121014194,
+  "embedding_spectrum_cosine": 0.9640656771562761,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.0010516493462991488,
+    "gradient_symmetricity": 1.0,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "5ecba58258e130a5dd2f119c12cdd21c280e9db906a9574dfe672c06c4fca699"
+}

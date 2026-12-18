@@ -1,0 +1,77 @@
+{
+  "run_id": "pair048",
+  "pair": 8,
+  "target": "T2",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 63,
+    "timeout_s": 3600,
+    "events": 63,
+    "steps": 11,
+    "tool_calls": 7,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.008687,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T02:43:52.645105+00:00",
+  "kl_out": 0.009182074164772257,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.9269625970167927,
+      "soundness": 0.9927824612019991,
+      "harmonic": 0.9587441880042028
+    },
+    "mlp_post": {
+      "completeness": 0.9656406685582658,
+      "soundness": 0.9866810230620425,
+      "harmonic": 0.9760474688703945
+    },
+    "resid_post": {
+      "completeness": 0.8504438639900371,
+      "soundness": 0.9801164076395374,
+      "harmonic": 0.9106872882486258
+    }
+  },
+  "hs": 0.9484929817077411,
+  "centred_logit_fvu": 0.22740035733882022,
+  "calibrated_kl": 1.706696104387573e-05,
+  "calibration_scale": 3.435206516294005,
+  "cka": {
+    "resid_mid": 0.8972034818116574,
+    "mlp_post": 0.8310170376753814,
+    "resid_post": 0.5134535171797054
+  },
+  "procrustes": {
+    "resid_mid": 0.12349860714819894,
+    "mlp_post": 0.14091492252967486,
+    "resid_post": 0.4182692786791504
+  },
+  "matched_neuron_corr": 0.8515965263487351,
+  "matched_attention_distance": 0.2554024201827447,
+  "stitching_kl": 0.34109867077254136,
+  "embedding_spectrum_cosine": 0.9565936165795811,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.0015999263858129597,
+    "gradient_symmetricity": -0.921276640391973,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "43d8f37c9175d3712a5172149dad868ed68907ec40d7920778bac888e40b1f78"
+}

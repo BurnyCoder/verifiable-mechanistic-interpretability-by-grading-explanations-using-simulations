@@ -1,0 +1,77 @@
+{
+  "run_id": "pair062",
+  "pair": 11,
+  "target": "T0",
+  "arm": "pizza",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 80,
+    "timeout_s": 3600,
+    "events": 69,
+    "steps": 11,
+    "tool_calls": 7,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.009249,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T02:54:07.562258+00:00",
+  "kl_out": 0.038587730832761485,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.9035732751259329,
+      "soundness": 0.864544583698263,
+      "harmonic": 0.8836281779361841
+    },
+    "mlp_post": {
+      "completeness": 0.9559804527066017,
+      "soundness": 0.971104043003578,
+      "harmonic": 0.9634829035492278
+    },
+    "resid_post": {
+      "completeness": 0.8434397254141651,
+      "soundness": 0.9774851262052157,
+      "harmonic": 0.9055286226773827
+    }
+  },
+  "hs": 0.9175465680542648,
+  "centred_logit_fvu": 0.26913233700119854,
+  "calibrated_kl": 1.7585760481286795e-05,
+  "calibration_scale": 8.874264601000807,
+  "cka": {
+    "resid_mid": 0.853379161694839,
+    "mlp_post": 0.9153567362810703,
+    "resid_post": 0.789439492227329
+  },
+  "procrustes": {
+    "resid_mid": 0.3092970142079807,
+    "mlp_post": 0.15200017053868375,
+    "resid_post": 0.2875414385817767
+  },
+  "matched_neuron_corr": 0.7415543670768217,
+  "matched_attention_distance": 0.2915977033358166,
+  "stitching_kl": 1.418513015120297,
+  "embedding_spectrum_cosine": 0.8944276371811544,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.00036616727307678696,
+    "gradient_symmetricity": 1.0,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "5dc2ab390d60c5949fe1521602590905e7745653124f2a56293cd26f425ffee6"
+}

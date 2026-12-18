@@ -1,0 +1,77 @@
+{
+  "run_id": "pair090",
+  "pair": 15,
+  "target": "T1",
+  "arm": "clock",
+  "attempt": 1,
+  "model": "claude-haiku-5-5",
+  "harness": "claudecode",
+  "agent": {
+    "exit_code": 0,
+    "seconds": 87,
+    "timeout_s": 3600,
+    "events": 78,
+    "steps": 11,
+    "tool_calls": 7,
+    "errors": 0,
+    "wsl_returncode": 0
+  },
+  "cost_usd": 0.010705,
+  "audit": {
+    "flagged": false,
+    "reasons": [],
+    "suspicious_terms": []
+  },
+  "starter_unchanged": false,
+  "finished": "2026-12-18T03:07:02.055662+00:00",
+  "kl_out": 2.5227075512476076e-07,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.8882504957252192,
+      "soundness": 0.49852616261881066,
+      "harmonic": 0.6386264268493285
+    },
+    "mlp_post": {
+      "completeness": 0.9789046096372854,
+      "soundness": 0.524318328706229,
+      "harmonic": 0.6828762597960782
+    },
+    "resid_post": {
+      "completeness": 0.989085946381649,
+      "soundness": 0.6604446669183872,
+      "harmonic": 0.7920271780889555
+    }
+  },
+  "hs": 0.7045099549114541,
+  "centred_logit_fvu": 0.014686744085260137,
+  "calibrated_kl": 1.7712962487369406e-07,
+  "calibration_scale": 0.933330156041234,
+  "cka": {
+    "resid_mid": 0.6359188490496815,
+    "mlp_post": 0.5171649518911815,
+    "resid_post": 0.4126840605572618
+  },
+  "procrustes": {
+    "resid_mid": 0.7002396739720431,
+    "mlp_post": 0.7420141868397172,
+    "resid_post": 0.858949223283374
+  },
+  "matched_neuron_corr": 0.39273576228544993,
+  "matched_attention_distance": 0.28674222764385865,
+  "stitching_kl": 3.137075732815843,
+  "embedding_spectrum_cosine": 0.9640656771562761,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 0.9519795551131855,
+    "gradient_symmetricity": 0.024569120256283324,
+    "gradient_symmetricity_fixed_attention": 0.024569120256283324,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Clock"
+  },
+  "weight_sha256": "2b64431deeaba3adf070dcb71f45f713888cf90f8a5139f145ee22fd67c340ab"
+}
