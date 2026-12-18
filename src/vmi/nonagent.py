@@ -35,10 +35,11 @@ def _dump(path: Path, obj) -> None:
 
 
 def random_init(settings: Settings, target: str = "T0", seeds=range(5)) -> list[dict]:
-    """Grade randomly initialised paper-layout models (seeds 0–4) against the target."""
+    """Reference indices 0–4 correspond to initialization seeds 1000–1004, shared with the first students."""
     from grokviz.model import GrokTransformer
     m = targets.load_model(settings, target)
-    rows = [{"seed": s, **grade_models(m, GrokTransformer(seed=1000 + s), secondary=False)} for s in seeds]
+    rows = [{"seed": s, "init_seed": 1000+s, **grade_models(m, GrokTransformer(seed=1000 + s), secondary=False)}
+            for s in seeds]
     _dump(RES / "controls" / f"random_init_{target}.json", rows)
     return rows
 
@@ -53,6 +54,24 @@ def _agent_runs(levels=("E3", "E4"), target="T0", max_round=99, stages=("main",)
     return out
 
 
+def _archived_hs(model, path: Path) -> float:
+    """H7/H8 only replay previously successful runs. Missing evidence cannot be scored as an agent failure."""
+    grade = grade_npz(model, path, secondary=False)
+    if grade["failed"] or not np.isfinite(grade["hs"]):
+        raise ValueError(f"Cannot replay {path}: {grade['error'] or 'nonfinite HS'}")
+    return grade["hs"]
+
+
+def _checkpoint_loss(model, grid, key):
+    """Always cast before evaluating. The pinned RunStore reuses a model that grading mutates in place.
+
+    https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer/blob/d52a8981cc4f491f65c56240694e17ccb2d076aa/src/grokviz/runstore.py#L101-L108
+    """
+    from grokviz import metrics as gm
+    acts = gm.evaluate(model.to(grid.F.device, torch.float64), grid)
+    return gm.restricted_loss(acts.logits, grid, key)
+
+
 def wrong_targets(settings: Settings, max_round: int) -> dict:
     """H7: grade every T0 E3/E4 agent replacement against wrong targets; Wilcoxon on d = HS(T0) − max HS(wrong)."""
     runs = _agent_runs(max_round=max_round)
@@ -60,7 +79,7 @@ def wrong_targets(settings: Settings, max_round: int) -> dict:
     rows = []
     for r in runs:
         npz = settings.runs_dir / r["run_id"] / "work_out" / "weights.npz"
-        hs_wrong = {t: grade_npz(m, npz, secondary=False)["hs"] for t, m in models.items()}
+        hs_wrong = {t: _archived_hs(m, npz) for t, m in models.items()}
         rows.append({"run_id": r["run_id"], "level": r["level"], "hs_T0": r["hs"], "hs_wrong": hs_wrong,
                      "d": r["hs"] - max(hs_wrong.values())})
     d = np.array([x["d"] for x in rows])
@@ -87,7 +106,6 @@ def trajectory(settings: Settings, max_round: int, every: int = 1) -> dict:
     Positive control (post hoc, audit 4, `scripts/audit4/h8_positive_control.py`): final T0 itself and every other
     network with T0's frequencies rise the same way during circuit formation, and the size of the whole-trajectory ρ is
     set by drift after grokking, so ρ > 0 shows shared frequency structure, not a separate tracking ability."""
-    from grokviz import metrics as gm
     from grokviz.runstore import RunStore
     runs = _agent_runs(max_round=max_round)
     if not runs:
@@ -99,11 +117,10 @@ def trajectory(settings: Settings, max_round: int, every: int = 1) -> dict:
     npz = {r["run_id"]: settings.runs_dir / r["run_id"] / "work_out" / "weights.npz" for r in runs + controls}
     steps, rl, hs = [], [], {rid: [] for rid in npz}
     for t, step, model in store.iter_models("cpu", every=every):
-        acts = gm.evaluate(model.to(grid.F.device), grid)
         steps.append(step)
-        rl.append(gm.restricted_loss(acts.logits, grid, key))
+        rl.append(_checkpoint_loss(model, grid, key))
         for rid, p in npz.items():
-            hs[rid].append(grade_npz(model, p, secondary=False)["hs"])
+            hs[rid].append(_archived_hs(model, p))
     neg_log_rl = -np.log(np.array(rl))
     rho = lambda v: float(st.stats.spearmanr(v, neg_log_rl).statistic)  # noqa: E731
     reps = [{"run_id": r["run_id"], "rho": rho(hs[r["run_id"]]), "hs": hs[r["run_id"]]} for r in runs]
