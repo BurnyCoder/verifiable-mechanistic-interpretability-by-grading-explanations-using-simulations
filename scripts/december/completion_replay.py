@@ -106,19 +106,36 @@ def summary():
     """Generate the supplemental report from saved evidence without rebuilding any model."""
     record = json.loads((OUT/"numeric_completion.json").read_bytes())
     refs = record["references"]
+    path = OUT/"numeric_trajectory.json"
+    if refs["input_sha256"] != digest(path) or record["grouped"]["manifest_sha256"] != digest(ROOT/"reports/paired/manifest.jsonl"):
+        raise ValueError("Supplemental results no longer match their source records")
+    history = json.loads(path.read_bytes())["rows"]
+    if refs["steps"] != [r["step"] for r in history] or set(refs["hs"]) != {"final","fourier","compiler","retrain"}:
+        raise ValueError("Reference panel changed")
+    split, rho = phases([r["restricted_loss"] for r in history], refs["hs"])
+    if refs["steps"][split] != refs["last_early_step"] or any(
+        abs(value-refs["rho"][k][period]) > 1e-12
+        for k,r in rho.items() for period,value in r.items()
+    ):
+        raise ValueError("Reference summaries disagree with checkpoint scores")
     coefficients = ", ".join(f"{k} {refs['rho'][k]['full']:+.4f}" for k in refs["hs"])
     design = json.loads((ROOT/"reports/paired/power.json").read_bytes())
     ordered = json.loads((ROOT/"results/paired/summary.json").read_bytes())["targets"]
     lines = [f"The four additional H8 references gave full-trajectory Spearman correlations of {coefficients}. "
              f"The early segment ends at step {refs['last_early_step']:,}. The split uses the entire loss curve "
-             "and these correlations are descriptive. The retrain is wd1_s0 and the compiler uses T0 E3.",
+             "and these correlations are descriptive. The retrain is wd1_s0 and the compiler uses T0 E3. "
+             "[Checkpoint scores and paired scores](../../results/december/numeric_completion.json)",
              f"The pilot standard deviation for the within-pair difference was {design['sd_difference']:.4f}. "
              "The last two columns compare observed standard deviations for the registered ordered folds. "
              "The first cycle included one interrupted session per target. These are retrospective checks of "
              "variability. They do not measure achieved power.",
              "| Target | Grouped HS difference | Grouped difference in intact pairs | Intact pairs favoring Pizza | Ordered SD | Ordered SD excluding first cycle |\n"
              "|---|---:|---:|---:|---:|---:|"]
+    if set(record["grouped"]["targets"]) != {"T0","T1","T2"}:
+        raise ValueError("Incomplete grouped study")
     for t,r in record["grouped"]["targets"].items():
+        if any(r[k] != v for k,v in paired(r["rows"]).items()):
+            raise ValueError("Grouped summaries disagree with individual scores")
         d = ordered[t]["paired"]["differences"]
         lines[-1] += (f"\n| {t} | {r['delta']:+.4f} | {r['intact_delta']:+.4f} | "
                       f"{r['intact_pizza_higher']}/{r['intact_n']} | {stdev(d.values()):.4f} | "

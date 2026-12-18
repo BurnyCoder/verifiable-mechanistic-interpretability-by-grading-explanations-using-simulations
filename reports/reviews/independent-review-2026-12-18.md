@@ -19,7 +19,7 @@ The [file inventory](../../results/december/inventory.json) records every baseli
 
 The original W-alg text had 2,224 characters versus 3,712 for E3. It mixed two formulas. At least 66 of 96 reported Haiku sessions compared candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning would leave those cells empty. These measurements describe reconstruction with task feedback. [Transcript and specification evidence](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md)
 
-An independent replay of 193 historical comparisons found a maximum absolute HS discrepancy of 1.08e-10. The replay covered all 6,015 H8 comparisons and reproduced the rank correlations. [Regrading from weights](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/numerics-2026-12-18.md)
+An independent replay of 193 historical comparisons found a maximum absolute HS discrepancy of 1.08e-10. For the E3 and E4 builds and negative controls, the replay covered 6,015 H8 comparisons and reproduced the rank correlations. [Regrading from weights](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/numerics-2026-12-18.md)
 
 Grouping both orders of each operand pair in one alignment fold moved individual T0 HS scores by at most 0.0277 across 27 main and control builds. The grouped HS trend had J = 51 and p = 9.47e-05. E0 still exceeded E1 (0.124 versus 0.023). The smallest adjusted H2 p was 0.2. For E3 and E4 the largest adjusted p against retrains was 0.009091 and the smallest against probability students was 0.2. These post-hoc checks change the alignment folds only. Agents could still use all task labels. [Grouped comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/december/grouped.json)
 
@@ -118,7 +118,7 @@ The deterministic references for both descriptions answer every sum correctly. A
 | T2 | Clock | 1579 | 618 | 0.8469 | 7.1475e-05 | 0.2073 |
 | T2 | Pizza | 1579 | 619 | 0.9481 | 0.0091813 | 0.0004 |
 
-Lengths refer to the associated agent prompts. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
+Lengths cover the explanation files alone. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
 
 Positive differences favor Clock. The table gives mean hidden-state similarity (HS), Clock minus Pizza, with a paired percentile bootstrap interval. Each one-sided p uses 99,999 within-pair random sign changes and the plus-one correction. The decision uses the raw p for T0 and Holm adjustment over T1 and T2. The intervals are marginal and approximate.
 
@@ -147,12 +147,38 @@ The [protocol](../paired/preregistration.md) precedes this comparison. It does n
 
 ## Scope of the completion check
 
+| Requirement | Evidence checked | Limit |
+|---|---|---|
+| Freeze and sources | [Git inventory](../../results/december/inventory.json), [model hashes](../../results/december/numeric_sources.json), [sources](../../results/december/references.json) and the paper-specific reviews linked above | File coverage and bibliographic identity do not certify every line or interpretation. |
+| Archive, treatment and conduct | [Run and prompt reconciliation](integrity-2026-12-18.md), [training replay](training-2026-12-18.md), [compiler precision](compiler-precision-2026-12-18.md) | Missing development files remain missing. Full-length retraining covered the local pair. The published cohort has a prefix check only. |
+| Decisions, controls and robustness | [Both looks and all targets](../../results/december/statistics.json), [numerical review](numerics-2026-12-18.md), [grouped T0 folds](../../results/december/grouped.json) and the supplement below | The original experiments stopped early. Sensitivity analyses do not count as new confirmatory tests. |
+| Prospective replication | [Preregistration merge](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/pull/39), [assignments](../paired/manifest.jsonl), [conduct](../../results/paired/adjudication.json), [journal](../../results/paired/charges.jsonl), [independent regrade](paired-numerics-2026-12-18.md) | One shared interruption affected three sessions. The cost estimate uses provider list prices. |
+| Publication and reproducibility | [Build and restore instructions](../../docs/usage.md), [release checks](../../scripts/december/check_release.py), [explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/#paired) and [Hub](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation) | The saved evidence is reproducible. Future hosted API sampling is uncertain. |
+
 The [historical study](../paper/paper.md) did not run the three-seed W-freq and W-scramble redraws, the T-paper retrain controls or the postponed final round. The missing local cells leave H5 and H6 unresolved. The matched experiment addresses the algorithm prompt comparison only. Its sessions cannot fill those gaps.
 
 The supplemental [replay](../../scripts/december/completion_replay.py) checks four additional exploratory trajectories from weights and repeats the paired alignment with both operand orders in one fold. Differences are Clock minus Pizza. Intact pairs have two valid submissions. The registered comparison continues to use ordered pairs and includes the failures. See the [planning assumptions](../paired/power.json) and [ordered results](../../results/paired/summary.json).
 
 <!-- BEGIN supplementary-replay -->
+The four additional H8 references gave full-trajectory Spearman correlations of final +0.5850, fourier +0.9855, compiler +0.8810, retrain -0.5301. The early segment ends at step 14,900. The split uses the entire loss curve and these correlations are descriptive. The retrain is wd1_s0 and the compiler uses T0 E3. [Checkpoint scores and paired scores](../../results/december/numeric_completion.json)
+
+The pilot standard deviation for the within-pair difference was 0.0296. The last two columns compare observed standard deviations for the registered ordered folds. The first cycle included one interrupted session per target. These are retrospective checks of variability. They do not measure achieved power.
+
+| Target | Grouped HS difference | Grouped difference in intact pairs | Intact pairs favoring Pizza | Ordered SD | Ordered SD excluding first cycle |
+|---|---:|---:|---:|---:|---:|
+| T0 | -0.2006 | -0.2223 | 39/39 | 0.1457 | 0.0493 |
+| T1 | -0.2053 | -0.2286 | 39/39 | 0.1483 | 0.0179 |
+| T2 | -0.2222 | -0.2457 | 39/39 | 0.1531 | 0.0370 |
 <!-- END supplementary-replay -->
+
+The additional reference curves reproduce the rounded correlations in the paper. Grouping by unordered operands preserved the higher Pizza HS on every intact pair. This grouping limits leakage between folds in the alignment model. The simulator still had access to the full task through its self-test. The observed variability with the interrupted cycle included exceeded even the highest planning scenario on each target, so the pilot underestimated uncertainty for this realized mix of sessions.
+
+### Source follow-up
+
+The [frozen URL check](../../results/december/references.json) retains the original HTTP responses. The following cross-checks address the unconfirmed pages and title warnings. They verify the cited works' identities, without assuming that each original URL is always accessible.
+
+- The CWI catalogue lists Terpstra's article under both [Indagationes Mathematicae, volume 14](https://ir.cwi.nl/pub/18471) and [KNAW Proceedings, volume 55](https://ir.cwi.nl/pub/18470/). The [JSTOR issue](https://www.jstor.org/stable/i412579) lists Holm's paper. The publishers identify [Jonckheere's ordered test](https://academic.oup.com/biomet/article-abstract/41/1-2/133/456667) and [Kerby's rank correlation formula](https://journals.sagepub.com/doi/full/10.2466/11.IT.3.1).
+- The relevant commentaries are [Chan et al. on causal scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing), the [appendix](https://www.alignmentforum.org/posts/kcZZAsEjwrbczxN2i/causal-scrubbing-appendix), [Nanda's research process](https://www.alignmentforum.org/s/5GT3yoYM9gRmMEKqL) and [Gao's critique](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean).
 
 ## Reproducibility
 
