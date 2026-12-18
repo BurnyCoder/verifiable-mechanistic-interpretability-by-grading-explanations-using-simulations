@@ -118,10 +118,26 @@ def main():
     snapshot = read(ROOT/"collection.json")
     status(snapshot)
     table = controls()
-    write(Path("docs/paired.json"),dict(overview=overview(), progress=narrative(snapshot), controls=table))
+    view = dict(overview=overview(), progress=narrative(snapshot), controls=table)
+    if (ROOT/"adjudication.json").is_file() and (EVIDENCE/"numeric_paired.json").is_file():
+        from .paired_publication import generate, figure
+        chart, results, metrics = generate()
+        figure(chart)
+        view["results"] = chart
+    elif (ROOT/"summary.json").exists():
+        raise ValueError("published estimates lack signed adjudication or independent replay")
+    write(Path("docs/paired.json"),view)
     for path in DOCS:
         inject(path, "december", overview())
-        inject(path, "paired", matched(snapshot,table))
+        body = matched(snapshot,table)
+        if "results" in view:
+            relative = Path("reports/figures/paired-differences.png").relative_to(path.parent,walk_up=True)
+            plot = ("![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. "
+                    f"Diamonds show the first cycle.]({relative.as_posix()})")
+            body += "\n\n"+results+"\n\n"+plot
+            if path.name=="experiment.md":
+                body += "\n\n"+metrics
+        inject(path, "paired", body)
     print(report.build_paper())
 
 

@@ -1,7 +1,23 @@
 """Checks on synthetic blocks only. Never open the ongoing study's grades."""
 import pytest
-from vmi.paired.decision import clean_panel, outcomes, verify_receipts
+from vmi.paired.decision import clean_panel, outcomes, verify_receipts, verify_replay, digest, ROOT
 from vmi.paired.design import schedule
+
+
+def test_reference_controls_are_mandatory_and_hash_checked():
+    checks = {f.stem: dict(record_sha256=digest(f),errors=dict(hs=0.,kl_out=0.))
+              for f in (ROOT/"compiler").glob("*.json")}
+    panel = dict(errors_by_id=checks,missing=[])
+    verify_replay(panel,[],complete=True)
+    checks["T1-clock"]["errors"]["hs"] = float("nan")
+    with pytest.raises(ValueError,match="discrepancy"):
+        verify_replay(panel,[],complete=True)
+    checks["T1-clock"]["record_sha256"] = ""
+    with pytest.raises(ValueError,match="compiler"):
+        verify_replay(panel,[],complete=True)
+    del checks["T1-clock"]
+    with pytest.raises(ValueError,match="panel"):
+        verify_replay(panel,[],complete=True)
 
 
 def cohort():
