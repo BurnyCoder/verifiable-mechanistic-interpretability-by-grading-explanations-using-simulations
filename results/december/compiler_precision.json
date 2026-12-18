@@ -1,0 +1,961 @@
+{
+  "revision": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+  "target_hashes": {
+    "data/grokking-runs/wd1_s1/meta.json": "80f0e937ef09c43a7a3c257976f21afb500dabee58e2259113318cff65156bff",
+    "data/grokking-runs/wd1_s1/checkpoints.safetensors": "61b965cc75be14cd16901ee681e124ac8d9afea7108002c004a98fd3696c4a32",
+    "data/grokking-runs/wd1_s4/meta.json": "7dc9ec69ac2eaa65f6346e80de4926355994571d307eca4a77e5a3e2a549ee17",
+    "data/grokking-runs/wd1_s4/checkpoints.safetensors": "ece9f628e9b61cd2ee6884a867746ca69a7d310844d1dedf6c11f4094fa2a46b",
+    "data/grokking-runs/wd1_s8/meta.json": "fd6034da3567286f57a53e3f8d15146c0f8b303b3d511957bfc2fe5f927abb8c",
+    "data/grokking-runs/wd1_s8/checkpoints.safetensors": "9da693f6f7f2556191f4c4effefa99f6fe410b341d5e69bc831bda99f044c685",
+    "data/trained/new_s11/meta.json": "d950b021a0e5a2df1285c0562acd4785f73e0b7de3ee05b26b574aff61f53acc",
+    "data/trained/new_s11/checkpoints.safetensors": "a8a697416b525a74194b5a0f306320f6c0fa456acf3b13cb296198d8447911dd",
+    "data/paper/full_run_data.pth": "a151f02125a33d6647d7b27fce99ae145ff3b83abc0586a883acc73e8318d828"
+  },
+  "device": "cuda",
+  "numpy": "2.5.5",
+  "torch": "2.14.1+cu130",
+  "rows": [
+    {
+      "target": "T0",
+      "level": "E3",
+      "full": {
+        "kl_out": 0.0004248561634032632,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9859206532879374,
+            "soundness": 0.8493559374851908,
+            "harmonic": 0.9125573387351124
+          },
+          "mlp_post": {
+            "completeness": 0.9534577633406621,
+            "soundness": 0.9925389374564945,
+            "harmonic": 0.9726059195764586
+          },
+          "resid_post": {
+            "completeness": 0.8115949942410774,
+            "soundness": 0.9967796740148102,
+            "harmonic": 0.894705514285827
+          }
+        },
+        "hs": 0.9266229241991327
+      },
+      "rendered": {
+        "kl_out": 0.0004290237869894134,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9859195071613726,
+            "soundness": 0.849346210025974,
+            "harmonic": 0.912551233269407
+          },
+          "mlp_post": {
+            "completeness": 0.9534614096709574,
+            "soundness": 0.9925389073146558,
+            "harmonic": 0.9726078022303835
+          },
+          "resid_post": {
+            "completeness": 0.8300445520502595,
+            "soundness": 0.9967529692277178,
+            "harmonic": 0.9057920893921471
+          }
+        },
+        "hs": 0.9303170416306458
+      },
+      "delta_rendered_minus_full": {
+        "hs": 0.0036941174315130443,
+        "kl_out": 4.167623586150235e-06,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -1.2550614436612761e-08,
+        "kl_out": -5.418388573106073e-11,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "attn_to_eq",
+        "head",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "74f93ad8a8b5378e85a22d9e136a6d3fb4422fef9228bb13ff9baef3541c71ff",
+      "csv_sha256_lf": null
+    },
+    {
+      "target": "T0",
+      "level": "E4",
+      "full": {
+        "kl_out": 0.009897819058043994,
+        "argmax_agreement": 0.9998433706633252,
+        "accuracy": 0.9998433706633252,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9859206532879374,
+            "soundness": 0.8493559374851908,
+            "harmonic": 0.9125573387351124
+          },
+          "mlp_post": {
+            "completeness": 0.9913247536565953,
+            "soundness": 0.9929379431462994,
+            "harmonic": 0.9921306926464574
+          },
+          "resid_post": {
+            "completeness": 0.9722999100477944,
+            "soundness": 0.9301196195230874,
+            "harmonic": 0.9507421558061665
+          }
+        },
+        "hs": 0.951810062395912
+      },
+      "rendered": {
+        "kl_out": 0.009883709406450909,
+        "argmax_agreement": 0.9998433706633252,
+        "accuracy": 0.9998433706633252,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9859195071613726,
+            "soundness": 0.849346210025974,
+            "harmonic": 0.912551233269407
+          },
+          "mlp_post": {
+            "completeness": 0.9913224053945607,
+            "soundness": 0.9929353138406594,
+            "harmonic": 0.9921282040894419
+          },
+          "resid_post": {
+            "completeness": 0.9721099503127633,
+            "soundness": 0.9299514305138074,
+            "harmonic": 0.9505634760506062
+          }
+        },
+        "hs": 0.9517476378031517
+      },
+      "delta_rendered_minus_full": {
+        "hs": -6.242459276029066e-05,
+        "kl_out": -1.410965159308504e-05,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": 3.901579059828464e-11,
+        "kl_out": -3.2254834220202255e-11,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_clusters",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "C_fve",
+        "attn_to_eq",
+        "head",
+        "linear_E",
+        "linear_beta0",
+        "linear_fve",
+        "ov_norm_by_freq",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [
+        "out_amp",
+        "out_fit_fve",
+        "out_phase",
+        "pre_fit_fve"
+      ],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "aeb562ef13b07f98d17a9264eb063161d3a6517426a4ab0adbb593af05cc84f0",
+      "csv_sha256_lf": "0d43cf2cafe9d9489781ab1da181110ab1d60823d04d8fdf9bfe509c69b58fa1"
+    },
+    {
+      "target": "T1",
+      "level": "E3",
+      "full": {
+        "kl_out": 1.254997015142219e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9935611763370427,
+            "soundness": 0.9800047852099374,
+            "harmonic": 0.9867364214630916
+          },
+          "mlp_post": {
+            "completeness": 0.9570651172162928,
+            "soundness": 0.995193142137478,
+            "harmonic": 0.9757568054012867
+          },
+          "resid_post": {
+            "completeness": 0.9867293582867407,
+            "soundness": 0.9918548069434945,
+            "harmonic": 0.989285443973104
+          }
+        },
+        "hs": 0.9839262236124942
+      },
+      "rendered": {
+        "kl_out": 1.2710598093129545e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9935614664106639,
+            "soundness": 0.9800007634420194,
+            "harmonic": 0.9867345259051742
+          },
+          "mlp_post": {
+            "completeness": 0.9570227767097401,
+            "soundness": 0.9951927998977571,
+            "harmonic": 0.9757346351828455
+          },
+          "resid_post": {
+            "completeness": 0.9867238250098311,
+            "soundness": 0.9918475795932863,
+            "harmonic": 0.9892790680044667
+          }
+        },
+        "hs": 0.9839160763641622
+      },
+      "delta_rendered_minus_full": {
+        "hs": -1.0147248331926484e-05,
+        "kl_out": 1.606279417073545e-08,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -5.987565998566424e-11,
+        "kl_out": 5.776422922480111e-15,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "attn_to_eq",
+        "head",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "8d831670da78e62dce73664785e89703e8b09ab247b706d57f3ff0510be830ca",
+      "csv_sha256_lf": null
+    },
+    {
+      "target": "T1",
+      "level": "E4",
+      "full": {
+        "kl_out": 2.1927693148453776e-07,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9935611763370427,
+            "soundness": 0.9800047852099374,
+            "harmonic": 0.9867364214630916
+          },
+          "mlp_post": {
+            "completeness": 0.996456017541912,
+            "soundness": 0.9976406135047186,
+            "harmonic": 0.9970479636678502
+          },
+          "resid_post": {
+            "completeness": 0.9913927860423565,
+            "soundness": 0.9952963481502883,
+            "harmonic": 0.9933407321236364
+          }
+        },
+        "hs": 0.9923750390848594
+      },
+      "rendered": {
+        "kl_out": 2.1807943373558272e-07,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9935614664106639,
+            "soundness": 0.9800007634420194,
+            "harmonic": 0.9867345259051742
+          },
+          "mlp_post": {
+            "completeness": 0.9964561055838655,
+            "soundness": 0.997640268736579,
+            "harmonic": 0.9970478355617765
+          },
+          "resid_post": {
+            "completeness": 0.9913902452042292,
+            "soundness": 0.99529269501997,
+            "harmonic": 0.9933376373126488
+          }
+        },
+        "hs": 0.9923733329265332
+      },
+      "delta_rendered_minus_full": {
+        "hs": -1.7061583261757107e-06,
+        "kl_out": -1.197497748955039e-09,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -2.021927070217089e-11,
+        "kl_out": 3.6014165380204063e-16,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_clusters",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "C_fve",
+        "attn_to_eq",
+        "head",
+        "linear_E",
+        "linear_beta0",
+        "linear_fve",
+        "ov_norm_by_freq",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [
+        "out_amp",
+        "out_fit_fve",
+        "out_phase",
+        "pre_fit_fve"
+      ],
+      "bias_only_rows": [
+        99,
+        171,
+        199,
+        209,
+        237,
+        349
+      ],
+      "markdown_sha256_lf": "6e1dadf7a85c514f5e91104a79b58ae47ff5c6fcd2438175a291117452cd0b94",
+      "csv_sha256_lf": "ac4557c65433b66bc7b172fffedf6573094847383f812ca92bb21479cbaa64c4"
+    },
+    {
+      "target": "T2",
+      "level": "E3",
+      "full": {
+        "kl_out": 4.573511028329032e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9843281627597918,
+            "soundness": 0.9875035145067595,
+            "harmonic": 0.9859132819092832
+          },
+          "mlp_post": {
+            "completeness": 0.9664220636860014,
+            "soundness": 0.9868359271229658,
+            "harmonic": 0.9765223208580632
+          },
+          "resid_post": {
+            "completeness": 0.23968920989891784,
+            "soundness": 0.997691630900058,
+            "harmonic": 0.38651951096767884
+          }
+        },
+        "hs": 0.7829850379116751
+      },
+      "rendered": {
+        "kl_out": 4.62063735580309e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9843369193942664,
+            "soundness": 0.9875013786499316,
+            "harmonic": 0.98591660981734
+          },
+          "mlp_post": {
+            "completeness": 0.9663884170717879,
+            "soundness": 0.9868358459556097,
+            "harmonic": 0.9765051040320436
+          },
+          "resid_post": {
+            "completeness": 0.24882939245021374,
+            "soundness": 0.9976643375298742,
+            "harmonic": 0.39831441587880134
+          }
+        },
+        "hs": 0.7869120432427282
+      },
+      "delta_rendered_minus_full": {
+        "hs": 0.003927005331053168,
+        "kl_out": 4.712632747405834e-08,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -5.7455480373391765e-09,
+        "kl_out": 4.652236729126057e-14,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "attn_to_eq",
+        "head",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "3f16affb81d685530b49cfb87b1bf458e510ef71fa7b29a0580f978733feebe6",
+      "csv_sha256_lf": null
+    },
+    {
+      "target": "T2",
+      "level": "E4",
+      "full": {
+        "kl_out": 6.97843009389696e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9843281627597918,
+            "soundness": 0.9875035145067595,
+            "harmonic": 0.9859132819092832
+          },
+          "mlp_post": {
+            "completeness": 0.983980496141886,
+            "soundness": 0.9925493622705954,
+            "harmonic": 0.9882463548683882
+          },
+          "resid_post": {
+            "completeness": 0.6111577134331492,
+            "soundness": 0.9944665846185949,
+            "harmonic": 0.7570587025603012
+          }
+        },
+        "hs": 0.9104061131126575
+      },
+      "rendered": {
+        "kl_out": 5.915315601097358e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9843369193942664,
+            "soundness": 0.9875013786499316,
+            "harmonic": 0.98591660981734
+          },
+          "mlp_post": {
+            "completeness": 0.9839422208280116,
+            "soundness": 0.9925387816479843,
+            "harmonic": 0.9882218061789918
+          },
+          "resid_post": {
+            "completeness": 0.6233228152667708,
+            "soundness": 0.994513162998476,
+            "harmonic": 0.7663357137659562
+          }
+        },
+        "hs": 0.9134913765874293
+      },
+      "delta_rendered_minus_full": {
+        "hs": 0.003085263474771782,
+        "kl_out": -1.0631144927996016e-05,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -7.948530722501346e-11,
+        "kl_out": 1.434256942270222e-12,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_clusters",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "C_fve",
+        "attn_to_eq",
+        "head",
+        "linear_E",
+        "linear_beta0",
+        "linear_fve",
+        "ov_norm_by_freq",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [
+        "out_amp",
+        "out_fit_fve",
+        "out_phase",
+        "pre_fit_fve"
+      ],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "6b585c84ec2ef54324e569755fc1e99764afce5c9d93d80657c3d8060ca4c7c8",
+      "csv_sha256_lf": "6f51196957817ac74f726ab0a77fb917ca95f84fce917cb14f5904fd3089f57a"
+    },
+    {
+      "target": "T-new",
+      "level": "E3",
+      "full": {
+        "kl_out": 8.335794548265837e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9816146883065047,
+            "soundness": 0.9934143875381612,
+            "harmonic": 0.9874792896053183
+          },
+          "mlp_post": {
+            "completeness": 0.968561047286978,
+            "soundness": 0.9919789287557184,
+            "harmonic": 0.9801301293142611
+          },
+          "resid_post": {
+            "completeness": 0.8924414633530121,
+            "soundness": 0.995064776638283,
+            "harmonic": 0.9409633161246693
+          }
+        },
+        "hs": 0.9695242450147497
+      },
+      "rendered": {
+        "kl_out": 8.443865254965452e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9816136428051483,
+            "soundness": 0.993416511531626,
+            "harmonic": 0.9874798099321203
+          },
+          "mlp_post": {
+            "completeness": 0.9685612769884819,
+            "soundness": 0.9919789333138562,
+            "harmonic": 0.9801302491500292
+          },
+          "resid_post": {
+            "completeness": 0.8925581176579879,
+            "soundness": 0.9950647885692306,
+            "harmonic": 0.941028159494253
+          }
+        },
+        "hs": 0.9695460728588009
+      },
+      "delta_rendered_minus_full": {
+        "hs": 2.1827844051247602e-05,
+        "kl_out": 1.080707066996146e-07,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -9.83257031350604e-10,
+        "kl_out": -1.3998218274628715e-13,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "attn_to_eq",
+        "head",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "d49792071b062aef72f9b9285f206dcd3961122c96aa020a53e2f1887676e8e0",
+      "csv_sha256_lf": null
+    },
+    {
+      "target": "T-new",
+      "level": "E4",
+      "full": {
+        "kl_out": 2.537562274400317e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9816146883065047,
+            "soundness": 0.9934143875381612,
+            "harmonic": 0.9874792896053183
+          },
+          "mlp_post": {
+            "completeness": 0.9896908077887632,
+            "soundness": 0.9949801380046384,
+            "harmonic": 0.9923284246214711
+          },
+          "resid_post": {
+            "completeness": 0.9431472422255,
+            "soundness": 0.9943576664671406,
+            "harmonic": 0.9680756799187452
+          }
+        },
+        "hs": 0.9826277980485115
+      },
+      "rendered": {
+        "kl_out": 2.3879740550053896e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9816136428051483,
+            "soundness": 0.993416511531626,
+            "harmonic": 0.9874798099321203
+          },
+          "mlp_post": {
+            "completeness": 0.9896947538029272,
+            "soundness": 0.9949799630445677,
+            "harmonic": 0.9923303211403853
+          },
+          "resid_post": {
+            "completeness": 0.9453454861235168,
+            "soundness": 0.994199572424516,
+            "harmonic": 0.969157250516303
+          }
+        },
+        "hs": 0.9829891271962695
+      },
+      "delta_rendered_minus_full": {
+        "hs": 0.00036132914775799385,
+        "kl_out": -1.4958821939492754e-06,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": 2.0414869794649348e-10,
+        "kl_out": 2.1666777868926436e-13,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_clusters",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "C_fve",
+        "attn_to_eq",
+        "head",
+        "linear_E",
+        "linear_beta0",
+        "linear_fve",
+        "ov_norm_by_freq",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [
+        "out_amp",
+        "out_fit_fve",
+        "out_phase",
+        "pre_fit_fve"
+      ],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "22acacfb7645e0e90e720e6f3a899892c9eddcb836c3da066c4d8439ebd6e10a",
+      "csv_sha256_lf": "318b32851b4181af0a8ddae35cbc2609c172e05ecd3f5efe0add624d4d636f5e"
+    },
+    {
+      "target": "T-paper",
+      "level": "E3",
+      "full": {
+        "kl_out": 6.1905988091405675e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9870473356426059,
+            "soundness": 0.9935352761677906,
+            "harmonic": 0.9902806793925732
+          },
+          "mlp_post": {
+            "completeness": 0.9570952903489166,
+            "soundness": 0.9900400307049732,
+            "harmonic": 0.9732889547006491
+          },
+          "resid_post": {
+            "completeness": 0.46797591217069745,
+            "soundness": 0.9969598168372316,
+            "harmonic": 0.636960612596827
+          }
+        },
+        "hs": 0.8668434155633498
+      },
+      "rendered": {
+        "kl_out": 6.135350008298314e-06,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9870472214196458,
+            "soundness": 0.9935355202247917,
+            "harmonic": 0.9902807431366141
+          },
+          "mlp_post": {
+            "completeness": 0.957113706716081,
+            "soundness": 0.9900398784920278,
+            "harmonic": 0.9732984034733625
+          },
+          "resid_post": {
+            "completeness": 0.4677049193186589,
+            "soundness": 0.9969573937157715,
+            "harmonic": 0.6367090533325059
+          }
+        },
+        "hs": 0.8667627333141609
+      },
+      "delta_rendered_minus_full": {
+        "hs": -8.068224918889033e-05,
+        "kl_out": -5.524880084225389e-08,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": 7.664667789342161e-10,
+        "kl_out": 9.672437953659949e-14,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "attn_to_eq",
+        "head",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "dd3d68db9b45d04e5204b7c048d91fdee23c167ff2c4c8d61294f05599988780",
+      "csv_sha256_lf": null
+    },
+    {
+      "target": "T-paper",
+      "level": "E4",
+      "full": {
+        "kl_out": 7.575674862446252e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9870473356426059,
+            "soundness": 0.9935352761677906,
+            "harmonic": 0.9902806793925732
+          },
+          "mlp_post": {
+            "completeness": 0.9804405055655879,
+            "soundness": 0.9924780132611754,
+            "harmonic": 0.9864225367636273
+          },
+          "resid_post": {
+            "completeness": 0.961335100885596,
+            "soundness": 0.9858925199202424,
+            "harmonic": 0.9734589577233456
+          }
+        },
+        "hs": 0.983387391293182
+      },
+      "rendered": {
+        "kl_out": 7.50302294833401e-05,
+        "argmax_agreement": 1.0,
+        "accuracy": 1.0,
+        "target_accuracy": 1.0,
+        "sites": {
+          "resid_mid": {
+            "completeness": 0.9870472214196458,
+            "soundness": 0.9935355202247917,
+            "harmonic": 0.9902807431366141
+          },
+          "mlp_post": {
+            "completeness": 0.9804408002295233,
+            "soundness": 0.9924778499241612,
+            "harmonic": 0.9864226052239127
+          },
+          "resid_post": {
+            "completeness": 0.9613010948719952,
+            "soundness": 0.9864097377989576,
+            "harmonic": 0.9736935740488651
+          }
+        },
+        "hs": 0.9834656408031307
+      },
+      "delta_rendered_minus_full": {
+        "hs": 7.82495099487246e-05,
+        "kl_out": -7.26519141122417e-07,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "delta_full_minus_archived": {
+        "hs": -1.8076773411479508e-10,
+        "kl_out": -2.178876789280318e-13,
+        "accuracy": 0.0,
+        "argmax_agreement": 0.0
+      },
+      "omitted_fields_exact_array_equality": true,
+      "ignored_top_level": [
+        "embedding_norm_by_freq",
+        "level",
+        "logit_fit_fve",
+        "logit_offset",
+        "logit_std",
+        "loss_all_inputs",
+        "mean_correct_logprob",
+        "n_key",
+        "neuron_clusters",
+        "neuron_fve_threshold",
+        "neurons_unclustered",
+        "readoff",
+        "wl_residual_sq_frac"
+      ],
+      "ignored_head_fields": [
+        "C_fve",
+        "attn_to_eq",
+        "head",
+        "linear_E",
+        "linear_beta0",
+        "linear_fve",
+        "ov_norm_by_freq",
+        "pattern_fve"
+      ],
+      "ignored_neuron_fields": [
+        "out_amp",
+        "out_fit_fve",
+        "out_phase",
+        "pre_fit_fve"
+      ],
+      "bias_only_rows": [],
+      "markdown_sha256_lf": "e5054863ee6d2c5ea8a96fdb3f08a917aa0a5b7f20697c4445f4796c4c9a8497",
+      "csv_sha256_lf": "a078245ab8119d250e7598dfdab9c07f0742e55b33312e44b78c33bc808fef8f"
+    }
+  ]
+}
