@@ -89,3 +89,29 @@ def test_loss_always_uses_fp64_before_and_after_grading(monkeypatch):
     monkeypatch.setattr(metrics, "restricted_loss", lambda x, grid, key: x.dtype)
     sample = torch.ones(3, dtype=torch.float32)
     assert _checkpoint_loss(sample, grid, []) == _checkpoint_loss(sample.double(), grid, []) == torch.float64
+
+
+def test_logit_comparator_never_borrows_a_different_target():
+    """Compiler labels repeat across targets. Only T0 has a secondary scale-fit archive."""
+    from scripts.december.numeric_regrade import stored_errors
+    expected = dict(hs=0., sites={}, kl_out=0., accuracy=1., target_accuracy=1.,
+                    argmax_agreement=1., centred_logit_fvu=.5)
+    extra = {("compiler", "E2"): {"centred_logit_fvu": .31, "scale": 222.}}
+    scores = dict(expected, scale=1.)
+    results = stored_errors(scores, expected, extra, "T1", "compiler", "E2")
+    assert results["centred_logit_fvu"] == 0 and "scale" not in results
+    assert stored_errors(scores, expected, extra, "T0", "compiler", "E2")["scale"] == 221
+
+
+def test_neuron_coefficients_for_sine_with_negative_phase():
+    """One exact sinusoid recovers its frequency, phase and variance in every neuron projection."""
+    from scripts.december.numeric_fourier import neuron_terms
+    t = np.arange(P)*7*(2*np.pi/P)
+    pre = np.sin(t[:, None]+t).reshape(-1, 1)
+    neuron = dict(freq=7, bias=0., pre_fit_fve=1., out_fit_fve=1.)
+    for name in ("a", "b", "sum", "diff", "out"):
+        neuron[name+"_amp"] = int(name in ("sum", "out"))
+        neuron[name+"_phase"] = -270
+    case = neuron_terms(pre+1, pre, np.sin(t[:, None]), [7], [neuron])
+    assert case["clusters"] == {"7": 1}
+    assert max(case["max_complex_coefficient_error"].values()) < 1e-12

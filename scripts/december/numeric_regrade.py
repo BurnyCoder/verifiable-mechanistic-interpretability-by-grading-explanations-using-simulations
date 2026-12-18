@@ -16,6 +16,7 @@ from scipy.stats import spearmanr
 import torch
 
 from .numeric_inputs import Archive, BASE, IDS, ROOT, digest, fourier_reference, frozen, random_reference
+from .numeric_fourier import verify_explainer
 from .numeric_metrics import (
     P, basis_example, blocks, clock_diagnostics, forward, hidden, kl, output_metrics, restricted, secondary, spectrum, tail,
 )
@@ -49,6 +50,18 @@ def compare(actual, expected):
         else:
             errors[k] = abs(actual[k]-expected[k])
     return dict(sorted(errors.items()))
+
+
+def stored_errors(scores, reference, logit_table, target, kind, label):
+    """Keep the T0-only logit table scoped to T0, even when another compiler level has the same label."""
+    for key in ("hs", "sites", "kl_out", "accuracy", "target_accuracy", "argmax_agreement"):
+        if key not in reference:
+            raise ValueError(f"{target}/{kind}/{label} lacks {key}")
+    errors = compare(scores, reference)
+    if target == "T0" and (kind, label) in logit_table:
+        extra = compare(scores, logit_table[kind, label])
+        errors.update({k: max(value, errors.get(k, 0)) for k, value in extra.items()})
+    return errors
 
 
 def references(src, data, key):
@@ -91,6 +104,7 @@ def replay_panel(src, data, device, record):
         key, embedding, *_ = spectrum(m)
         target = {"key_freqs": key, "embedding_freqs": embedding}
         target["errors"] = compare(target, data[f"explanations/{name}/analysis.json"])
+        target["explainer"] = verify_explainer(m, data[f"explanations/{name}/analysis.json"])
         if ("target", name) in clock:
             target["diagnostics"] = clock_diagnostics(m)
             target["errors"].update(compare(target["diagnostics"], clock["target", name]))
@@ -103,8 +117,7 @@ def replay_panel(src, data, device, record):
             scores.update(output_metrics(m, r))
             if stitched is not None:
                 scores.update(secondary(m, r, stitched))
-            check = compare(scores, reference)
-            check.update(compare(scores, errors.get((kind, label), {})))
+            check = stored_errors(scores, reference, errors, name, kind, label)
             entry = {"target": name, "kind": kind, "name": label, "scores": scores, "errors": check}
             panel.append(entry)
             if grouped is not None:
