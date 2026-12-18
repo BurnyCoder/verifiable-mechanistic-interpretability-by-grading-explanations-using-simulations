@@ -1,6 +1,7 @@
 """Report the matched study from a closed, independently verified and adjudicated panel only."""
 import subprocess
 import sys
+from pathlib import Path
 
 from vmi.paired.design import ARMS, ROOT, TARGETS
 from vmi.paired.decision import clean_panel, read, reviewed_results
@@ -121,3 +122,39 @@ def generate():
     rows = clean_panel(records,review["decisions"],complete=True)
     targets = result["targets"]
     return chart_data(targets,rows), describe(targets), detailed(targets,review,rows)
+
+
+def figure(chart,folder=Path("reports/figures")):
+    """Keep the complete range beside a separate scale for uncertainty in means."""
+    import matplotlib.pyplot as plt
+    with plt.rc_context({"font.family":"DejaVu Sans","font.size":11,"figure.facecolor":"white"}):
+        fig,(raw,means) = plt.subplots(1,2,figsize=(11,4.2),gridspec_kw={"width_ratios":[1.25,1]})
+        for ax, title in zip((raw,means),("All session pairs","Means and 95% intervals")):
+            ax.set_title(title,loc="left",weight="bold",pad=14,color="#162f44")
+            ax.axvline(0,color="#526473",lw=1,ls="--")
+            ax.set(yticks=[2,1,0],yticklabels=TARGETS,ylim=(-.53,2.52))
+            ax.spines[:].set_visible(False)
+            ax.grid(axis="x",color="#d6e0e7",lw=.6)
+            ax.set_axisbelow(True)
+            ax.tick_params(length=0,pad=6)
+        edge = max(.01,max(abs(x) for r in chart.values() for x in r["ci"])*1.12)
+        for i,t in enumerate(TARGETS):
+            y,r = 2-i,chart[t]
+            for j,p in enumerate(r["pairs"]):
+                raw.scatter(p["delta"],y+.68*(j/39-.5),s=29 if j else 62,
+                            c="#066998" if j else "#b54b1a",marker="o" if j else "D",zorder=3,
+                            alpha=.75 if j else 1,edgecolor="white",linewidth=.4)
+            low,high = r["ci"]
+            means.plot([low,high],[y,y],lw=3,color="#186688",marker="|",ms=13)
+            means.scatter(r["delta"],y,s=77,color="#103954",zorder=3,edgecolor="white")
+            means.text(r["delta"],y+.22,f"{r['delta']:+.4f}",ha="center",color="#163d5a")
+        raw.set(xlim=(-1.06,1.06),xticks=[-1,-.5,0,.5,1])
+        means.set_xlim(-edge,edge)
+        means.locator_params(axis="x",nbins=5)
+        fig.subplots_adjust(left=.055,right=.976,bottom=.245,top=.86,wspace=.22)
+        fig.text(.5,.103,"HS difference   ·   Clock minus Pizza   ·   positive favors Clock",
+                 ha="center",weight="bold",color="#173449")
+        fig.text(.5,.025,"Diamond = interrupted first cycle. Circles = subsequent cycles, ordered bottom to top. "
+                 "Right panel uses a separate scale.",ha="center",fontsize=10,color="#495768")
+        fig.savefig(folder/"paired-differences.png",dpi=180)
+        plt.close(fig)
