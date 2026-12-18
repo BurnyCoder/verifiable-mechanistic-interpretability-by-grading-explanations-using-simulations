@@ -8,8 +8,9 @@ import math
 from pathlib import Path
 import subprocess
 import threading
+import time
 
-from vmi.config import load
+from vmi.config import load, REPO_ROOT
 from vmi.simulator import runner, sandbox
 from vmi.simulator.audit import audit
 from vmi.simulator.reservations import balance, HOLD
@@ -41,19 +42,48 @@ def score(settings, record, weights_path):
     """Primary measures plus descriptive manipulation checks, independently of assigned arm."""
     from vmi import targets, weights
     from vmi.analysis.clock_pizza import diagnose
-    from vmi.grader.score import grade_npz
+    from vmi.grader.score import grade_models
     import torch
 
     with GRADE_LOCK:
         torch.set_num_threads(3)
-        result = grade_npz(targets.load_model(settings, record["target"]), weights_path)
-        if not result["failed"]:
-            diag = diagnose(weights.to_model(weights.load_npz(weights_path)))
+        # Do not let a removable disk interruption become a scientific failure.
+        for retry in range(5):
+            try:
+                target = targets.load_model(settings, record["target"])
+                raw = weights_path.read_bytes()
+                break
+            except OSError as exc:
+                if retry == 4:
+                    if record.get("kind") == "compiler" or not weights_path.parent.is_dir():
+                        raise
+                    if not isinstance(exc, FileNotFoundError) or Path(exc.filename or "") != weights_path:
+                        raise
+                    raw = None
+                    break
+                time.sleep(2**retry)
+        import io
+        import numpy as np
+        import zipfile
+        error = None
+        try:
+            if raw is None:
+                raise ValueError("no weights.npz produced")
+            with np.load(io.BytesIO(raw), allow_pickle=False) as archive:
+                arrays = weights.validate(dict(archive))
+        except (ValueError, KeyError, TypeError, EOFError, zipfile.BadZipFile) as exc:
+            if record.get("kind") == "compiler":
+                raise
+            error, arrays = str(exc), weights.zeros()
+        result = grade_models(target, weights.to_model(arrays))
+        result.update(failed=error is not None, error=error)
+        if error is None:
+            diag = diagnose(weights.to_model(arrays))
             q = diag["distance_irrelevance"]
             if not math.isfinite(q):
                 diag.update(distance_irrelevance=None, side="undefined")
             result["diagnostics"] = diag
-            result["weight_sha256"] = hashlib.sha256(weights_path.read_bytes()).hexdigest()
+            result["weight_sha256"] = hashlib.sha256(raw).hexdigest()
         for key, value in list(result.items()):
             if isinstance(value, float) and not math.isfinite(value):
                 if key in ("hs", "kl_out"):
@@ -71,6 +101,11 @@ def compiler_controls(settings):
     for t in TARGETS:
         for a in ARMS:
             dest = settings.runs_dir / "paired" / "compiler" / f"{t}-{a}.npz"
+            previous = ROOT / "compiler" / f"{t}-{a}.json"
+            if previous.exists():
+                if hashlib.sha256(dest.read_bytes()).hexdigest() != read(previous)["weight_sha256"]:
+                    raise ValueError("compiler archive changed")
+                continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             np.savez(dest, **check(compile_spec(spec(t, a))))
             result = score(settings, dict(target=t, arm=a, kind="compiler"), dest)
@@ -79,7 +114,7 @@ def compiler_controls(settings):
 
 
 def attempts(settings, rid):
-    return settings.runs_dir / "paired" / rid
+    return REPO_ROOT / "runs" / "paired" / rid
 
 
 def one(settings, row):
@@ -140,14 +175,14 @@ def queue(settings):
     from filelock import FileLock
 
     ROOT.mkdir(exist_ok=True)
-    with FileLock(str(settings.runs_dir / "paired-queue.lock"), timeout=0):
+    with FileLock(str(REPO_ROOT / "logs" / "paired-queue.lock"), timeout=0):
         binary = subprocess.check_output(["wsl.exe","-d","Ubuntu","--","sh","-c",
                                          'sha256sum "$HOME/.local/bin/claude"'], text=True).split()[0]
         if binary != CLAUDE_HASH or settings.run_timeout_s != 3600 or settings.run_max_steps != 60:
             raise RuntimeError("Claude Code binary or time/step settings changed")
         if not all((ROOT / "compiler" / f"{t}-{a}.json").exists() for t in TARGETS for a in ARMS):
             raise RuntimeError("run compiler controls first")
-        if not LEDGER.exists() and (any(SCORES.glob("*.json")) or any((settings.runs_dir/"paired").glob("pair*"))):
+        if not LEDGER.exists() and (any(SCORES.glob("*.json")) or any((REPO_ROOT/"runs/paired").glob("pair*"))):
             raise RuntimeError("cannot resume without original ledger")
         jobs = schedule()
         def pair(rows):

@@ -64,6 +64,15 @@ def proxy(tmp_path):
     up.shutdown()
 
 
+def test_complete_stream_settles_exactly_once(proxy, monkeypatch):
+    from vmi.simulator.reservations import balance
+    port, _, cfg, _ = proxy
+    cfg.update(paired=True, cap_usd=10, run_cap_usd=2)
+    monkeypatch.setitem(globals(), "SSE", SSE + 'event: message_stop\ndata: {"type":"message_stop"}\n\n')
+    assert _post(port, {"model": "claude-haiku-5-5", "messages": []})[0] == 200
+    assert balance(cfg["ledger"]) == dict(held=0, spent=.0011, requests=1, pending=0)
+
+
 def test_truncated_stream_keeps_paired_reservation(proxy):
     from vmi.simulator.reservations import balance
     port, seen, cfg, _ = proxy

@@ -71,7 +71,7 @@ def references(src, data, key):
     yield "weights_dump", "T0", w, ref["weights_dump"]
 
 
-def replay_panel(src, data, device):
+def replay_panel(src, data, device, record):
     """Compute each grade from raw arrays and compare with its saved values after scoring."""
     agents = {r["run_id"]: r for k, r in data.items() if k.startswith("runs/")}
     compilers = [r for k, r in data.items() if k.startswith("compiler/")]
@@ -80,8 +80,10 @@ def replay_panel(src, data, device):
     errors = {(r["kind"], r["name"]): r for r in data["controls/logit_fvu_T0.json"]["rows"]}
     if (len(agents), len(compilers), len(frequency)) != (116, 55, 101):
         raise ValueError("Incomplete frozen panel")
-    panel, targets = [], {}
+    panel, targets = record["panel"], record["targets"]
     for name in [*IDS, "T-paper"]:
+        if name in targets:
+            continue
         log("Grading", name)
         m = forward(src.target(name), device)
         regular = blocks(m)
@@ -138,6 +140,8 @@ def replay_panel(src, data, device):
             for args in references(src, data, key):
                 grade(*args)
         del regular, grouped, m
+        save("progress", record)
+        log(len(panel), "panel comparisons complete")
     if len(panel) != 193:
         raise ValueError("Grading panel count mismatch")
     return {"targets": targets, "rows": panel, "ridge_counterexample": basis_example()}
@@ -243,13 +247,15 @@ def main():
             raise ValueError("Resume inputs changed. Preserve the old progress file separately and start a fresh run.")
         src.sha = record["sha"]
     else:
-        panel = replay_panel(src, data, args.device)
+        record = {"config": info, "sha": src.sha, "rows": [], "panel": [], "targets": {}}
+    if "files" not in record:
+        panel = replay_panel(src, data, args.device, record)
         log("Grading planted and wrong-target controls")
         controls_result = controls(src, data, args.device)
         save("panel", panel)
         save("controls", controls_result)
-        record = {"config": info, "sha": src.sha, "rows": [],
-                  "files": {p: digest(OUT/p) for p in ("numeric_panel.json", "numeric_controls.json")}}
+        del record["panel"], record["targets"]
+        record["files"] = {p: digest(OUT/p) for p in ("numeric_panel.json", "numeric_controls.json")}
         save("progress", record)
     if any(digest(OUT/k) != h for k, h in record["files"].items()):
         raise ValueError("Panel evidence changed since checkpoint")

@@ -85,4 +85,8 @@ def settle(cfg, key, row):
         held, _ = _read(f)
         if held.get(key) != (cfg["run_id"], HOLD):
             raise ValueError("unknown or previously settled request")
-        _event(f, cfg, key, "settle", amount, **row)
+        if row.get("run_id", cfg["run_id"]) != cfg["run_id"]:
+            raise ValueError("payment for another session")
+        # Journal supplies UTC timestamp and identity. Legacy proxy rows also carry these fields.
+        details = {k: v for k, v in row.items() if k not in ("run_id", "time")}
+        _event(f, cfg, key, "settle", amount, **details)
