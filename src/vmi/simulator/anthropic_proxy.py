@@ -134,7 +134,7 @@ def make_handler(cfg: dict, key: str, wire_path: str, workspace: str = ""):
         def do_POST(self) -> None:  # noqa: N802
             body = self.rfile.read(int(self.headers.get("Content-Length") or 0))
             path = self.path.split("?")[0]
-            if not path.startswith("/v1/messages"):
+            if path not in ("/v1/messages", "/v1/messages/count_tokens"):
                 return self._error(403, f"endpoint not allowed in this sandbox: {path}")
             try:
                 req = json.loads(body or b"{}")
@@ -147,7 +147,21 @@ def make_handler(cfg: dict, key: str, wire_path: str, workspace: str = ""):
             if bad or req.get("mcp_servers"):
                 return self._error(403, f"server-side tools with internet access are not allowed: {bad or 'mcp_servers'}")
             counting = path.endswith("/count_tokens")  # free endpoint
-            if not counting:
+            paired = cfg.get("paired", False)
+            if paired and (model != "claude-haiku-5-5" or req.get("inference_geo", "global") != "global"
+                           or req.get("speed", "standard") != "standard" or req.get("service_tier", "auto") not in ("auto","standard_only")
+                           or any(t.get("type") not in (None, "custom") for t in req.get("tools") or [])):
+                return self._error(403, "unpriced provider options")
+            if paired and not counting:
+                # The WSL entry point runs this file directly, outside the installed package.
+                if __package__:
+                    from .reservations import reserve, settle
+                else:
+                    from reservations import reserve, settle
+                ticket = reserve(cfg)
+                if ticket is None:
+                    return self._error(429, "paired study exposure limit reached")
+            elif not counting:
                 total, run = spent(cfg["ledger"]), spent(cfg["ledger"], cfg["run_id"])
                 if total + cfg["reserve_usd"] > cfg["cap_usd"] or run + cfg["reserve_usd"] > cfg["run_cap_usd"]:
                     return self._error(429, f"budget exhausted: ${total:.2f} of ${cfg['cap_usd']:.2f} total, "
@@ -182,7 +196,13 @@ def make_handler(cfg: dict, key: str, wire_path: str, workspace: str = ""):
             cost = 0.0 if counting else price(model, usage)
             row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "run_id": cfg["run_id"], "model": resp_model or model,
                    "status": resp.status, "usage": usage, "cost_usd": round(cost, 6)}
-            if not counting:  # recorded before the response completes, so the next request's budget check sees it
+            if paired and not counting:
+                complete = "event-stream" not in ctype or b"message_stop" in got
+                if resp.status in (400, 401, 403, 404, 413, 429) or (
+                        complete and "input_tokens" in usage and "output_tokens" in usage
+                        and resp_model == model):
+                    settle(cfg, ticket, {**row, "cost_usd": cost})
+            elif not counting:  # recorded before the response completes, so the next request's budget check sees it
                 with LOCK, open(cfg["ledger"], "a", encoding="utf-8") as f:
                     f.write(json.dumps(row) + "\n")
             self.wfile.write(b"0\r\n\r\n")
