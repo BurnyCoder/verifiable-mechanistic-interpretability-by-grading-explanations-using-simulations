@@ -64,6 +64,17 @@ def proxy(tmp_path):
     up.shutdown()
 
 
+def test_truncated_stream_keeps_paired_reservation(proxy):
+    from vmi.simulator.reservations import balance
+    port, seen, cfg, _ = proxy
+    cfg.update(paired=True, cap_usd=10, run_cap_usd=2)
+    status, body = _post(port, {"model": "claude-haiku-5-5", "messages": []})
+    assert status == 200 and "message_stop" not in body
+    assert balance(cfg["ledger"])["held"] == 1.5
+    assert _post(port, {"model": "claude-haiku-5-5", "messages": []})[0] == 429
+    assert len(seen) == 1
+
+
 def test_forwards_with_key_and_prices_usage(proxy):
     port, seen, cfg, tmp = proxy
     status, body = _post(port, {"model": "claude-haiku-5-5", "messages": []})

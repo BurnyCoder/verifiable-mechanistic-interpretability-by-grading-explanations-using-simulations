@@ -48,3 +48,22 @@ def test_pending_spend_survives_restart(tmp_path):
         f.write("{")
     with pytest.raises(json.JSONDecodeError):
         balance(path)
+
+
+def test_compiler_formulas_each_target():
+    """Scalar oracle for every ordered pair and all candidate answers."""
+    import numpy as np
+    from vmi.paired.design import spec
+    from vmi.reference.compile import _logit_target
+
+    a, b = np.indices((113, 113)).reshape(2, -1, 1)
+    for t in TARGETS:
+        for arm in ("clock", "pizza"):
+            s = spec(t, arm)
+            expected = np.zeros((113**2, 113))
+            for k, amplitude in s["logit_amplitudes"].items():
+                z = np.exp(2j*np.pi*int(k)*np.arange(113)/113)
+                length = abs((z[a]+z[b])/2) if arm == "pizza" else 1.
+                expected += amplitude * length * (z[a]*z[b]*z.conj()).real
+            actual = _logit_target(s, s["mlp_freqs"], s["logit_amplitudes"])
+            np.testing.assert_allclose(actual, expected, atol=1e-10, rtol=0)
