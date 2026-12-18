@@ -760,7 +760,8 @@ def _score_table(ax, rows: list[dict], k: float) -> None:
         else:
             col = colour[x["group"]]
             ax.text(0.015, y, x["name"], fontsize=8 * k, color=col, va="center")
-            for cx, t in zip(cols[1:], (str(x["n"]), f"{x['accuracy']:.3f}", _f(x["kl_out"]), f"{x['hs']:.2f}")):
+            accuracy = "<1.000" if .9995 <= x["accuracy"] < 1 else f"{x['accuracy']:.3f}"
+            for cx, t in zip(cols[1:], (str(x["n"]), accuracy, _f(x["kl_out"]), f"{x['hs']:.2f}")):
                 ax.text(cx, y, t, fontsize=8 * k, va="center")
             ax.barh(y, 0.09, left=0.91, height=0.5, color=GRID)  # the 0–1 range
             ax.barh(y, 0.09 * x["hs"], left=0.91, height=0.5, color=col)
@@ -857,7 +858,7 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
         _hs_dots(ax, card, target, k=2.4, title=False)
         ax.set_ylabel("HS ↑ (0–1)")
         ax.get_legend().set_bbox_to_anchor((0.5, -0.33))  # below the rotated tick labels at this scale
-        y = head(xs[1], 44, "5  Output KL misses what HS catches")
+        y = head(xs[1], 44, "5  Low output KL can coexist with low HS")
         ax = fig.add_axes(at(xs[1] + 3, cm(y) + 0.6, col_w - 3, 10.5))
         handles = _kl_hs_scatter(ax, [r for r in load_runs(max_round) if not r.get("failed")], target, k=2.4)
         ax.set_xlabel("output KL(M ‖ M̂), nats, log  (← closer outputs)")
@@ -885,7 +886,7 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
         for t in (f"N = {card['n_per_condition']} runs per condition; the preregistered N = 10 round is postponed.",
                   "One task: one-layer modular-addition transformers.",
                   "Agents tune constants against task accuracy, so a score reflects the explanation plus the agent's "
-                  "repairs.", "On this task HS behaves largely as a frequency-overlap score."):
+                  "repairs.", "HS covaries with frequency overlap. The KL trend failed."):
             y = body(xs[3], y, "•  " + t, width=70, size=8 * k, gap=0.2)
         y = head(xs[3], cm(y) + 0.2, "Takeaway")
         body(xs[3], y, "Grade the particular claim an explanation makes: a frequency claim, a claim about single neurons "

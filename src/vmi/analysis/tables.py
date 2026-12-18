@@ -26,6 +26,8 @@ LEVEL_ORDER = ["E0", "E1", "E2", "E3", "E4", "W-freq", "W-alg", "W-role", "W-scr
 def _f(x, nd=3):
     if x is None:
         return "–"
+    if isinstance(x, float) and .9995 <= x < 1:
+        return f"{x:.6f}" if x < .9999995 else f"1 − {1-x:.2e}"
     if isinstance(x, float) and (abs(x) < 1e-3 or abs(x) >= 1e4) and x != 0:
         return f"{x:.2e}"
     return f"{x:.{nd}f}" if isinstance(x, float) else str(x)
@@ -200,7 +202,7 @@ def key_results(max_round: int, target: str = "T0") -> str:
                       else "; E0 lies below E1, as predicted."))
     if m("W-freq") is not None:
         lv9 = logit_fit.inline_values() if max_round >= 2 else {}
-        out.append(f"- **Wrong frequencies give nearly correct answers and low HS.** the wrong-frequency "
+        out.append(f"- **Wrong frequencies give nearly correct answers and low HS.** The wrong-frequency "
                    f"replacement reaches KL {_f(m('W-freq', 'kl_out'))} nats (true E3: {_f(m('E3', 'kl_out'))}) but HS "
                    f"{m('W-freq'):.2f}."
                    + (f" The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is "
@@ -230,10 +232,10 @@ def key_results(max_round: int, target: str = "T0") -> str:
         hs_of = lambda lv: [r["hs"] for r in _select(runs, target=target, level=lv)]  # noqa: E731
         d_alg, d_scr = st.bootstrap_mean_diff(hs_of("E3"), hs_of("W-alg")), st.bootstrap_mean_diff(hs_of("E4"), hs_of("W-scramble"))
         ci = lambda d: f"[{d['ci'][0]:+.3f}, {d['ci'][1]:+.3f}]" if d["ci"] else "no CI"  # noqa: E731
-        out.append(f"- **Negative result:** at N = {n} the primary HS does not separate the Pizza explanation (W-alg, HS "
-                   f"{m('W-alg'):.2f}; E3 − W-alg {d_alg['diff']:+.3f}, bootstrap CI {ci(d_alg)}) or the scrambled neuron "
-                   f"table (W-scramble, HS {m('W-scramble'):.2f}; E4 − W-scramble {d_scr['diff']:+.3f}, CI {ci(d_scr)}) from "
-                   f"the true explanations (a failure to separate, not a demonstrated equivalence); the "
+        out.append(f"- **Negative result:** at N = {n} the primary HS comparison was inconclusive for the mixed prompt (W-alg, HS "
+                   f"{m('W-alg'):.2f}; E3 − W-alg {d_alg['diff']:+.3f}, bootstrap CI {ci(d_alg)}) and the scrambled neuron "
+                   f"table (W-scramble, HS {m('W-scramble'):.2f}; E4 − W-scramble {d_scr['diff']:+.3f}, CI {ci(d_scr)}) against "
+                   f"the intended positive controls. Equivalence remains untested. The "
                    f"secondary matched-neuron correlation separates W-scramble ({_f(m('W-scramble', 'matched_neuron_corr'), 2)}) "
                    f"from E4 ({_f(m('E4', 'matched_neuron_corr'), 2)})."
                    + (_compiler_scramble_sentence(target) + _clock_pizza_sentence(m) if max_round >= 2 else ""))
@@ -489,8 +491,7 @@ def inline_values(max_round: int) -> dict[str, str]:
     wr, wc = _select(runs, level="W-role"), RES / "compiler" / "T0" / "W-role.json"  # literal build vs agent repair
     if wr and wc.exists():
         v["wrole-comp-acc"] = f"{json.loads(wc.read_text())['accuracy']:.3f}"
-        v["wrole-agent-acc"] = (f"{min(r['accuracy'] for r in wr):.3f}" if f"{min(r['accuracy'] for r in wr):.3f}" == f"{max(r['accuracy'] for r in wr):.3f}"
-                                else f"{min(r['accuracy'] for r in wr):.3f}–{max(r['accuracy'] for r in wr):.3f}")
+        v["wrole-agent-acc"] = "–".join(dict.fromkeys(_f(op(r['accuracy'] for r in wr)) for op in (min,max)))
     S = clock_pizza_summary()  # post hoc Clock/Pizza diagnostics (audit 3)
     if S and "T0" in S["targets"]:
         tq = [r["distance_irrelevance"] for r in S["targets"].values()]

@@ -18,8 +18,12 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
-from integrity_evidence import FINAL, REVISION, WITNESSES
-from integrity_prompts import ROOT, compare_explanations, read, same, sha
+if __package__:
+    from .integrity_evidence import FINAL, REVISION, WITNESSES
+    from .integrity_prompts import ROOT, compare_explanations, read, same, sha
+else:
+    from integrity_evidence import FINAL, REVISION, WITNESSES
+    from integrity_prompts import ROOT, compare_explanations, read, same, sha
 
 RESULTS = ROOT / "results"
 OUT = RESULTS / "december"

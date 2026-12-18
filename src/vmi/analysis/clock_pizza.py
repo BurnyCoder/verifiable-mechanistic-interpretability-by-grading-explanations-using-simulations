@@ -24,11 +24,10 @@ distance irrelevance 0–0.4 typical of Pizza and 0.4–1 typical of
 Clock (§4.1.2), and their Fig. 7 phase-transition lines, drawn against attention rate (and, in the bottom panel only,
 width; the top panel fixes width 128; audit 8), are logistic-regression
 fits to two labels per run, gradient symmetricity > 98 % and distance irrelevance < 0.6 (one fit per label, not a joint
-rule, and not lines on either metric; audit 6). The W-alg negative result stands if T0 is on the Clock side (q ≥ 0.4) and the literal
-Pizza build (reference compiler, W-alg) is on the Pizza side (q < 0.4); otherwise the paper must say that W-alg may
-not be a wrong explanation of T0. Zhong et al. used p = 59 and inputs [a, b]; here p = 113 with an "=" token and
-causal attention, so the compiler's literal builds of the true explanation (E3) and of the Pizza explanation (W-alg)
-are reported as in-setting reference points. Audit 4: the literal E3 build is itself on the Pizza side (q ≈ 0.18), so
+rule, and not lines on either metric). T0 and the W-alg compiler build lie in different descriptive ranges.
+This observation cannot certify the quality of the mixed treatment. Zhong et al. used p = 59 with inputs [a,b].
+Here p = 113 with an equals token and causal attention. The E3 and W-alg builds use structured specifications.
+Historically the compiler's E3 build itself scores on the Pizza side (q ≈ 0.18), so
 it is a build of the rendered true explanation, not a Clock reference. Audit 9: Clock-side builds of explanations
 do exist among the agents' (two of three E4 builds, all three W-scramble builds; `tables.clock_side_split`).
 Post hoc; no preregistered verdict uses this file.

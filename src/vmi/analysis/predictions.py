@@ -205,9 +205,9 @@ def prediction_rows(max_round: int) -> list[dict]:
     if "H4b" in H:
         rows = H["H4b"]["rows"]
         hs, kl = [r["hs"] for r in rows], [r["kl_out"] for r in rows]
-        add("H4b", "HS " + " → ".join(_f(x) for x in hs) + f" (step 0 unrounded: {hs[0]:.12f}); KL " + " → ".join(_f(x) for x in kl),
+        add("H4b", "HS " + " → ".join(_f(x) for x in hs) + f" (step 0 to 12 decimal places: {hs[0]:.12f}); KL " + " → ".join(_f(x) for x in kl),
             _match({"step-zero HS differs from exact identity": hs[0] == 1, "HS not strictly falling": _mono(hs, increasing=False),
-                    "KL not strictly rising": kl[0] < 1e-9 and _mono(kl)}))
+                    "KL at step zero differs from zero": kl[0] == 0, "KL not strictly rising": _mono(kl)}))
     g5 = h5_gaps(runs)
     if g5["T0"]:
         s5 = h5_summary(g5)
@@ -276,8 +276,8 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
 
     c = {lv: compiler(target, lv) for lv in ("E2", "E3", "E4", "W-scramble")}
     lv9 = logit_fit.inline_values() if max_round >= 2 else {}
-    add(True, "HS rose most when the explanation named the frequencies",
-        ("HS {} with the algorithm only (E1) → {} once the frequencies are named (E2); the AI-free compiler gets {} from E2",
+    add(True, "HS rose most when E2 added frequencies and loss",
+        ("HS {} for E1 → {} for E2 with frequencies and loss. The compiler gets {} from E2",
          [m("E1"), m("E2"), c["E2"] and c["E2"]["hs"]]),
         "E2 adds the list, a claim about its use in all four steps and the target's mean cross-entropy. "
         "These builds cannot isolate their effects.")

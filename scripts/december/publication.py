@@ -1,0 +1,104 @@
+"""Rebuild both historical reports and the separately frozen comparison from archived inputs.
+
+Run uv run --frozen python -m scripts.december.publication from the repository root.
+No API calls or model loading. Reproduction of the raw metrics has separate entry points.
+"""
+from pathlib import Path
+import subprocess
+import sys
+
+from vmi.analysis import report
+from vmi.analysis.tables import inject
+from vmi.paired.design import ROOT, FREEZE, TARGETS, ARMS, validate
+from vmi.paired.run import read, write
+from vmi.publish import GITHUB
+from .collection import narrative, status
+from .displays import render
+
+BASE = GITHUB + "/blob/main"
+EVIDENCE = Path("results/december")
+REVIEW = Path("reports/reviews/independent-review-2026-12-18.md")
+DOCS = [Path(p) for p in report.DOCS[:4]+["reports/experiments/04-paired/experiment.md"]] + [REVIEW]
+
+
+def overview():
+    audit = read(EVIDENCE/"integrity.json")
+    r = read(EVIDENCE/"statistics.json")["rounds"]["2"]
+    h = r["targets"]["T0"]["H1"]
+    counts = audit["summary"]
+    prompt = audit["prompts"]
+    return (
+        f"**What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1–E4 "
+        f"met the registered criterion (one-sided p = {h['hs']['p']:.3g}). The decreasing output-divergence "
+        f"trend failed (KL p = {h['neg_kl']['p']:.3f}). The group given no explanation (E0) scored higher "
+        "than the group given the algorithm alone (E1). "
+        "H1 therefore has mixed results. E2 disclosed both frequencies and target loss. "
+        f"[Decisions and sensitivity]({BASE}/reports/reviews/statistics-2026-12-18.md)\n\n"
+        f"The original W-alg text had {prompt['T0/W-alg']['length']['chars']:,} characters versus "
+        f"{prompt['T0/E3']['length']['chars']:,} for E3. It mixed two formulas. At least "
+        f"{counts['reported_multicandidate']} of {counts['reported_haiku']} reported Haiku sessions compared "
+        "candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning "
+        "would leave those cells empty. These measurements describe reconstruction with task feedback. "
+        f"[Transcript and specification evidence]({BASE}/reports/reviews/integrity-2026-12-18.md)")
+
+
+def controls():
+    match = read(FREEZE/"matching.json")
+    table = []
+    for t in TARGETS:
+        for a in ARMS:
+            key = t+"-"+a
+            row = read(ROOT/"compiler"/(key+".json"))
+            if row["target"]!=t or row["arm"]!=a or row["failed"]:
+                raise ValueError(f"unverified comparator {key}")
+            table.append(dict(target=t, arm=a, chars=match[key]["chars"], tokens=match[key]["tokens"],
+                              hs=row["hs"], kl=row["kl_out"], accuracy=row["accuracy"],
+                              q=row["diagnostics"]["distance_irrelevance"]))
+    return table
+
+
+def matched(snapshot, table):
+    text = [
+        f"**Matched comparison.** [Protocol]({BASE}/reports/paired/preregistration.md) · "
+        f"[Collection incident]({BASE}/reports/paired/incident.md) · [Progress]({BASE}/reports/runs.md)",
+        narrative(snapshot),
+        "The deterministic references for both descriptions answer every sum correctly. All fall on the "
+        "Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about "
+        f"mechanism discrimination. [Derivations and limitations]({BASE}/reports/reviews/algorithm-sources-2026-12-18.md)",
+    ]
+    if not all(r["accuracy"] == 1 and r["q"] < .4 for r in table):
+        raise ValueError("update interpretation for changed controls")
+    text.append("| Target | Compiler input | Characters | Tokens | HS | KL (nats) | q |\n"
+                "|---|---|---:|---:|---:|---:|---:|\n" +
+                "\n".join(f"| {r['target']} | {r['arm'].title()} | {r['chars']} | {r['tokens']} | "
+                          f"{r['hs']:.4f} | {r['kl']:.5g} | {r['q']:.4f} |" for r in table))
+    text.append("Lengths refer to the associated agent prompts. Tokens are provider estimates. "
+                f"The compiler uses structured inputs. [Prompt checks]({BASE}/reports/paired/matching.json) · "
+                f"[Saved compiler measurements]({GITHUB}/tree/main/results/paired/compiler)")
+    return "\n\n".join(text)
+
+
+def main():
+    validate()
+    subprocess.run([sys.executable,"-m","scripts.december.statistics_replay"],check=True)
+    from .statistics_replay import summary
+    inject(REVIEW, "independent-statistics", summary(read(EVIDENCE/"statistics.json")))
+    from .integrity import update_review
+    update_review(read(EVIDENCE/"integrity.json"))
+    if (EVIDENCE/"numeric_sources.json").is_file() and not (EVIDENCE/"numeric_progress.json").exists():
+        subprocess.run([sys.executable,"-m","scripts.december.numeric_summary"],check=True)
+    render()
+    for number in (1,2):
+        report.regenerate(number, saved_only=True)
+    snapshot = read(ROOT/"collection.json")
+    status(snapshot)
+    table = controls()
+    write(Path("docs/paired.json"),dict(overview=overview(), progress=narrative(snapshot), controls=table))
+    for path in DOCS:
+        inject(path, "december", overview())
+        inject(path, "paired", matched(snapshot,table))
+    print(report.build_paper())
+
+
+if __name__ == "__main__":
+    main()
