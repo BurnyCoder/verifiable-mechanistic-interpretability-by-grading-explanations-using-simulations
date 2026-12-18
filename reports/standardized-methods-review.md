@@ -1,0 +1,12 @@
+# Standard methods for validating reconstruction scores
+
+18 December 2026. This review distinguishes measurement, randomization and interpretation.
+
+- [Nanda et al.](https://arxiv.org/html/2301.05217v3) test a Fourier description with interventions. Matching predictions or a matrix subspace alone is weaker. Verify Fourier basis normalization, operand order, readout classes and loss split against the [source](https://github.com/mechanistic-interpretability-grokking/progress-measures-paper).
+- [Zhong et al.](https://arxiv.org/abs/2306.17844) describe an average of two circular embeddings, followed by angle doubling with a length factor. A single ReLU clips the negative half. An opposite pair can implement absolute value. [Yip et al.](https://arxiv.org/abs/2412.03773) analyze a quadrature implementation and secondary frequencies. A descriptive diagnostic alone cannot determine a unique computation.
+- [Kornblith et al., Table 1](https://proceedings.mlr.press/v97/kornblith19a.html) distinguish invariance groups. A [ridge map](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) penalizes parameters in a particular basis. Compare held-out predictions after coordinate rescaling. [Sutter et al.](https://arxiv.org/abs/2507.08802) give conditions under which unconstrained maps trivialize abstraction. They do not prove this linear score identifies a causal mechanism.
+- Compare ordered-row interpolation with [non-overlapping groups](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html) holding both orders of each pair together. Neither split establishes transfer to other moduli.
+- [Poché et al.](https://arxiv.org/abs/2609.08585) demonstrate explanation bypass in a different simulation setting. Inspect the agent's available feedback, full actions and prior information. [Heap et al.](https://arxiv.org/abs/2501.17727) motivate testing random networks as a calibration check.
+- [Blocked randomization](https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm) reduces vulnerability to run-order drift. Preserve pair identities during permutations and [bootstrap resampling](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html). Small samples make percentile intervals unreliable ([Hesterberg](https://arxiv.org/abs/1411.5279)). Report what varies and what remains fixed per the [NeurIPS checklist](https://neurips.cc/public/guides/PaperChecklist).
+
+[Prospective design](paired/preregistration.md) · [Historical protocol](preregistration.md).

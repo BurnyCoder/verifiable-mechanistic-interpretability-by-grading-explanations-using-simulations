@@ -1,5 +1,9 @@
 # Progress
 
+## 18 December 2026
+
+Frozen baseline `9400965`. Local archive located. Prospective paired trial registered separately, with [design, budget and status](runs.md). All subsequent model and evidence updates belong to this dated investigation.
+
 ## 6 December 2026 · Independent CPU-only fact-check and audit (deviation 18)
 
 Independently re-verified all 116 raw run records, exact permutation statistics, CPU forward-pass equivalence (`sandbox_template/forward.py` vs `GrokTransformer`), rendered figures, `paper.pdf`, `docs/index.html`, `src/vmi/publish.py`, and primary web citations without relying on earlier audits. No primary metric, test, p-value, stored score or verdict changed. Fixed the "SGD-trained" optimizer misdescription (actual: full-batch AdamW) across prose and flow diagrams, `README.md`'s opening "local LLM" wording, `simulators_T0.png`'s partial-grid legend (`qwen3.5-9b (N = 1, E2 only)`), reference-line overlaps in `ladder_T0.png` and `poster.png`, `docs/index.html`'s `centred_logit_fvu` log scale/tooltips/null-safe sorting, Haiku's `12,765` vs `12,763` closing-quote arithmetic note, single-qualifying-student wording, `ROUND_DOCS` inline value refresh, deviation/audit counts, `paper.pdf` `$\hat{M}$` glyphs and table header spacing, unlinked bibliography DOIs, and Hugging Face card links. [December 6 audit](reviews/audit-10-2026-12-06.md).

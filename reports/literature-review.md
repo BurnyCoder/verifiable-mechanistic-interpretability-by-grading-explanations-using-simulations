@@ -1,5 +1,9 @@
 # Literature review — grading mechanistic explanations by simulation
 
+## Evidence for the December comparison
+
+The [Clock and Pizza paper](https://arxiv.org/abs/2306.17844) separates two computations that can solve the same modular addition task. [Yip et al.](https://arxiv.org/abs/2412.03773) show why the nonlinear layer and secondary frequencies complicate classification from output alone. The new [matched experiment](paired/preregistration.md) tests the prompt effect directly. [Poché et al.](https://arxiv.org/abs/2609.08585) demonstrate a bypass route in another task. Here task-label self-testing and explicit arithmetic make such bypass plausible, even with no target weight access.
+
 *Libor "Burny" Burian, Victor Levoso — 2026-11-21. Written before any experiment of this project was run;
 citation corrections and post-freeze facts (simulator, target contamination) added 2026-11-22; second-audit
 corrections (Haklay, Heap, Poché, contamination wording) the same day.*

@@ -1,5 +1,7 @@
 # Verifiable mechanistic interpretability by grading explanations using simulations
 
+**December 2026 study update.** A model can answer correctly with different internal computations. Our original wrong-algorithm explanation was shorter and mixed two formulas. A [separate preregistered comparison](reports/paired/preregistration.md) tests matched Clock and Pizza explanations across three targets. [Run matrix and status](reports/runs.md) · [Methods](reports/standardized-methods-review.md). Historical results below remain separate.
+
 Agents can now do somewhat automated research in domains where you have a metric, a single number, a rubric, that you can hillclimb. 
 	
 This metric is used to make agents continually try to get a better and better score in a loop, and also to train the agents to perform better at the task using reinforcement learning.

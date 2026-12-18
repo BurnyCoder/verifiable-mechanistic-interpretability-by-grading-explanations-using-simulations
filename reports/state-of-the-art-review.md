@@ -1,5 +1,9 @@
 # State-of-the-art review — metrics, tooling and models this project builds on
 
+## December update
+
+Evaluate the distinction between the requested algorithm and the implementation actually built. [Sutter et al.](https://arxiv.org/abs/2507.08802) give limits on unconstrained mappings, and [Kornblith et al.](https://proceedings.mlr.press/v97/kornblith19a.html) distinguish linear and orthogonal invariance. Neither a large HS nor a correct answer establishes causal identity. The [updated methods review](standardized-methods-review.md) links those limits to paired sessions, grouped folds and randomized controls. The replication preserves the historical simulator to reduce changes between experiments.
+
 *Libor "Burny" Burian, Victor Levoso — 2026-11-21. Companion to [literature-review.md](literature-review.md),
 which covers the scientific background; this file covers the concrete methods and tools chosen, and why. Second-audit
 corrections 2026-11-22.*

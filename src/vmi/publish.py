@@ -89,6 +89,10 @@ cross-validated hidden-state similarity. Code, preregistration, paper and all gr
 [interactive results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 Target models: [{TARGET_RUNS_REPO}](https://huggingface.co/{TARGET_RUNS_REPO}).
 
+## Matched comparison · December 2026
+
+The original wrong-algorithm explanation mixed two formulas and was shorter than the comparison explanation. The [separate preregistration]({GITHUB}/blob/main/reports/paired/preregistration.md) and [run status]({GITHUB}/blob/main/reports/runs.md) cover the new comparison. The inventory below describes the historical collection. Three failed development sessions have no weight file and one also lacks a builder.
+
 ## Scientific audit · 26 November 2026
 
 The main target's hidden-state trend passed the registered criterion. The decreasing output-KL trend failed. On the published checkpoint, wrong-frequency KL falls below the observed true-explanation range and E2 is absent. Only the upper-bound reading passes on the measured levels. Every observed E3 build had lower scale-adjusted logit error than every wrong-algorithm build in a post-hoc comparison. The compiler received some explanation coefficients at higher precision than the agent text. The grader estimates bidirectional linear predictability on held-out ordered inputs. Generalization to unseen unordered operand pairs remains unmeasured. Archived example panels and per-input table cells have recorded provenance. [Hypothesis verdicts and measurement limits]({GITHUB}/blob/main/reports/reviews/scientific-audit-2026-11-26.md) · [Machine-readable reconstruction]({GITHUB}/blob/main/results/scientific-audit/reconstruction.json).

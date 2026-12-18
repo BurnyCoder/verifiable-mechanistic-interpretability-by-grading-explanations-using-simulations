@@ -1,0 +1,32 @@
+{
+  "T0-clock": {
+    "chars": 1564,
+    "tokens": 611,
+    "sha256": "855fb6118866e48a860b04d0ec52ac266e3af4164a37a96eb131297ba6a642e9"
+  },
+  "T0-pizza": {
+    "chars": 1564,
+    "tokens": 612,
+    "sha256": "227385630c2a5cf3ad064dc8795683bc6afc9fe954c508d1322f140f10bddcea"
+  },
+  "T1-clock": {
+    "chars": 1534,
+    "tokens": 591,
+    "sha256": "0c8a9839112f0a45b4990f99b8bc8fc38ddfb9358d3ef4f98fec9ec705872109"
+  },
+  "T1-pizza": {
+    "chars": 1534,
+    "tokens": 592,
+    "sha256": "e3a9f6ea46a80933dca0e59f7da48c00ea6cccb603d1bba1baaa6822cc23590d"
+  },
+  "T2-clock": {
+    "chars": 1579,
+    "tokens": 618,
+    "sha256": "7618d74e78c76bebab4c136fabfa54a29b714f10e32c504a9036f8af60773289"
+  },
+  "T2-pizza": {
+    "chars": 1579,
+    "tokens": 619,
+    "sha256": "084a7ce5e2eae6a4910dc9b6ddd80a3cc0fa505046b1e45ef1b18343fdf438bb"
+  }
+}
