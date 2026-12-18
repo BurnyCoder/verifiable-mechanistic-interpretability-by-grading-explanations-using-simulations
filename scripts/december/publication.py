@@ -110,6 +110,9 @@ def main():
     if (EVIDENCE/"training_short.json").is_file():
         from .training_report import write_report
         write_report()
+    if (EVIDENCE/"training_full.json").is_file():
+        from .training_plot import render as training_figure
+        training_figure()
     if (EVIDENCE/"numeric_sources.json").is_file() and not (EVIDENCE/"numeric_progress.json").exists():
         subprocess.run([sys.executable,"-m","scripts.december.numeric_summary"],check=True)
     render()
