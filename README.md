@@ -17,7 +17,7 @@ Grouping both orders of each operand pair in one alignment fold moved individual
 
 Using the rounded inputs shown to agents in the E3 and E4 compiler controls changed HS by at most 0.00393 and KL by at most 1.41e-05 nats. [Precision sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/compiler-precision-2026-12-18.md)
 
-The first 100 updates matched all archived weights and curves for 22/22 published and 2/2 local runs. Changing the number of models trained together altered both controlled weight trajectories at a fixed batch of 3,830 examples per model. The stricter attribution rule failed because a same-width control differed in recorded losses. The public replay stopped at the short horizon. [Training reproducibility](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/training-2026-12-18.md)
+The first 100 updates matched all archived weights and curves for 22/22 published and 2/2 local runs. Changing the number of models trained together altered both controlled weight trajectories at a fixed batch of 3,830 examples per model. The stricter attribution rule failed because a same-width control differed in recorded losses. Over 40,000 updates, 2/2 local repeats matched every saved parameter, curve and Adam moment. The published group was replayed only through update 100. [Training reproducibility](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/training-2026-12-18.md)
 <!-- END december -->
 
 The [training diagnosis](reports/reviews/training-protocol-2026-12-18.md) checks why the original and a subsequent same-seed run learned different frequency sets. This is separate from tests of the agent prompts.
@@ -25,7 +25,7 @@ The [training diagnosis](reports/reviews/training-protocol-2026-12-18.md) checks
 <!-- BEGIN paired -->
 **Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
 
-As of 2026-12-18 03:08 UTC, 90 of 240 assignments have a grade. 150 remain. Total recorded charges rounded up per request are USD 0.923310. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.18 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+As of 2026-12-18 03:25 UTC, 120 of 240 assignments have a grade. 120 remain. Total recorded charges rounded up per request are USD 1.258165. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.91 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
 
 The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
 
@@ -234,6 +234,10 @@ flowchart TB
 Progress, plan and learnings files are written by hand.
 
 ## Visual overview
+
+![Training and test curves for T0 and the development seed, with their final spectra](reports/figures/training-replay.png)
+
+The local replay lies on top of the original local curves. T0 reached the same final accuracy in both configurations but learned different dominant frequencies. See the [training comparison](reports/reviews/training-2026-12-18.md) for what the controls establish.
 
 Four figures for the main target T0 (main target network), round 2, drawn from `results/` by `vmi analyse`. Blue:
 runs of the main simulator on true explanations; orange: on wrong (control) explanations; green: networks built

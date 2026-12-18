@@ -2,8 +2,10 @@
 
 ## 18 December 2026
 
+The [training diagnosis](reviews/training-2026-12-18.md) is complete. It reproduced the original two-model local history, and the short control showed that training more models in parallel changed the resulting parameters at a fixed per-model batch. The stricter attribution check failed. The [complete replay weights](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/6432ae85f4cb36f4858a892e358ed2fb16a0b1e3/training-replay/full) remain separate from both earlier setups.
+
 <!-- BEGIN collection -->
-As of 2026-12-18 03:08 UTC, 90 of 240 assignments have a grade. 150 remain. Total recorded charges rounded up per request are USD 0.923310. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.18 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
+As of 2026-12-18 03:25 UTC, 120 of 240 assignments have a grade. 120 remain. Total recorded charges rounded up per request are USD 1.258165. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.91 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger. [Saved snapshot](../results/paired/collection.json) · [Collection incident](paired/incident.md)
 <!-- END collection -->
 
 Independent checks cover the frozen grades, grouped alignment, original prompts, agent optimization, comparator implementations and checkpoint history. The first cycle lost the first session on each target to an accounting exception after the model replied. The manifest put Pizza first in all three pairs. No assigned response was replaced. The [incident note](paired/incident.md) records the disposition.
