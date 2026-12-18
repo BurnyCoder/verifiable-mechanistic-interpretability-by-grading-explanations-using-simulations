@@ -4,13 +4,38 @@ All commands run from the repository root on Windows; agent runs call into WSL a
 
 ## Rebuild the published results from saved records
 
-Run `uv sync --frozen` and then `uv run --frozen python -m scripts.december.publication` at the repository root with Pandoc, XeLaTeX, the animate package, Cambria, Cambria Math and Consolas installed. On Windows set `$env:PYTHONUTF8='1'`. This regenerates both rounds, the checked example and animation panels, summary, poster, explorer data, experiment blocks and paper from archived inputs. It does not launch agents or require an API key. Image byte hashes can depend on the font and rendering stack. The original paper and inputs remain available at [the audit baseline](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/9400965).
+The locked Python environment and saved grades suffice for the statistical analysis. Paper generation additionally requires the TeX and font stack below. Two independent commands check the historical tests and the local release files.
+
+```powershell
+uv run --frozen python -m scripts.december.statistics_replay
+uv run --frozen python -m scripts.december.check_release
+```
+
+Run `uv sync --frozen` and then `uv run --frozen python -m scripts.december.publication` at the repository root with Pandoc, XeLaTeX, the animate package, Cambria, Cambria Math and Consolas installed. On Windows set `$env:PYTHONUTF8='1'`. This regenerates both rounds, the checked example and animation panels, summary, poster, explorer data, experiment blocks and paper from archived inputs. It does not launch agents or require an API key. Image byte hashes can depend on the font and rendering stack. The [build timestamp](https://pandoc.org/MANUAL.html#reproducible-builds) comes from the edition date. This MiKTeX setup also generates changing PDF identifiers and font subset names, so compare extracted text and rendered pages. Page rasterization excludes the interactive annotations. Use the linked GIFs to view the animations if the PDF reader cannot play them. The original paper and inputs remain available at [the audit baseline](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/9400965).
 
 Use `uv run --frozen python -m pytest` for regression tests. Tests that require local weights are conditional. For raw replay see the [numerical review](../reports/reviews/numerics-2026-12-18.md#reproduction), [grouped split](../scripts/december/grouped.py) and [precision comparison](../reports/reviews/compiler-precision-2026-12-18.md). See the [statistical reconstruction](../reports/reviews/statistics-2026-12-18.md), [transcript audit](../reports/reviews/integrity-2026-12-18.md), [source registry](../results/december/references.json) and [coverage inventory](../results/december/inventory.json). The latter two can be refreshed with `python -m scripts.december.references` and `python -m scripts.december.inventory` in the project environment. They require Git history and the reference check uses the network.
 
 The [display archive](../results/december/display_arrays.npz) contains grid probabilities, Fourier norms and a single selected neuron's activation per panel. Regenerate it with `uv run --frozen python -m scripts.december.displays` after restoring the original weights and run folders. The selected neuron maximizes absolute Pearson correlation against the highest-variance target neuron on the full grid. This is a descriptive visualization. It is separate from the held-out prediction metric.
 
 The [December experiment](../reports/experiments/04-paired/experiment.md) has its own ledger. The `queue` action is a paid collection tool for the registered machine. Never run it to reproduce a paper. Copies of the repository cannot coordinate outstanding requests. Use the saved grades and adjudication instead. Earlier audit documents are historical snapshots and are excluded from the new reconstruction.
+
+## Replay from the original weights
+
+The [restore command](../scripts/december/restore.py) downloads only required numerical inputs to a selected archive. It verifies every file against the original SHA-256 manifest and aborts on a pre-existing mismatch. Allow disk space for both the Hub cache and restored inputs. Use an empty directory on the first attempt. The [Hub pins](../scripts/december/numeric_sources.py) identify the original archives. The later matched submissions require the separate revision named below. Use a full Git checkout with the baseline commit available.
+
+```powershell
+$archive = "D:/AI/vmi-sim/independent-copy"
+uv run --frozen python -m scripts.december.restore --archive $archive
+uv run --frozen python -m scripts.december.numeric_regrade --archive $archive --device cuda
+uv run --frozen python -m scripts.december.numeric_sources --archive $archive
+uv run --frozen python -m scripts.december.numeric_summary
+```
+
+<!-- BEGIN matched-restore -->
+The prospective archive is still being collected. Its published progress snapshot cannot substitute for a complete cohort.
+<!-- END matched-restore -->
+
+Regrading writes a new set of numerical comparisons and provenance metadata. Use a dedicated checkout to compare them with the publication. All these replay commands are independent of Claude Code. The original builders are untrusted programs. The numerical replay reads arrays without executing the builders. The [training replay](../reports/reviews/training-protocol-2026-12-18.md) uses additional local training histories. It is separate from grading.
 
 ## One-time setup
 
