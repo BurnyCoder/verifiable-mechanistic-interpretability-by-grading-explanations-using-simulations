@@ -39,7 +39,7 @@ c = (a+b) mod p. Mainline key frequencies: {14, 35, 41, 42, 52} (§4.1).
 **How much the paper's explanation explains (quantitative claims).**
 - Logits ≈ Σ_k α_k cos(w_k(a+b−c)) explains 95 % of logit variance (§4.2).
 - 433 of 512 neurons have > 85 % of variance explained by a degree-2 polynomial in one frequency (§4.3).
-- W_L is effectively rank 10; its residual outside the key directions is < 0.55 % of its norm (§4.2).
+- The paper describes W_L as approximately rank 10 (§4.2). Its quoted residual percentage is close to the **squared** relative Frobenius norm. The ordinary relative norm is much larger. [Recomputed values, normalization and Table 2 sign discrepancy](reviews/integrity-2026-12-18.md).
 - Attention: each head's pattern A ≈ 0.5 + α(cos wa − cos wb) + β(sin wa − sin wb) with FVE 97.9–99.1 % (Table 2).
 - Ablations (§4.4): replacing the 433 neurons with their polynomial fits raises loss 3 %; restricting each neuron to
   its key-frequency cos/sin(w_k(a+b)) terms lowers loss 77 % (to 5.54×10⁻⁸; the paper's attribution — grokviz's
@@ -182,11 +182,7 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
   in an appendix) are similar for trained and randomised transformers in many settings, with a larger gap for small
   Pythia models ([arXiv:2501.17727](https://arxiv.org/abs/2501.17727)); **Poché et al. 2026 — LLM simulators can bypass
   explanations** ([arXiv:2609.08585](https://arxiv.org/abs/2609.08585)): when LLM simulators predict a text
-  classifier's outputs from concept explanations (a ConSim replication with meaningful class names), explanation gains
-  over no-explanation baselines were statistically significant but small relative to their variability (in an extension with four simulators, attributions improve significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation baseline, App. J–K), which the authors explain by a "shortcut hypothesis" (predictions rest mainly on task
-  priors — with meaningful class names the simulator can solve the task directly — and explanations change them only
-  slightly; simulators of at most 15B parameters without reasoning); they
-  recommend label-leakage baselines, multiple simulators, enough seeds and novel tasks;
+  classifier's outputs with meaningful class names, results differ by simulator. Poché et al. report small, simulator-dependent gains for selected concept prompts. Among four simulators only Qwen improves significantly with LIME. Llama scores significantly below its matched baseline with LIME, rationales and both concept prompts containing examples. The authors propose task priors as one explanation. [Figure 18 and appendices](https://arxiv.org/abs/2609.08585). The authors recommend label-leakage baselines, multiple simulators, enough seeds and novel tasks.
   Lermen et al. 2025 — explainer and simulator can collude via steganography
   ([arXiv:2504.07831](https://arxiv.org/abs/2504.07831)).
 

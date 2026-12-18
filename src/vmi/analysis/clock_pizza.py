@@ -3,7 +3,8 @@
 Local explanation:
 - `distance_irrelevance(L)`: Zhong et al. Def. 4.2 (§4.1.2). L is the correct-logit matrix, L[a, b] = logit of the
   answer (a + b) mod p for input (a, b). q = mean over differences d of std_a L[a, a + d], divided by std of L over all
-  p² inputs. Clock's logits do not depend on a − b (q near 1); Pizza's carry the factor |cos(w_k(a − b)/2)|, so within
+  p² inputs. Ideal Clock has constant correct logits, so q is undefined. Noisy Clock implementations can have
+  high q. The Pizza approximation carries the factor |cos(w_k(a − b)/2)|, so within
   one difference the logits barely vary (q near 0).
 - `gradient_symmetricity(model)`: Zhong et al. Def. 4.1 (§4.1.1). For random (a, b, c), the cosine similarity of the
   gradients of logit c with respect to the input embeddings of a and of b, averaged; Pizza's constant attention makes
@@ -74,6 +75,8 @@ def correct_logit_matrix(model) -> np.ndarray:
 def distance_irrelevance(L: np.ndarray) -> float:
     """Zhong et al. Def. 4.2: mean over d of std_a L[a, a + d] (fixed difference), over std of all of L."""
     p, i = L.shape[0], np.arange(L.shape[0])
+    if not np.isfinite(L).all() or np.ptp(L) == 0:
+        return float("nan")  # no variation to explain, even if std has roundoff error
     within = np.mean([L[i, (i + d) % p].std() for d in range(p)])  # entries with b − a = d, i.e. one fixed a − b
     return float(within / L.std())
 
@@ -110,7 +113,7 @@ def diagnose(model) -> dict:
             "gradient_symmetricity_fixed_attention": gradient_symmetricity(model, fixed_attention=True),
             "accuracy": float((logits.argmax(-1) == labels).double().mean()),
             "within_tolerance_of_max": float((correct >= logits.max(-1).values - 1e-12).double().mean()),
-            "side": "Clock" if q >= CLOCK_Q else "Pizza"}
+            "side": "undefined" if not np.isfinite(q) else "Clock" if q >= CLOCK_Q else "Pizza"}
 
 
 def analyse(settings: Settings) -> Path:
@@ -135,5 +138,8 @@ def analyse(settings: Settings) -> Path:
            "(Zhong et al. §4.1.2). Side is a descriptive bin. Hybrid algorithms are possible.", "rows": rows,
            "accuracy_definition": "Top-1 argmax over classes. within_tolerance_of_max counts correct logits within 1e-12 of the row maximum."}
     path = RES / "controls" / "clock_pizza.json"
-    path.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
+    for row in rows:
+        if row["side"] == "undefined":
+            row["distance_irrelevance"] = None
+    path.write_text(json.dumps(out, indent=2, allow_nan=False), encoding="utf-8", newline="\n")
     return path
