@@ -145,6 +145,15 @@ The shared amplitudes came from a Clock fit on the full grid. Allowing each equa
 
 The [protocol](../paired/preregistration.md) precedes this comparison. It does not retroactively repair the historical control. The first cycle's [interruption](../paired/incident.md) introduced asymmetric exposure. Dropping the whole affected cycle on each target preserves the reversal. It holds in both order strata. See the [complete comparison](direction-2026-12-18.md). Changes in prompts or filters after observing outcomes cannot count as confirmation.
 
+## Scope of the completion check
+
+The [historical study](../paper/paper.md) did not run the three-seed W-freq and W-scramble redraws, the T-paper retrain controls or the postponed final round. The missing local cells leave H5 and H6 unresolved. The matched experiment addresses the algorithm prompt comparison only. Its sessions cannot fill those gaps.
+
+The supplemental [replay](../../scripts/december/completion_replay.py) checks four additional exploratory trajectories from weights and repeats the paired alignment with both operand orders in one fold. Differences are Clock minus Pizza. Intact pairs have two valid submissions. The registered comparison continues to use ordered pairs and includes the failures. See the [planning assumptions](../paired/power.json) and [ordered results](../../results/paired/summary.json).
+
+<!-- BEGIN supplementary-replay -->
+<!-- END supplementary-replay -->
+
 ## Reproducibility
 
 A clean checkout with the frozen dependency lock rebuilt the historical results without calling an agent. The [release check](../../scripts/december/check_release.py) compares baseline paths, embedded images, report links, deployed data and the public weight and transcript archive. The [paired reconstruction](paired-numerics-2026-12-18.md) found small discrepancies in derivatives where roundoff changes the side of a ReLU boundary. The discrepancy does not change HS, KL or the registered diagnostic classification. The full tests include [near-degenerate alignment cases](../../tests/test_grader.py), [corrupted results](../../tests/test_paired_crosscheck.py) and [receipt validation](../../tests/test_paired_decision.py). CUDA used its fallback singular-value solver on one test. Another test warns about reducing a gradient-tracked tensor to a scalar in the evaluation-only KL calculation. These tests passed. No derivative of that reported scalar enters training.

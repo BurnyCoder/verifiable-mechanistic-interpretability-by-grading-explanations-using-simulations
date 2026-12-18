@@ -254,10 +254,10 @@ flowchart TB
    build script is audited for gradient-descent and optimiser patterns (small searches over a constant pass it; audit 7
    found them by reading every script); the grader runs both networks on all 12,769 inputs and computes the
    metrics.
-6. `vmi analyse ROUND` evaluates every preregistered hypothesis, redraws the figures and refills every
-   generated table and inline number in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
+6. `vmi analyse ROUND` reports the historical H1–H8 decisions and unavailable tests, redraws the historical figures and refills
+   the corresponding tables and inline numbers in this README, `reports/summary.md`, `reports/experiments/experiments.md`, the
    paper, the stage-0 report and the round's own report, plus the site's `docs/data.json`, from `results/` (`vmi paper`
-   then builds the PDF).
+   then builds the PDF). To include the independent review and matched study, use the [complete publication command](docs/usage.md).
 
 Progress, plan and learnings files are written by hand.
 

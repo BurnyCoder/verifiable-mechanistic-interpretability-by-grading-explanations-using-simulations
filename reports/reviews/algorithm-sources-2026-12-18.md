@@ -2,7 +2,7 @@
 
 Independent source review · 18 December 2026
 
-**Verdict.** The two ideal logit equations are valid and distinguishable on this grid. The historical comparison cannot establish that the grader fails to distinguish two implemented mechanisms. Its instructions mix assumptions, and the same output pattern can arise from different circuits. The [paired protocol](../paired/preregistration.md) corrects the main mathematical errors in the prompts and supports a narrower question about changing the description. **Every deterministic paired control falls in the same descriptive bin**, including all three instructed to implement Clock. Agent adherence needs an independent check.
+**Verdict.** The two ideal logit equations are valid and distinguishable on this grid. The historical comparison cannot establish that the grader fails to distinguish two implemented mechanisms. Its instructions mix assumptions, and the same output pattern can arise from different circuits. The [paired protocol](../paired/preregistration.md) corrects the main mathematical errors in the prompts and supports a narrower question about changing the description. **Every deterministic paired control falls in the same descriptive bin**, including all three instructed to implement Clock. The subsequent [agent adherence checks](../experiments/04-paired/experiment.md) compare diagnostics, fitted equations and transcripts.
 
 ## Scope and evidence
 
