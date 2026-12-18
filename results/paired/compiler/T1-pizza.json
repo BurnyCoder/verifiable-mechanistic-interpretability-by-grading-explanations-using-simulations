@@ -1,0 +1,55 @@
+{
+  "target": "T1",
+  "arm": "pizza",
+  "kind": "compiler",
+  "kl_out": 0.06053289326784871,
+  "argmax_agreement": 1.0,
+  "accuracy": 1.0,
+  "target_accuracy": 1.0,
+  "sites": {
+    "resid_mid": {
+      "completeness": 0.8883921288604528,
+      "soundness": 0.9957554243681678,
+      "harmonic": 0.9390148661795821
+    },
+    "mlp_post": {
+      "completeness": 0.9571266721724648,
+      "soundness": 0.9951935421254949,
+      "harmonic": 0.9757889880627234
+    },
+    "resid_post": {
+      "completeness": 0.8194098970529038,
+      "soundness": 0.9812223739518344,
+      "harmonic": 0.8930455566890846
+    }
+  },
+  "hs": 0.9359498036437968,
+  "centred_logit_fvu": 0.22619695569891435,
+  "calibrated_kl": 1.821786407433207e-05,
+  "calibration_scale": 12.525102850574008,
+  "cka": {
+    "resid_mid": 0.8993240588761068,
+    "mlp_post": 0.7700469851220741,
+    "resid_post": 0.808277506279518
+  },
+  "procrustes": {
+    "resid_mid": 0.16323982586761776,
+    "mlp_post": 0.2415485592343134,
+    "resid_post": 0.21604313997359026
+  },
+  "matched_neuron_corr": 0.7485162159926969,
+  "matched_attention_distance": 0.200448048931223,
+  "stitching_kl": 3.12461712101419,
+  "embedding_spectrum_cosine": 0.9640656771562764,
+  "failed": false,
+  "error": null,
+  "diagnostics": {
+    "distance_irrelevance": 7.403561588140369e-05,
+    "gradient_symmetricity": -0.8484066384495901,
+    "gradient_symmetricity_fixed_attention": 1.0,
+    "accuracy": 1.0,
+    "within_tolerance_of_max": 1.0,
+    "side": "Pizza"
+  },
+  "weight_sha256": "8f13356f3b83702defb69ed8a6e016f1712129039967e8e0180005b568d74c80"
+}
