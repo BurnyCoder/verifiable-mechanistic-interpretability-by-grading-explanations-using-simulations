@@ -2,6 +2,8 @@
 
 ## 18 December 2026
 
+The [matched experiment](experiments/04-paired/experiment.md) is complete. The [directional breakdown](reviews/direction-2026-12-18.md) documents the reversal and the influence of the interrupted first cycle. See the [independent review](reviews/independent-review-2026-12-18.md) for all historical decisions and limits.
+
 The [training diagnosis](reviews/training-2026-12-18.md) is complete. It reproduced the original two-model local history, and the short control showed that training more models in parallel changed the resulting parameters at a fixed per-model batch. The stricter attribution check failed. The [complete replay weights](https://huggingface.co/BurnyCoder/grading-explanations-by-simulation/tree/6432ae85f4cb36f4858a892e358ed2fb16a0b1e3/training-replay/full) remain separate from both earlier setups.
 
 <!-- BEGIN collection -->
