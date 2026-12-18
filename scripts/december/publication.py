@@ -27,6 +27,10 @@ def overview():
     trajectory = read(EVIDENCE/"numeric_trajectory.json")
     series = trajectory["summary"]
     precision = [x["delta_rendered_minus_full"] for x in read(EVIDENCE/"compiler_precision.json")["rows"]]
+    training = ""
+    if (EVIDENCE/"training_short.json").is_file():
+        from .training_report import summary
+        training = (f"\n\n{summary()} [Training reproducibility]({BASE}/reports/reviews/training-2026-12-18.md)")
     audit = read(EVIDENCE/"integrity.json")
     r = read(EVIDENCE/"statistics.json")["rounds"]["2"]
     h = r["targets"]["T0"]["H1"]
@@ -53,7 +57,7 @@ def overview():
         "Using the rounded inputs shown to agents in the E3 and E4 compiler controls "
         f"changed HS by at most {max(abs(r['hs']) for r in precision):.3g} and KL by at most "
         f"{max(abs(r['kl_out']) for r in precision):.3g} nats. "
-        f"[Precision sensitivity]({BASE}/reports/reviews/compiler-precision-2026-12-18.md)")
+        f"[Precision sensitivity]({BASE}/reports/reviews/compiler-precision-2026-12-18.md)" + training)
 
 
 def controls():
@@ -102,6 +106,9 @@ def main():
     update_review(read(EVIDENCE/"integrity.json"))
     if (EVIDENCE/"compiler_precision.json").is_file():
         from .compiler_precision import write_report
+        write_report()
+    if (EVIDENCE/"training_short.json").is_file():
+        from .training_report import write_report
         write_report()
     if (EVIDENCE/"numeric_sources.json").is_file() and not (EVIDENCE/"numeric_progress.json").exists():
         subprocess.run([sys.executable,"-m","scripts.december.numeric_summary"],check=True)
