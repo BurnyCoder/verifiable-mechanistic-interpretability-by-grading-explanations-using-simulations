@@ -95,7 +95,7 @@ def inject_values(path: Path, values: dict[str, str]) -> list[str]:
     return list(dict.fromkeys(filled))
 
 
-def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
+def regenerate(max_round: int, *, saved_only: bool = False, refresh_legacy: bool = False) -> dict:
     """Hypotheses, figures and all document tables for one round; returns what was written."""
     from vmi.analysis import frequencies  # post-hoc memorisation check needs the saved replacement weights
     from vmi.config import load
@@ -112,7 +112,7 @@ def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
     if max_round not in rounds:
         raise ValueError(f"No recorded experiment for round {max_round}. Available rounds: {sorted(rounds)}")
     latest = max_round == max(rounds)
-    if latest and saved_only and max_round == 2:
+    if refresh_legacy and latest and saved_only and max_round == 2:
         from vmi.analysis import audit_reporting, scientific_audit
         audit_reporting.update(scientific_audit.main())
     hyp = hypotheses.write(max_round)
@@ -143,7 +143,7 @@ def regenerate(max_round: int, *, saved_only: bool = False) -> dict:
         if str(max_round) in historical:
             summary["historical_figure_manifests"] = historical[str(max_round)]
     (REPO_ROOT / "results" / f"report_round{max_round}.json").write_text(json.dumps(summary, indent=2), encoding="utf-8", newline="\n")
-    if latest and saved_only and max_round == 2:
+    if refresh_legacy and latest and saved_only and max_round == 2:
         from vmi.analysis import claim_ledger
         claim_ledger.build()
     return summary

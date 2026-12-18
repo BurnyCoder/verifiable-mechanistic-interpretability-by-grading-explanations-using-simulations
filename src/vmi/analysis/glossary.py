@@ -16,9 +16,9 @@ import re  # tokenising markdown
 
 GLOSS = {  # the shortest wording that still tells a non-expert what the label stands for
     "E-paper": "the paper's own explanation",
-    "E0": "no explanation", "E1": "algorithm only", "E2": "+ key frequencies", "E3": "+ per-frequency details",
+    "E0": "no explanation", "E1": "algorithm only", "E2": "+ frequencies and loss", "E3": "+ per-frequency details",
     "E4": "+ per-neuron table",
-    "W-freq": "wrong frequencies", "W-alg": "wrong algorithm: Pizza", "W-role": "wrong component roles",
+    "W-freq": "wrong frequencies", "W-alg": "mixed Pizza and Clock prompt", "W-role": "wrong component roles",
     "W-scramble": "redrawn neuron frequencies and phases",
     "T-paper": "the published checkpoint", "T-new": "target trained after the freeze", "T0": "main target network",
     "T1": "target from another seed", "T2": "target from another seed",

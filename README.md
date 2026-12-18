@@ -91,12 +91,7 @@ after <!-- v:n-local -->five<!-- /v --> finished runs in round 1 (a sixth was in
 *Score:* **output KL (output divergence, 0 = identical class probabilities)** over all 113² inputs and **hidden-state similarity (HS)**:
 cross-validated ridge-regression variance explained in both directions at three sites.
 
-*Why a linear fit:* linear because the
-no-LayerNorm residual stream is defined only up to an invertible linear map, and no wider, motivated by [Sutter et al. 2025](https://arxiv.org/abs/2507.08802): under their
-assumptions, unrestricted alignment maps make any algorithm an input-restricted distributed abstraction of any network
-(their Theorem 1), and they themselves advise restricting alignment maps to linear ones if representations are linear
-(their §8), which is the assumption made here. At the MLP site the linear fit is wider than the neurons' own symmetry,
-permutation and scaling; see the paper §3.4.
+*Why a linear fit?* A change of basis in a residual stream without LayerNorm can be compensated elsewhere in the network. [Sutter et al. §8](https://arxiv.org/abs/2507.08802) discuss restricting alignment maps when linear representations are plausible. Our affine ridge fits measure prediction between networks. Regularization makes them sensitive to the basis, and the MLP fit allows mixtures of neurons beyond permutations and positive scaling. [Derivation and counterexamples](reports/reviews/alignment-sources-2026-12-18.md).
 
 *Motivation:*
 
@@ -105,9 +100,7 @@ permutation and scaling; see the paper §3.4.
 - related
   per-feature scores (fuzzing, detection) often fail to separate trained from randomised models
   ([Heap et al. 2025](https://arxiv.org/abs/2501.17727));
-- and LLM simulators predicting a text classifier's outputs
-  gain little from concept explanations over no-explanation baselines (significant but small gains; in an extension with four simulators, attributions improve significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation baseline) when class names are meaningful, which the authors explain by a "shortcut hypothesis": predictions rest mainly on task priors, so the
-  simulator can solve the task directly ([Poché et al. 2026](https://arxiv.org/abs/2609.08585)).
+- Poché et al. report small, simulator-dependent gains for selected concept prompts. Among four simulators only Qwen improves significantly with LIME. Llama scores significantly below its matched baseline with LIME, rationales and both concept prompts containing examples. The authors propose task priors as one explanation. [Figure 18 and appendices](https://arxiv.org/abs/2609.08585).
 
 We test the strongest form, rebuilding the whole network, and validate the score itself with preregistered controls.
 
@@ -128,14 +121,14 @@ Each row compares a prediction with the saved results. ✅ marks an expected pat
 
 | | Example | Measured | What it means |
 |---|---|---|---|
-| ✅ | **Naming the key frequencies is what raises HS (hidden-state similarity by linear prediction)** | HS 0.046 with the algorithm only (E1) → 0.894 once the frequencies are named (E2 (+ key frequencies)); the AI-free compiler gets 0.895 from E2 | The score rewards the part of the explanation that pins down which frequencies this network uses. |
+| ✅ | **Naming the key frequencies is what raises HS (hidden-state similarity by linear prediction)** | HS 0.046 with the algorithm only (E1) → 0.894 once the frequencies are named (E2 (+ frequencies and loss)); the AI-free compiler gets 0.895 from E2 | The score rewards the part of the explanation that pins down which frequencies this network uses. |
 | ✅ | **Right answers from the wrong key frequencies: caught by HS (hidden-state similarity by linear prediction), missed by output KL (output divergence, 0 = identical class probabilities)** | wrong-frequency explanation: accuracy 1.000, output KL 0.003 (true E3 (+ per-frequency details): 0.010), but HS 0.070 (true E3: 0.929) | Checking only the answers would rate a wrong explanation as good as a true one. The output logits do show it (post hoc): after one fitted scale, their centred-logit FVU is 1.00 for W-freq (wrong frequencies) against 0.12–0.21 for E3. |
 | ✅ | **Probability-distilled students achieved small output KL (output divergence, 0 = identical class probabilities) with low HS (hidden-state similarity by linear prediction)** | networks trained to copy the target's output probabilities: KL 2.38e-06 (true explanations E2–E4: mean 0.023), HS 0.233; random networks: HS 0.236; networks trained on the task from other seeds: HS 0.119; networks trained to copy its centred logits (post hoc): HS 0.803 | Mean HS for these students was close to the random-initialisation mean. HS measures cross-validated linear predictability. Random networks had positive scores. Matching the logits (pre-specified reading): the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted). |
 | ✅ | **T0 (main target network) replacements scored higher against T0 than against every tested wrong target** | T0's E3 (+ per-frequency details) and E4 (+ per-neuron table) rebuilds: HS (hidden-state similarity by linear prediction) 0.936 against T0, at most 0.290 against 12 other trained networks (other seeds, the published model, no-mechanism controls) | The score was specific to the network that was explained, against networks with other key frequencies (each trained wrong target shares at most one with T0); same-frequency networks were not among them. |
 | ✅ | **The gap to the wrong-frequency explanation also appears on a network trained after the protocol was frozen** | T-new (target trained after the freeze): HS (hidden-state similarity by linear prediction) 0.910 (E3 (+ per-frequency details)) and 0.984 (E4 (+ per-neuron table)) vs 0.094 (wrong frequencies) | Prompts and templates were frozen before this network was trained, so they cannot have been tuned to it. Descriptive: with three runs per condition its preregistered replication tests cannot reach significance. |
-| ❌ | **Did not separate the Clock algorithm from the Pizza algorithm** | Pizza explanation (W-alg (wrong algorithm: Pizza)): HS (hidden-state similarity by linear prediction) 0.909; true explanation (E3 (+ per-frequency details)): HS 0.929 | Both builds use the same frequency features; HS, a linear fit over whole layers, did not separate what is computed from them (difference within noise at N = 3). Post hoc, Zhong et al.'s output diagnostic finds T0 (main target network) Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side score no higher HS than the Pizza-side ones (paper §5). |
+| ❌ | **Did not separate the Clock algorithm from the Pizza algorithm** | Pizza explanation (W-alg (mixed Pizza and Clock prompt)): HS (hidden-state similarity by linear prediction) 0.909; true explanation (E3 (+ per-frequency details)): HS 0.929 | Both builds use the same frequency features; HS, a linear fit over whole layers, did not separate what is computed from them (difference within noise at N = 3). Post hoc, Zhong et al.'s output diagnostic finds T0 (main target network) Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side score no higher HS than the Pizza-side ones (paper §5). |
 | ❌ | **The HS (hidden-state similarity by linear prediction) comparison with a redrawn neuron table was inconclusive** | redrawn table (W-scramble (redrawn neuron frequencies and phases)): HS 0.936; true table (E4 (+ per-neuron table)): HS 0.943; matched-neuron correlation 0.653 vs 0.913 does separate them | Neuron-level detail needs a neuron-level metric. The agents' builds did not follow the shuffled table into a lower HS; the AI-free compiler's literal build of it does score 0.09 lower on this target (not on the other targets; audit 5). |
-| ❌ | **Output KL (output divergence, 0 = identical class probabilities) rises from E2 (+ key frequencies) to E4 (post hoc)** | E2 → E3 (+ per-frequency details) → E4: output KL 2.12e-04 → 0.010 → 0.060, while HS (hidden-state similarity by linear prediction) 0.894 → 0.929 → 0.943 | Grading by output KL alone would have ranked the most detailed true explanation lowest of these three (a post hoc reading, untested; the preregistered KL trend over E1–E4 is not supported, and E1's KL is the highest). |
+| ❌ | **Output KL (output divergence, 0 = identical class probabilities) rises from E2 (+ frequencies and loss) to E4 (post hoc)** | E2 → E3 (+ per-frequency details) → E4: output KL 2.12e-04 → 0.010 → 0.060, while HS (hidden-state similarity by linear prediction) 0.894 → 0.929 → 0.943 | Grading by output KL alone would have ranked the most detailed true explanation lowest of these three (a post hoc reading, untested; the preregistered KL trend over E1–E4 is not supported, and E1's KL is the highest). |
 | ❌ | **Build scripts listed published frequencies that the prompt omitted** | algorithm-only rebuilds (6 runs on T0 (main target network) and the published checkpoint; same input text): 5 build scripts list at least four of the paper's five frequencies; HS (hidden-state similarity by linear prediction) 0.078 against T0 but 0.704 against the published checkpoint (same weights) | On a published network, a high score can come from the AI's memory instead of the explanation (one simulator, one published model). |
 | ❌ | **Small local AI models cannot do the task at all** | 5 local runs (Qwen3.5-4B, 9B): task accuracy 0.009 (chance = 1/113), HS (hidden-state similarity by linear prediction) 0.000 | In this harness, with 4-bit weights and a 60-step, 60-minute budget, the small local models never built a working network; model size, quantisation and harness are not separated. |
 <!-- END highlights -->
@@ -226,7 +219,7 @@ answer (a + b) mod 113. ✅ marks what a valid grader should show, ❌ where it 
 
 ![Scores per explanation on T0](reports/figures/ladder_T0.png)
 
-HS (left) and output KL (right, log scale) per explanation; dots are single runs, diamonds the AI-free compiler, dashed lines the no-agent references. ✅ HS jumps once the explanation names the key frequencies (E1 → E2) and stays low for the wrong frequencies (W-freq). ❌ W-alg (Pizza) and W-scramble score as high as E3 and E4, and output KL does not fall with detail (lowest at E2).
+HS (left) and output KL (right, log scale) per explanation; dots are single runs, diamonds the AI-free compiler, dashed lines the no-agent references. ✅ HS rises when E2 adds key frequencies and target loss to E1 and stays low for the wrong frequencies (W-freq). ❌ The mixed W-alg prompt and W-scramble yield HS ranges overlapping E3 and E4, and output KL does not fall with detail (lowest at E2).
 
 **Answers vs. insides, against the ground truth**
 
@@ -272,11 +265,11 @@ Three tables, every number read from `results/` (± is the sample standard devia
 |---|---|---|---|---|---|---|---|---|---|
 | E0 (no explanation) | control: no mechanism | 279 | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 0.130 ± 0.109 | 0.056 ± 0.031 | 1.64e-04 | 0.051 |
 | E1 (algorithm only) | method | 1556 | 3 | 1.000 ± 0.000 | 0.097 ± 0.152 | 0.046 ± 0.002 | 0.028 ± 1.59e-04 | 1.64e-04 | 0.051 |
-| E2 (+ key frequencies) | method | 1788 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 0.894 ± 0.005 | 0.669 ± 0.005 | 1.30e-05 | 0.895 |
+| E2 (+ frequencies and loss) | method | 1788 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 0.894 ± 0.005 | 0.669 ± 0.005 | 1.30e-05 | 0.895 |
 | E3 (+ per-frequency details) | method | 3712 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 | 4.25e-04 | 0.927 |
 | E4 (+ per-neuron table) | method | 51329 | 3 | 0.986 ± 0.012 | 0.060 ± 0.045 | 0.943 ± 0.028 | 0.913 ± 0.044 | 0.010 | 0.952 |
 | W-freq | control: wrong frequencies | 3724 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 | 0.001 | 0.095 |
-| W-alg (wrong algorithm: Pizza) | control: wrong algorithm (Pizza) | 2224 | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 0.909 ± 0.027 | 0.737 ± 0.061 | 0.040 | 0.921 |
+| W-alg (mixed Pizza and Clock prompt) | control: wrong algorithm (Pizza) | 2224 | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 0.909 ± 0.027 | 0.737 ± 0.061 | 0.040 | 0.921 |
 | W-role | control: wrong component roles | 3777 | 3 | 1.000 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 0.204 ± 0.060 | 0.013 ± 0.002 | 4.727 | 0.500 |
 | W-scramble (redrawn neuron frequencies and phases) | control: scrambled neurons | 51590 | 3 | 0.998 ± 0.004 | 0.006 ± 0.008 | 0.936 ± 0.018 | 0.653 ± 0.027 | 2.02e-05 | 0.859 |
 <!-- END scoreboard-T0 -->
@@ -308,26 +301,22 @@ Three tables, every number read from `results/` (± is the sample standard devia
 | none (main condition) | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 |
 | effort low | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 0.923 ± 0.133 | 0.344 ± 0.594 | 0.088 ± 0.025 | 0.061 ± 0.031 |
 | effort high | W-freq (wrong frequencies) | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 6.05e-04 | 0.093 ± 0.005 | 0.032 ± 0.003 |
-| simulator qwen3.5-4b | E2 (+ key frequencies) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
+| simulator qwen3.5-4b | E2 (+ frequencies and loss) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
 | simulator qwen3.5-4b | E3 (+ per-frequency details) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
 | simulator qwen3.5-4b | E4 (+ per-neuron table) | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
 | simulator qwen3.5-4b | W-freq (wrong frequencies) | qwen3.5-4b | 1 | 0.009 | 6.066 | 0.000 | 1.41e-16 |
-| simulator qwen3.5-9b | E2 (+ key frequencies) | qwen3.5-9b | 1 | 0.009 | 7.628 | 0.000 | 0.000 |
+| simulator qwen3.5-9b | E2 (+ frequencies and loss) | qwen3.5-9b | 1 | 0.009 | 7.628 | 0.000 | 0.000 |
 <!-- END ablations-T0 -->
 
 ### Better or worse than the baselines, controls and ablations, in plain words
 
-- **Better than output KL (output divergence, 0 = identical class probabilities):** a network trained with the same recipe from another seed, a network trained to copy the
-  target's outputs exactly, and a network built from a *wrong-frequency* explanation all give the right answers —
-  output KL rates them as good as the true explanations (the wrong-frequency one above E3 and E4, below E2); HS (hidden-state similarity, held-out bidirectional linear predictability) rates them at the bottom, where they belong.
-- **Better than chance and than explanation-free baselines:** naming the key frequencies (E2 (+ key frequencies)) lifts HS (hidden-state similarity, held-out bidirectional linear predictability) from the
-  floor to near the agent-free compiler's value; without model-specific information (E0 (no explanation), E1 (algorithm only)) the agent builds a
-  working adder with none of the target's internals.
+- **Output and hidden states can disagree.** Retrains, probability-distilled networks and wrong-frequency rebuilds can achieve low output divergence with little overlap on the hidden-state measure. The wrong-frequency group had lower mean output KL than E3 and E4 and higher mean KL than E2. Its top answers sometimes differed from the target.
+- **The largest change in average hidden-state similarity was from E1 to E2.** E2 gives frequencies, a claim about their use and the target's mean cross-entropy over every input. These runs cannot separate those effects. Without those details the agent still built working adders with lower scores on T0.
 - **Worse than hoped (negative result):** with three runs, HS (hidden-state similarity, held-out bidirectional linear predictability) did not separate the AI's rebuilds of the true explanation (E3) from its rebuilds of a Pizza explanation with the
-  same frequencies, nor of a correct per-neuron table from a scrambled one; both keep every frequency subspace intact.
+  same frequencies, nor of an original per-neuron table from a scrambled one. The Pizza text also contained conflicting formulas.
 
   The secondary matched-neuron correlation catches the scrambled table, and so does HS when our AI-free compiler
-  builds the scrambled table literally on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets.
+  fits the scrambled input functions on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower), though not on the other targets. The compiler fits a global readout and ignores the listed per-neuron output phases and gains.
 
   Post hoc, by the Clock/Pizza diagnostic of
   Zhong et al., T0 has Clock-typical distance irrelevance (<!-- v:cp-t0 -->0.75<!-- /v -->) but the networks rebuilt from the *true* explanations are
@@ -795,7 +784,7 @@ inputs on which an explanation-built network answers wrongly. All working networ
 the answers alone cannot tell a faithful rebuild from an unfaithful one; the last row (HS (hidden-state similarity, held-out bidirectional linear predictability)) can.
 
 <!-- BEGIN outputs-T0 -->
-| Input | True answer | target T0 (main target network) | agent E3 (+ per-frequency details) | agent E4 (+ per-neuron table) | agent E1 (algorithm only) | agent W-freq (wrong frequencies) | agent W-alg (wrong algorithm: Pizza) | retrain (wd1_s2) | random init |
+| Input | True answer | target T0 (main target network) | agent E3 (+ per-frequency details) | agent E4 (+ per-neuron table) | agent E1 (algorithm only) | agent W-freq (wrong frequencies) | agent W-alg (mixed Pizza and Clock prompt) | retrain (wd1_s2) | random init |
 |---|---|---|---|---|---|---|---|---|---|
 | 5 + 7 | 12 | 12 ✓ (1.00) | 12 ✓ (0.98) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 12 ✓ (1.00) | 68 ✗ (0.01) |
 | 60 + 80 | 27 | 27 ✓ (1.00) | 27 ✓ (0.96) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 27 ✓ (1.00) | 66 ✗ (0.02) |
@@ -810,7 +799,7 @@ the answers alone cannot tell a faithful rebuild from an unfaithful one; the las
 
 The same on all 12,769 inputs is the second figure of the [visual overview](#visual-overview), outputs on top and insides below. Top: probability of the true answer (dark = 1, the
 ground truth). Bottom: for each network, the neuron that best matches one of the target's neurons. The faithful
-rebuilds (E3 (+ per-frequency details), E4 (+ per-neuron table)) and the Pizza rebuild (W-alg (wrong algorithm: Pizza)) contain a neuron that closely tracks the target's (correlation
+rebuilds (E3 (+ per-frequency details), E4 (+ per-neuron table)) and the Pizza rebuild (W-alg (mixed Pizza and Clock prompt)) contain a neuron that closely tracks the target's (correlation
 printed in each panel); the wrong-frequency, algorithm-only and independently trained networks do not, although their
 answers are just as correct.
 
@@ -836,7 +825,7 @@ hypothesis test; median
 post hoc counts, paper Appendix D).
 
 Given the self-inconsistent W-role explanation,
-which our literal compiler builds into a network with accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->, every agent build is a working adder
+which the reference compiler builds into a network with accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->, every agent build is a working adder
 (accuracy <!-- v:wrole-agent-acc -->1.000<!-- /v -->). Only task labels are involved, never the target, but a score measures the explanation
 together with the agent's repair.
 
@@ -944,7 +933,7 @@ input `a b =` with p = 113, d_model 128, 4 attention heads of size 32, an MLP of
 the answer read at the "=" position (the paper's parameter layout, via the paper-faithful
 [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer) `GrokTransformer`). Each
 was trained with the paper's recipe (full-batch AdamW, lr 10⁻³, betas (0.9, 0.98), weight decay 1, 30 % of the 113²
-pairs as the training split, 40,000 steps) and reaches 100 % test accuracy. The targets were chosen by preregistered
+pairs as the training split) and reaches 100 % test accuracy. The local recipe uses 40,000 updates. T-paper uses the [original loop's](https://github.com/mechanistic-interpretability-grokking/progress-measures-paper/blob/23d2c64/transformers.py#L589-L601) zero-based epoch 40,000 after 40,001 updates. The targets were chosen by preregistered
 rules (§2); their key frequencies as measured by the explainer:
 
 <!-- BEGIN targets -->
@@ -1036,16 +1025,16 @@ controls → baselines → ablations → hyperparameter sensitivity → seed sen
 <!-- BEGIN key-results -->
 *Round 2, N = 3 run(s) per condition — not yet N=10*
 
-- **Model-specific detail raises hidden-state similarity:** HS on T0 (main target network) is 0.05 (E1, algorithm only), 0.89 (E2 (+ key frequencies)), 0.93 (E3 (+ per-frequency details)) and 0.94 (E4 (+ per-neuron table)); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.
+- **Model-specific detail raises hidden-state similarity:** HS on T0 (main target network) is 0.05 (E1, algorithm only), 0.89 (E2 (+ frequencies and loss)), 0.93 (E3 (+ per-frequency details)) and 0.94 (E4 (+ per-neuron table)); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.
 - **Correct behaviour from the wrong key frequencies is caught by HS (hidden-state similarity by linear prediction), not by output KL (output divergence, 0 = identical class probabilities):** the wrong-frequency replacement reaches KL 0.003 nats (true E3 (+ per-frequency details): 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq (wrong frequencies) against 0.12–0.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.
 - **Small output KL (output divergence, 0 = identical class probabilities) coexists with low hidden-state similarity:** independent retrains (HS (hidden-state similarity by linear prediction) 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.
 
   Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 (+ per-frequency details) replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
-- **Negative result:** at N = 3 the primary HS (hidden-state similarity by linear prediction) does not separate the Pizza explanation (W-alg (wrong algorithm: Pizza), HS 0.91; E3 (+ per-frequency details) − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble (redrawn neuron frequencies and phases), HS 0.94; E4 (+ per-neuron table) − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
+- **Negative result:** at N = 3 the primary HS (hidden-state similarity by linear prediction) does not separate the Pizza explanation (W-alg (mixed Pizza and Clock prompt), HS 0.91; E3 (+ per-frequency details) − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble (redrawn neuron frequencies and phases), HS 0.94; E4 (+ per-neuron table) − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
 
   The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0 (main target network), mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1 (target from another seed), T-new (target trained after the freeze), T-paper (the published checkpoint); on T2 (target from another seed) the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
 
-  Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66) score HS 0.91–0.95 and the Pizza-side ones (E2 (+ key frequencies), E3, E4, W-alg) 0.89–0.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).
+  Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66) score HS 0.91–0.95 and the Pizza-side ones (E2 (+ frequencies and loss), E3, E4, W-alg) 0.89–0.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).
 - **Memorisation (post hoc):** E0 (no explanation) and E1 (algorithm only) contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 (main target network) and on the published checkpoint are replicates of one condition.
 
   When the explanation gives no frequencies, the simulator often builds most of the published paper's frequencies {14, 35, 41, 42, 52} into its replacement (possible cues include the sandbox description of the paper's architecture and, for E1, the paper's own algorithm; only E0's text also outlines the training setup; no sandbox file names a frequency or the paper; audit 8).
@@ -1053,7 +1042,7 @@ controls → baselines → ablations → hyperparameter sensitivity → seed sen
   E1 (6 runs on T0 and T-paper (the published checkpoint)): 5 of 6 build scripts list at least four of the paper's five frequencies (3 of 6 replacements build at least four by the key-frequency rule, a lower bound); on average 68% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS (hidden-state similarity by linear prediction) 0.08 against T0 but 0.70 against the published checkpoint (target swap: same weights, other target; range 0.24–0.95); E0 (3 runs on T0): 1 of 3 build scripts list at least four of the paper's five frequencies (1 of 3 replacements build at least four by the key-frequency rule, a lower bound); on average 36% of the replacements' W_L spectrum lies on those five frequencies (chance 9%); mean HS 0.13 against T0 but 0.28 against the published checkpoint (target swap: same weights, other target; range 0.03–0.63).
 
   On a published model, a high score can therefore come from the simulator's memory rather than the explanation. The origin of the simulator's prior knowledge is unknown (one published model and one simulator tested).
-- **Exploratory logit comparison:** all 3 E3 (+ per-frequency details) builds had lower scale-adjusted logit error (0.123–0.210) than all 3 W-alg (wrong algorithm: Pizza) builds (0.232–0.232). E4 (+ per-neuron table) and W-scramble (redrawn neuron frequencies and phases) overlapped. These within-sample ranges add a descriptive result alongside the inconclusive registered HS (hidden-state similarity by linear prediction) comparisons.
+- **Exploratory logit comparison:** all 3 E3 (+ per-frequency details) builds had lower scale-adjusted logit error (0.123–0.210) than all 3 W-alg (mixed Pizza and Clock prompt) builds (0.232–0.232). E4 (+ per-neuron table) and W-scramble (redrawn neuron frequencies and phases) overlapped. These within-sample ranges add a descriptive result alongside the inconclusive registered HS (hidden-state similarity by linear prediction) comparisons.
 - **Cost:** the 96 reported Claude Haiku 5.5 runs cost $2.20 ($2.33 including development runs and plumbing checks).
 <!-- END key-results -->
 
@@ -1072,15 +1061,13 @@ runs per condition each verdict rests on.
 
 **In plain words.** We expected the score to reward every bit of true detail and to punish every wrong explanation.
 
-With three runs per condition, five predictions pass their preregistered tests (H1, H3, H4, H7, H8):
+At three runs per main condition, H1 gave a mixed result. H3 met its conditions on T0 and H4 passed against the independent retrains. H7 passed its pooled comparison on the chosen targets. H8 describes one training trajectory. The [statistical reconstruction](reports/reviews/statistics-2026-12-18.md) shows how the readings change with the comparison family.
 
-- the score rises with true detail,
-  mostly once the explanation names *which frequencies* the network uses (the handful of numbers it does the arithmetic
-  with), although giving no explanation at all scored slightly above giving only the algorithm, against H1's prediction;
-- it punishes a wrong explanation even when that explanation gives all the right answers;
+- average HS rose most from E1 to E2, which added both the frequency list and target loss. E0 scored above E1, against H1's prediction,
+- it assigns low hidden-state similarity to wrong-frequency builds despite near-perfect agreement on top answers;
 - it rates networks rebuilt
   from the detailed explanations (E3, E4) above freshly trained ones;
-- it does not fit one network's explanation to another network;
+- the E3 and E4 reconstructions score higher on T0 than on the twelve specified alternative targets, all with little frequency overlap;
 - and against the original's training checkpoints it rises while the
   original forms its mechanism — but the original's own final weights do that too, so this shows shared structure, not a
   separate ability.
@@ -1088,7 +1075,7 @@ With three runs per condition, five predictions pass their preregistered tests (
 These expectations failed:
 
 - grading by the answers alone (output
-  KL (output divergence, 0 = identical class probabilities)) does not improve with more detail — it is best for E2 and worse for E3 and E4, and worst for the algorithm alone (H1's second part);
+  KL (output divergence, 0 = identical class probabilities)) does not improve with more detail — it has its lowest mean for E2, higher means for E3 and E4, and its highest E1–E4 mean for the algorithm alone (H1's second part);
 - with three runs, the score did not separate two algorithms that use the same
   frequencies, or the AI's rebuild of a correct list of neurons from its rebuild of a shuffled one (H2);
 - on the main network the AI stayed at the
@@ -1132,13 +1119,13 @@ The labels used below (T0, E0–E4, W-*, HS, KL, compiler) are defined under
 <!-- BEGIN predictions-plain -->
 | Hypothesis | Expected, in plain words | Predicted (preregistration §5) | Measured with the main simulator (T0 (main target network)) | Direction matches? | Formal verdict |
 |---|-------|-------|---------|-----|------|
-| H1 | The more true detail an explanation gives, the more faithfully the rebuilt network should match the original. | HS (hidden-state similarity by linear prediction) rises and output KL (output divergence, 0 = identical class probabilities) falls from E1 (algorithm only) to E4 (+ per-neuron table) on T0 (main target network); E0 (no explanation) lies below E1 | HS E0 0.130, E1 0.046, E2 (+ key frequencies) 0.894, E3 (+ per-frequency details) 0.929, E4 0.943; KL E1 0.097, E2 2.12e-04, E3 0.010, E4 0.060 | partly (KL does not fall E1 → E4; E0 not below E1) | HS trend E1 → E4: supported; E0 below E1: not observed (E0 above E1; direction only, no test preregistered); KL_out (output divergence, 0 = identical class probabilities): not supported · at N=3 — not yet N=10 |
-| H2 | A true explanation should beat a wrong explanation of the same length. | true explanations beat length-matched false ones on HS (hidden-state similarity by linear prediction): E3 (+ per-frequency details) > W-freq (wrong frequencies), W-alg (wrong algorithm: Pizza), W-role (wrong component roles); E4 (+ per-neuron table) > W-scramble (redrawn neuron frequencies and phases) | HS difference E3 > W-freq +0.859 [+0.835, +0.880]; E3 > W-alg +0.020 [-0.008, +0.045]; E3 > W-role +0.725 [+0.661, +0.768]; E4 > W-scramble +0.007 [-0.025, +0.037] | partly (E3 > W-alg direction uncertain (CI includes 0); E4 > W-scramble direction uncertain (CI includes 0)) | E3 > W-freq: not supported (Holm p 0.20); E3 > W-alg: not supported (Holm p 0.70); E3 > W-role: not supported (Holm p 0.20); E4 > W-scramble: not supported (Holm p 0.70) — preregistered §5 criterion; at N = 3 even complete separation gives Holm p 0.20, so these tests could not reach α. Post-hoc rule of deviation 1 (applied at this N by deviation 7): all read "cannot tell at this N" · at N=3 — not yet N=10 |
-| H3 | A wrong explanation can still give all the right answers; checking only the answers is fooled, checking the insides (HS (hidden-state similarity by linear prediction)) should not be. | W-freq (wrong frequencies): argmax agreement ≥ 0.99, KL (output divergence, 0 = identical class probabilities) within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 (true 0.894–0.943); HS − E2 (+ key frequencies) -0.824 [-0.840, -0.801], E3 (+ per-frequency details) -0.859 [-0.880, -0.835], E4 (+ per-neuron table) -0.873 [-0.904, -0.841] | yes | supported · at N=3 — not yet N=10 |
+| H1 | The more true detail an explanation gives, the more faithfully the rebuilt network should match the original. | HS (hidden-state similarity by linear prediction) rises and output KL (output divergence, 0 = identical class probabilities) falls from E1 (algorithm only) to E4 (+ per-neuron table) on T0 (main target network); E0 (no explanation) lies below E1 | HS E0 0.130, E1 0.046, E2 (+ frequencies and loss) 0.894, E3 (+ per-frequency details) 0.929, E4 0.943; KL E1 0.097, E2 2.12e-04, E3 0.010, E4 0.060 | partly (KL does not fall E1 → E4; E0 not below E1) | HS trend E1 → E4: supported; E0 below E1: not observed (E0 above E1; direction only, no test preregistered); KL_out (output divergence, 0 = identical class probabilities): not supported · at N=3 — not yet N=10 |
+| H2 | A true explanation should beat a wrong explanation of the same length. | true explanations beat length-matched false ones on HS (hidden-state similarity by linear prediction): E3 (+ per-frequency details) > W-freq (wrong frequencies), W-alg (mixed Pizza and Clock prompt), W-role (wrong component roles); E4 (+ per-neuron table) > W-scramble (redrawn neuron frequencies and phases) | HS difference E3 > W-freq +0.859 [+0.835, +0.880]; E3 > W-alg +0.020 [-0.008, +0.045]; E3 > W-role +0.725 [+0.661, +0.768]; E4 > W-scramble +0.007 [-0.025, +0.037] | partly (E3 > W-alg direction uncertain (CI includes 0); E4 > W-scramble direction uncertain (CI includes 0)) | E3 > W-freq: not supported (Holm p 0.20); E3 > W-alg: not supported (Holm p 0.70); E3 > W-role: not supported (Holm p 0.20); E4 > W-scramble: not supported (Holm p 0.70) — preregistered §5 criterion; at N = 3 even complete separation gives Holm p 0.20, so these tests could not reach α. Post-hoc rule of deviation 1 (applied at this N by deviation 7): all read "cannot tell at this N" · at N=3 — not yet N=10 |
+| H3 | A wrong explanation can still give all the right answers; checking only the answers is fooled, checking the insides (HS (hidden-state similarity by linear prediction)) should not be. | W-freq (wrong frequencies): argmax agreement ≥ 0.99, KL (output divergence, 0 = identical class probabilities) within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 (true 0.894–0.943); HS − E2 (+ frequencies and loss) -0.824 [-0.840, -0.801], E3 (+ per-frequency details) -0.859 [-0.880, -0.835], E4 (+ per-neuron table) -0.873 [-0.904, -0.841] | yes | supported · at N=3 — not yet N=10 |
 | H4 | Rebuilding from an explanation should match the original's insides better than training a fresh network the same way does. | E3 (+ per-frequency details) and E4 (+ per-neuron table) beat independent retrains on HS (vs. distilled students: open question, no direction) | E3 0.929, E4 0.943; 9 retrains mean 0.119 (max 0.329); 3 students mean 0.233 (max 0.282); vs students, two-sided: E3 not significant (Holm p 0.20; smallest attainable p 0.10; every agent run above every student; post-hoc rule: cannot tell at this N), E4 not significant (Holm p 0.20; smallest attainable p 0.10; every agent run above every student; post-hoc rule: cannot tell at this N) | yes | E3: supported; E4: supported · at N=3 — not yet N=10 |
 | H4b | On a network whose mechanism we planted ourselves, the score should start perfect and drop as further training moves the network away from it. | planted model: HS (hidden-state similarity by linear prediction) = 1 and KL (output divergence, 0 = identical class probabilities) = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 unrounded: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
-| H5 | The AI should not beat our automatic, AI-free compiler, and stronger AIs should come closer to it. | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 (preregistered): agent − compiler E2 (+ key frequencies) -0.001, E3 (+ per-frequency details) +0.002, E4 (+ per-neuron table) -0.009, W-freq (wrong frequencies) -0.024, none of the four explanations beyond the bootstrap CI; seed targets T1 (target from another seed), T2 (target from another seed), T-new (extension, post hoc): agent above compiler in six of eleven pairs by sign, four of eleven target–explanation pairs on three targets beyond the bootstrap CI (T1 E2, T2 E3, T2 E4, T-new E4; largest +0.179 (T2 E3); margins under 0.01: T1 E2 +0.007, T-new E4 +0.001); T-paper (memorisation-flagged, not counted): E3 +0.073 beyond the CI, E4 -0.046, W-freq -0.004; 5 local runs, 0 above chance | partly (seed targets: agent above compiler beyond its CI; capability trend not testable) | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
-| H6 | Different AIs should put the explanations in the same order. | the local simulators rank E2 (+ key frequencies), E3 (+ per-frequency details), E4 (+ per-neuron table), W-freq (wrong frequencies) the same way | 5 local runs, 0 above uniform-guess accuracy. The three-model ranking matrix is incomplete | not testable | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
+| H5 | The AI should not beat our automatic, AI-free compiler, and stronger AIs should come closer to it. | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 (preregistered): agent − compiler E2 (+ frequencies and loss) -0.001, E3 (+ per-frequency details) +0.002, E4 (+ per-neuron table) -0.009, W-freq (wrong frequencies) -0.024, none of the four explanations beyond the bootstrap CI; seed targets T1 (target from another seed), T2 (target from another seed), T-new (extension, post hoc): agent above compiler in six of eleven pairs by sign, four of eleven target–explanation pairs on three targets beyond the bootstrap CI (T1 E2, T2 E3, T2 E4, T-new E4; largest +0.179 (T2 E3); margins under 0.01: T1 E2 +0.007, T-new E4 +0.001); T-paper (memorisation-flagged, not counted): E3 +0.073 beyond the CI, E4 -0.046, W-freq -0.004; 5 local runs, 0 above chance | partly (seed targets: agent above compiler beyond its CI; capability trend not testable) | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
+| H6 | Different AIs should put the explanations in the same order. | the local simulators rank E2 (+ frequencies and loss), E3 (+ per-frequency details), E4 (+ per-neuron table), W-freq (wrong frequencies) the same way | 5 local runs, 0 above uniform-guess accuracy. The three-model ranking matrix is incomplete | not testable | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
 | H7 | An explanation of one network should not fit a different network. | a T0 (main target network) replacement fits T0 better than any other trained or no-mechanism model (HS (hidden-state similarity by linear prediction)) | E3 (+ per-frequency details): HS 0.939 vs best other 0.274 (T2 (target from another seed)); E3: HS 0.932 vs best other 0.240 (T2); E3: HS 0.915 vs best other 0.290 (T2); E4 (+ per-neuron table): HS 0.912 vs best other 0.226 (T2); E4: HS 0.953 vs best other 0.227 (T2); E4: HS 0.965 vs best other 0.258 (T2) | yes | supported · 6 E3 and E4 replacements (at N=3 — not yet N=10) |
 | H8 | The score should rise while the original network learns its mechanism during training. | HS (hidden-state similarity by linear prediction) against T0's checkpoints rises as restricted loss falls (circuit formation) | Historical round 2: one selected replacement, 41 checkpoints, ρ 0.856. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.774, min 0.751 (6 E3 (+ per-frequency details) and E4 (+ per-neuron table) replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 (no explanation) -0.83, -0.45, +0.14; W-freq (wrong frequencies) -0.40, -0.24, -0.38; E1 (algorithm only) -0.58, -0.58, -0.57; reference networks (post hoc, audit 4): final T0 (main target network) itself +0.59, Fourier-restricted T0 +0.99, compiler E3 +0.88, a retrain -0.53; during circuit formation (steps ≤ 14,900) every network with T0's frequencies has ρ ≥ 0.996 | yes | supported · 6 E3 and E4 replacements × 401 checkpoints |
 <!-- END predictions-plain -->
@@ -1151,14 +1138,14 @@ H4 compares rebuilds with explanation-free baselines. H7 and the published-check
 
 H8 compares checkpoints from one training run. In a post-hoc check, the final target and the other networks sharing its frequencies also aligned more closely with later checkpoints during circuit formation. Small changes after the loss levelled off affected their whole-run rank correlations. Even the final target had a lower correlation than every E3/E4 rebuild. [Checkpoint controls](results/audit4/h8_positive_control.json) · [Paper §4.3](reports/paper/paper.md#43-calibration-specificity-and-training-dynamics).
 
-Across the three explanation levels that name the target frequencies (E2–E4), mean HS rose at each step on T0. On T1 it fell from E2 to E3, and on T2 it fell from E3 to E4. Neither seed target received the algorithm-only explanation (E1). The table gives the target-specific tests required by §5 of the preregistration. Earlier reports compared only the direction of the effects (deviation 8). [Saved target-specific results](results/hypotheses_round2.json) · [Frozen hypotheses](reports/preregistration.md#5-hypotheses-tests-and-falsification-criteria).
+Across the three explanation levels that name the target frequencies (E2–E4), mean HS rose at each step on T0. On T1 it fell from E2 to E3, and on T2 it fell from E3 to E4. Neither seed target received the algorithm-only explanation (E1). The table gives the target-specific tests required by §5 of the preregistration. Earlier reports compared only the direction of the effects (deviation 8). [Saved target-specific results](results/december/statistics.json) · [Frozen hypotheses](reports/preregistration.md#5-hypotheses-tests-and-falsification-criteria).
 
 <!-- BEGIN replications -->
 | Target | Mean HS (hidden-state similarity by linear prediction) by true level | H1 increasing HS (p, ρ) | H1 decreasing KL (p, ρ) | H2 E3 (+ per-frequency details) − W-freq (Δ HS, p) |
 |----------|-------------------------|--------------------|--------------------|--------------------|
-| T0 (main target network) | E2 (+ key frequencies) 0.894, E3 (+ per-frequency details) 0.929, E4 (+ per-neuron table) 0.943 | 0.011, +0.79 (supported) | 0.999, -0.90 | +0.859, 0.050 |
-| T1 (target from another seed) | E2 (+ key frequencies) 0.957, E3 (+ per-frequency details) 0.936, E4 (+ per-neuron table) 0.960 | 0.500, +0.05 | 0.995, -0.79 | +0.885, 0.050 |
-| T2 (target from another seed) | E2 (+ key frequencies) 0.900, E3 (+ per-frequency details) 0.962, E4 (+ per-neuron table) 0.951 | 0.500, +0.05 | 1.000, -0.95 | +0.864, 0.050 |
+| T0 (main target network) | E2 (+ frequencies and loss) 0.894, E3 (+ per-frequency details) 0.929, E4 (+ per-neuron table) 0.943 | 0.011, +0.79 (supported) | 0.999, -0.90 | +0.859, 0.050 |
+| T1 (target from another seed) | E2 (+ frequencies and loss) 0.957, E3 (+ per-frequency details) 0.936, E4 (+ per-neuron table) 0.960 | 0.500, +0.05 | 0.995, -0.79 | +0.885, 0.050 |
+| T2 (target from another seed) | E2 (+ frequencies and loss) 0.900, E3 (+ per-frequency details) 0.962, E4 (+ per-neuron table) 0.951 | 0.500, +0.05 | 1.000, -0.95 | +0.864, 0.050 |
 | T-new (target trained after the freeze) | E3 (+ per-frequency details) 0.910, E4 (+ per-neuron table) 0.984 | 0.050, +0.88 | 0.050, +0.88 | +0.816, 0.050 |
 | T-paper (the published checkpoint) | E1 (algorithm only) 0.590, E3 (+ per-frequency details) 0.940, E4 (+ per-neuron table) 0.937 | 0.061, +0.63 | 0.666, -0.11 | +0.823, 0.050 |
 
@@ -1169,8 +1156,8 @@ H1 uses the available levels. T0 (main target network) is restricted to E2–E4 
 | T0 (main target network) | agreement 1.000, KL (output divergence, 0 = identical class probabilities) 0.003 (true 2.12e-04–0.060), HS (hidden-state similarity by linear prediction) 0.070 | interval passes, upper-bound reading passes |
 | T1 (target from another seed) | agreement 0.854, KL (output divergence, 0 = identical class probabilities) 0.537 (true 0.001–0.498), HS (hidden-state similarity by linear prediction) 0.051 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3 (+ per-frequency details), E4 (+ per-neuron table)). KL above observed maximum. |
 | T2 (target from another seed) | agreement 0.999, KL (output divergence, 0 = identical class probabilities) 0.006 (true 3.41e-05–0.049), HS (hidden-state similarity by linear prediction) 0.098 | interval passes, upper-bound reading passes |
-| T-new (target trained after the freeze) | agreement 0.907, KL (output divergence, 0 = identical class probabilities) 0.432 (true 0.012–0.328), HS (hidden-state similarity by linear prediction) 0.094 | interval fails, upper-bound reading fails (E2 (+ key frequencies) missing; full comparison unavailable). agreement below 0.99 (also E3 (+ per-frequency details)). KL above observed maximum. |
-| T-paper (the published checkpoint) | agreement 0.998, KL (output divergence, 0 = identical class probabilities) 0.007 (true 0.141–0.413), HS (hidden-state similarity by linear prediction) 0.117 | interval fails, upper-bound reading passes (E2 (+ key frequencies) missing; full comparison unavailable). KL below observed minimum. |
+| T-new (target trained after the freeze) | agreement 0.907, KL (output divergence, 0 = identical class probabilities) 0.432 (true 0.012–0.328), HS (hidden-state similarity by linear prediction) 0.094 | interval fails, upper-bound reading fails (E2 (+ frequencies and loss) missing; full comparison unavailable). agreement below 0.99 (also E3 (+ per-frequency details)). KL above observed maximum. |
+| T-paper (the published checkpoint) | agreement 0.998, KL (output divergence, 0 = identical class probabilities) 0.007 (true 0.141–0.413), HS (hidden-state similarity by linear prediction) 0.117 | interval fails, upper-bound reading passes (E2 (+ frequencies and loss) missing; full comparison unavailable). KL below observed minimum. |
 
 When both a true condition and the wrong-frequency condition miss the agreement threshold, that failure alone does not identify the wrong frequencies as its cause.
 <!-- END replications -->
@@ -1185,7 +1172,7 @@ main method → controls → baselines → ablations → hyperparameter sensitiv
 conditions per round:
 
 - main (T0 (main target network) × E1–E4);
-- controls (E0 (no explanation), W-freq (wrong frequencies), W-alg (wrong algorithm: Pizza), W-role (wrong component roles), W-scramble (shuffled neuron table));
+- controls (E0 (no explanation), W-freq (wrong frequencies), W-alg (mixed Pizza and Clock prompt), W-role (wrong component roles), W-scramble (shuffled neuron table));
 - ablations (math and code
   formats; no self-test);
 - hyperparameter (effort low/high × {E3 (+ per-frequency details), W-freq});
@@ -1193,7 +1180,7 @@ conditions per round:
   T-paper (the published checkpoint) × 5 incl. the published explanation).
 
 Round 1 also planned 12 local Qwen conditions (3 simulators ×
-{E2 (+ key frequencies), E3, E4 (+ per-neuron table), W-freq}); after <!-- v:n-local -->five<!-- /v --> runs at chance they were stopped and dropped from rounds 2–3 (preregistration,
+{E2 (+ frequencies and loss), E3, E4 (+ per-neuron table), W-freq}); after <!-- v:n-local -->five<!-- /v --> runs at chance they were stopped and dropped from rounds 2–3 (preregistration,
 deviation 5). Full table:
 [reports/planned-runs.md](reports/planned-runs.md); all runs so far: [reports/experiments/experiments.md](reports/experiments/experiments.md).
 

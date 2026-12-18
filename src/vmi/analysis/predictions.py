@@ -25,7 +25,7 @@ RES = REPO_ROOT / "results"
 SEED_TARGETS = ["T1", "T2", "T-new", "T-paper"]  # T-paper is contamination-flagged (memorisation, see frequencies)
 PREDICTED = {  # wording follows preregistration §5; thresholds are the preregistered constants
     "H1": "HS rises and output KL falls from E1 to E4 on T0; E0 lies below E1",
-    "H2": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter than planned)",
+    "H2": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter and mixed two formulas)",
     "H3": "W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound",
     "H4": "E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction)",
     "H4b": "planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises",
@@ -324,7 +324,7 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         "Descriptive: with three runs per condition its preregistered replication tests cannot reach significance.")
     # Audit 5: "cannot tell" read as a demonstrated inability; at N = 3 the data show only that HS did not separate them.
     add(False, "The Clock and Pizza comparison was inconclusive",
-        ("Pizza explanation (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
+        ("Mixed prompt (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
         "The Pizza prompt was shorter. The small comparison cannot establish equivalent scores. "
         "Post hoc, Zhong et al.'s output diagnostic finds T0 "
         "Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side "

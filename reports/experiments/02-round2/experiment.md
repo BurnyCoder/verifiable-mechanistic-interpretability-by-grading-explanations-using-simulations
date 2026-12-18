@@ -85,14 +85,14 @@ When both a true condition and the wrong-frequency condition miss the agreement 
 <!-- END replications -->
 
 **Reading.** With three runs per condition the preregistered tests support H1's HS part, H3, H4, H7 and H8; H2 is not supported by §5's criterion (its 3-vs-3 tests cannot reach α; "cannot tell at this N" under deviation 1's post-hoc rule), H1's KL part and H4b are not supported, and H5 and H6 are not evaluable. HS rises with true detail
-(H1, HS part: supported); the large step is E1 → E2, E2 → E3 adds a few hundredths in every run (preregistered HS; E2 and E3 tie under the post-hoc whitened check of the
+(H1, HS part: supported); the large step is E1 → E2, E2 → E3 adds a few hundredths in every run (preregistered HS; E2 narrowly exceeds E3 under the post-hoc whitened check of the
 audit) and E3 → E4 is mixed. Output KL does not fall with detail (H1, KL part: not supported) — it is lowest at E2 and rises at E3 and E4.
-The wrong-frequency explanation keeps correct behaviour while HS falls below every true explanation that names the frequencies (E2–E4; H3: supported).
+The wrong-frequency explanation yields nearly perfect agreement while HS falls below every true explanation that names the frequencies (E2–E4; H3: supported).
 E3 and E4 beat independent retrains (H4: supported) and fit T0 better than each of the 12 wrong targets, all of which share at most one key frequency with T0 (H7: supported); HS against
 T0's checkpoints rises during circuit formation (H8: supported, descriptive, in its preregistered form over all six
-E3/E4 replacements and 401 checkpoints after deviation 8; replacements without T0's mechanism do not, post hoc,
+E3/E4 replacements and 401 checkpoints after deviation 8; the negative controls show weaker correlations, post hoc,
 deviation 9; but final T0 itself and every other network with T0's frequencies rise in the same way, and the size of ρ
-is set by drift after grokking, so H8 shows shared frequency structure, not a separate tracking ability — post hoc,
+can reflect drift after grokking, so H8 shows shared frequency structure, not a separate tracking ability — post hoc,
 deviation 11). H2 is not supported by §5 at N = 3: 3-vs-3 tests cannot reach α (smallest attainable
 p = 0.05, Holm 0.20); under deviation 1's post-hoc rule it reads "cannot tell". Its bootstrap intervals already separate two arms from two others: E3 beats W-freq and W-role by wide
 margins, while the intervals for E3 minus W-alg and E4 minus W-scramble include zero. W-alg is not length-matched (about 60 % of

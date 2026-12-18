@@ -352,7 +352,7 @@ def fig_examples(max_round: int, target: str = "T0", panels: list[dict] | None =
     key = set(json.loads((RES / "explanations" / target / "analysis.json").read_text())["key_freqs"])
     fig, axes = plt.subplots(len(panels), 1, figsize=(7.2, 1.0 * len(panels)), sharex=True)
     for ax, p in zip(axes, panels):
-        norms = _wl_norms(p["model"], F)
+        norms = p["norms"] if "norms" in p else _wl_norms(p["model"], F)
         for f in key:
             ax.axvspan(f - 0.5, f + 0.5, color=GRID, zorder=0)
         ax.bar(np.arange(1, len(norms) + 1), norms / max(norms.max(), 1e-12), width=0.8, color=KIND_COLOUR[p["kind"]], zorder=2)
@@ -368,36 +368,49 @@ def fig_examples(max_round: int, target: str = "T0", panels: list[dict] | None =
     return _save(fig, f"examples_{target}")
 
 
+def display_arrays(panels):
+    """Keep the original selection rule and store sufficient arrays for offline figure regeneration."""
+    from grokviz import fourier as gf
+    from vmi.grader.activations import collect
+    F, _ = gf.fourier_basis(113)
+    displays = []
+    for index, panel in enumerate(panels):
+        a = collect(panel["model"], "cpu")
+        # Pearson r is the cosine between centered vectors. Exclude constant neurons from matching.
+        centered = a.mlp_post - a.mlp_post.mean(0)
+        norms = centered.norm(dim=0)
+        if index == 0:
+            j0 = int(norms.argmax())
+            reference = centered[:, j0] / norms[j0]
+        r = (centered.T @ reference) / norms
+        eligible = r.isfinite()
+        j = int(r.abs().masked_fill(~eligible, -1).argmax())
+        display = {k:v for k,v in panel.items() if k != "model"}
+        displays.append(dict(display, j0=j0, j=j, r=float(r[j]) if eligible.any() else None,
+                             act=a.mlp_post[:,j].reshape(113,113).numpy().copy(),
+                             prob=_p_correct(a.logits), norms=_wl_norms(panel["model"], F)))
+    return displays
+
+
 def fig_outputs(max_round: int, target: str = "T0", panels: list[dict] | None = None) -> Path | None:
     """Outputs vs. internals over all 113×113 inputs: P(correct answer) and the neuron best matching a target neuron.
 
-    Left column: probability each network gives to the true answer (a+b) mod 113 for every input (row a, column b);
-    the ground truth is 1 everywhere. Right column: activation of the network's MLP neuron with the largest |Pearson r|
-    to the target's highest-variance neuron (each panel scaled to its own maximum; r printed). Working networks look
-    the same on the left and differ on the right; that difference is what HS measures and output KL does not."""
-    import torch
-
+    Top row shows task probabilities, bottom shows the neuron most correlated in absolute value with
+    the highest-variance target neuron. This illustrative selection differs from the HS calculation."""
     from vmi.analysis.examples import panel_models
-    from vmi.grader.activations import collect
     panels = panels or panel_models(max_round, target)
-    acts = {p["name"]: collect(p["model"], "cpu") for p in panels}
-    ref = acts[panels[0]["name"]].mlp_post
-    j0 = int(ref.var(0).argmax())  # the target neuron with the largest activation variance over inputs
-    x0 = (ref[:, j0] - ref[:, j0].mean()) / (ref[:, j0].std() + 1e-12)
+    if "prob" not in panels[0]:
+        panels = display_arrays(panels)
     fig, axes = plt.subplots(2, len(panels), figsize=(1.45 * len(panels), 3.9))  # one column per network
     for col, p in zip(axes.T, panels):
-        a = acts[p["name"]]
-        prob = _p_correct(a.logits)
-        X = (a.mlp_post - a.mlp_post.mean(0)) / (a.mlp_post.std(0) + 1e-12)
-        r = (X * x0[:, None]).mean(0)  # Pearson r of every neuron with the target neuron j0
-        j = int(r.abs().argmax())
-        act = a.mlp_post[:, j].reshape(113, 113).numpy()
+        prob, act, j0, j = (p[k] for k in ("prob","act","j0","j"))
         im = col[0].imshow(prob, cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
         col[1].imshow(act / max(act.max(), 1e-12), cmap="Blues", vmin=0, vmax=1, interpolation="nearest")
         head = p["name"].replace("agent, ", "agent ").replace(" (", "\n(")
         col[0].set_title(head + ("\nground truth" if p["kind"] == "target" else f"\nHS {p['hs']:.2f}"),
                          fontsize=7, pad=3, color=KIND_COLOUR[p["kind"]])
-        col[1].set_xlabel(f"neuron {j0}\n(reference)" if p["kind"] == "target" else f"neuron {j}\nr = {float(r[j]):+.2f}",
+        label = "undefined" if p["r"] is None else f"{p['r']:+.2f}"
+        col[1].set_xlabel(f"neuron {j0}\n(reference)" if p["kind"] == "target" else f"neuron {j}\nr = {label}",
                           fontsize=7)
         for ax in col:
             ax.set_xticks([])
@@ -493,7 +506,7 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
         return None
     F, _ = gf.fourier_basis(113)
     key = set(json.loads((RES / "explanations" / target / "analysis.json").read_text())["key_freqs"])
-    truth_norms = _wl_norms(panels[0]["model"], F)
+    truth_norms = panels[0]["norms"] if "norms" in panels[0] else _wl_norms(panels[0]["model"], F)
     truth_norms = truth_norms / truth_norms.max()
     ks = np.arange(1, len(truth_norms) + 1)
     kls = [p["kl_out"] for p in panels if p["kl_out"] > 0]  # KL 0 (the target itself) has no place on a log axis
@@ -508,7 +521,7 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
         for i, p in enumerate(panels):
             fig.clear()
             col = KIND_COLOUR[p["kind"]]
-            prob = _p_correct(collect(p["model"], "cpu").logits)
+            prob = p["prob"] if "prob" in p else _p_correct(collect(p["model"], "cpu").logits)
             acc = p["accuracy"]
             gs = fig.add_gridspec(1, 3, width_ratios=[1, 2.1, 1.1], left=0.04, right=0.98, top=0.78, bottom=0.17,
                                   wspace=0.3)
@@ -522,7 +535,7 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
             ax = fig.add_subplot(gs[1])
             for f in key:
                 ax.axvspan(f - 0.5, f + 0.5, color=GRID, zorder=0)
-            norms = _wl_norms(p["model"], F)
+            norms = p["norms"] if "norms" in p else _wl_norms(p["model"], F)
             ax.bar(ks, norms / max(norms.max(), 1e-12), width=0.8, color=col, zorder=2)
             if norms.max() == 0:  # nothing to draw: say so instead of leaving an empty panel
                 ax.text(0.5, 0.55, "W_L = W_U·W_out is all zeros: no frequency built", transform=ax.transAxes,
@@ -539,7 +552,7 @@ def anim_conditions(max_round: int, target: str = "T0", panels: list[dict] | Non
             ax = fig.add_subplot(right[0])
             ax.barh([1, 0], [acc, p["hs"]], color=col, height=0.55)
             for y, v in ((1, acc), (0, p["hs"])):
-                ax.text(min(v, 0.97) + 0.02 if v < 0.8 else v - 0.02, y, f"{v:.3f}", va="center",
+                ax.text(min(v, 0.97) + 0.02 if v < 0.8 else v - 0.02, y, f"{v:.6f}" if y == 1 else f"{v:.3f}", va="center",
                         ha="left" if v < 0.8 else "right", fontsize=8.5, color=INK if v < 0.8 else SURFACE)
             ax.set_yticks([1, 0], ["task accuracy", "HS vs target"], fontsize=8)
             ax.set_xlim(0, 1)
@@ -641,7 +654,7 @@ def _hs_dots(ax, c: dict, target: str, k: float = 1.0, title: bool = True) -> No
         i1, i2 = names.index("E1"), names.index("E2")
         ax.annotate("", (i2 - 0.1, e2 - 0.03), (i1 + 0.1, e1 + 0.03),
                     arrowprops={"arrowstyle": "-|>", "color": INK, "linewidth": 1.2 * k})  # head size follows font.size
-        ax.text(i2 + 0.25, (e1 + e2) / 2, f"naming the key\nfrequencies (E1 → E2):\nHS {e1:.2f} → {e2:.2f}",
+        ax.text(i2 + 0.25, (e1 + e2) / 2, f"E2 adds frequencies\nand target loss\nHS {e1:.2f} → {e2:.2f}",
                 fontsize=8.5 * k, color=INK, va="center")
     leg = [plt.Line2D([], [], marker="o", color=TRUE, linestyle="", label="true explanation"),
            plt.Line2D([], [], marker="o", color=CTRL, linestyle="", label="no / wrong explanation"),
@@ -814,10 +827,10 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
         fig.patches.append(FancyBboxPatch((2 / W, 1 - 18.4 / H), 136 / W, 4.4 / H, boxstyle="round,pad=0.004",
                                           transform=fig.transFigure, facecolor=SURFACE, edgecolor=TRUE, linewidth=1.5 * k))
         _write(fig, 3 / W, 1 - 14.5 / H,
-               f"Main finding: naming the target's key frequencies raised hidden-state similarity (HS) from {e1:.2f} to "
-               f"{e2:.2f}. A wrong-frequency explanation still gave right answers (accuracy {wf['accuracy']:.3f}, output KL "
-               f"{wf['kl_out']:.3f}) but low HS ({wf['hs']:.2f}). HS did not separate the wrong Pizza algorithm "
-               f"(HS {wa['hs']:.2f}) from the true explanation (E3, HS {e3['hs']:.2f}).", 12 * k, 178, lead=1.25)
+               f"E2 added frequencies and target loss. Mean hidden-state similarity (HS) rose from {e1:.2f} to "
+               f"{e2:.2f}. Wrong-frequency builds reached accuracy {wf['accuracy']:.6f} and output KL "
+               f"{wf['kl_out']:.3f} with low HS ({wf['hs']:.2f}). The shorter Pizza prompt mixed two formulas. "
+               f"Its HS comparison with E3 was inconclusive ({wa['hs']:.2f} vs {e3['hs']:.2f}).", 12 * k, 178, lead=1.25)
 
         top, col_w, xs = 20.2, 32.9, (2, 36.4, 70.8, 105.2)  # columns: left edges in cm, width 32.9 cm, gaps 1.5 cm
         # column 1: question, method, scores
