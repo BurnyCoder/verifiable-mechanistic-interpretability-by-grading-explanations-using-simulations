@@ -1,5 +1,9 @@
 # Architecture
 
+The [historical agent task](../sandbox_template/TASK.md) suggests a stronger basis invariance and penalty for alternative algorithms than the score guarantees. Positive ridge regularization makes the prediction coordinate-dependent. The agent sees a rounded explanation and sometimes a CSV, while the [compiler](../src/vmi/reference/compile.py) receives the structured specification, chooses defaults and fits a readout across all inputs. Consequently the compiler is a reference implementation with different information and inductive biases. [Alignment derivation](../reports/reviews/alignment-sources-2026-12-18.md) · [Treatment audit](../reports/reviews/integrity-2026-12-18.md)
+
+The [matched experiment](../reports/paired/preregistration.md) isolates its manifest, sessions, grades and reservations from the historical rounds. Each block contains two fresh sandboxes. A proxy outside the sandbox reserves funds before forwarding a request. The grader runs outside both sandboxes. Cross-validation splits the rows of the alignment fit. All task labels remain available to the builders.
+
 ```mermaid
 flowchart TB
     subgraph Win[Windows host]

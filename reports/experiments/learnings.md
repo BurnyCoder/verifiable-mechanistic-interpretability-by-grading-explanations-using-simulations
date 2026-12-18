@@ -1,5 +1,7 @@
 # Learnings
 
+**December 2026 correction.** [The treatment review](../reviews/integrity-2026-12-18.md) documents a mixed W-alg text, unequal information in format variants and task-feedback searches in primary conditions. Earlier interpretations below are historical. See [the new comparison](04-paired/learnings.md) for what the matched prompts test.
+
 Running log of what was learned from the literature, from errors and from development, and why each fix was chosen.
 Newest entries at the bottom. Per-experiment learnings live in each experiment's folder.
 

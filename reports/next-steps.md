@@ -1,5 +1,7 @@
 # Next steps — to-do for the next iteration
 
+The list below records earlier proposals. The separately approved [matched comparison](paired/preregistration.md) has its own budget. The earlier third round stays postponed.
+
 *Added 2026-11-23 from your list of ideas. **Nothing here is scheduled:** like round 3 (N = 10), each item waits until
 you ask for it. Every metric and analysis below is post hoc for rounds 1–2: on existing results it is reported as
 post hoc, and before it is used as a test on new runs it needs a dated preregistration amendment

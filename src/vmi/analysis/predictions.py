@@ -25,7 +25,7 @@ RES = REPO_ROOT / "results"
 SEED_TARGETS = ["T1", "T2", "T-new", "T-paper"]  # T-paper is contamination-flagged (memorisation, see frequencies)
 PREDICTED = {  # wording follows preregistration §5; thresholds are the preregistered constants
     "H1": "HS rises and output KL falls from E1 to E4 on T0; E0 lies below E1",
-    "H2": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter than planned)",
+    "H2": "higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter and mixed two formulas)",
     "H3": "W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound",
     "H4": "E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction)",
     "H4b": "planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises",
@@ -205,9 +205,9 @@ def prediction_rows(max_round: int) -> list[dict]:
     if "H4b" in H:
         rows = H["H4b"]["rows"]
         hs, kl = [r["hs"] for r in rows], [r["kl_out"] for r in rows]
-        add("H4b", "HS " + " → ".join(_f(x) for x in hs) + f" (step 0 unrounded: {hs[0]:.12f}); KL " + " → ".join(_f(x) for x in kl),
+        add("H4b", "HS " + " → ".join(_f(x) for x in hs) + f" (step 0 to 12 decimal places: {hs[0]:.12f}); KL " + " → ".join(_f(x) for x in kl),
             _match({"step-zero HS differs from exact identity": hs[0] == 1, "HS not strictly falling": _mono(hs, increasing=False),
-                    "KL not strictly rising": kl[0] < 1e-9 and _mono(kl)}))
+                    "KL at step zero differs from zero": kl[0] == 0, "KL not strictly rising": _mono(kl)}))
     g5 = h5_gaps(runs)
     if g5["T0"]:
         s5 = h5_summary(g5)
@@ -276,8 +276,8 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
 
     c = {lv: compiler(target, lv) for lv in ("E2", "E3", "E4", "W-scramble")}
     lv9 = logit_fit.inline_values() if max_round >= 2 else {}
-    add(True, "HS rose most when the explanation named the frequencies",
-        ("HS {} with the algorithm only (E1) → {} once the frequencies are named (E2); the AI-free compiler gets {} from E2",
+    add(True, "HS rose most when E2 added frequencies and loss",
+        ("HS {} for E1 → {} for E2 with frequencies and loss. The compiler gets {} from E2",
          [m("E1"), m("E2"), c["E2"] and c["E2"]["hs"]]),
         "E2 adds the list, a claim about its use in all four steps and the target's mean cross-entropy. "
         "These builds cannot isolate their effects.")
@@ -324,7 +324,7 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         "Descriptive: with three runs per condition its preregistered replication tests cannot reach significance.")
     # Audit 5: "cannot tell" read as a demonstrated inability; at N = 3 the data show only that HS did not separate them.
     add(False, "The Clock and Pizza comparison was inconclusive",
-        ("Pizza explanation (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
+        ("Mixed prompt (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
         "The Pizza prompt was shorter. The small comparison cannot establish equivalent scores. "
         "Post hoc, Zhong et al.'s output diagnostic finds T0 "
         "Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side "

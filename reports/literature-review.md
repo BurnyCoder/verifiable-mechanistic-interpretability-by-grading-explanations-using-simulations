@@ -39,7 +39,7 @@ c = (a+b) mod p. Mainline key frequencies: {14, 35, 41, 42, 52} (§4.1).
 **How much the paper's explanation explains (quantitative claims).**
 - Logits ≈ Σ_k α_k cos(w_k(a+b−c)) explains 95 % of logit variance (§4.2).
 - 433 of 512 neurons have > 85 % of variance explained by a degree-2 polynomial in one frequency (§4.3).
-- W_L is effectively rank 10; its residual outside the key directions is < 0.55 % of its norm (§4.2).
+- The paper describes W_L as approximately rank 10 (§4.2). Its quoted residual percentage is close to the **squared** relative Frobenius norm. The ordinary relative norm is much larger. [Recomputed values, normalization and Table 2 sign discrepancy](reviews/integrity-2026-12-18.md).
 - Attention: each head's pattern A ≈ 0.5 + α(cos wa − cos wb) + β(sin wa − sin wb) with FVE 97.9–99.1 % (Table 2).
 - Ablations (§4.4): replacing the 433 neurons with their polynomial fits raises loss 3 %; restricting each neuron to
   its key-frequency cos/sin(w_k(a+b)) terms lowers loss 77 % (to 5.54×10⁻⁸; the paper's attribution — grokviz's
@@ -77,7 +77,7 @@ not name the key frequencies cannot reproduce a specific model's hidden states.
 | Gross et al. 2024, *Compact proofs of model performance* — [arXiv:2406.11779](https://arxiv.org/abs/2406.11779) | Explanation quality as a trade-off between proof length (asymptotic cost, estimated FLOPs) and bound tightness; brute force = exact but the longest of their strategies. Max-of-K, not modular addition. | The degenerate "explanation = the weights" endpoint; we report every score against explanation length. |
 | Wu, Jaburi, Drori, Gross 2024 — [arXiv:2410.07476](https://arxiv.org/abs/2410.07476) | Builds an idealized model from the interpretation plus trained parameters to obtain accuracy bounds for group-operation networks. | Closest construction-from-interpretation; uses trained parameters, which our simulator is forbidden to see. |
 | Chughtai, Chan, Nanda 2023 — [arXiv:2302.03025](https://arxiv.org/abs/2302.03025); Stander et al. 2023 — [arXiv:2312.06581](https://arxiv.org/abs/2312.06581) | Group-representation explanation; Stander et al. (ICML 2024) argue the models implement coset circuits instead, and Wu et al. 2024 find both accounts incomplete and partly reconcile them. | Cautionary tale: plausible explanations can be wrong — motivates wrong-explanation controls (W-*). |
-| Morwani et al. 2023 — [arXiv:2311.07568](https://arxiv.org/abs/2311.07568) | Max-margin solutions of one-hidden-layer quadratic-activation networks use single-frequency cosine neurons with θ_u + θ_v = θ_w (Theorem 7). | Theory for the phase constraint the explainer reports. |
+| Morwani et al. 2023 — [arXiv:2311.07568](https://arxiv.org/abs/2311.07568) | Theorem 7 concerns the full cyclic dataset at prime p > 2 and a quadratic network with at least 4(p−1) hidden units. At maximal L₂,₃ margin, the neurons have frequency and phase structure with θ_u + θ_v = θ_w and coverage of all positive frequencies. | A motivation for testing the phase constraint. The result gives no guarantee for a ReLU transformer. |
 
 A targeted search found **no prior work that writes all weights of the Nanda transformer from a text explanation
 alone and measures closeness to the trained model** (searched 2026-11-20; absence is not proof).
@@ -86,8 +86,8 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
 
 - **Bills et al. 2023 (OpenAI)**, *Language models can explain neurons in language models*
   ([paper page](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html)): explainer → simulator
-  → score = correlation between simulated and true activations; an *ablation score* replaces the neuron by simulated
-  activations and measures output Jensen–Shannon divergence normalised by mean ablation.
+  → score = correlation between simulated and true activations; the [ablation score](https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html#sec-ablation-scoring) is one minus the ratio of mean output Jensen–Shannon divergences for linearly calibrated simulated
+  activations and mean ablation, each measured against the original outputs.
 - **Paulo, Mallen, Juang, Belrose 2024**, *Automatically Interpreting Millions of Features in LLMs*
   ([arXiv:2410.13928](https://arxiv.org/abs/2410.13928); code [EleutherAI/delphi](https://github.com/EleutherAI/delphi)):
   five new scorers (detection, fuzzing, surprisal, embedding, intervention), compared against the earlier simulation
@@ -182,11 +182,7 @@ alone and measures closeness to the trained model** (searched 2026-11-20; absenc
   in an appendix) are similar for trained and randomised transformers in many settings, with a larger gap for small
   Pythia models ([arXiv:2501.17727](https://arxiv.org/abs/2501.17727)); **Poché et al. 2026 — LLM simulators can bypass
   explanations** ([arXiv:2609.08585](https://arxiv.org/abs/2609.08585)): when LLM simulators predict a text
-  classifier's outputs from concept explanations (a ConSim replication with meaningful class names), explanation gains
-  over no-explanation baselines were statistically significant but small relative to their variability (in an extension with four simulators, attributions improve significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation baseline, App. J–K), which the authors explain by a "shortcut hypothesis" (predictions rest mainly on task
-  priors — with meaningful class names the simulator can solve the task directly — and explanations change them only
-  slightly; simulators of at most 15B parameters without reasoning); they
-  recommend label-leakage baselines, multiple simulators, enough seeds and novel tasks;
+  classifier's outputs with meaningful class names, results differ by simulator. Poché et al. report small, simulator-dependent gains for selected concept prompts. Among four simulators only Qwen improves significantly with LIME. Llama scores significantly below its matched baseline with LIME, rationales and both concept prompts containing examples. The authors propose task priors as one explanation. [Figure 18 and appendices](https://arxiv.org/abs/2609.08585). The authors recommend label-leakage baselines, multiple simulators, enough seeds and novel tasks.
   Lermen et al. 2025 — explainer and simulator can collude via steganography
   ([arXiv:2504.07831](https://arxiv.org/abs/2504.07831)).
 

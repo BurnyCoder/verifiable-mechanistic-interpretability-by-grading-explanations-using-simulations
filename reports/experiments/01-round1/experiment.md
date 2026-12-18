@@ -1,5 +1,7 @@
 # Experiment 01 — Round 1 (N = 1 per condition)
 
+Historical first look. A single observed difference has no between-session uncertainty estimate. [Independent tests](../../reviews/statistics-2026-12-18.md) · [Treatment limitations](../../reviews/integrity-2026-12-18.md)
+
 *Round 1 is complete. The [round-two report](../02-round2/experiment.md) contains the cumulative results. The tables here use the first-round agent cohort. The figures are the original end-of-round displays, pinned to the publication that contained those runs. With N = 1 there is no
 within-condition spread: verdicts rest on directions, on the trend across conditions and on the deterministic
 no-agent arms, and every verdict is labelled "at N=1 — not yet N=3 or N=10". Protocol: preregistration with
@@ -27,12 +29,12 @@ The end-of-round archive also includes the architecture diagram, the explanation
 | E0 | control: no mechanism | 279 | 1 | 1.000 | 0.009 | 0.004 | 0.020 | 1.64e-04 | 0.051 |
 | E1 | method | 1556 | 1 | 1.000 | 1.05e-04 | 0.048 | 0.028 | 1.64e-04 | 0.051 |
 | E2 | method | 1788 | 1 | 1.000 | 1.20e-05 | 0.899 | 0.666 | 1.30e-05 | 0.895 |
-| E3 | method | 3712 | 1 | 1.000 | 0.023 | 0.939 | 0.828 | 4.25e-04 | 0.927 |
+| E3 | method | 3712 | 1 | 0.999530 | 0.023 | 0.939 | 0.828 | 4.25e-04 | 0.927 |
 | E4 | method | 51329 | 1 | 0.979 | 0.087 | 0.912 | 0.888 | 0.010 | 0.952 |
 | W-freq | control: wrong frequencies | 3724 | 1 | 1.000 | 9.31e-04 | 0.055 | 0.030 | 0.001 | 0.095 |
 | W-alg | control: wrong algorithm (Pizza) | 2224 | 1 | 1.000 | 0.015 | 0.889 | 0.666 | 0.040 | 0.921 |
 | W-role | control: wrong component roles | 3777 | 1 | 1.000 | 1.09e-04 | 0.168 | 0.015 | 4.727 | 0.500 |
-| W-scramble | control: scrambled neurons | 51590 | 1 | 1.000 | 0.003 | 0.918 | 0.621 | 2.02e-05 | 0.859 |
+| W-scramble | control: scrambled neurons | 51590 | 1 | 0.999530 | 0.003 | 0.918 | 0.621 | 2.02e-05 | 0.859 |
 <!-- END scoreboard-T0 -->
 
 ![Original first-round scores per explanation on T0](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/ladder_T0.png)
@@ -65,7 +67,7 @@ tell them apart too; paper §4.2.)
 <!-- BEGIN controls-T0 -->
 | Planted model trained further (steps) | HS ↑ | KL_out | snapshot task accuracy |
 |---|---|---|---|
-| 0 | 1.000 | 0.000 | 1.0000 |
+| 0 | 1 − 3.34e-08 | 0.000 | 1.0000 |
 | 100 | 0.998 | 0.371 | 0.9774 |
 | 1000 | 0.957 | 0.040 | 0.9958 |
 | 10000 | 0.888 | 4.25e-04 | 1.0000 |
@@ -81,8 +83,8 @@ tell them apart too; paper §4.2.)
 ![Original first-round trajectory for the selected E3 replacement](https://raw.githubusercontent.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/e878585312f6e0c238173db4d81e650db461c32e/reports/figures/trajectory_T0.png)
 
 **Reading.** On the planted mechanism (a model whose mechanism is known because it was compiled from E3), HS starts
-at 1 and decreases monotonically as the model is trained away from it; output KL is not monotone (training first
-disturbs, then re-sharpens the outputs), so H4b's KL half fails while its HS half holds. Replacements built from T0's
+slightly below one and decreases monotonically as the model is trained away from it; output KL is not monotone (training first
+disturbs, then re-sharpens the outputs), so both exact identity and KL monotonicity fail. Replacements built from T0's
 explanation fit T0 far better than each of the 12 wrong targets, which share at most one key frequency with T0 (H7 direction), and HS against T0's
 checkpoints rises through circuit formation together with the fall of the restricted loss (H8). H8 here used one
 replacement (`main__T0__E3…s0`, the highest-HS E3/E4 run of round 1) against every 10th checkpoint (41 of 401), not
@@ -97,7 +99,7 @@ every eligible E3/E4 build over all checkpoints. The H8 row below distinguishes 
 | Independent retrains | same recipe, other seeds | 9 | 1.000 ± 0.000 | 6.90e-06 ± 3.96e-06 | 0.119 ± 0.097 |
 | Distilled students | M's output probabilities (KL at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
 | Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
-| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1.000 |
+| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1 − 3.89e-08 |
 <!-- END baselines-T0 -->
 
 **Reading.** The training recipe alone (independent retrains) and access to T0's output probabilities (students
@@ -117,7 +119,7 @@ T0:
 | E1 | 1556 | 1.0000 | 1.64e-04 | 0.051 | 0.000 | 0.154 | 0.000 | 0.015 |
 | E2 | 1788 | 1.0000 | 1.30e-05 | 0.895 | 0.884 | 0.945 | 0.856 | 0.675 |
 | E3 | 3712 | 1.0000 | 4.25e-04 | 0.927 | 0.913 | 0.973 | 0.895 | 0.715 |
-| E4 | 51329 | 0.9998 | 0.010 | 0.952 | 0.913 | 0.992 | 0.951 | 0.962 |
+| E4 | 51329 | 0.999843 | 0.010 | 0.952 | 0.913 | 0.992 | 0.951 | 0.962 |
 | W-freq | 3724 | 1.0000 | 0.001 | 0.095 | 0.074 | 0.200 | 0.009 | 0.024 |
 | W-alg | 2224 | 1.0000 | 0.040 | 0.921 | 0.884 | 0.973 | 0.906 | 0.715 |
 | W-role | 3777 | 0.0065 | 4.727 | 0.500 | 0.913 | 0.000 | 0.587 | 0.000 |
@@ -304,7 +306,7 @@ the preregistered threshold stays the analysis default.*
 |---|---|---|---|---|---|---|---|---|---|---|
 | ablations | T0 | E2 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | E2 | qwen3.5-9b | 0.6 | – | 1 | 0 | 0.009 | 7.63 | 0.000 |
-| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 1 | 0 | 1.000 | 0.00212 | 0.918 |
+| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 1 | 0 | 0.999843 | 0.00212 | 0.918 |
 | ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-math | 1 | 0 | 1.000 | 0.000716 | 0.911 |
 | ablations | T0 | E3 | claude-haiku-5-5 | default | noselftest | 1 | 0 | 1.000 | 0.00134 | 0.964 |
 | ablations | T0 | E3 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
@@ -314,14 +316,14 @@ the preregistered threshold stays the analysis default.*
 | controls | T0 | W-freq | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.000931 | 0.055 |
 | controls | T0 | W-alg | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.0146 | 0.889 |
 | controls | T0 | W-role | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.000109 | 0.168 |
-| controls | T0 | W-scramble | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.00283 | 0.918 |
+| controls | T0 | W-scramble | claude-haiku-5-5 | default | – | 1 | 0 | 0.999530 | 0.00283 | 0.918 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-high | 1 | 0 | 1.000 | 0.00152 | 0.923 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-low | 1 | 0 | 0.562 | 1.97 | 0.922 |
 | hyper | T0 | W-freq | claude-haiku-5-5 | default | effort-high | 1 | 0 | 1.000 | 0.00169 | 0.098 |
 | hyper | T0 | W-freq | claude-haiku-5-5 | default | effort-low | 1 | 0 | 0.770 | 1.03 | 0.114 |
 | main | T0 | E1 | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.000105 | 0.048 |
 | main | T0 | E2 | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 1.2e-05 | 0.899 |
-| main | T0 | E3 | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.0229 | 0.939 |
+| main | T0 | E3 | claude-haiku-5-5 | default | – | 1 | 0 | 0.999530 | 0.0229 | 0.939 |
 | main | T0 | E4 | claude-haiku-5-5 | default | – | 1 | 0 | 0.979 | 0.0872 | 0.912 |
 | seed | T-new | E3 | claude-haiku-5-5 | default | – | 1 | 0 | 0.910 | 0.344 | 0.846 |
 | seed | T-new | E4 | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 2.15e-05 | 0.984 |
@@ -331,7 +333,7 @@ the preregistered threshold stays the analysis default.*
 | seed | T-paper | E4 | claude-haiku-5-5 | default | – | 1 | 0 | 0.867 | 0.518 | 0.929 |
 | seed | T-paper | W-freq | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 9.56e-05 | 0.091 |
 | seed | T-paper | E-paper | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.00342 | 0.984 |
-| seed | T1 | E2 | claude-haiku-5-5 | default | – | 1 | 0 | 1.000 | 0.00308 | 0.955 |
+| seed | T1 | E2 | claude-haiku-5-5 | default | – | 1 | 0 | 0.999687 | 0.00308 | 0.955 |
 | seed | T1 | E3 | claude-haiku-5-5 | default | – | 1 | 0 | 0.922 | 0.296 | 0.917 |
 | seed | T1 | E4 | claude-haiku-5-5 | default | – | 1 | 0 | 0.837 | 0.773 | 0.955 |
 | seed | T1 | W-freq | claude-haiku-5-5 | default | – | 1 | 0 | 0.806 | 0.669 | 0.034 |
@@ -360,14 +362,14 @@ then stopped (deviation 5), so H5's capability trend and H6's cross-simulator ra
 | Hypothesis | Predicted (preregistration §5) | Measured with the main simulator (T0) | Direction matches? | Formal verdict |
 |---|-------|---------|-----|------|
 | H1 | HS rises and output KL falls from E1 to E4 on T0; E0 lies below E1 | HS E0 0.004, E1 0.048, E2 0.899, E3 0.939, E4 0.912; KL E1 1.05e-04, E2 1.20e-05, E3 0.023, E4 0.087 | partly (HS not monotone E1→E4; KL does not fall E1→E4) | HS trend E1→E4: not supported; E0 below E1: observed (direction only, no test preregistered); KL_out: not supported · at N=1 — not yet N=3 or N=10 |
-| H2 | true explanations beat length-matched false ones on HS: E3 > W-freq, W-alg, W-role; E4 > W-scramble | HS difference E3>W-freq +0.884; E3>W-alg +0.051; E3>W-role +0.771; E4>W-scramble -0.006 | partly (E4>W-scramble reversed) | E3>W-freq: cannot tell at this N; E3>W-alg: cannot tell at this N; E3>W-role: cannot tell at this N; E4>W-scramble: cannot tell at this N · at N=1 — not yet N=3 or N=10 |
+| H2 | higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter and mixed two formulas) | HS difference E3>W-freq +0.884; E3>W-alg +0.051; E3>W-role +0.771; E4>W-scramble -0.006 | partly (E4>W-scramble reversed) | E3>W-freq: cannot tell at this N; E3>W-alg: cannot tell at this N; E3>W-role: cannot tell at this N; E4>W-scramble: cannot tell at this N · at N=1 — not yet N=3 or N=10 |
 | H3 | W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 1.000, KL 9.31e-04 (true 1.20e-05–0.087), HS 0.055 (true 0.899–0.939); HS − E2 -0.844, E3 -0.884, E4 -0.856 | yes | supported · at N=1 — not yet N=3 or N=10 |
 | H4 | E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction) | E3 0.939, E4 0.912; 9 retrains mean 0.119 (max 0.329); 3 students mean 0.233 (max 0.282); vs students, two-sided: E3 cannot tell at this N (protocol §6), E4 cannot tell at this N (protocol §6) | yes | E3: cannot tell at this N; E4: cannot tell at this N · at N=1 — not yet N=3 or N=10 |
-| H4b | planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 unrounded: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
+| H4b | planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 to 12 decimal places: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
 | H5 | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 agent minus compiler HS: E2 +0.005, E3 +0.013, E4 -0.040, W-freq -0.039. Seed-target extension: positive in five of eleven pairs (largest gap +0.161 (T2 E3)). T-paper gaps were E3 +0.077, E4 -0.054, W-freq -0.030. One build per condition; 5 local runs, 0 above chance | one build per arm leaves the interval unavailable and the capability comparison incomplete | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
 | H6 | the local simulators rank E2, E3, E4, W-freq the same way | 5 local runs, 0 above uniform-guess accuracy. The three-model ranking matrix is incomplete | not testable | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
-| H7 | a T0 replacement fits T0 better than any other trained or no-mechanism model (HS) | E3: HS 0.939 vs best other 0.274 (T2); E4: HS 0.912 vs best other 0.226 (T2) | yes | cannot tell at this N · 2 E3/E4 replacements (at N=1 — not yet N=3 or N=10) |
-| H8 | HS against T0's checkpoints rises as restricted loss falls (circuit formation) | Historical round 1: one selected replacement, 41 checkpoints, ρ 0.842. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.786, min 0.752 (2 E3/E4 replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 -0.83; W-freq -0.40; E1 -0.58 | yes | supported · 2 E3/E4 replacements × 401 checkpoints |
+| H7 | a T0 replacement fits T0 better than each tested comparison target (HS) | E3: HS 0.939 vs best other 0.274 (T2); E4: HS 0.912 vs best other 0.226 (T2) | yes | cannot tell at this N · 2 E3/E4 replacements (at N=1 — not yet N=3 or N=10) |
+| H8 | HS correlates positively with decreasing restricted loss across T0 checkpoints (descriptive) | Historical round 1: one selected replacement, 41 checkpoints, ρ 0.842. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.786, min 0.752 (2 E3/E4 replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 -0.83; W-freq -0.40; E1 -0.58 | yes | supported · 2 E3/E4 replacements × 401 checkpoints |
 <!-- END predictions -->
 
 Replications on the seed-sensitivity targets (preregistration §5: H1–H3 re-tested per target with the same rules):

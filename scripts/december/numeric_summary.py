@@ -18,7 +18,8 @@ def read(name):
 
 def summarize():
     """Compute every displayed difference from the archived checks, including explicit nulls."""
-    p, c, t, info = map(read, ("panel", "controls", "trajectory", "provenance"))
+    p, c, t, info, sources = map(read, ("panel", "controls", "trajectory", "provenance", "sources"))
+    links = [f"[{family}](https://huggingface.co/{repo}/tree/{pin})" for family, (repo, pin) in sources["pins"].items()]
     agents = [r for r in p["rows"] if r["kind"] == "agent"]
     live = [r for r in agents if r["target"] != "dev"]
     compilers = [r for r in p["rows"] if r["kind"] == "compiler"]
@@ -50,6 +51,18 @@ def summarize():
     other = [r["rho"] for k, r in t["summary"].items() if not k.startswith(("main__T0__E3__", "main__T0__E4__"))]
     case = p["ridge_counterexample"]
     n = len(t["rows"])
+    fourier = []
+    for label, target in p["targets"].items():
+        fit = target["explainer"]
+        rows_used = fit["neurons"]
+        fourier.append(f"| {label} | {rows_used['dominant_frequency_matches']} / {rows_used['rows']} | "
+                       f"{'yes' if fit['counts_match'] else 'no'} | "
+                       f"{max(rows_used['max_complex_coefficient_error'].values()):.3g} | "
+                       f"{fit['max_logit_amplitude_error']:.3g} | "
+                       f"{max(r['coefficient_error'] for r in fit['heads']):.3g} | "
+                       f"{max(r['coef_relative_error'] for r in fit['readout']):.3g} |")
+    all_grouped = [r for r in p["rows"] if "unordered_hs" in r]
+    max_cal_error = max(r["errors"].get("calibrated_kl", 0) for r in p["rows"])
     prefix = f"https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/{info['config']['base']}/results"
     return f"""# Independent numerical review · 18 December 2026
 
@@ -61,10 +74,39 @@ The table gives maximum absolute differences over all {len(p["rows"])} panel com
 and {len(c["planted"])} planted snapshots. Each comparison uses all 113² ordered inputs.
 Development runs stay separate from the reported cohort. A documented missing development
 submission receives the protocol zero model. A missing successful archive stops the replay.
+The [source check](../../results/december/numeric_sources.json) matched {sources["matched"]} of
+{sources["checked"]} input files to pinned public LFS hashes or Git blob identifiers
+({", ".join(links)}). This supports reproduction from specific checkpoints. It does
+not guarantee the same weights after retraining. The earlier training attempt with the same
+initialization and split seeds yielded a different T0 frequency set
+([reproduction check](../../results/training/reproduction_check.json)).
 
 | Comparison | n | HS error | KL error in nats |
 |---|---:|---:|---:|
 {chr(10).join(table)}
+
+## Explanation fidelity
+
+The [Fourier cross-check](../../scripts/december/numeric_fourier.py) uses complex transforms of the
+unrounded float64 recomputation. For neuron fits, compare complex coefficients including
+amplitude and phase to avoid angle discontinuities at a full turn. The original explainer
+loaded single-precision checkpoints before computing the activation statistics. Differences
+include forward precision and the precision of angle arithmetic. The cluster column checks
+the reported neuron counts per key frequency. Readout errors are relative to the archived
+coefficient, while the other errors are absolute. Each column gives the maximum per target.
+
+| Target | Dominant frequencies matched | Counts matched | Neuron coefficients | Logit amplitudes | Attention coefficients | Readout relative error |
+|---|---:|---|---:|---:|---:|---:|
+{chr(10).join(fourier)}
+
+The check evaluates fidelity to the measured summaries. Calling every stage of a model a
+literal implementation of the stated frequency set goes beyond these data.
+The compiler fits its own readout to an aggregate logit formula and omits the per-neuron
+output phases and gains supplied in the E4 table. At E2 it also uses the supplied cross-entropy
+to choose a logit scale. Thus E1 and E2 differ in multiple inputs to reconstruction
+([compiler](../../src/vmi/reference/compile.py), [E2 prompt](../../results/explanations/T0/E2/EXPLANATION.md)).
+
+## Contrasts against other targets and checkpoints
 
 H7 covers {len(wrong)} comparisons with other targets. The maximum HS discrepancy was
 {max(wrong):.3g}. H8 includes {len(primary)} E3/E4 builds and {len(other)} negative controls over all
@@ -82,6 +124,8 @@ and both of its orders to a single fold, keeping all diagonal pairs once. It use
 default_rng(0) on upper-triangle pair IDs. The table gives means across the {len(panel)}
 main and control builds for T0. The largest change in individual HS was
 {max(abs(r['unordered_hs']-r['scores']['hs']) for r in panel):.6g}.
+Across the broader set of {len(all_grouped)} T0 comparisons including reference models
+and ablations it was {max(abs(r['unordered_hs']-r['scores']['hs']) for r in all_grouped):.6g}.
 The holdout concerns **alignment fitting only**. Explainer statistics and agent self-tests
 used the entire grid. This check provides no evidence of transfer to unseen tasks or moduli.
 
@@ -89,7 +133,7 @@ used the entire grid. This check provides no evidence of transfer to unseen task
 |---|---:|---:|---:|---:|---:|---:|
 {chr(10).join(rows)}
 
-The interim score measures linear predictability. Similar scores can occur for different
+HS measures linear predictability. Similar scores can occur for different
 computations. To test whether identical column spaces imply identical stitching predictions,
 we shrank one of two orthogonal predictors by a factor of 10,000. The column space stayed
 fixed. The signal multiplier changed from {case['ordinary_shrinkage_factor']:.9g} to
@@ -113,7 +157,10 @@ checkpoints in reverse order changed float64 losses by at most {t["order_error"]
 The following inventory includes targets, builds and references where a saved field exists.
 Absolute discrepancies over {info["absolute_tolerance"]:g} are flagged for inspection.
 A missing finite reference is counted separately. Numerical scale parameters can vary
-when many scales give practically indistinguishable KL. Matched-neuron scores use maximum
+when many scales give practically indistinguishable KL. The largest error in minimized KL
+itself was {max_cal_error:.3g} nats. The bounded scalar optimizer and the stored golden-section
+search need not select the same scale, especially on an exactly constant objective.
+Matched-neuron scores use maximum
 weight one-to-one assignment among live target neurons. Clock/Pizza diagnostics use
 the raw correct logit and analytic gradients through the attention and value paths
 following [Zhong et al., §4](https://arxiv.org/abs/2306.17844). Treat the typical ranges
@@ -135,10 +182,12 @@ forward pass, real Fourier transforms on weights and a projection by sum residue
 to retaining the paired sum frequencies of [Nanda et al., §5.1](https://arxiv.org/pdf/2301.05217).
 It aggregates training-fold scatter and solves positive-definite systems by Cholesky
 factorization. [Unit tests](../../tests/test_december_numeric.py) cross-check against an
-augmented least-squares system. The replay performs no training or API calls.
+augmented least-squares system. The numerical replay performs no training or API calls.
+Only the separate provenance check queries public model metadata.
 
 ```powershell
 uv run --frozen python -m scripts.december.numeric_regrade --archive D:/AI/vmi-sim --device cuda
+uv run --frozen python -m scripts.december.numeric_sources --archive D:/AI/vmi-sim
 uv run --frozen python -m scripts.december.numeric_summary
 ```
 

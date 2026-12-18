@@ -1,5 +1,7 @@
 # Experiment 00 — Stage 0: tooling and smoke tests on the dev target
 
+Development informed the choice of simulator. Its trials remain outside the hypothesis tests. The published paper checkpoint and the chosen target family may still be familiar to the simulator. [Record reconciliation](../../reviews/integrity-2026-12-18.md)
+
 *The development target was <!-- v:dev-target -->`wd1_s10` with key frequencies {19, 31, 45, 47}<!-- /v -->. Its builds informed the tooling and choice of simulator. The reported agent cohort excludes those builds. H7 uses the trained development network itself as a fixed wrong-target comparator. [Target selection](../../../results/targets_selection.json) · [Protocol §§5, 9](../../preregistration.md) · [Wrong-target records](../../../results/controls/wrong_targets_T0.json).*
 
 ## Goal

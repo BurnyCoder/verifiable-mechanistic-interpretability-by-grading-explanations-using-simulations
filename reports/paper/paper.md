@@ -22,19 +22,23 @@ colorlinks: true
 **December research note.** The historical wrong-algorithm condition combines conflicting formulas and differs in length from E3. It cannot isolate algorithm correctness. A [separate prospective experiment](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) compares matched descriptions on three targets. All historical results below retain their original cohorts.
 
 Automatically checking a mechanistic explanation requires a grader that rewards correct detail and can catch a plausible error even when the network still answers correctly. We test this by giving a second agent the explanation, task, architecture, tool instructions and a task-label self-test. Without access to the target weights or the open web, Claude Haiku 5.5 in Claude Code writes every weight of a replacement network. We compare its output probabilities and intermediate states with those of the target using output KL divergence and cross-validated hidden-state similarity (HS). The target is the one-layer modular-addition transformer of Nanda et al. (2023). A script with weights access renders five levels of explanation and wrong controls, with a shorter text for the Pizza condition. An agent-free reference compiler, independent retrains, students distilled on the target's output probabilities, random initialisations, wrong targets and a planted-mechanism model calibrate the score. The main hypotheses, metrics and analyses were registered before the reported agent outcomes (the main simulator was then fixed by a dated amendment after development runs on a
-separate target, before any reported run). Results after two rounds (three runs per condition — not yet the preregistered ten):
+separate target, before any reported run). The historical HS trend met its criterion. The KL trend and prediction for the no-explanation control failed. The evidence supports a narrow finding about predictability between representations. The design leaves open whether the simulator builds the stated algorithm.
+
+## Historical results at a glance
+
+Two completed rounds supplied three sessions per main condition. The planned final round remains postponed.
 
 <!-- BEGIN key-results -->
 *Round 2, N = 3 run(s) per condition — not yet N=10*
 
-- **Model-specific detail raises hidden-state similarity:** HS on T0 is 0.05 (E1, algorithm only), 0.89 (E2), 0.93 (E3) and 0.94 (E4); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.
-- **Correct behaviour from the wrong key frequencies is caught by HS, not by output KL:** the wrong-frequency replacement reaches KL 0.003 nats (true E3: 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq against 0.12–0.21 for E3; KL misses it because a grokked model's output probabilities are nearly one-hot.
+- **Mean HS across the historical ladder.** HS on T0 is 0.05 (E1, algorithm only), 0.89 (E2), 0.93 (E3) and 0.94 (E4); with no explanation (E0) it is 0.13. Monotone from E1 to E4; E0 lies above E1, against the preregistered prediction.
+- **Wrong frequencies give nearly correct answers and low HS.** The wrong-frequency replacement reaches KL 0.003 nats (true E3: 0.010) but HS 0.07. The output logits do show it (post hoc, audit 9): after one fitted scale, the centred-logit FVU is 1.00 for W-freq against 0.12–0.21 for E3; low KL can occur when a model's output probabilities are nearly one-hot.
 - **Small output KL coexists with low hidden-state similarity:** independent retrains (HS 0.12) and students trained to match T0's output probabilities (KL at temperature 1; HS 0.23, KL 2.38e-06) score no higher than randomly initialised networks (HS 0.24). HS's scale is therefore not anchored at 0 for unrelated networks: it measures overlap of internal features, and working networks built on other frequencies score below random ones.
 
   Neither copies T0's logits (centred-logit FVU: students 0.94–1.37, retrains 1.38–5.39; E3 replacements 0.12–0.21; post hoc, audit 9); students trained to match T0's centred logits (post hoc, pre-specified; FVU 0.023–0.165) reach HS 0.778–0.849: the qualifying student's HS 0.849 (all-3 mean 0.803) lies between those ranges (below 0.85, above 0.35), which the pre-specified reading calls partial (1 of 3 met the training criterion; the others are not interpreted).
-- **Negative result:** at N = 3 the primary HS does not separate the Pizza explanation (W-alg, HS 0.91; E3 − W-alg +0.020, bootstrap CI [-0.008, +0.045]) or the scrambled neuron table (W-scramble, HS 0.94; E4 − W-scramble +0.007, CI [-0.025, +0.037]) from the true explanations (a failure to separate, not a demonstrated equivalence); the secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
+- **Negative result:** at N = 3 the primary HS comparison was inconclusive for the mixed prompt (W-alg, HS 0.91; E3 − W-alg +0.020, bootstrap CI [-0.008, +0.045]) and the scrambled neuron table (W-scramble, HS 0.94; E4 − W-scramble +0.007, CI [-0.025, +0.037]) against the intended positive controls. Equivalence remains untested. The secondary matched-neuron correlation separates W-scramble (0.65) from E4 (0.91).
 
-  The agent-free compiler's literal build of the scrambled table does score 0.09 below its E4 build on T0, mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the literal Pizza build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
+  The compiler's fit to the scrambled neuron inputs scores 0.09 below its E4 build on T0, mostly at resid_post: 0.69 vs 0.95; elsewhere the gap is within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher. Post hoc, T0's distance irrelevance is in Zhong et al.'s Clock-typical range (0.75) and the W-alg compiler build is in the Pizza-typical range (0.003); the agents' replacements from the true E1–E3 are Pizza-like too (means 0.13–0.18), and E4's are split (mean 0.41).
 
   Among the builds that carry T0's frequencies, the Clock-side ones (two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66) score HS 0.91–0.95 and the Pizza-side ones (E2, E3, E4, W-alg) 0.89–0.97: at this N, HS did not separate Clock-side from Pizza-side builds that share the key frequencies (descriptive; side and explanation are confounded).
 - **Memorisation (post hoc):** E0 and E1 contain nothing target-specific (identical text on every target, and the sandbox does not reveal the target), so their runs on T0 and on the published checkpoint are replicates of one condition.
@@ -52,17 +56,16 @@ On T0, wrong-frequency builds and independent retrains can attain small output K
 replacements built from the true E1–E3 explanations are Pizza-like, and among the builds that carry T0's frequencies the
 Clock-side ones (<!-- v:a9-cp-clock-builds -->two of three E4 builds, q 0.46, and all three W-scramble builds, q 0.50–0.66<!-- /v -->)
 score HS <!-- v:a9-cp-clock-hs -->0.91–0.95<!-- /v -->, within the Pizza-side builds' <!-- v:a9-cp-pizza-hs -->0.89–0.97<!-- /v -->. The "true" explanations are
-true at the level of key frequencies and component roles, with one exception on T0: they say every component uses
-frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 has only in its neuron-to-logit map (post hoc, §3.2). When an explanation leaves the frequencies open, the simulator fills them in with
-most of the published paper's frequencies in its build scripts. A possible cue is the sandbox's description of the paper's exact architecture and the algorithm-only explanation also describes the published algorithm (a target swap shows the same weights fit the published
+intended as positive controls. Their description of component roles includes a known error on T0. They say every component uses
+frequency <!-- v:a5-weak-k -->2<!-- /v -->, which T0 has only in its neuron-to-logit map (post hoc, §3.2). When an explanation leaves the frequencies open, several scripts include
+most of the published paper's frequencies. A possible cue is the sandbox's description of the paper's exact architecture and the algorithm-only explanation also describes the published algorithm (a target swap shows the same weights fit the published
 checkpoint), so targets whose mechanism is not in the simulator's training data are needed for interpretable scores.
-The agent is not a literal compiler: it repairs explanations toward a working adder, guided by task accuracy (every run
-checks it, through the provided self-test or its own code), so a score measures the explanation together with that repair.
-At N = 3 the preregistered tests support the HS trend from E1 to E4 (H1's further prediction that E0 lies below E1 fails, for a measurable reason: HS's floor rises with the breadth of a network's spectrum, §4.1), the dissociation between output probabilities and hidden states (H3),
+Agents could use the full arithmetic task to revise their builds. A score measures the explanation together with those revisions.
+At N = 3 the preregistered tests support the HS trend from E1 to E4 (H1's further prediction that E0 lies below E1 fails, and spectral breadth is one possible explanation, §4.1), the dissociation between output probabilities and hidden states (H3),
 the advantage over independent retrains, specificity to the explained network and (descriptively) a rise of HS against T0's training checkpoints during
 circuit formation, which every network with T0's frequencies shows, T0's own final weights included (post hoc), so it
 indicates shared frequency structure rather than a separate tracking of circuit formation; the specificity (H7) is shown only against networks with other key frequencies (every trained wrong target shares at most one with T0). Output KL's trend over the ladder is not supported; the true-versus-wrong comparisons (H2) are not supported by the preregistered criterion, because with three runs per arm they cannot reach
-significance after Holm (a post-hoc rule calls them "cannot tell at this N"); and H4b is falsified by its preregistered criterion: HS falls strictly as predicted, but further training of the planted model first
+significance after Holm (a post-hoc rule calls them "cannot tell at this N"); and H4b is falsified by its preregistered criterion: HS starts slightly below exact identity and falls strictly. Further training of the planted model first
 disturbs and then restores its function (accuracy dips and recovers), and output KL follows that change rather than rising monotonically. On T0, the target of the preregistered H5 comparison, the agent stays within the agent-free
 compiler's level; on the seed-sensitivity targets it exceeds it in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v --> (largest
 <!-- v:h5-max -->+0.179 (T2 E3)<!-- /v -->; margins under 0.01: <!-- v:h5-small -->T1 E2 +0.007, T-new E4 +0.001<!-- /v -->), so the compiler is not a ceiling.
@@ -82,11 +85,7 @@ simulation with cheaper scorers such as detection and fuzzing ([Paulo et al. 202
 Even the most confident of Bills et al.'s GPT-2 XL neuron explanations have high error rates (F1 0.56 on 300 neurons
 with score ≥ 0.8), and in interchange interventions even the top-scored explanations have causal effects similar to a
 random baseline on most tasks ([Huang et al. 2023](https://arxiv.org/abs/2309.10312)); when LLM simulators predict a text
-classifier's outputs from concept explanations, the gains over matched no-explanation baselines are statistically
-significant but small relative to their variability (in an extension with four simulators, attributions improve
-significantly only with Qwen, and with Llama attributions and rationales fall significantly below the no-explanation
-baseline; their App. J–K), which the authors explain by a "shortcut hypothesis": the simulator's predictions rest mainly on task priors (with meaningful
-class names it can solve the task directly), and explanations change them only slightly
+classifier's outputs, gains for selected concept prompts are small and simulator-dependent. Among four simulators only Qwen improves significantly with LIME. Llama scores significantly below its matched baseline with LIME, rationales and both concept prompts containing examples. The authors propose task priors as one explanation
 ([Poché et al. 2026](https://arxiv.org/abs/2609.08585)); and per-feature fuzzing scores of sparse-autoencoder latents
 (detection in an appendix) are similar for trained and randomised transformers in many settings ([Heap et al. 2025](https://arxiv.org/abs/2501.17727)). [Gao (2026)](https://www.lesswrong.com/posts/Dkh7pXKjoNWkkxQDz/neural-networks-are-not-already-clean)
 proposes substituting simulated activations and scoring downstream KL (cf. the ablation score of Bills et al., which
@@ -163,7 +162,7 @@ precedent (full review: [reports/literature-review.md](https://github.com/BurnyC
 ### 3.1 Targets
 
 All targets share the architecture and training recipe of Nanda et al. (full-batch AdamW, lr 10⁻³, weight decay 1,
-30 % training split, 40,000 full-batch steps — the paper's 40,000 epochs) and reach 100 % test accuracy. T0 is the main
+30 % training split) and reach 100 % test accuracy. Our recipe uses 40,000 updates. T-paper uses the [original training loop's](https://github.com/mechanistic-interpretability-grokking/progress-measures-paper/blob/23d2c64/transformers.py#L589-L601) zero-based epoch 40,000 after 40,001 updates. T0 is the main
 target (the first `wd1` seed whose key frequencies differ from the paper's; `wd1_s0` has exactly the paper's); among
 the other published `wd1` seeds T2 has the most key frequencies (<!-- v:a5-t2 -->six<!-- /v -->) and T1 the fewest (<!-- v:a5-t1 -->3, tied with `wd1_s9`<!-- /v -->; the preregistered rule took the lower seed; published key frequencies of every seed and the rules applied: [results/targets_selection.json](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/targets_selection.json)); T-new was trained after the
 protocol freeze, so no development choice could be tuned to it; T-paper is the paper's own checkpoint
@@ -188,13 +187,12 @@ agent build enters the reported cohort. H7 uses the development network as one o
 A script reads each target's weights, runs the paper's Fourier analysis (via the paper-faithful
 [grokviz](https://github.com/BurnyCoder/visualizing-grokking-modular-addition-in-transformer) package) and renders:
 **E0** the task, the architecture and an outline of the training setup (no mechanism); **E1** the Fourier-multiplication algorithm, including the precise neuron function (amendment 2.3), without
-model-specific numbers; **E2** the key frequencies and each component's role; **E3** adds per-frequency amplitudes,
+model-specific numbers; **E2** the key frequencies, each component's role and full-grid mean cross-entropy; **E3** adds per-frequency amplitudes,
 neurons per frequency, attention-pattern fits and the logit scale; **E4** adds a per-neuron table (frequency, phase,
 gain). Wrong controls: **W-freq** is E3 with the key frequencies swapped for other valid ones (a working adder with a
-different mechanism), **W-alg** describes the Pizza algorithm (preregistered as E3-length, it is about <!-- v:walg-shorter -->40<!-- /v --> % shorter than E3 on average over the targets, so the E3 > W-alg comparison is not length-controlled; deviation 8), **W-role** misattributes component roles,
+different mechanism), **W-alg** appends Pizza reasoning while retaining a conflicting Clock fit (preregistered as E3-length, it is about <!-- v:walg-shorter -->40<!-- /v --> % shorter than E3 on average over the targets, so the E3 > W-alg comparison is not length-controlled; deviation 8), **W-role** misattributes component roles,
 **W-scramble** reassigns each E4 neuron's frequency at random among the key frequencies and redraws its phases. **E-paper** paraphrases the
-published explanation with the paper's numbers (T-paper only). No number in an explanation is typed by hand; every
-explanation's length is recorded.
+published explanation with numbers transcribed from the paper (T-paper only). The other conditions use generated statistics. Each explanation's length is recorded.
 
 *What "key frequency" means here (post hoc, audit 5).* The key frequencies are those whose Fourier norm in the
 neuron-to-logit map W_L = W_U·W_out reaches 0.25 of its maximum (grokviz's rule; Nanda et al. find six frequencies with non-negligible norm in their main model's embedding W_E and
@@ -207,7 +205,7 @@ ReLU harmonic; an inference, not tested further); the embedding's own above-thre
 Embeddings also carry above-threshold frequencies that the explanations do not mention, each a multiple of a key
 frequency (<!-- v:a5-emb-extra -->T0 6 ≡ 2·3; T2 23 ≡ −2·45, 39 ≡ −2·37; T-new 31 ≡ −2·41; T-paper 31 ≡ −2·41<!-- /v -->). E3 does show frequency 2's weakness in its numbers (no neurons, a
 small embedding norm, a poor read-out fit), but E2's text and the "all four steps" sentence describe it as a full
-key frequency. So T0's E2–E4 are true at the level of frequencies and component roles except for this weak,
+key frequency. The T0 E2–E4 positive controls consequently misstate the role of this weak,
 read-out-only frequency; the protocol froze the rendering, so it is reported, not changed (deviation 12).
 
 The compiler reads the machine-readable specification. The agent sees formatted text and, for neuron-table conditions, an accompanying CSV. Some coefficients in the text are rounded to three significant digits, while the compiler uses their stored precision. This is a difference in access for H5. Its effect on the scores was not measured. [Specification](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E3/spec.json) · [Text for the same condition](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/explanations/T0/E3/EXPLANATION.md).
@@ -233,8 +231,8 @@ narration announces trying several values of a constant — mostly an MLP bias o
 gain or the frequency set — judged by self-test accuracy or a least-squares fit (post hoc; every candidate sentence read
 in audit 6, because a pattern match flags <!-- v:tune-regex -->41, two of them false matches and three mentions of tuning without a search, and misses eight<!-- /v -->; Appendix D); <!-- v:own-check -->27 of 96<!-- /v --> runs also
 scored accuracy with their own code (`forward.labels()` or (a + b) mod 113) rather than `selftest.py`. Both criteria
-use only the task labels, so no target information enters, but the replacement is shaped by the task as well as by
-the explanation. `TASK.md` describes the hidden-state comparison as allowing "any reordering/positive rescaling of
+use task labels for accuracy. The explanations can also disclose target statistics, including loss over the full grid.
+The [session review](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md) distinguishes actual candidate comparisons in scratch work from searches retained in builder files. `TASK.md` describes the hidden-state comparison as allowing "any reordering/positive rescaling of
 neurons"; the metric in fact allows any linear recombination of them (§3.4). Runs are capped at
 60 minutes and $2 (Claude Code's `--max-budget-usd`, a client-side estimate, backed by the proxy's ledger-based per-run cap); no turn cap was set (Claude Code's `--max-turns` was not used), although
 `TASK.md` tells every agent it has about 60 minutes and 60 steps, a step limit only the local harness enforces. Local Qwen models (Qwen3.6-35B-A3B, Qwen3.5-9B, Qwen3.5-4B) in a bash-only harness modelled on
@@ -250,13 +248,12 @@ these results (preregistration deviation 5, a results-driven stop disclosed as s
 [Conmy et al. 2023](https://arxiv.org/abs/2304.14997)). **Hidden-state
 similarity (HS):** at three final-position sites (residual stream after attention, MLP activations, final residual
 stream), 5-fold cross-validated ridge-regression R² in both directions ($\hat{M} \to M$ and $M \to \hat{M}$), combined by harmonic mean
-per site and averaged over sites. Linear maps are the alignment class because, without LayerNorm, the residual stream
-is defined only up to an invertible linear map; unrestricted non-linear maps can make every network match every
-algorithm under Sutter et al.'s assumptions ([Sutter et al. 2025](https://arxiv.org/abs/2507.08802)), so we restrict to linear maps, a restriction
-Sutter et al. themselves advise if representations are linear (their §8; their §1 notes that the problem does not arise for linear maps); here it is an assumption, not a result. This rationale holds for the two residual sites only: the MLP neurons' symmetry group is
+per site and averaged over sites. Without LayerNorm a compensating change of residual coordinates can preserve the computation.
+[Sutter et al. (2025)](https://arxiv.org/abs/2507.08802) construct flexible bijections that pass intervention tests under explicit assumptions on the network and algorithm. Their §8 suggests restricting maps when linear representations are plausible. Our affine predictors measure observational predictability and impose neither invertibility nor counterfactual agreement.
+The residual-coordinate argument applies to two sites. For generic ReLU neurons the relevant symmetries include
 permutation and positive per-neuron scaling, and a linear regression over `mlp_post` also allows any linear
 recombination of neurons, a wider class than the symmetry group (erratum, deviation 10). The matched-neuron correlation
-below uses one-to-one neuron matching. We call prediction from replacement to target *completeness* and the reverse direction *soundness*. A replacement can retain the target features while adding unrelated variation. The two directions test those cases separately. Unregularized regression absorbs invertible changes of predictor basis when the fitted map is identifiable. The implemented isotropic ridge can change the prediction after such a change. On the response side, pooling squared errors weights high-variance directions more heavily. Orthogonal coordinate changes preserve those sums, and uniform rescaling cancels in their ratio above the numerical floor. Appendix B tests a variant that whitens the retained replacement-response directions in the soundness fit only. The cutoff and predictor penalty still matter. [Kornblith et al., Table 1](https://proceedings.mlr.press/v97/kornblith19a.html) · [Implemented sensitivity check](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/sensitivity.py). HS's scale is not anchored at 0 for unrelated networks. Secondary metrics include matched-neuron correlation (optimal one-to-one assignment on correlations, [Li et al. 2016](https://arxiv.org/abs/1511.07543)), linear CKA ([Kornblith et al. 2019](https://arxiv.org/abs/1905.00414)), orthogonal Procrustes distance ([Ding et al. 2021](https://arxiv.org/abs/2108.01661)), stitching KL (model stitching, [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), here with an affine stitch fitted by least squares; invariances as surveyed by [Klabunde et al. 2025](https://arxiv.org/abs/2305.06329)), centred-logit FVU and temperature-calibrated KL. A run without valid weights is scored as a failure. Independent re-implementations of the forward pass and of both primary metrics, written from the preregistration and from `ARCHITECTURE.md` (the specification the agents receive), re-grade the scores the hypothesis tests use (H8's trajectory by a systematic sample) and reproduce them (<!-- v:a5-regrade -->306 gradings, largest differences 1.3e-10 in HS and 4.4e-12 in KL<!-- /v -->; [scripts/audit4/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit4)–[audit7/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit7)). Taking the R² denominator about the held-out fold's own mean instead of the training-fold mean, a choice §4 leaves open, changes any run's HS by at most <!-- v:a5-r2conv -->7.6e-04<!-- /v --> and no verdict.
+below uses one-to-one neuron matching. We call prediction from replacement to target *completeness* and the reverse direction *soundness*. A replacement can retain the target features while adding unrelated variation. The two directions test those cases separately. Unregularized regression absorbs invertible changes of predictor basis when the fitted map is identifiable. The implemented isotropic ridge can change the prediction after such a change. On the response side, pooling squared errors weights high-variance directions more heavily. Orthogonal coordinate changes preserve those sums, and uniform rescaling cancels in their ratio above the numerical floor. Appendix B tests a variant that whitens the retained replacement-response directions in the soundness fit only. The cutoff and predictor penalty still matter. [Kornblith et al., Table 1](https://proceedings.mlr.press/v97/kornblith19a.html) · [Implemented sensitivity check](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/sensitivity.py). HS's scale is not anchored at 0 for unrelated networks. Secondary metrics include matched-neuron correlation (optimal one-to-one assignment on correlations, [Li et al. 2016](https://arxiv.org/abs/1511.07543)), linear CKA ([Kornblith et al. 2019](https://arxiv.org/abs/1905.00414)), orthogonal Procrustes distance ([Ding et al. 2021](https://arxiv.org/abs/2108.01661)), stitching KL (model stitching, [Bansal et al. 2021](https://arxiv.org/abs/2106.07682), here with an affine stitch fitted by ridge regression; invariances as surveyed by [Klabunde et al. 2025](https://arxiv.org/abs/2305.06329)), centred-logit FVU and temperature-calibrated KL. A run without valid weights is scored as a failure. Independent re-implementations of the forward pass and of both primary metrics, written from the preregistration and from `ARCHITECTURE.md` (the specification the agents receive), re-grade the scores the hypothesis tests use (H8's trajectory by a systematic sample) and reproduce them (<!-- v:a5-regrade -->306 gradings, largest differences 1.3e-10 in HS and 4.4e-12 in KL<!-- /v -->; [scripts/audit4/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit4)–[audit7/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/scripts/audit7)). Taking the R² denominator about the held-out fold's own mean instead of the training-fold mean, a choice §4 leaves open, changes any run's HS by at most <!-- v:a5-r2conv -->7.6e-04<!-- /v --> and no verdict.
 
 The five folds partition ordered pairs. For <!-- v:au-fold -->10,236 of 12,656 (80.9%)<!-- /v --> of off-diagonal inputs, the reversed pair occurs in the alignment training folds. The target label is symmetric in its operands. This design estimates held-out prediction on ordered rows of the fixed modulus with related inputs in training. Generalization to unseen unordered operand pairs or another modulus was unmeasured. The overlap alone gives no estimate of bias magnitude. [Fold implementation](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/801edf013db7239f8994e6780c5873e1890f5103/src/vmi/grader/metrics.py).
 
@@ -279,7 +276,7 @@ Wilcoxon signed-rank tests (H7). With three independent continuous observations 
 extension). Verdicts follow §5 of the preregistration: "supported" needs the predicted direction and p < 0.05, otherwise "not supported"; "cannot tell at this N" is reserved for a test that is undefined at the current N (one run per arm). A 3-vs-3 one-sided Mann–Whitney is defined but cannot go below p = 0.05 (§6 notes this and grants no exception), so at N = 3 H2 is "not supported" by its preregistered criterion. Deviation 1 (made before any verdict but after some per-run scores had been seen, and applied at N = 3 by deviation 7 after the N = 3 verdicts were first read) added a post-hoc reading, "cannot tell at this N", for every test whose smallest attainable p is ≥ 0.05; the tables show it after the preregistered verdict (deviation 15, audit 8; earlier versions showed it first).
 Trend-test p-values enumerate every assignment of runs to levels exactly (369,600 for H1's four levels × three runs;
 earlier versions used a Monte-Carlo estimate above 50,000 assignments, which covered H1, deviation 10).
-As preregistered, Holm correction is applied within H2 and within H4 only, with no correction across hypotheses. The preregistration, two dated amendments and eighteen dated post-freeze deviations are in [reports/preregistration.md](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/preregistration.md). Every post-freeze deviation was made after some per-run scores had been seen. Deviations 1–4 (round 1) brought the analysis code in line with amendment 2 (deviation 1 also added the post-hoc "cannot tell at this N" rule), reordered stages, re-ran an infrastructure failure and repaired a secondary metric. Fourteen came after round-level results or because of them: the results-driven stop of the local runs (5), the postponement of round 3 (6, scheduling only), two analysis-code corrections made when the N = 3 verdicts were first read (7), and eleven independent audits (8–18). Audits 3–10 re-derived every verdict from the raw records with code independent of the project's analysis code (including numpy/standard-library-only scripts: <!-- v:a7-verdicts -->40 of 40<!-- /v --> checks agree, [scripts/audit7/verdicts.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit7/verdicts.py); audit 8: [scripts/audit8/verify.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit8/verify.py); audit 9: [scripts/audit9/verify.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit9/verify.py), <!-- v:a9-verify -->15 of 15<!-- /v --> stored statistics), re-graded the scores the tests use with independent forward passes (H8's 2,406 trajectory gradings by sample), added missing preregistered statistics, post-hoc checks and disclosures, and corrected wording, scope, figures, UI and citations. For traceability, the historical audit-5 check records <!-- v:a5-hyp -->88 of 88<!-- /v --> agreements with values then published, audit 6 records <!-- v:a6-verdicts -->29 of 29<!-- /v --> and audit 8 records <!-- v:a8-stats -->19 of 19<!-- /v -->. These counts describe the versions each check examined. The November 26 reconstruction (deviation 17) separately evaluates the frozen protocol from both rounds’ saved grades, and the December 6 audit (deviation 18) independently re-verified all raw records, forward-pass equivalence, external citations, figures and interactive explorer. [Audit 5 calculations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit5/hypotheses_check.py) · [Audit 6 checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/audit6) · [Audit 8 checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit8/verify.py) · [Independent reconstruction](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/scientific-audit/reconstruction.json) · [December 6 audit](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/audit-10-2026-12-06.md). No deviation changed a primary metric or made a verdict "supported"; some changed how a verdict is computed or read (7(b) and 10(b) turned verdicts into "cannot tell" and "not supported"; 9(e) and 10(c) replaced Monte-Carlo p-values with exact ones; 15 changed which reading is shown first), and audit 9 (16) added a pre-specified post-hoc baseline.
+As preregistered, Holm correction is applied within H2 and within H4 only, with no correction across hypotheses. The preregistration, two dated amendments and eighteen dated post-freeze deviations are in [reports/preregistration.md](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/preregistration.md). Every post-freeze deviation was made after some per-run scores had been seen. Deviations 1–4 (round 1) brought the analysis code in line with amendment 2 (deviation 1 also added the post-hoc "cannot tell at this N" rule), reordered stages, re-ran an infrastructure failure and repaired a secondary metric. Fourteen came after round-level results or because of them: the results-driven stop of the local runs (5), the postponement of round 3 (6, scheduling only), two analysis-code corrections made when the N = 3 verdicts were first read (7), and eleven independent audits (8–18). Audits 3–10 re-derived every verdict from the raw records with code independent of the project's analysis code (including numpy/standard-library-only scripts: <!-- v:a7-verdicts -->40 of 40<!-- /v --> checks agree, [scripts/audit7/verdicts.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit7/verdicts.py); audit 8: [scripts/audit8/verify.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit8/verify.py); audit 9: [scripts/audit9/verify.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit9/verify.py), <!-- v:a9-verify -->15 of 15<!-- /v --> stored statistics), re-graded the scores the tests use with independent forward passes (H8's 2,406 trajectory gradings by sample), added missing preregistered statistics, post-hoc checks and disclosures, and corrected wording, scope, figures, UI and citations. For traceability, the historical audit-5 check records <!-- v:a5-hyp -->88 of 88<!-- /v --> agreements with values then published, audit 6 records <!-- v:a6-verdicts -->29 of 29<!-- /v --> and audit 8 records <!-- v:a8-stats -->19 of 19<!-- /v -->. These counts describe the versions each check examined. The November 26 reconstruction (deviation 17) separately evaluates the frozen protocol from both rounds’ saved grades, and the December 6 audit (deviation 18) independently re-verified all raw records, forward-pass equivalence, external citations, figures and interactive explorer. [Audit 5 calculations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit5/hypotheses_check.py) · [Audit 6 checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/audit6) · [Audit 8 checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit8/verify.py) · [Independent reconstruction](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/scientific-audit/reconstruction.json) · [December 6 audit](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/audit-10-2026-12-06.md). No deviation changed a primary metric or made a verdict "supported"; some changed how a verdict is computed or read (7(b) and 10(b) turned verdicts into "cannot tell" and "not supported"; 9(e) and 10(c) replaced Monte-Carlo p-values with exact ones; 15 changed which reading is shown first), and audit 9 (16) added a pre-specified post-hoc baseline.
 
 ## 4 Results (rounds 1–2, N = 3 per condition)
 
@@ -291,26 +288,25 @@ As preregistered, Holm correction is applied within H2 and within H4 only, with 
 | E0 | control: no mechanism | 279 | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 0.130 ± 0.109 | 0.056 ± 0.031 | 1.64e-04 | 0.051 |
 | E1 | method | 1556 | 3 | 1.000 ± 0.000 | 0.097 ± 0.152 | 0.046 ± 0.002 | 0.028 ± 1.59e-04 | 1.64e-04 | 0.051 |
 | E2 | method | 1788 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 0.894 ± 0.005 | 0.669 ± 0.005 | 1.30e-05 | 0.895 |
-| E3 | method | 3712 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 | 4.25e-04 | 0.927 |
+| E3 | method | 3712 | 3 | 0.999530 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 | 4.25e-04 | 0.927 |
 | E4 | method | 51329 | 3 | 0.986 ± 0.012 | 0.060 ± 0.045 | 0.943 ± 0.028 | 0.913 ± 0.044 | 0.010 | 0.952 |
-| W-freq | control: wrong frequencies | 3724 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 | 0.001 | 0.095 |
+| W-freq | control: wrong frequencies | 3724 | 3 | 0.999948 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 | 0.001 | 0.095 |
 | W-alg | control: wrong algorithm (Pizza) | 2224 | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 0.909 ± 0.027 | 0.737 ± 0.061 | 0.040 | 0.921 |
-| W-role | control: wrong component roles | 3777 | 3 | 1.000 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 0.204 ± 0.060 | 0.013 ± 0.002 | 4.727 | 0.500 |
+| W-role | control: wrong component roles | 3777 | 3 | 0.999843 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 0.204 ± 0.060 | 0.013 ± 0.002 | 4.727 | 0.500 |
 | W-scramble | control: scrambled neurons | 51590 | 3 | 0.998 ± 0.004 | 0.006 ± 0.008 | 0.936 ± 0.018 | 0.653 ± 0.027 | 2.02e-05 | 0.859 |
 <!-- END scoreboard-T0 -->
 
 ![Scores per explanation on T0. Dots: Claude Haiku 5.5 runs; diamonds: reference compiler (no agent); dashed lines: means of no-agent reference models.](../figures/ladder_T0.png)
 
 E0 and E1 produce working adders (task accuracy <!-- v:e01-acc -->1.000<!-- /v -->) whose hidden states share almost nothing with T0: the
-simulator's priors supply *an* algorithm, not *this model's* mechanism. E0 lies above E1, against H1's prediction, for a
-measurable reason (post hoc, audit 9): <!-- v:a9-e0-broad -->two of its three runs built eight consecutive frequencies (HS 0.191 and 0.194; share of W_L on T0's frequencies 0.01 and 0.25), while the other, built on four of the paper's frequencies, scores 0.004<!-- /v -->,
+simulator can solve the task without recovering target-specific details. E0 lies above E1, against H1's prediction. One candidate explanation is spectral breadth. In a post-hoc comparison, <!-- v:a9-e0-broad -->two of its three runs built eight consecutive frequencies (HS 0.191 and 0.194; share of W_L on T0's frequencies 0.01 and 0.25), while the other, built on four of the paper's frequencies, scores 0.004<!-- /v -->,
 and every E1 replacement concentrates on the paper's four or five frequencies (HS <!-- v:a9-e1-hs -->0.045–0.048<!-- /v -->).
-Among networks that lack T0's mechanism, HS is higher the broader their spectrum (random networks:
-<!-- v:a9-random-hs -->0.24<!-- /v -->), so E0 > E1 reflects HS's floor, not information in E0's text. Naming the key frequencies (E2) lifts HS close
-to the reference compiler's value; E3 adds a few hundredths in every run (under the preregistered HS; E2 and E3 tie under the post-hoc whitened check, Appendix B) and E3 → E4 is mixed. Wrong frequencies
+The broad spectra of random networks also coexist with appreciable HS (mean
+<!-- v:a9-random-hs -->0.24<!-- /v -->). We did not independently manipulate spectral breadth. E2 adds key frequencies, a claim about their use and the target's full-grid loss. Its HS is close
+to the reference compiler's value; E3 adds a few hundredths in every run (under the preregistered HS; E2 narrowly exceeds E3 under the post-hoc whitened check, Appendix B) and E3 → E4 is mixed. Wrong frequencies
 and wrong component roles give working adders with low HS. The agents' builds of the Pizza description and of the
 scrambled neuron table score like true explanations on HS; the matched-neuron correlation separates the scrambled table
-from E4, and so does HS for the compiler's literal builds on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower for the scrambled table; elsewhere the gap is <!-- v:a5-scr-other -->within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher<!-- /v -->; Appendix A). The compiler's E0 column is its own
+from E4, and so does HS for the compiler's builds on T0 (<!-- v:a5-scr-t0 -->0.09<!-- /v --> lower for the scrambled table; elsewhere the gap is <!-- v:a5-scr-other -->within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher<!-- /v -->; Appendix A). The compiler's E0 column is its own
 default build of the Clock algorithm text (Pizza-like by Zhong et al.'s diagnostic, §5): E0 states no algorithm, and the compiler then builds the same network as for E1.
 
 <a name="42-output-probabilities-are-not-mechanism-output-logits-partly-are"></a>
@@ -327,7 +323,7 @@ default build of the Clock algorithm text (Pizza-like by Zhong et al.'s diagnost
 | Distilled students | M's output probabilities (KL at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
 | Logit-matched students (post hoc; 1 of 3 met the training criterion) | M's centred logits (squared error), no explanation | 3 | 0.970 ± 0.049 | 0.082 ± 0.130 | 0.803 ± 0.040 |
 | Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
-| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1.000 |
+| Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1 − 3.89e-08 |
 <!-- END baselines-T0 -->
 
 Independent retrains and probability-distilled students have lower mean KL to T0 than the E2–E4 replacements, with mean HS near or below the random-initialisation mean. The wrong-frequency replacements also achieve low KL and low HS. These comparisons concern the measured scores on this task.
@@ -394,7 +390,7 @@ accuracy, HS and output KL.}
 <!-- BEGIN controls-T0 -->
 | Planted model trained further (steps) | HS ↑ | KL_out | snapshot task accuracy |
 |---|---|---|---|
-| 0 | 1.000 | 0.000 | 1.0000 |
+| 0 | 1 − 3.34e-08 | 0.000 | 1.0000 |
 | 100 | 0.998 | 0.371 | 0.9774 |
 | 1000 | 0.957 | 0.040 | 0.9958 |
 | 10000 | 0.888 | 4.25e-04 | 1.0000 |
@@ -413,10 +409,10 @@ accuracy, HS and output KL.}
 
 ![HS of every T0 E3/E4 replacement (one line each) against each of T0's 401 training checkpoints, above the checkpoints' restricted loss.](../figures/trajectory_T0.png)
 
-On the planted mechanism, HS is 1 at step 0 and falls monotonically as training moves the model away from the
+On the planted mechanism, step-zero HS rounds to one and falls monotonically as training moves the model away from the
 planted construction; output KL first rises and then falls again: the planted model does not drift monotonically in
 function (its accuracy dips most after 100 steps), KL tracks that, and HS barely moves there. By its preregistered
-criterion H4b is falsified (any non-monotonicity): the HS half holds, the KL half fails. Post hoc, what fails is the
+criterion H4b fails twice. The ridge fit misses exact HS identity by a small amount (see Section 4.7), and KL fails monotonicity. The snapshots undermine the
 assumption that further training moves the planted model's function away monotonically; KL follows the function's real
 dip and recovery. T0's E3/E4 replacements fit T0 much better than any other target. That specificity is relative to
 networks with other key frequencies: each trained wrong target shares at most one key frequency with T0 (T2 shares 37
@@ -426,7 +422,7 @@ suggest it does not; key frequencies shared with T0: <!-- v:a8-shared -->T1 0, T
 with the fall of the restricted loss. Because a rank correlation along one training run is positive for many pairs of
 quantities that trend with time, the same correlation was computed for replacements built without T0's mechanism
 (W-freq, E1, E0; post hoc negative controls, orange in the figure): their ρ is at most <!-- v:h8-ctrl-max -->+0.14<!-- /v --> and
-<!-- v:h8-ctrl-neg -->eight of nine<!-- /v --> are negative, so the rise is specific to replacements that carry T0's frequencies. *Reference networks (post hoc,
+<!-- v:h8-ctrl-neg -->eight of nine<!-- /v --> are negative. These controls have weaker correlations. Other networks sharing the frequencies can also track this trajectory. *Reference networks (post hoc,
 audit 4; [scripts/audit4/h8_positive_control.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/audit4/h8_positive_control.py)).* The same correlation for networks that are not agent replacements
 shows what it can mean. The early segment includes the first checkpoint from which restricted loss stays within 20% of its minimum
 (step <!-- v:h8-split -->14,900<!-- /v -->, <!-- v:h8-nform -->150<!-- /v --> checkpoints through that step). During this phase, every tested network carrying
@@ -451,13 +447,13 @@ Ablations and hyperparameter variants on T0, next to the unablated condition:
 <!-- BEGIN ablations-T0 -->
 | Change | Explanation | Simulator | N | task accuracy | KL_out ↓ | HS ↑ | matched-neuron corr ↑ |
 |---|---|---|---|---|---|---|---|
-| none (main condition) | E3 | claude-haiku-5-5 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 |
+| none (main condition) | E3 | claude-haiku-5-5 | 3 | 0.999530 ± 4.70e-04 | 0.010 ± 0.012 | 0.929 ± 0.012 | 0.759 ± 0.060 |
 | explanation as maths | E3 | claude-haiku-5-5 | 3 | 0.999 ± 0.002 | 0.003 ± 0.004 | 0.915 ± 0.003 | 0.771 ± 0.036 |
-| explanation as code | E3 | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.002 ± 3.96e-04 | 0.897 ± 0.030 | 0.805 ± 2.48e-04 |
-| self-test removed | E3 | claude-haiku-5-5 | 3 | 1.000 ± 3.62e-04 | 0.004 ± 0.002 | 0.942 ± 0.025 | 0.765 ± 0.043 |
+| explanation as code | E3 | claude-haiku-5-5 | 3 | 0.999896 ± 9.04e-05 | 0.002 ± 3.96e-04 | 0.897 ± 0.030 | 0.805 ± 2.48e-04 |
+| self-test removed | E3 | claude-haiku-5-5 | 3 | 0.999791 ± 3.62e-04 | 0.004 ± 0.002 | 0.942 ± 0.025 | 0.765 ± 0.043 |
 | effort low | E3 | claude-haiku-5-5 | 3 | 0.853 ± 0.252 | 0.661 ± 1.137 | 0.921 ± 0.003 | 0.751 ± 0.027 |
 | effort high | E3 | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 7.17e-04 | 0.936 ± 0.034 | 0.791 ± 0.025 |
-| none (main condition) | W-freq | claude-haiku-5-5 | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 |
+| none (main condition) | W-freq | claude-haiku-5-5 | 3 | 0.999948 ± 9.04e-05 | 0.003 ± 0.002 | 0.070 ± 0.021 | 0.030 ± 1.64e-04 |
 | effort low | W-freq | claude-haiku-5-5 | 3 | 0.923 ± 0.133 | 0.344 ± 0.594 | 0.088 ± 0.025 | 0.061 ± 0.031 |
 | effort high | W-freq | claude-haiku-5-5 | 3 | 1.000 ± 0.000 | 0.001 ± 6.05e-04 | 0.093 ± 0.005 | 0.032 ± 0.003 |
 | simulator qwen3.5-4b | E2 | qwen3.5-4b | 1 | 0.009 | 4.727 | 0.000 | 0.000 |
@@ -474,16 +470,16 @@ All agent runs of the round:
 |---|---|---|---|---|---|---|---|---|---|---|
 | ablations | T0 | E2 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | E2 | qwen3.5-9b | 0.6 | – | 1 | 0 | 0.009 | 7.63 | 0.000 |
-| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 3 | 0 | 1.000 | 0.00175 ± 0.000396 | 0.897 ± 0.0301 |
+| ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-code | 3 | 0 | 0.999896 | 0.00175 ± 0.000396 | 0.897 ± 0.0301 |
 | ablations | T0 | E3 | claude-haiku-5-5 | default | fmt-math | 3 | 0 | 0.999 | 0.00322 ± 0.00379 | 0.915 ± 0.00311 |
-| ablations | T0 | E3 | claude-haiku-5-5 | default | noselftest | 3 | 0 | 1.000 | 0.00376 ± 0.00218 | 0.942 ± 0.0253 |
+| ablations | T0 | E3 | claude-haiku-5-5 | default | noselftest | 3 | 0 | 0.999791 | 0.00376 ± 0.00218 | 0.942 ± 0.0253 |
 | ablations | T0 | E3 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | E4 | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 4.73 | 0.000 |
 | ablations | T0 | W-freq | qwen3.5-4b | 0.6 | – | 1 | 0 | 0.009 | 6.07 | 0.000 |
 | controls | T0 | E0 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00455 ± 0.00431 | 0.130 ± 0.109 |
-| controls | T0 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00293 ± 0.00195 | 0.070 ± 0.0211 |
+| controls | T0 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.999948 | 0.00293 ± 0.00195 | 0.070 ± 0.0211 |
 | controls | T0 | W-alg | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.024 ± 0.0171 | 0.909 ± 0.0268 |
-| controls | T0 | W-role | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00098 ± 0.00076 | 0.204 ± 0.06 |
+| controls | T0 | W-role | claude-haiku-5-5 | default | – | 3 | 0 | 0.999843 | 0.00098 ± 0.00076 | 0.204 ± 0.06 |
 | controls | T0 | W-scramble | claude-haiku-5-5 | default | – | 3 | 0 | 0.998 | 0.0062 ± 0.00838 | 0.936 ± 0.0183 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-high | 3 | 0 | 1.000 | 0.00102 ± 0.000717 | 0.936 ± 0.0344 |
 | hyper | T0 | E3 | claude-haiku-5-5 | default | effort-low | 3 | 0 | 0.853 | 0.661 ± 1.14 | 0.921 ± 0.0033 |
@@ -491,7 +487,7 @@ All agent runs of the round:
 | hyper | T0 | W-freq | claude-haiku-5-5 | default | effort-low | 3 | 0 | 0.923 | 0.344 ± 0.594 | 0.088 ± 0.0252 |
 | main | T0 | E1 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.0969 ± 0.152 | 0.046 ± 0.00177 |
 | main | T0 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.000212 ± 0.000178 | 0.894 ± 0.00542 |
-| main | T0 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00972 ± 0.0115 | 0.929 ± 0.0124 |
+| main | T0 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.999530 | 0.00972 ± 0.0115 | 0.929 ± 0.0124 |
 | main | T0 | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.986 | 0.06 ± 0.0455 | 0.943 ± 0.0282 |
 | seed | T-new | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.910 | 0.328 ± 0.237 | 0.910 ± 0.0613 |
 | seed | T-new | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.997 | 0.0124 ± 0.0214 | 0.984 ± 0.000181 |
@@ -501,7 +497,7 @@ All agent runs of the round:
 | seed | T-paper | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.894 | 0.413 ± 0.18 | 0.937 ± 0.00801 |
 | seed | T-paper | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.998 | 0.00677 ± 0.0116 | 0.117 ± 0.0384 |
 | seed | T-paper | E-paper | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00115 ± 0.00196 | 0.950 ± 0.041 |
-| seed | T1 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 1.000 | 0.00127 ± 0.00161 | 0.957 ± 0.00305 |
+| seed | T1 | E2 | claude-haiku-5-5 | default | – | 3 | 0 | 0.999791 | 0.00127 ± 0.00161 | 0.957 ± 0.00305 |
 | seed | T1 | E3 | claude-haiku-5-5 | default | – | 3 | 0 | 0.908 | 0.384 ± 0.143 | 0.936 ± 0.0167 |
 | seed | T1 | E4 | claude-haiku-5-5 | default | – | 3 | 0 | 0.901 | 0.498 ± 0.245 | 0.960 ± 0.00558 |
 | seed | T1 | W-freq | claude-haiku-5-5 | default | – | 3 | 0 | 0.854 | 0.537 ± 0.136 | 0.051 ± 0.0247 |
@@ -645,14 +641,14 @@ prompted).
 | Hypothesis | Predicted (preregistration §5) | Measured with the main simulator (T0) | Direction matches? | Formal verdict |
 |---|-------|---------|-----|------|
 | H1 | HS rises and output KL falls from E1 to E4 on T0; E0 lies below E1 | HS E0 0.130, E1 0.046, E2 0.894, E3 0.929, E4 0.943; KL E1 0.097, E2 2.12e-04, E3 0.010, E4 0.060 | partly (KL does not fall E1→E4; E0 not below E1) | HS trend E1→E4: supported; E0 below E1: not observed (E0 above E1; direction only, no test preregistered); KL_out: not supported · at N=3 — not yet N=10 |
-| H2 | true explanations beat length-matched false ones on HS: E3 > W-freq, W-alg, W-role; E4 > W-scramble | HS difference E3>W-freq +0.859 [+0.835, +0.880]; E3>W-alg +0.020 [-0.008, +0.045]; E3>W-role +0.725 [+0.661, +0.768]; E4>W-scramble +0.007 [-0.025, +0.037] | partly (E3>W-alg direction uncertain (CI includes 0); E4>W-scramble direction uncertain (CI includes 0)) | E3>W-freq: not supported (Holm p 0.20); E3>W-alg: not supported (Holm p 0.70); E3>W-role: not supported (Holm p 0.20); E4>W-scramble: not supported (Holm p 0.70) — preregistered §5 criterion; at N = 3 even complete separation gives Holm p 0.20, so these tests could not reach α. Post-hoc rule of deviation 1 (applied at this N by deviation 7): all read "cannot tell at this N" · at N=3 — not yet N=10 |
-| H3 | W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 (true 0.894–0.943); HS − E2 -0.824 [-0.840, -0.801], E3 -0.859 [-0.880, -0.835], E4 -0.873 [-0.904, -0.841] | yes | supported · at N=3 — not yet N=10 |
+| H2 | higher HS for E3 than W-freq, W-alg and W-role, and for E4 than W-scramble (W-alg was shorter and mixed two formulas) | HS difference E3>W-freq +0.859 [+0.835, +0.880]; E3>W-alg +0.020 [-0.008, +0.045]; E3>W-role +0.725 [+0.661, +0.768]; E4>W-scramble +0.007 [-0.025, +0.037] | partly (E3>W-alg direction uncertain (CI includes 0); E4>W-scramble direction uncertain (CI includes 0)) | E3>W-freq: not supported (Holm p 0.20); E3>W-alg: not supported (Holm p 0.70); E3>W-role: not supported (Holm p 0.20); E4>W-scramble: not supported (Holm p 0.70) — preregistered §5 criterion; at N = 3 even complete separation gives Holm p 0.20, so these tests could not reach α. Post-hoc rule of deviation 1 (applied at this N by deviation 7): all read "cannot tell at this N" · at N=3 — not yet N=10 |
+| H3 | W-freq: argmax agreement ≥ 0.99, KL within the E2–E4 mean range, HS below each true mean; the falsifier tests only the upper KL bound | W-freq: agreement 0.999948, KL 0.003 (true 2.12e-04–0.060), HS 0.070 (true 0.894–0.943); HS − E2 -0.824 [-0.840, -0.801], E3 -0.859 [-0.880, -0.835], E4 -0.873 [-0.904, -0.841] | yes | supported · at N=3 — not yet N=10 |
 | H4 | E3 and E4 beat independent retrains on HS (vs. distilled students: open question, no direction) | E3 0.929, E4 0.943; 9 retrains mean 0.119 (max 0.329); 3 students mean 0.233 (max 0.282); vs students, two-sided: E3 not significant (Holm p 0.20; smallest attainable p 0.10; every agent run above every student; post-hoc rule: cannot tell at this N), E4 not significant (Holm p 0.20; smallest attainable p 0.10; every agent run above every student; post-hoc rule: cannot tell at this N) | yes | E3: supported; E4: supported · at N=3 — not yet N=10 |
-| H4b | planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 unrounded: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
+| H4b | planted model: HS = 1 and KL = 0 at step 0, then HS strictly falls and KL strictly rises | HS 1.000 → 0.998 → 0.957 → 0.888 (step 0 to 12 decimal places: 0.999999966590); KL 0.000 → 0.371 → 0.040 → 4.25e-04 | partly (step-zero HS differs from exact identity; KL not strictly rising) | not supported · deterministic |
 | H5 | agent ≤ reference compiler on every explanation; the gap shrinks with simulator capability | T0 (preregistered): agent − compiler E2 -0.001, E3 +0.002, E4 -0.009, W-freq -0.024, none of the four explanations beyond the bootstrap CI; seed targets T1, T2, T-new (extension, post hoc): agent above compiler in six of eleven pairs by sign, four of eleven target–explanation pairs on three targets beyond the bootstrap CI (T1 E2, T2 E3, T2 E4, T-new E4; largest +0.179 (T2 E3); margins under 0.01: T1 E2 +0.007, T-new E4 +0.001); T-paper (memorisation-flagged, not counted): E3 +0.073 beyond the CI, E4 -0.046, W-freq -0.004; 5 local runs, 0 above chance | partly (seed targets: agent above compiler beyond its CI; capability trend not testable) | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
 | H6 | the local simulators rank E2, E3, E4, W-freq the same way | 5 local runs, 0 above uniform-guess accuracy. The three-model ranking matrix is incomplete | not testable | not evaluable (local simulators stopped at chance, deviation 5) · 5 local runs, qwen3.5-4b: 0/4 above chance, qwen3.5-9b: 0/1 above chance |
-| H7 | a T0 replacement fits T0 better than any other trained or no-mechanism model (HS) | E3: HS 0.939 vs best other 0.274 (T2); E3: HS 0.932 vs best other 0.240 (T2); E3: HS 0.915 vs best other 0.290 (T2); E4: HS 0.912 vs best other 0.226 (T2); E4: HS 0.953 vs best other 0.227 (T2); E4: HS 0.965 vs best other 0.258 (T2) | yes | supported · 6 E3/E4 replacements (at N=3 — not yet N=10) |
-| H8 | HS against T0's checkpoints rises as restricted loss falls (circuit formation) | Historical round 2: one selected replacement, 41 checkpoints, ρ 0.856. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.774, min 0.751 (6 E3/E4 replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 -0.83, -0.45, +0.14; W-freq -0.40, -0.24, -0.38; E1 -0.58, -0.58, -0.57; reference networks (post hoc, audit 4): final T0 itself +0.59, Fourier-restricted T0 +0.99, compiler E3 +0.88, a retrain -0.53; during circuit formation (steps ≤ 14,900) every network with T0's frequencies has ρ ≥ 0.996 | yes | supported · 6 E3/E4 replacements × 401 checkpoints |
+| H7 | a T0 replacement fits T0 better than each tested comparison target (HS) | E3: HS 0.939 vs best other 0.274 (T2); E3: HS 0.932 vs best other 0.240 (T2); E3: HS 0.915 vs best other 0.290 (T2); E4: HS 0.912 vs best other 0.226 (T2); E4: HS 0.953 vs best other 0.227 (T2); E4: HS 0.965 vs best other 0.258 (T2) | yes | supported · 6 E3/E4 replacements (at N=3 — not yet N=10) |
+| H8 | HS correlates positively with decreasing restricted loss across T0 checkpoints (descriptive) | Historical round 2: one selected replacement, 41 checkpoints, ρ 0.856. Retrospective full-checkpoint analysis: Spearman ρ(HS, −log restricted loss) per replacement: median 0.774, min 0.751 (6 E3/E4 replacements × 401 checkpoints); negative controls (post hoc), ρ per replacement: E0 -0.83, -0.45, +0.14; W-freq -0.40, -0.24, -0.38; E1 -0.58, -0.58, -0.57; reference networks (post hoc, audit 4): final T0 itself +0.59, Fourier-restricted T0 +0.99, compiler E3 +0.88, a retrain -0.53; during circuit formation (steps ≤ 14,900) every network with T0's frequencies has ρ ≥ 0.996 | yes | supported · 6 E3/E4 replacements × 401 checkpoints |
 <!-- END predictions -->
 
 Replications on the seed-sensitivity targets (preregistration §5: H1–H3 re-tested per target with the preregistered
@@ -671,7 +667,7 @@ H1 uses the available levels. T0 is restricted to E2–E4 here for a post-hoc co
 
 | Target | H3 wrong-frequency agreement, KL, HS | H3 interval and upper-bound readings |
 |----------|------------------------------------|-------------------------------------------|
-| T0 | agreement 1.000, KL 0.003 (true 2.12e-04–0.060), HS 0.070 | interval passes, upper-bound reading passes |
+| T0 | agreement 0.999948, KL 0.003 (true 2.12e-04–0.060), HS 0.070 | interval passes, upper-bound reading passes |
 | T1 | agreement 0.854, KL 0.537 (true 0.001–0.498), HS 0.051 | interval fails, upper-bound reading fails. agreement below 0.99 (also E3, E4). KL above observed maximum. |
 | T2 | agreement 0.999, KL 0.006 (true 3.41e-05–0.049), HS 0.098 | interval passes, upper-bound reading passes |
 | T-new | agreement 0.907, KL 0.432 (true 0.012–0.328), HS 0.094 | interval fails, upper-bound reading fails (E2 missing; full comparison unavailable). agreement below 0.99 (also E3). KL above observed maximum. |
@@ -682,12 +678,43 @@ When both a true condition and the wrong-frequency condition miss the agreement 
 
 **Reading.** On T0 the registered HS trend passed and the decreasing-KL trend failed. E0 exceeded E1 on HS (<!-- v:e0-vs-e1 -->E0 0.130 vs E1 0.046<!-- /v -->). All four H2 comparisons missed the Holm criterion. For E3 versus W-alg and E4 versus W-scramble the mean-difference intervals span zero, leaving their directions uncertain. H3 met both KL readings on T0. H4 passed against retrains and H7 passed against the fixed wrong-target panel. H4b failed the joint monotonicity check. The stopped simulator grid leaves H5’s capability prediction and H6 unresolved. In H5’s separate T0 comparison the compiler score never fell below every agent replicate. On the additional seed targets this happened in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v --> (§4.5). H8 met its descriptive correlation criterion on a single training trajectory. On T-paper, wrong-frequency KL falls below the measured E3–E4 interval. It satisfies the separately worded upper-bound check on those levels. E2 is absent, leaving the full replication unresolved.
 
+### 4.8 Independent reconstruction and treatment fidelity
+
+<!-- BEGIN december -->
+**What survived independent review.** On T0, the trend in hidden-state similarity (HS) across E1–E4 met the registered criterion (one-sided p = 9.47e-05). The decreasing output-divergence trend failed (KL p = 0.931). The group given no explanation (E0) scored higher than the group given the algorithm alone (E1). H1 therefore has mixed results. E2 disclosed both frequencies and target loss. [Decisions and sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/statistics-2026-12-18.md)
+
+The original W-alg text had 2,224 characters versus 3,712 for E3. It mixed two formulas. At least 66 of 96 reported Haiku sessions compared candidate settings, including all primary T0 E2 and E3 sessions. A strict prohibition on tuning would leave those cells empty. These measurements describe reconstruction with task feedback. [Transcript and specification evidence](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md)
+<!-- END december -->
+
+The [source comparison](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md) distinguishes a paper transcription from a numerical reconstruction. The printed signs of the attention coefficients for T-paper disagree with the saved attention patterns. The residual fraction in the source is close to a squared relative norm. Some historical explanations report amplitudes without the basis normalization, and the compiler drops a remainder when allocating the paper's neuron counts. We retain those inputs as delivered. The [integrity review](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/integrity-2026-12-18.md) reports each discrepancy, including the unequal fields in the formatting comparisons.
+
+### 4.9 Matched Clock and Pizza prompts
+
+<!-- BEGIN paired -->
+**Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
+
+As of 2026-12-18 02:41 UTC, 42 of 240 assignments have a grade. 198 remain. Total recorded charges rounded up per request are USD 0.418623. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 1.07 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+
+The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
+
+| Target | Compiler input | Characters | Tokens | HS | KL (nats) | q |
+|---|---|---:|---:|---:|---:|---:|
+| T0 | Clock | 1564 | 611 | 0.9337 | 0.0011137 | 0.0356 |
+| T0 | Pizza | 1564 | 612 | 0.9206 | 0.039577 | 0.0026 |
+| T1 | Clock | 1534 | 591 | 0.9308 | 0.00041053 | 0.0395 |
+| T1 | Pizza | 1534 | 592 | 0.9359 | 0.060533 | 0.0001 |
+| T2 | Clock | 1579 | 618 | 0.8469 | 7.1475e-05 | 0.2073 |
+| T2 | Pizza | 1579 | 619 | 0.9481 | 0.0091813 | 0.0004 |
+
+Lengths refer to the associated agent prompts. Tokens are provider estimates. The compiler uses structured inputs. [Prompt checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/matching.json) · [Saved compiler measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/paired/compiler)
+<!-- END paired -->
+
 ## 5 Discussion
 
 **What the score measures.** Higher HS indicates better bidirectional prediction of the three measured states. Frequency-matched explanations often yield high HS on T0. A shared frequency set, the contents and lengths of the prompts and the simulator's implementation can all affect this comparison. E3 versus W-alg and E4 versus W-scramble had mean-difference intervals spanning zero. For the per-neuron case the alignment class is a
 likely cause: at `mlp_post` a linear regression may recombine neurons freely, while the MLP's own symmetry allows only
 permutation and positive scaling, and the metric restricted to that group (matched-neuron correlation) does separate
-W-scramble from E4. The non-separation is not a property of HS alone: the compiler's literal build of the scrambled
+W-scramble from E4. The non-separation is not a property of HS alone: the compiler's build of the scrambled
 table scores <!-- v:a5-scr-t0 -->0.09<!-- /v --> below its E4 build on T0, mostly at the final residual stream, while on the other targets the gap is
 <!-- v:a5-scr-other -->within ±0.007 on T1, T-new, T-paper; on T2 the scrambled build scores 0.05 higher<!-- /v --> (post hoc, audit 5) — whether HS registers a scrambled table depends on how the build
 turns it into a read-out. *A weights-only comparison (post hoc reading of a preregistered secondary metric).* The
@@ -695,17 +722,15 @@ cosine between the target's and the replacement's embedding Fourier spectra, whi
 T0 builds almost as HS does: E2–E4 <!-- v:a6-spec-true -->0.89–0.92<!-- /v -->, W-alg and W-scramble <!-- v:a6-spec-near -->0.92–0.94<!-- /v -->, W-freq
 <!-- v:a6-spec-wfreq -->0.02<!-- /v -->, E1 <!-- v:a6-spec-e1 -->0.05<!-- /v -->. At this level HS adds discrimination mainly where an explanation
 misplaces frequencies across components (W-role: spectrum cosine <!-- v:a6-spec-wrole -->0.53, HS 0.20<!-- /v -->), which is what a
-forward-pass metric should add (audit 6). Clock and Pizza,
-as our explanations render them, prescribe the same MLP neuron function, ReLU(cos(w_k a + φ) + cos(w_k b + φ)); the
-texts differ in the attention (input-dependent fits versus constant ½–½) and in the predicted factor
+forward-pass metric might capture. The historical W-alg description switches from fitted attention to equal weighting and introduces a midpoint construction. It also retains conflicting information about the output and conflates the ReLU with an absolute value. A single ReLU clips negative values. A sum of opposite ReLUs gives the absolute value. Paired rectification and angle doubling can generate a factor
 |cos(w_k(a − b)/2)| on the logits. *Clock or Pizza, measured (post hoc).* Zhong et al.'s distance irrelevance q (typically 0.4–1 for
 Clock, 0–0.4 for Pizza, §4.1.2) puts every target on the Clock side (<!-- v:cp-targets -->0.59–0.81<!-- /v -->; T0 <!-- v:cp-t0 -->0.75<!-- /v -->; T2's 0.59 is just under
 0.6, the distance-irrelevance label to which Zhong et al. fit the phase-transition lines of their Fig. 7, drawn against
 attention rate (and, in its bottom panel, width), with a second fit to the label gradient symmetricity > 0.98, which T2 is far below) and the
-literal Pizza build on the Pizza side (<!-- v:cp-walg -->0.003<!-- /v -->), so W-alg is a wrong explanation of T0, as the
-design assumed (reading rule taken from Zhong et al.'s §4.1.2 ranges, [src/vmi/analysis/clock_pizza.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/analysis/clock_pizza.py); the code
+compiler W-alg build on the Pizza side (<!-- v:cp-walg -->0.003<!-- /v -->). This supports a descriptive mismatch consistent with the
+original design (reading rule taken from Zhong et al.'s §4.1.2 ranges, [src/vmi/analysis/clock_pizza.py](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/src/vmi/analysis/clock_pizza.py); the code
 and its first results were committed together, so git cannot show which came first). But the replacements built
-from the *true* explanations are mostly Pizza-like as well: the compiler's literal E1–E4 builds give
+from the *true* explanations are mostly Pizza-like as well: the compiler's E1–E4 builds give
 <!-- v:cp-comp -->0.18–0.30<!-- /v -->, the agents' E1–E3 replacements <!-- v:cp-e13 -->0.13–0.18<!-- /v --> and E4
 <!-- v:cp-e4 -->0.41<!-- /v --> on average (two of its three builds just on the Clock side). HS nonetheless rates the E2–E4 replacements <!-- v:hs-e24 -->0.89–0.94<!-- /v --> against a target with Clock-typical q. Thus
 the E1–E3 builds differ from T0 on this output diagnostic despite high E2–E3 HS. The E3 > W-alg comparison
@@ -751,12 +776,7 @@ A complete grader needs a second, neuron-level or causal metric; the matched-neu
 correlation is a candidate for the per-neuron blind spot only (it separates W-scramble from E4 but not W-alg from E3;
 descriptive, post hoc). The secondary stitching test (map $\hat{M}$'s residual state after attention linearly into $M$'s,
 fitted on training folds, then run $M$'s MLP and unembedding and take the KL to $M$ on held-out inputs; `stitching_kl` in
-[results/runs/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/runs)) is not: a linear map's predictions depend only on the subspace $\hat{M}$'s state spans, so replacements that
-span the same subspace get the same stitching KL. In the table below, replacements of different explanations
-(including W-alg and W-scramble) share one value, and the agent's and the compiler's builds of an explanation often
-share it too. Like HS, stitching separates replacements built on the target's frequencies from those built on wrong
-or no frequencies, but it misses the wrong-role replacements that HS catches; it adds no discrimination below the
-frequency level (post hoc).
+[results/runs/](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/runs)) showed limited discrimination in these builds. Several means coincide at the displayed precision. Equal predictor spans do not guarantee equal stitching KL. A [ridge penalty](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html) can change fitted predictions after an invertible rescaling of one column. The [counterexample](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/scripts/december/numeric_metrics.py) keeps the span fixed. Here the wrong-role builds retained low stitching KL despite low HS (post hoc).
 
 <!-- BEGIN stitching-T0 -->
 | Explanation | HS (agent) | stitching KL (agent) | HS (compiler) | stitching KL (compiler) |
@@ -790,19 +810,18 @@ read-out is not a direct function of the internal features).
 | E0 | 3 | 1.000 ± 0.000 | 0.005 ± 0.004 | 3.53e-05 ± 3.61e-05 | 53.2 |
 | E1 | 3 | 1.000 ± 0.000 | 0.097 ± 0.152 | 1.33e-05 ± 1.55e-06 | 1.37e+03 |
 | E2 | 3 | 1.000 ± 0.000 | 2.12e-04 ± 1.78e-04 | 1.39e-05 ± 6.46e-06 | 16.6 |
-| E3 | 3 | 1.000 ± 4.70e-04 | 0.010 ± 0.012 | 0.001 ± 9.15e-04 | 16 |
+| E3 | 3 | 0.999530 ± 4.70e-04 | 0.010 ± 0.012 | 0.001 ± 9.15e-04 | 16 |
 | E4 | 3 | 0.986 ± 0.012 | 0.060 ± 0.045 | 0.052 ± 0.045 | 1.1 |
-| W-freq | 3 | 1.000 ± 9.04e-05 | 0.003 ± 0.002 | 1.30e-04 ± 1.53e-04 | 24.3 |
+| W-freq | 3 | 0.999948 ± 9.04e-05 | 0.003 ± 0.002 | 1.30e-04 ± 1.53e-04 | 24.3 |
 | W-alg | 3 | 1.000 ± 0.000 | 0.024 ± 0.017 | 1.83e-05 ± 6.05e-07 | 829 |
-| W-role | 3 | 1.000 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 2.62e-04 ± 4.22e-04 | 8.32 |
+| W-role | 3 | 0.999843 ± 2.71e-04 | 9.80e-04 ± 7.60e-04 | 2.62e-04 ± 4.22e-04 | 8.32 |
 | W-scramble | 3 | 0.998 ± 0.004 | 0.006 ± 0.008 | 0.005 ± 0.008 | 2.42 |
 <!-- END kl-calibration-T0 -->
 
 **The agent versus the compiler.** On T0, Haiku's replacements reach HS close to the reference compiler's for E2–E4,
-consistent with the explanation rather than the agent limiting the score at this level of detail. The compiler is a
-literal construction, not a ceiling: the agent exceeds it on the seed targets (Section 4.5), and it repairs
-explanations. The W-role explanation is self-inconsistent — the compiler's literal build answers almost nothing
-correctly (accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->) — yet every agent build from it is a working adder (accuracy <!-- v:wrole-agent-acc -->1.000<!-- /v -->), and agents
+but agreement cannot locate the limiting factor. The compiler has structured numerical inputs, uses its own defaults and fits the readout over the full grid. Agents see rounded text and sometimes a CSV. The agent can exceed this reference on seed targets (Section 4.5) and repair
+explanations. The W-role explanation is internally inconsistent — the compiler's build answers almost nothing
+correctly (accuracy <!-- v:wrole-comp-acc -->0.007<!-- /v -->) — yet every agent build from it is a working adder (accuracy <!-- v:wrole-agent-acc -->0.999530–1.000<!-- /v -->), and agents
 tune constants against task accuracy (Section 3.3, Appendix D). A score therefore measures the explanation
 together with what the agent does with it. The self-test ablation cannot separate the two, because the agents
 measured accuracy with their own code when the script was gone (Section 4.5), and no variant of this task can hide the
@@ -815,8 +834,7 @@ them and Haiku is not located.
 
 ## 6 Limitations
 
-- **Sample size.** Three runs per condition. H1 (HS part), H3, H4, H7 and H8 pass their preregistered tests at
-  N = 3; H2's 3-vs-3 comparisons cannot reach significance after Holm, so H2 is not supported by its preregistered
+- **Sample size.** Three runs per main condition. H1's HS trend, H4 against retrains and the pooled H7 comparison pass their respective registered tests. H3 meets the descriptive thresholds and H8 has positive correlations. H2's 3-vs-3 comparisons cannot reach significance after Holm, so H2 is not supported by its preregistered
   criterion at this N ("cannot tell at this N" under the post-hoc rule of deviation 1). Round 3 (N = 10) is postponed
   (deviation 6).
 - **One task, one architecture.** All targets are one-layer modular-addition transformers. Whether HS stays informative
@@ -825,19 +843,19 @@ them and Haiku is not located.
 - **The agent repairs and tunes.** Agents adjust constants against task accuracy, and they turn a
   self-inconsistent explanation (W-role) into a working adder (Section 5); the static audit sees only the final build
   script and flags only gradient-descent and optimiser patterns, so it passed the <!-- v:a7-search -->7 of 96<!-- /v --> final scripts that
-  themselves search over a constant (§3.3; none in the primary T0 hypothesis tests — 5 of the 7 are in T-new/T-paper replication runs and 2 in T0 ablations). No target information is involved, but scores reflect the explanation plus the agent's repair. Every run
+  themselves search over a constant (Section 3.3). The final scripts flagged this way occur in replications and ablations. The transcripts reveal additional searches in the primary conditions. Agents can use target information in their prompts and adapt to task labels. We found no evidence of direct target-weight access. Every reported Haiku run
   checks accuracy (<!-- v:any-label -->all 96<!-- /v --> reported runs, through `selftest.py` or their own code), so
   the self-test ablation did not remove this feedback; it also left one cue, the starter script's instruction to
-  re-run `selftest.py`, which every no-self-test agent read (Section 4.5, audit 8). Only the agent-free compiler
-  measures an explanation without feedback.
+  re-run `selftest.py`, which every no-self-test agent read (Section 4.5, audit 8). The agent-free compiler
+  uses a constructed readout over all inputs without the agent's iterative self-test.
 - **Multiplicity.** As preregistered, there is no correction across the eight hypotheses (Holm only within H2 and H4).
   Under a post-hoc Bonferroni correction over the eight (threshold 0.05/8): <!-- v:bonferroni -->H1's HS trend p = 9.47e-05 survives; H4 (E3, Holm-adjusted) p = 0.009 would not survive; H4 (E4, Holm-adjusted) p = 0.009 would not survive; H7 p = 0.016 would not survive<!-- /v -->.
   The reading depends on the correction (post hoc, audit 9): <!-- v:holm-all -->Holm over all 9 confirmatory p-values (each test's own p) keeps H1's HS trend (8.52e-04), H4 E3 (0.036), H4 E4 (0.036) and drops the others, H7 included (0.094)<!-- /v -->. H7's p is
   the smallest attainable with six replacements. H8 is descriptive (§5 of the preregistration).
 - **Scripted explanations.** The explanations are rendered by our script, so they share its style and its errors; the
-  compiler's non-monotonicity on T2 and T-paper (Appendix) shows that E3 as rendered can mislead a literal build.
+  compiler's non-monotonicity on T2 and T-paper (Appendix) shows that E3 as rendered can mislead a compiler build.
 - **HS blind spots and scale.** HS did not separate the agents' builds of a scrambled per-neuron table or of the Pizza
-  algorithm from the true builds (Section 5; a literal build of the scrambled table loses HS on T0 only, so the first
+  algorithm from the true builds (Section 5; a compiler build of the scrambled table loses HS on T0 only, so the first
   depends partly on the build); HS is not anchored at 0 for
   unrelated networks, and its soundness direction depends on the replacement's basis (whitened check in Appendix B).
   At `mlp_post` its linear alignment is wider than the MLP's symmetry group (permutation and positive scaling), against
@@ -848,7 +866,7 @@ them and Haiku is not located.
   components (W-role). The outputs' centred logits, compared with one fitted scale (post hoc, §4.2), separate W-role
   too and order E2 < E3 < E4 like HS; output KL fails because it compares near-one-hot probabilities. The networks HS ranks
   high use T0's key frequencies and the working networks it ranks low use mostly or entirely other ones (Section 4.6),
-  so on this task HS behaves largely as a frequency-overlap score. Specificity (H7) was tested only against networks with other key frequencies.
+  so on this task HS behaves largely as a correlate of frequency overlap. Specificity (H7) was tested only against networks with other key frequencies.
 - **The true explanations are not complete about Clock versus Pizza.** By Zhong et al.'s distance irrelevance (post
   hoc) the replacements built from E1–E3 are Pizza-like while T0 has Clock-typical distance irrelevance (Section 5; E4's builds are split, and the
   Clock-side builds score no higher HS than the Pizza-side ones): our "true" explanations, as
@@ -863,9 +881,9 @@ them and Haiku is not located.
 
 ## 7 Conclusion
 
-On the main modular-addition target, a second agent built gradable replacements at a mean hosted API cost of <!-- v:mean-api-cents -->2.3 US cents<!-- /v --> per reported hosted run. HS rose as explanations supplied the target frequencies and further detail. The output-KL trend failed its registered criterion. An embedding-spectrum comparison recovered much of the frequency-level ordering, and the scaled logit comparison separated all observed E3 builds from the wrong-algorithm builds. The registered HS comparisons for that algorithm and the redrawn neuron table were inconclusive. For the neuron table, a one-to-one neuron comparison picked up a difference that the whole-layer score obscured. [Measured comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/runs) · [API ledger](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/claude/ledger.jsonl).
+On the main modular-addition target, a second agent built gradable replacements at a mean hosted API cost of <!-- v:mean-api-cents -->2.3 US cents<!-- /v --> per reported hosted run. HS rose as explanations supplied the target frequencies and further detail. The output-KL trend failed its registered criterion. An embedding-spectrum comparison recovered much of the frequency-level ordering, and the scaled logit comparison separated all observed E3 builds from the wrong-algorithm builds. The registered HS comparisons for that algorithm and the redrawn neuron table were inconclusive. For the neuron table, a one-to-one neuron comparison picked up a difference that the whole-layer score obscured. [Measured comparisons](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/main/results/runs) · [API ledger](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/claude/ledger.jsonl).
 
-These results suggest grading the particular claim an explanation makes. A frequency claim, a claim about individual neurons and a claim about a causal computation require different evidence. One qualifying logit-matched student reproduced the logits more closely than the E3 builds and had lower HS. Whether internal measurements add information on tasks whose read-out hides the mechanism is still open, as is transfer to unseen unordered operand pairs. [Logit comparison](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/controls/logit_fvu_T0.json) · [Evidence limits](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md).
+These results suggest grading the particular claim an explanation makes. A frequency claim, a claim about individual neurons and a claim about a causal computation require different evidence. One qualifying logit-matched student reproduced the logits more closely than the E3 builds and had lower HS. Whether internal measurements add information on tasks whose read-out hides the mechanism is still open, as is generalization beyond this fixed task. [Logit comparison](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/controls/logit_fvu_T0.json) · [Evidence limits](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md).
 
 ## Acknowledgements
 
@@ -928,7 +946,7 @@ T0:
 | E1 | 1556 | 1.0000 | 1.64e-04 | 0.051 | 0.000 | 0.154 | 0.000 | 0.015 |
 | E2 | 1788 | 1.0000 | 1.30e-05 | 0.895 | 0.884 | 0.945 | 0.856 | 0.675 |
 | E3 | 3712 | 1.0000 | 4.25e-04 | 0.927 | 0.913 | 0.973 | 0.895 | 0.715 |
-| E4 | 51329 | 0.9998 | 0.010 | 0.952 | 0.913 | 0.992 | 0.951 | 0.962 |
+| E4 | 51329 | 0.999843 | 0.010 | 0.952 | 0.913 | 0.992 | 0.951 | 0.962 |
 | W-freq | 3724 | 1.0000 | 0.001 | 0.095 | 0.074 | 0.200 | 0.009 | 0.024 |
 | W-alg | 2224 | 1.0000 | 0.040 | 0.921 | 0.884 | 0.973 | 0.906 | 0.715 |
 | W-role | 3777 | 0.0065 | 4.727 | 0.500 | 0.913 | 0.000 | 0.587 | 0.000 |
@@ -1057,7 +1075,7 @@ Explainer thresholds varied (E2–E4 re-rendered and re-compiled, no agent):
 | 0.25 | 0.9 | 2, 3, 23, 37, 39 | 0.895 | 0.898 | 0.952 |
 <!-- END explainer-sensitivity-T0 -->
 
-**Reading.** The ordering of explanations by the agent runs' HS is unchanged by the number of folds, the fold seed and a hundredfold stronger or weaker ridge (Kendall τ = 1); the conclusions do not hinge on these settings. Single sites reorder some neighbours: the MLP site alone gives E1 and W-freq a small floor and drops W-role to last, and the residual sites alone swap the order within the top group and reorder the bottom (resid_mid alone lifts W-role above random networks and E0; resid_post alone drops random networks below E0 and W-role). Orthogonal alignment lowers every value while keeping the pattern: the wrong-frequency, no-explanation and wrong-role replacements stay at the bottom, and the Pizza and scrambled-neuron replacements stay among the true ones, so neither blind spot is an artefact of allowing general rather than orthogonal linear maps (orthogonal maps still mix neurons; the permutation-only comparison is the matched-neuron correlation, which does separate W-scramble). *Whitened soundness (post hoc, audit 2026-11-22).* Whitening the retained response directions under each tested eigenvalue cutoff keeps the coarse pattern: W-freq, E0, E1 and W-role stay at the bottom and E2–E4 high, W-freq stays below every E2–E4 mean (H3), every E3/E4 run stays above every retrain (H4), every E3/E4 replacement keeps a positive margin over every wrong target (H7, line under the table), and H1's trend test still passes. It does reorder the high group (τ below 1): E2 and E3 tie, and the Pizza explanation moves above E3. So the coarse conclusions do not depend on how soundness weights the replacement's directions, while distinctions among explanations that name the right frequencies do; random networks stay above the retrains under every variant. The compiler's builds are more sensitive to the ridge strength. In the explainer, the stricter key-frequency threshold (τ = 0.35) drops frequency 2 — a frequency with no neurons in T0, present only in its neuron-to-logit map and likely a harmonic of 37 (§3.2) — and the compiler's HS rises for E2–E4: the preregistered threshold admits a weak read-out-only frequency that a literal construction then builds into every component. *Post hoc observation; the preregistered threshold stays the analysis default.*
+**Reading.** The ordering of explanations by the agent runs' HS is unchanged by the number of folds, the fold seed and a hundredfold stronger or weaker ridge (Kendall τ = 1); the conclusions do not hinge on these settings. Single sites reorder some neighbours: the MLP site alone gives E1 and W-freq a small floor and drops W-role to last, and the residual sites alone swap the order within the top group and reorder the bottom (resid_mid alone lifts W-role above random networks and E0; resid_post alone drops random networks below E0 and W-role). Orthogonal alignment lowers every value while keeping the pattern: the wrong-frequency, no-explanation and wrong-role replacements stay at the bottom, and the Pizza and scrambled-neuron replacements stay among the true ones, so neither blind spot is an artefact of allowing general rather than orthogonal linear maps (orthogonal maps still mix neurons; the permutation-only comparison is the matched-neuron correlation, which does separate W-scramble). *Whitened soundness (post hoc, audit 2026-11-22).* Whitening the retained response directions under each tested eigenvalue cutoff keeps the coarse pattern: W-freq, E0, E1 and W-role stay at the bottom and E2–E4 high, W-freq stays below every E2–E4 mean (H3), every E3/E4 run stays above every retrain (H4), every E3/E4 replacement keeps a positive margin over every wrong target (H7, line under the table), and H1's trend test still passes. It does reorder the high group (τ below 1): E2 exceeds E3 at both thresholds despite rounded ties, and the Pizza explanation moves above E3. So the coarse conclusions do not depend on how soundness weights the replacement's directions, while distinctions among explanations that name the right frequencies do; mean random-network HS stays above mean retrain HS under every variant. The compiler's builds are more sensitive to the ridge strength. In the explainer, the stricter key-frequency threshold (τ = 0.35) drops frequency 2 — a frequency with no neurons in T0, present only in its neuron-to-logit map and likely a harmonic of 37 (§3.2) — and the compiler's HS rises for E2–E4: the preregistered threshold admits a weak read-out-only frequency that the compiler then builds into every component. *Post hoc observation; the preregistered threshold stays the analysis default.*
 
 ## Appendix C — Claude API cost
 
@@ -1096,4 +1114,4 @@ agent runs are recorded in [results/environment.json](https://github.com/BurnyCo
 
 ## AI statement
 
-A human supplied the research specification. The original project records attribute the initial codebase and paper draft to Claude Code (Anthropic). Codex wrote the earlier independent audit code and revised the codebase and paper for the November 2026 edition. Antigravity performed the December 2026 independent audit and revised the codebase, visuals, UI, documentation, and paper according to the human specification. Human cleanup and rewriting are in progress.
+A human supplied the research specification. The original project records attribute the initial codebase and paper draft to Claude Code (Anthropic). Codex wrote the earlier independent audit code and revised the codebase and paper for the November 2026 edition. Antigravity performed the December 2026 independent audit and revised the codebase, visuals, UI, documentation, and paper according to the human specification. Codex implemented the matched-prompt study, independent reconstruction and corresponding codebase and manuscript revisions following the human specification. Human cleanup and rewriting are in progress.

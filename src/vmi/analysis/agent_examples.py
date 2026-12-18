@@ -256,8 +256,8 @@ def why(x: dict, target: str, level: str) -> tuple[str, str]:
     if c is not None and hs > c + 0.05:
         return (f"Right, and better than the AI-free compiler: its script uses {target}'s frequencies {fs(built or tgt)} and it "
                 f"debugged its way from a first self-test at {accs[0]:.4f} to {accs[-1]:.4f} (“{sentence_with(' '.join(x['said']), ['ccuracy', '%'], 170)}”). "
-                f"HS {hs:.2f} against the compiler's {c:.2f}, which follows the rendered explanation literally.",
-                f"Script uses {target}'s frequencies; debugged from {accs[0]:.4f} to {accs[-1]:.4f}; beats the literal compiler "
+                f"HS {hs:.2f} against the compiler's {c:.2f}, which uses the structured specification.",
+                f"Script uses {target}'s frequencies; debugged from {accs[0]:.4f} to {accs[-1]:.4f}; exceeds the reference compiler "
                 f"(HS {hs:.2f} vs {c:.2f})")
     return (f"Right: its script uses exactly the frequencies the explanation names, {fs(built or tgt)}, which are {target}'s own, "
             f"so both the answers (accuracy {acc:.4f}) and the internals (HS {hs:.2f}"

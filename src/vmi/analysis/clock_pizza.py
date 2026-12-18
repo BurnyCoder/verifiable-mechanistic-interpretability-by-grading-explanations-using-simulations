@@ -3,7 +3,8 @@
 Local explanation:
 - `distance_irrelevance(L)`: Zhong et al. Def. 4.2 (§4.1.2). L is the correct-logit matrix, L[a, b] = logit of the
   answer (a + b) mod p for input (a, b). q = mean over differences d of std_a L[a, a + d], divided by std of L over all
-  p² inputs. Clock's logits do not depend on a − b (q near 1); Pizza's carry the factor |cos(w_k(a − b)/2)|, so within
+  p² inputs. Ideal Clock has constant correct logits, so q is undefined. Noisy Clock implementations can have
+  high q. The Pizza approximation carries the factor |cos(w_k(a − b)/2)|, so within
   one difference the logits barely vary (q near 0).
 - `gradient_symmetricity(model)`: Zhong et al. Def. 4.1 (§4.1.1). For random (a, b, c), the cosine similarity of the
   gradients of logit c with respect to the input embeddings of a and of b, averaged; Pizza's constant attention makes
@@ -23,11 +24,10 @@ distance irrelevance 0–0.4 typical of Pizza and 0.4–1 typical of
 Clock (§4.1.2), and their Fig. 7 phase-transition lines, drawn against attention rate (and, in the bottom panel only,
 width; the top panel fixes width 128; audit 8), are logistic-regression
 fits to two labels per run, gradient symmetricity > 98 % and distance irrelevance < 0.6 (one fit per label, not a joint
-rule, and not lines on either metric; audit 6). The W-alg negative result stands if T0 is on the Clock side (q ≥ 0.4) and the literal
-Pizza build (reference compiler, W-alg) is on the Pizza side (q < 0.4); otherwise the paper must say that W-alg may
-not be a wrong explanation of T0. Zhong et al. used p = 59 and inputs [a, b]; here p = 113 with an "=" token and
-causal attention, so the compiler's literal builds of the true explanation (E3) and of the Pizza explanation (W-alg)
-are reported as in-setting reference points. Audit 4: the literal E3 build is itself on the Pizza side (q ≈ 0.18), so
+rule, and not lines on either metric). T0 and the W-alg compiler build lie in different descriptive ranges.
+This observation cannot certify the quality of the mixed treatment. Zhong et al. used p = 59 with inputs [a,b].
+Here p = 113 with an equals token and causal attention. The E3 and W-alg builds use structured specifications.
+Historically the compiler's E3 build itself scores on the Pizza side (q ≈ 0.18), so
 it is a build of the rendered true explanation, not a Clock reference. Audit 9: Clock-side builds of explanations
 do exist among the agents' (two of three E4 builds, all three W-scramble builds; `tables.clock_side_split`).
 Post hoc; no preregistered verdict uses this file.
@@ -74,6 +74,8 @@ def correct_logit_matrix(model) -> np.ndarray:
 def distance_irrelevance(L: np.ndarray) -> float:
     """Zhong et al. Def. 4.2: mean over d of std_a L[a, a + d] (fixed difference), over std of all of L."""
     p, i = L.shape[0], np.arange(L.shape[0])
+    if not np.isfinite(L).all() or np.ptp(L) == 0:
+        return float("nan")  # no variation to explain, even if std has roundoff error
     within = np.mean([L[i, (i + d) % p].std() for d in range(p)])  # entries with b − a = d, i.e. one fixed a − b
     return float(within / L.std())
 
@@ -110,7 +112,7 @@ def diagnose(model) -> dict:
             "gradient_symmetricity_fixed_attention": gradient_symmetricity(model, fixed_attention=True),
             "accuracy": float((logits.argmax(-1) == labels).double().mean()),
             "within_tolerance_of_max": float((correct >= logits.max(-1).values - 1e-12).double().mean()),
-            "side": "Clock" if q >= CLOCK_Q else "Pizza"}
+            "side": "undefined" if not np.isfinite(q) else "Clock" if q >= CLOCK_Q else "Pizza"}
 
 
 def analyse(settings: Settings) -> Path:
@@ -135,5 +137,8 @@ def analyse(settings: Settings) -> Path:
            "(Zhong et al. §4.1.2). Side is a descriptive bin. Hybrid algorithms are possible.", "rows": rows,
            "accuracy_definition": "Top-1 argmax over classes. within_tolerance_of_max counts correct logits within 1e-12 of the row maximum."}
     path = RES / "controls" / "clock_pizza.json"
-    path.write_text(json.dumps(out, indent=2), encoding="utf-8", newline="\n")
+    for row in rows:
+        if row["side"] == "undefined":
+            row["distance_irrelevance"] = None
+    path.write_text(json.dumps(out, indent=2, allow_nan=False), encoding="utf-8", newline="\n")
     return path

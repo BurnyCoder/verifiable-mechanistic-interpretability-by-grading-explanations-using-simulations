@@ -1,0 +1,4483 @@
+{
+  "commit": "9400965cce4dbb2e251f43b2faff1026c7b9878c",
+  "counts": {
+    "inventory only, no separate verification of all claims": 27,
+    "publication cross-check, historical notes retain contemporary interpretations": 22,
+    "retained publication graphic or document, compare rendered revision": 17,
+    "prior review excluded from evidence": 64,
+    "task and example provenance, archived text retained": 24,
+    "metric or statistical reconstruction, scope in numerical and statistical reviews": 64,
+    "run and manifest reconciliation": 131,
+    "explanation consistency checks and numerical replay": 219,
+    "implementation inventory, targeted review and tests, no line-by-line certification": 56,
+    "regression suite, independent evidence provided separately": 14
+  },
+  "files": [
+    {
+      "path": ".claude/launch.json",
+      "git_blob": "2761d72af5f4285a9e37cb974b105dc198acc875",
+      "mode": "100644",
+      "bytes": 347,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": ".env.example",
+      "git_blob": "213765db4eb984d60dc61981efaca02938d3e0a2",
+      "mode": "100644",
+      "bytes": 2763,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": ".gitattributes",
+      "git_blob": "d9f5be62fa1ac48c6d6af9ec10e3c78e1faccdbb",
+      "mode": "100644",
+      "bytes": 354,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": ".gitignore",
+      "git_blob": "1cc478b8dbc75ae8b4e04fe72ce4dd24bdc74b61",
+      "mode": "100644",
+      "bytes": 1217,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": ".python-version",
+      "git_blob": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+      "mode": "100644",
+      "bytes": 5,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "CITATION.cff",
+      "git_blob": "75c8d2db9dd72e1d360072b9b1cdc59ebd2e02aa",
+      "mode": "100644",
+      "bytes": 1663,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob": "90bdeffa01ab91012fc324b6743dd9bde5b591e2",
+      "mode": "100644",
+      "bytes": 1084,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "README.md",
+      "git_blob": "a8981a7ff704ebdbc4c5843642bb893034189cf8",
+      "mode": "100644",
+      "bytes": 133165,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/.nojekyll",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "bytes": 0,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/architecture.md",
+      "git_blob": "016f5399965a68a746e6bf570db3156c3c388699",
+      "mode": "100644",
+      "bytes": 6782,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/data.json",
+      "git_blob": "8c9b0834e6e447aea10cec330c1ca6cc4a6ccd52",
+      "mode": "100644",
+      "bytes": 85218,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/data_round1.json",
+      "git_blob": "759a455a2b3a6d5a87d9c8861201180363b4a710",
+      "mode": "100644",
+      "bytes": 48515,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/figures/conditions_T0.gif",
+      "git_blob": "9810ca16325a910e5cf12c72fa8fa6ca288edf4c",
+      "mode": "100644",
+      "bytes": 472157,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "docs/figures/summary_card.png",
+      "git_blob": "f7485248de3d475f658f236e356a97315a3431e0",
+      "mode": "100644",
+      "bytes": 410537,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "docs/index.html",
+      "git_blob": "311ea1dece75c44a95e72f70dfbdd2b8bb8caf0c",
+      "mode": "100644",
+      "bytes": 21908,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "docs/usage.md",
+      "git_blob": "ad075edfe5fe26fc3d769a51c83d599b763be02e",
+      "mode": "100644",
+      "bytes": 7479,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "logs/.gitkeep",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "bytes": 0,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob": "fa8c845b537c4398de8889abe08366843255fb99",
+      "mode": "100644",
+      "bytes": 2111,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "reports/agent-examples.md",
+      "git_blob": "cbc2e47547c1bd9224181a509ff20409bf15800c",
+      "mode": "100644",
+      "bytes": 21986,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/experiments/00-stage0-dev/experiment.md",
+      "git_blob": "b8a4c75a270f9472e6ba745de1427c3ef6d6a43b",
+      "mode": "100644",
+      "bytes": 4634,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/experiments/01-round1/experiment.md",
+      "git_blob": "aa9e19cd7bdf63b0dc1328b19b41e7181453e253",
+      "mode": "100644",
+      "bytes": 37138,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/experiments/02-round2/experiment.md",
+      "git_blob": "54b2fa95c1ae3a3664648f89b11836794fc70ae2",
+      "mode": "100644",
+      "bytes": 39189,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/experiments/experiments.md",
+      "git_blob": "3f1a67a3e6153f507db19edf6dff7c365a0649c3",
+      "mode": "100644",
+      "bytes": 15352,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/experiments/learnings.md",
+      "git_blob": "b897ada13a0bce4b31dd199f40d3555c22482f64",
+      "mode": "100644",
+      "bytes": 45275,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/figures/architecture.png",
+      "git_blob": "92e602d6dc02748ddff818ce34e886186b8bce33",
+      "mode": "100644",
+      "bytes": 125571,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/conditions_T0.gif",
+      "git_blob": "9810ca16325a910e5cf12c72fa8fa6ca288edf4c",
+      "mode": "100644",
+      "bytes": 472157,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/conditions_T0.pdf",
+      "git_blob": "c077847758b9cc96d3ef0bf87596349585645cdd",
+      "mode": "100644",
+      "bytes": 164243,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/examples_T0.png",
+      "git_blob": "429a77c17347b07def8defe0b3636d6ca96de928",
+      "mode": "100644",
+      "bytes": 92079,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/kl_vs_hs_T0.png",
+      "git_blob": "af626a08c379e61db02c9c6424d627b5e5ecf54b",
+      "mode": "100644",
+      "bytes": 130024,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/ladder_T0.png",
+      "git_blob": "aa835ce0c9d4628dc0d0c02117da8b1246709ba9",
+      "mode": "100644",
+      "bytes": 169459,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/length_T0.png",
+      "git_blob": "2dc50fe1aed15a9b9ff64f8c0d9e217bb04581ff",
+      "mode": "100644",
+      "bytes": 62773,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/outputs_T0.png",
+      "git_blob": "abe262b700203e8d67c386134a08fd1fee450007",
+      "mode": "100644",
+      "bytes": 418562,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/planted_T0.png",
+      "git_blob": "509cc7516287f6ca3b6a2b4853fef2caf4b07710",
+      "mode": "100644",
+      "bytes": 72125,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/poster.pdf",
+      "git_blob": "c85ff80589203d644e0be871e3c6950c2fee1dec",
+      "mode": "100644",
+      "bytes": 1610946,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/poster.png",
+      "git_blob": "706f02b6b4ac040c59207a140a0f35ca55543197",
+      "mode": "100644",
+      "bytes": 1573925,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/simulators_T0.png",
+      "git_blob": "c66197370e4c7aa126b95174eb66f2bb30a41c45",
+      "mode": "100644",
+      "bytes": 54831,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/summary_card.png",
+      "git_blob": "f7485248de3d475f658f236e356a97315a3431e0",
+      "mode": "100644",
+      "bytes": 410537,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/figures/trajectory_T0.png",
+      "git_blob": "21be16130f4fdc1f540e7d276bcbb0bf6bb0529f",
+      "mode": "100644",
+      "bytes": 136637,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/literature-review.md",
+      "git_blob": "f01f6d027e44f7982caddfecb8baa63029b43520",
+      "mode": "100644",
+      "bytes": 23823,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/next-steps.md",
+      "git_blob": "f613507d7129c71f2c0b883597be0a3b4ca39ec9",
+      "mode": "100644",
+      "bytes": 21895,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/paper.pdf",
+      "git_blob": "e33fb2f356963e17ced7c29dd5984853274a8b09",
+      "mode": "100644",
+      "bytes": 1593081,
+      "coverage": "retained publication graphic or document, compare rendered revision"
+    },
+    {
+      "path": "reports/paper/paper.md",
+      "git_blob": "4f926be0e788aabb635faab31358c21db4e3d52d",
+      "mode": "100644",
+      "bytes": 135675,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/plan.md",
+      "git_blob": "1b71348e0839c3ceeff64ed9940a49af1c836c00",
+      "mode": "100644",
+      "bytes": 43889,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/planned-runs.md",
+      "git_blob": "e0e9a1b8c64dd647201c6105ddf632b5d579dabb",
+      "mode": "100644",
+      "bytes": 6428,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/preregistration.md",
+      "git_blob": "9e1cce47de5fba68865887e732c9501c58e1e431",
+      "mode": "100644",
+      "bytes": 71972,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/progress.md",
+      "git_blob": "0444144cf5366a90c066c847c9f32925d2a0efde",
+      "mode": "100644",
+      "bytes": 34199,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/reviews/audit-10-2026-12-06.md",
+      "git_blob": "0b618fc38f98c8b8fef4bb7bb09f0d7b850cbfd6",
+      "mode": "100644",
+      "bytes": 9182,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-2-2026-11-22.md",
+      "git_blob": "44e752a9e89e05447e0a833f11a1b63a4874def2",
+      "mode": "100644",
+      "bytes": 20945,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-3-2026-11-22.md",
+      "git_blob": "9a291619933332750848b77a9aa66af2100004fa",
+      "mode": "100644",
+      "bytes": 13356,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-4-2026-11-22.md",
+      "git_blob": "d993b3f2c46abc99769c6dad031707c0092ccb39",
+      "mode": "100644",
+      "bytes": 25164,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-5-2026-11-22.md",
+      "git_blob": "4e474a97c82d02f88db144cfc6e033204d061a19",
+      "mode": "100644",
+      "bytes": 18304,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-6-2026-11-22.md",
+      "git_blob": "15b9b53a5518f94b327838c4a5ac98092fac183b",
+      "mode": "100644",
+      "bytes": 15870,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-7-2026-11-22.md",
+      "git_blob": "abb50baf230374dbf77a869d24f1c7c97537364d",
+      "mode": "100644",
+      "bytes": 15820,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-8-2026-11-23.md",
+      "git_blob": "c284c8963bd4b5b812251a198688ee038ad7dee0",
+      "mode": "100644",
+      "bytes": 13516,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/audit-9-2026-11-23.md",
+      "git_blob": "05f977e22854e80b79b13fcce5af302951145c55",
+      "mode": "100644",
+      "bytes": 16544,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/citation-check-2026-11-22.md",
+      "git_blob": "b3f58d75f9f34956eea0cdf2ee68f898d351a3f5",
+      "mode": "100644",
+      "bytes": 10055,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/claim-ledger.md",
+      "git_blob": "1884ac9ae798787f42064cce95157ec83805442e",
+      "mode": "100644",
+      "bytes": 7285,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/content-retention-2026-12-01.md",
+      "git_blob": "87e14e4a36513a1d010537550a668054f6f47da1",
+      "mode": "100644",
+      "bytes": 9514,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/independent-audit-2026-11-22.md",
+      "git_blob": "2224a85b75a4415ed3113c0f1fc5c52612f36381",
+      "mode": "100644",
+      "bytes": 15999,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/plan-completion-2026-12-05.md",
+      "git_blob": "6a5eea993dfc5067268993e48a2f12ee2e6e68a9",
+      "mode": "100644",
+      "bytes": 4630,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/round1-review.md",
+      "git_blob": "9d23fa0ae808bf2112034cbef61b540ee53d3bd5",
+      "mode": "100644",
+      "bytes": 9373,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/round2-review.md",
+      "git_blob": "7f5e5a33695cc7fc1849347252a5363ae42fa46a",
+      "mode": "100644",
+      "bytes": 4213,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/reviews/scientific-audit-2026-11-26.md",
+      "git_blob": "7127e4959a6cd29d6db71579a8572fc2d5e805ec",
+      "mode": "100644",
+      "bytes": 19778,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "reports/state-of-the-art-review.md",
+      "git_blob": "27784ae0ef4f2e21d65f94e27dabbdb46e739f41",
+      "mode": "100644",
+      "bytes": 16384,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "reports/summary.md",
+      "git_blob": "65faf33a88b844420fba62d2c8fa3ba5e724909a",
+      "mode": "100644",
+      "bytes": 21669,
+      "coverage": "publication cross-check, historical notes retain contemporary interpretations"
+    },
+    {
+      "path": "results/agent_behaviour.json",
+      "git_blob": "1ec6822187f7ece2173c6b9c7307b1db65c56f55",
+      "mode": "100644",
+      "bytes": 37994,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/agent_io/ablations__T0__E3__qwen354b-mini__t0.6__s0/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/ablations__T0__E3__qwen354b-mini__t0.6__s0/build_weights.py",
+      "git_blob": "36d572d66b837fe3e71a7dfddea4c3ab93593fce",
+      "mode": "100644",
+      "bytes": 13803,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/ablations__T0__E3__qwen354b-mini__t0.6__s0/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/build_weights.py",
+      "git_blob": "71dbe74267cb5af66b5a58e9c68410f0be4b2d37",
+      "mode": "100644",
+      "bytes": 4131,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/build_weights.py",
+      "git_blob": "db1324c7cf9eb763374977ce94d495a2aca8ef71",
+      "mode": "100644",
+      "bytes": 4089,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/index.json",
+      "git_blob": "4d7cefa7cec3277bf3b75ef82645ea8376aaa815",
+      "mode": "100644",
+      "bytes": 6588,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E1__claudehaiku55-claudecode__tdef__s0/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E1__claudehaiku55-claudecode__tdef__s0/build_weights.py",
+      "git_blob": "0f7ac3f408910d32c3889ccc026dbe1856c140af",
+      "mode": "100644",
+      "bytes": 3684,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E1__claudehaiku55-claudecode__tdef__s0/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E3__claudehaiku55-claudecode__tdef__s0/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E3__claudehaiku55-claudecode__tdef__s0/build_weights.py",
+      "git_blob": "8a7c9ea5ace624050c46190f6efe8b86285a0379",
+      "mode": "100644",
+      "bytes": 4115,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/main__T0__E3__claudehaiku55-claudecode__tdef__s0/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/TASK.md",
+      "git_blob": "5cc6cf448f17cb1c1cd1fc8f9bc3257a797f8c84",
+      "mode": "100644",
+      "bytes": 2672,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/build_weights.py",
+      "git_blob": "3e143830b2e9928f8478e18d3fca53ae41fda4b4",
+      "mode": "100644",
+      "bytes": 4003,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/agent_io/seed__T2__E3__claudehaiku55-claudecode__tdef__s1/prompt.txt",
+      "git_blob": "12a2004d8beb1a60e6a56e045fb89886acbd5c68",
+      "mode": "100644",
+      "bytes": 295,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "results/audit4/h8_positive_control.json",
+      "git_blob": "b994f71a288c1fa53be2450299a08349dd122adb",
+      "mode": "100644",
+      "bytes": 43999,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit4/hypotheses.json",
+      "git_blob": "a0f5f89dd490f06d6b6f6c22714e7aaeecc76f7a",
+      "mode": "100644",
+      "bytes": 13851,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit4/regrade.json",
+      "git_blob": "26e24c546582f5b7e9326c15b9be82e84c61816d",
+      "mode": "100644",
+      "bytes": 329626,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit5/checks.json",
+      "git_blob": "ad18df6adff26111547df82b7fe5bfe492f05925",
+      "mode": "100644",
+      "bytes": 8763,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit5/hypotheses_check.json",
+      "git_blob": "6a953d48c92bcf0ad0463dba1afadde4cf9e35f5",
+      "mode": "100644",
+      "bytes": 24884,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit5/regrade_independent.json",
+      "git_blob": "b50088dc59b3264e2e8b797036df7878cabb3147",
+      "mode": "100644",
+      "bytes": 132332,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit6/regrade.json",
+      "git_blob": "9ffa1cf30f336bf56e557351286d232ebf904d29",
+      "mode": "100644",
+      "bytes": 19825,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit6/sweep_labels.json",
+      "git_blob": "36aad3025e71c31217fa49eb0a3b389ccc4c9298",
+      "mode": "100644",
+      "bytes": 30087,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit6/verdicts.json",
+      "git_blob": "7f5b3c9d61a3623622bd06b53e69ecb9e3443904",
+      "mode": "100644",
+      "bytes": 6384,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit7/build_script_searches.json",
+      "git_blob": "722bd62da2e7f4b2cafc013669969aaab7420be2",
+      "mode": "100644",
+      "bytes": 9501,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit7/clock_pizza_check.json",
+      "git_blob": "65c7112a2ce978676682f16990a764d9674ab8fd",
+      "mode": "100644",
+      "bytes": 6186,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit7/regrade.json",
+      "git_blob": "ce02e7e962243c24824741928dac7f51c2e6b0e8",
+      "mode": "100644",
+      "bytes": 8085,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit7/verdicts.json",
+      "git_blob": "129c62b5d3aa1b49592df3f992f69a46ff193184",
+      "mode": "100644",
+      "bytes": 13905,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit8/verify.json",
+      "git_blob": "b63691649d349a9e90cfe5f626ed46f28dab06d2",
+      "mode": "100644",
+      "bytes": 7540,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit9/verify.json",
+      "git_blob": "7a6d753076185ed1fad9bbdce451970a400f7b31",
+      "mode": "100644",
+      "bytes": 2771,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/audit_reviews.json",
+      "git_blob": "90c9e25a7c6b1aa5e6457323cda54870db7ff263",
+      "mode": "100644",
+      "bytes": 787,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/baselines/T0.json",
+      "git_blob": "00240b9c5eff0a061cf9e4b2e57b4d859ae1bd45",
+      "mode": "100644",
+      "bytes": 12184,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/claude/check_20261121T090845.json",
+      "git_blob": "cc95a30100e7b7f891349220832c2a80769f151e",
+      "mode": "100644",
+      "bytes": 444,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/claude/check_20261121T090938.json",
+      "git_blob": "694101073a40eabe3039f17e1a633a9368183861",
+      "mode": "100644",
+      "bytes": 330,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/claude/ledger.jsonl",
+      "git_blob": "60fd7607151bb70f3230b374a095613bb905ef37",
+      "mode": "100644",
+      "bytes": 476490,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/compiler/T-new/E0.json",
+      "git_blob": "700ad78d477b6c4cf7fb19321868888bb590cae2",
+      "mode": "100644",
+      "bytes": 1177,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/E1.json",
+      "git_blob": "fb54403cc27f025856481e504a57bcb70384630d",
+      "mode": "100644",
+      "bytes": 1177,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/E2.json",
+      "git_blob": "fb219ac07ae431a7ccd06957206fc2662a5e8579",
+      "mode": "100644",
+      "bytes": 1232,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/E3.json",
+      "git_blob": "1555702fe11604f1f046fe7335fd36d6a6774927",
+      "mode": "100644",
+      "bytes": 1235,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/E4.json",
+      "git_blob": "e0d3c4099f7db6daecf22874487a81d02579d120",
+      "mode": "100644",
+      "bytes": 1237,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/W-alg.json",
+      "git_blob": "990c35cb28f2e04e401e1965fa8a628d8a80a8bf",
+      "mode": "100644",
+      "bytes": 1232,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/W-freq.json",
+      "git_blob": "d1de8f0370712e46972e2bbec829cfb88251dbb4",
+      "mode": "100644",
+      "bytes": 1255,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/W-role.json",
+      "git_blob": "4e52df8fbfff02906b8acf69291210af06693b77",
+      "mode": "100644",
+      "bytes": 1174,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-new/W-scramble.json",
+      "git_blob": "1fdce57e50974b4f662df3569d67437066178e92",
+      "mode": "100644",
+      "bytes": 1245,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E-paper.json",
+      "git_blob": "356d096b3b90709e4d8db98a16f40058ab6ebd59",
+      "mode": "100644",
+      "bytes": 1244,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E0.json",
+      "git_blob": "ff8695c971d95c41e7bbc089893e9452fd0a0bb8",
+      "mode": "100644",
+      "bytes": 1227,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E1.json",
+      "git_blob": "7abe916fe8bbfa273141b2d72de48ca0f1c6b39e",
+      "mode": "100644",
+      "bytes": 1227,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E2.json",
+      "git_blob": "1a0311b7a554d549a3dd02d3ce009cb6dbdff639",
+      "mode": "100644",
+      "bytes": 1228,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E3.json",
+      "git_blob": "253903f3d209673924b89cf6ba0aacd50540b7f0",
+      "mode": "100644",
+      "bytes": 1239,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/E4.json",
+      "git_blob": "5a45b5b72e5078958160ae05954e9a3b4d6aebff",
+      "mode": "100644",
+      "bytes": 1239,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/W-alg.json",
+      "git_blob": "5fe81c71056a63f36461647961c50e2a66a99397",
+      "mode": "100644",
+      "bytes": 1234,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/W-freq.json",
+      "git_blob": "97f513c1d18d2fbc3fa7aa77a04927c58f96a327",
+      "mode": "100644",
+      "bytes": 1254,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/W-role.json",
+      "git_blob": "60aeecba31738ce3cc2c37d4c097f8b04a8cec28",
+      "mode": "100644",
+      "bytes": 1178,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T-paper/W-scramble.json",
+      "git_blob": "0cabdd6f30b4711a4f5eca379f78924067c26f24",
+      "mode": "100644",
+      "bytes": 1245,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/E0.json",
+      "git_blob": "7baf9d37b4311950ca7273b72935ad909005f70c",
+      "mode": "100644",
+      "bytes": 1187,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/E1.json",
+      "git_blob": "6600a39ecd0697994925468fc343c6752938c38c",
+      "mode": "100644",
+      "bytes": 1187,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/E2.json",
+      "git_blob": "9b16e0b4e0c4dffaac0d095177034e1e46d1be72",
+      "mode": "100644",
+      "bytes": 1226,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/E3.json",
+      "git_blob": "6d9b1eb280523256f9a68ebca74cc1c128344b3f",
+      "mode": "100644",
+      "bytes": 1232,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/E4.json",
+      "git_blob": "f150da723c17877942c59737c648b9511b38852b",
+      "mode": "100644",
+      "bytes": 1259,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/W-alg.json",
+      "git_blob": "950115b8fd4bdf2e3dcd00161e495485b5961265",
+      "mode": "100644",
+      "bytes": 1227,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/W-freq.json",
+      "git_blob": "1703aaac11de9b3a4d230781d454fe512a3c78df",
+      "mode": "100644",
+      "bytes": 1253,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/W-role.json",
+      "git_blob": "442c806665d13567e662f664d5c541dc7dd99342",
+      "mode": "100644",
+      "bytes": 1168,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T0/W-scramble.json",
+      "git_blob": "e7a06940fdaf01f3f2f4fbf682a73b47583355db",
+      "mode": "100644",
+      "bytes": 1236,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/E0.json",
+      "git_blob": "367c2aea827e204d00177d755a71153d3f997c63",
+      "mode": "100644",
+      "bytes": 1212,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/E1.json",
+      "git_blob": "7d893f97989d4e4d2c7afd580c39d7c0fbfc80bb",
+      "mode": "100644",
+      "bytes": 1212,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/E2.json",
+      "git_blob": "16a16961fb7f73f056c6d43af0adec03efb21930",
+      "mode": "100644",
+      "bytes": 1222,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/E3.json",
+      "git_blob": "4262f0fa79394d2fa1fd2e480c6937c9bbbe434b",
+      "mode": "100644",
+      "bytes": 1235,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/E4.json",
+      "git_blob": "2b046ad1d0232404d22f6a8f15b65bba81e1c641",
+      "mode": "100644",
+      "bytes": 1235,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/W-alg.json",
+      "git_blob": "9c2928f52bf57b530f61a5b72cd855432b636dc3",
+      "mode": "100644",
+      "bytes": 1225,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/W-freq.json",
+      "git_blob": "6102be68a948f7e6a4fa76c21e146a5ce7434ede",
+      "mode": "100644",
+      "bytes": 1211,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/W-role.json",
+      "git_blob": "a3de44240acc6514cbbf8288af07a588a522c0d3",
+      "mode": "100644",
+      "bytes": 1174,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T1/W-scramble.json",
+      "git_blob": "e64a57b942816b35a612995f0b341a35d920f5d7",
+      "mode": "100644",
+      "bytes": 1243,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/E0.json",
+      "git_blob": "92f673d046aabc1412eb5b56d8f8ae0698c7dcc5",
+      "mode": "100644",
+      "bytes": 1233,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/E1.json",
+      "git_blob": "2720021321b4919ffeef76057bb8bcb24e5162ec",
+      "mode": "100644",
+      "bytes": 1233,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/E2.json",
+      "git_blob": "6701cce56f6144eb4b11151972f7e47ed575ccd8",
+      "mode": "100644",
+      "bytes": 1232,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/E3.json",
+      "git_blob": "c9cbec2dfe860ac0e4d36c4d280e47e9564b151c",
+      "mode": "100644",
+      "bytes": 1237,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/E4.json",
+      "git_blob": "41cfa66642eca05e42eb3acfb1b361acafff9448",
+      "mode": "100644",
+      "bytes": 1234,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/W-alg.json",
+      "git_blob": "4e3a4a4ba1a4209fcdb0603f1f9294ba679cdcdc",
+      "mode": "100644",
+      "bytes": 1233,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/W-freq.json",
+      "git_blob": "581d65858b5643df09e489a1f0f5baf85631a209",
+      "mode": "100644",
+      "bytes": 1248,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/W-role.json",
+      "git_blob": "869349e39c444f0b67447fcc63369f2165742c58",
+      "mode": "100644",
+      "bytes": 1171,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/T2/W-scramble.json",
+      "git_blob": "c03dc2d456ca6939f6b8fa754d30e230a50cede2",
+      "mode": "100644",
+      "bytes": 1242,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/E0.json",
+      "git_blob": "d41d30069fd4b2a7f8823934cfc04383032a8a3b",
+      "mode": "100644",
+      "bytes": 1221,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/E1.json",
+      "git_blob": "107a02dfcdcd2e757c4455c357d84db2a9a67f27",
+      "mode": "100644",
+      "bytes": 1221,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/E2.json",
+      "git_blob": "2d3694150ea86987f1b87f6be34d1936578df99f",
+      "mode": "100644",
+      "bytes": 1241,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/E3.json",
+      "git_blob": "9680cd2447f0a9673b5326edcabd37d598990e3d",
+      "mode": "100644",
+      "bytes": 1216,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/E4.json",
+      "git_blob": "17369cb4880cdf6ad6448a106d103c7a955735cf",
+      "mode": "100644",
+      "bytes": 1214,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/W-alg.json",
+      "git_blob": "60155302ca1fc494a6827534882753cfbc367538",
+      "mode": "100644",
+      "bytes": 1212,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/W-freq.json",
+      "git_blob": "985bc5456e1bfe08bbc2bb6ea09b32a97cb746d4",
+      "mode": "100644",
+      "bytes": 1231,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/W-role.json",
+      "git_blob": "0e6725ce39443d64945e06745b686a7381ac4384",
+      "mode": "100644",
+      "bytes": 1152,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/compiler/dev/W-scramble.json",
+      "git_blob": "0e21355cbdb387392d8851fdba6de88713b13593",
+      "mode": "100644",
+      "bytes": 1220,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/clock_pizza.json",
+      "git_blob": "69eb984f419d6fa44eb8f9a4a32e1f4ba13b8a5e",
+      "mode": "100644",
+      "bytes": 20744,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/logit_fvu_T0.json",
+      "git_blob": "833f8310d90a6d7f2048417267e31af61dfb78c0",
+      "mode": "100644",
+      "bytes": 14921,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/planted_calibration_T0.json",
+      "git_blob": "6c7fce8870f20b678ddd22541e62914266f6d8bc",
+      "mode": "100644",
+      "bytes": 582,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/random_init_T0.json",
+      "git_blob": "8d7ddae96971bb72156aba4d713719deb12add79",
+      "mode": "100644",
+      "bytes": 3430,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/trajectory_T0.json",
+      "git_blob": "8c8093f83cdac43c446e839095d154ade3fd3c7a",
+      "mode": "100644",
+      "bytes": 235077,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/trajectory_T0_round1_historical.json",
+      "git_blob": "eb8f5ca62884f99d6ec68477d090e50668c15097",
+      "mode": "100644",
+      "bytes": 6439,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/trajectory_T0_superseded.json",
+      "git_blob": "0f65f090e98020a414085cc26c4ef282d8918d66",
+      "mode": "100644",
+      "bytes": 6337,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/controls/wrong_targets_T0.json",
+      "git_blob": "8cc1c975e80a8ced9997562f3aba9dfc3bae1f9e",
+      "mode": "100644",
+      "bytes": 4032,
+      "coverage": "metric or statistical reconstruction, scope in numerical and statistical reviews"
+    },
+    {
+      "path": "results/diagnoses/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "f0a7f3cd3ad0aefc1b385d3ff9d05fbdce8e39f5",
+      "mode": "100644",
+      "bytes": 2916,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/environment.json",
+      "git_blob": "d7f75f088b470774ba43e49de82712c245c318f4",
+      "mode": "100644",
+      "bytes": 494,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/explanations/T-new/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E1/spec.json",
+      "git_blob": "666bf3e08c4796dded2f531ec4f9a2fb6c61830a",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E2/EXPLANATION.md",
+      "git_blob": "2604034187827fb666bd97e8723a6af5e3ae34f9",
+      "mode": "100644",
+      "bytes": 1806,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E2/length.json",
+      "git_blob": "a81d42748e506a7c88ecb26e59a1a2479d582823",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E2/spec.json",
+      "git_blob": "1751573d70eb719be20ba664852e6792a711475c",
+      "mode": "100644",
+      "bytes": 209,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "83aac2e727c0e7c9634eca3dcf9daa3ff2587583",
+      "mode": "100644",
+      "bytes": 2165,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-code/length.json",
+      "git_blob": "529e9face2856e0ff21a551c4742cd67b3eca7f3",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-code/spec.json",
+      "git_blob": "631c03c405ba704d21dd0d09c0b80d1a5a5c9436",
+      "mode": "100644",
+      "bytes": 2772,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "a27b1435a8a477536536e864152fbe75652505e7",
+      "mode": "100644",
+      "bytes": 1603,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-math/length.json",
+      "git_blob": "f75a8e246dcc60bd2c8601aba5cdd36ba169f17d",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3-fmt-math/spec.json",
+      "git_blob": "0492d7ea6b05ac1f45b75a7009166952c9aa0a7a",
+      "mode": "100644",
+      "bytes": 2772,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3/EXPLANATION.md",
+      "git_blob": "137ac00925abe0fb08c04185d814b34e18477e94",
+      "mode": "100644",
+      "bytes": 3679,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3/length.json",
+      "git_blob": "7c2aa439ddc1d84f21e8a002ffee282864761044",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E3/spec.json",
+      "git_blob": "d6070340b17bed01b93376b298c0a64e617fc860",
+      "mode": "100644",
+      "bytes": 2752,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E4/EXPLANATION.md",
+      "git_blob": "51c34e794b20f0e62686f116f1235daf3fb9cbe2",
+      "mode": "100644",
+      "bytes": 4642,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E4/length.json",
+      "git_blob": "5c3afd25b2bbf40c22c591cb5cb6f3b0b5bec955",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E4/neurons.csv",
+      "git_blob": "db258e8c6e6d4e0a319311d79a321ac62fd0cd8a",
+      "mode": "100644",
+      "bytes": 47206,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/E4/spec.json",
+      "git_blob": "ace58184e1f44cceaea02882c709f2f6bc7580a6",
+      "mode": "100644",
+      "bytes": 281765,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-alg/EXPLANATION.md",
+      "git_blob": "61a1382b53d8fd6067421b3ac1ca1c68fb9ba9ce",
+      "mode": "100644",
+      "bytes": 2224,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-alg/length.json",
+      "git_blob": "9c5ccd3fe914f754d4801c2404ba3d2460e33752",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-alg/spec.json",
+      "git_blob": "bc0563210aed71e7475a4ab6a6ebf0077db63a04",
+      "mode": "100644",
+      "bytes": 835,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-freq/EXPLANATION.md",
+      "git_blob": "322495b3479d660fc1c16b41f9c24b0d163329e4",
+      "mode": "100644",
+      "bytes": 3679,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-freq/length.json",
+      "git_blob": "1ec2001667f593e8c246109eba2a8823e1ee81be",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-freq/spec.json",
+      "git_blob": "37dfda0f65c1713accffa479833624bd4467f6a0",
+      "mode": "100644",
+      "bytes": 2756,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-role/EXPLANATION.md",
+      "git_blob": "a7aa6e84f294c8daf151a35d67459ccf8a21825f",
+      "mode": "100644",
+      "bytes": 3728,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-role/length.json",
+      "git_blob": "e38f9e0eb54e8cac513ba253bf44c93423467029",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-role/spec.json",
+      "git_blob": "3f17c753891e5265a896f8bc94ed047166724de9",
+      "mode": "100644",
+      "bytes": 2751,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-scramble/EXPLANATION.md",
+      "git_blob": "51c34e794b20f0e62686f116f1235daf3fb9cbe2",
+      "mode": "100644",
+      "bytes": 4642,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-scramble/length.json",
+      "git_blob": "bacf01a7f5e9a830f27b5c3e12d21918006ac40f",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-scramble/neurons.csv",
+      "git_blob": "f9195558198c9facfecefe604a603c354f5ff7cd",
+      "mode": "100644",
+      "bytes": 47458,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/W-scramble/spec.json",
+      "git_blob": "c827bb1f6b1ed2cc9db053a7680e178c9a7c0d5e",
+      "mode": "100644",
+      "bytes": 281386,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-new/analysis.json",
+      "git_blob": "ad5f9b7faa3d93294696e3270c11ac3ec75104c0",
+      "mode": "100644",
+      "bytes": 281787,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E-paper/EXPLANATION.md",
+      "git_blob": "6ccbccf21641764e9cde1aee629995139690cb47",
+      "mode": "100644",
+      "bytes": 3159,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E-paper/length.json",
+      "git_blob": "97ffb49c809c59ed8f6bc2bf852a82891c62ad26",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E-paper/spec.json",
+      "git_blob": "007032ada3673f55505d3e918e8d014344437c3d",
+      "mode": "100644",
+      "bytes": 943,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E1/spec.json",
+      "git_blob": "e5d5a77806eaff85916b9c2464390ee7a8bb0fd6",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E2/EXPLANATION.md",
+      "git_blob": "c7138330a56f6e0323a2b3be63732776c7f36d4a",
+      "mode": "100644",
+      "bytes": 1810,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E2/length.json",
+      "git_blob": "11d77873ce631600f87e465f27b8567abd13eb89",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E2/spec.json",
+      "git_blob": "71a1e945edfca2a0bc72b3c510ec4492954534c8",
+      "mode": "100644",
+      "bytes": 226,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "04fbc08586a917da70943bdada565013e84ccfa3",
+      "mode": "100644",
+      "bytes": 2201,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-code/length.json",
+      "git_blob": "2aa57f735a373b651ac7e347edf04cb9dbea3877",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-code/spec.json",
+      "git_blob": "0ed6dccee660ff3f3f99caf0b4ff0e48be157058",
+      "mode": "100644",
+      "bytes": 3122,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "e95f77eac8e1a7b7394a77d7f730c6b7f86425f2",
+      "mode": "100644",
+      "bytes": 1678,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-math/length.json",
+      "git_blob": "2e997d83be5f20d1fd1a06acd0d42e96cbc1ad4e",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3-fmt-math/spec.json",
+      "git_blob": "b0d3c014e4e673d57b30e00598b15f50eaccbe51",
+      "mode": "100644",
+      "bytes": 3122,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3/EXPLANATION.md",
+      "git_blob": "ab9b42da24690a88da73b99ff6093c4c4209f0ce",
+      "mode": "100644",
+      "bytes": 3775,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3/length.json",
+      "git_blob": "19995dd9a7e1e9de86ab00db5a264765bf3b8f77",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E3/spec.json",
+      "git_blob": "c0084534eb9780a9d72feafb81ab2632313a77e2",
+      "mode": "100644",
+      "bytes": 3102,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E4/EXPLANATION.md",
+      "git_blob": "5415a3dd70c21e735d1e050fccb67ed3ecfb6b5e",
+      "mode": "100644",
+      "bytes": 4787,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E4/length.json",
+      "git_blob": "f02b34942383960a99737eaf7936f3d7a8b8403d",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E4/neurons.csv",
+      "git_blob": "57a568da1a9abb658bacf43efe7182f35ca43330",
+      "mode": "100644",
+      "bytes": 47011,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/E4/spec.json",
+      "git_blob": "a8b0db3e4747d4c9a7994f3872ce5da3e74f03c9",
+      "mode": "100644",
+      "bytes": 282222,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-alg/EXPLANATION.md",
+      "git_blob": "3ac1198b971876e05d2802e826f8c28d1fe9a9c7",
+      "mode": "100644",
+      "bytes": 2262,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-alg/length.json",
+      "git_blob": "9f4a227e0389cfff5d0484847dcc63d37a13ae2f",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-alg/spec.json",
+      "git_blob": "28d021dac1142d79a21d28a5691b15352c2411b2",
+      "mode": "100644",
+      "bytes": 924,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-freq/EXPLANATION.md",
+      "git_blob": "12117a49d569b73a7e6404e547352221ac736f70",
+      "mode": "100644",
+      "bytes": 3769,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-freq/length.json",
+      "git_blob": "4db9412414f51f6c0a166d31466e88626e234295",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-freq/spec.json",
+      "git_blob": "e354b84e0dbb44a91b435c4e7058ea3f037eb9f2",
+      "mode": "100644",
+      "bytes": 3099,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-role/EXPLANATION.md",
+      "git_blob": "46e1efb48e08de9b1e087bcb87b0f81f66c33233",
+      "mode": "100644",
+      "bytes": 3828,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-role/length.json",
+      "git_blob": "589e24025c3c096644432b9d59a0bacfc0bca24b",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-role/spec.json",
+      "git_blob": "1ef65f7a6f698d98c79650de006396adbc21d36c",
+      "mode": "100644",
+      "bytes": 3101,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-scramble/EXPLANATION.md",
+      "git_blob": "5415a3dd70c21e735d1e050fccb67ed3ecfb6b5e",
+      "mode": "100644",
+      "bytes": 4787,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-scramble/length.json",
+      "git_blob": "a85be71a9ffa9733eb5c4c8a82e11cc93bc40d44",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-scramble/neurons.csv",
+      "git_blob": "b25fa65e11530abacb4e95c9397b5401433ab6b2",
+      "mode": "100644",
+      "bytes": 47433,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/W-scramble/spec.json",
+      "git_blob": "fed270c6c12e7ab4362e6cfbae9591cee851ffc8",
+      "mode": "100644",
+      "bytes": 282024,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T-paper/analysis.json",
+      "git_blob": "e3e123a03ccae14f021680d3d42b40c68eee8a36",
+      "mode": "100644",
+      "bytes": 282247,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E1/spec.json",
+      "git_blob": "e5d5a77806eaff85916b9c2464390ee7a8bb0fd6",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E2/EXPLANATION.md",
+      "git_blob": "075fbd17c821b90f4edecb343fea23bcb07ec186",
+      "mode": "100644",
+      "bytes": 1808,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E2/length.json",
+      "git_blob": "f5f2b239b9347c894b504b4f217952713fff1d3a",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E2/spec.json",
+      "git_blob": "08e3d2fa8dc1c02b870de5d316088c32f292edec",
+      "mode": "100644",
+      "bytes": 222,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "ef6c138527ac3d7e2d84ee2c210cc6e1c4bb147e",
+      "mode": "100644",
+      "bytes": 2303,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-code/length.json",
+      "git_blob": "0c39070dd619f85e173f4a597f41cfc1f35a02b0",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-code/spec.json",
+      "git_blob": "b45116b8a13a5bf8e433f0c9b3829bdbd4fc1172",
+      "mode": "100644",
+      "bytes": 3118,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "591ce1038447c8cc0d116651b48dd3c277890391",
+      "mode": "100644",
+      "bytes": 1670,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-math/length.json",
+      "git_blob": "094bca5f53f1f99186a581a0847b7f1586d600a9",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3-fmt-math/spec.json",
+      "git_blob": "163ff7a71e3a62f23ffe15aa78dc27bb94560a55",
+      "mode": "100644",
+      "bytes": 3118,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3/EXPLANATION.md",
+      "git_blob": "7459e28a9a3f2c542eb516d63051ae62cae186c4",
+      "mode": "100644",
+      "bytes": 3756,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3/length.json",
+      "git_blob": "bfc9c77e0d371b2c7cf3d37dd1733d1def3e3e09",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E3/spec.json",
+      "git_blob": "98004a8123f0154dc2e16152289677805e67f59e",
+      "mode": "100644",
+      "bytes": 3098,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E4/EXPLANATION.md",
+      "git_blob": "8cdd46b2e42ed08cb22f5546bcb502cfea7524ae",
+      "mode": "100644",
+      "bytes": 4762,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E4/length.json",
+      "git_blob": "202c1a252633309655944b30720bc07807f039b0",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E4/neurons.csv",
+      "git_blob": "2aa410122315b848f5861118b88066950df2b588",
+      "mode": "100644",
+      "bytes": 46637,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/E4/spec.json",
+      "git_blob": "e4072b7f1048e677962957ea4c00b79fb8e60444",
+      "mode": "100644",
+      "bytes": 281736,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-alg/EXPLANATION.md",
+      "git_blob": "67f9b52cdb6f7ee3f381584ee86c7c1c5fe338ea",
+      "mode": "100644",
+      "bytes": 2257,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-alg/length.json",
+      "git_blob": "684b8e0447ca99bba10ec8e7e9d284b007df9c51",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-alg/spec.json",
+      "git_blob": "2f5d7d34268655b807bab73cf5e341bcc675f939",
+      "mode": "100644",
+      "bytes": 916,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-freq/EXPLANATION.md",
+      "git_blob": "342363577aab1663760be8503ec3b508c32b036b",
+      "mode": "100644",
+      "bytes": 3768,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-freq/length.json",
+      "git_blob": "a117df63b690e6c7b9679591863410b9d3da36db",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-freq/spec.json",
+      "git_blob": "f3e728aed9a0a606854140e11ff21a6507a59b49",
+      "mode": "100644",
+      "bytes": 3116,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-role/EXPLANATION.md",
+      "git_blob": "1c27ebcc53a20daffb7d09e0c976254ceb1eaf94",
+      "mode": "100644",
+      "bytes": 3822,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-role/length.json",
+      "git_blob": "1b6cb6e0e09795aa246c71d1c92f4b5dbd56b912",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-role/spec.json",
+      "git_blob": "5275db7b6db99722be93af9b274fbc900775242d",
+      "mode": "100644",
+      "bytes": 3112,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-scramble/EXPLANATION.md",
+      "git_blob": "8cdd46b2e42ed08cb22f5546bcb502cfea7524ae",
+      "mode": "100644",
+      "bytes": 4762,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-scramble/length.json",
+      "git_blob": "647a9ce1e4abb620eb5d9902f7cf0179f33db4f7",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-scramble/neurons.csv",
+      "git_blob": "85e84cb052279779877600e37e7797a430f2f71d",
+      "mode": "100644",
+      "bytes": 46898,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/W-scramble/spec.json",
+      "git_blob": "30bc046e186c3aced58c30b9d7c1a8f1691f829e",
+      "mode": "100644",
+      "bytes": 281371,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T0/analysis.json",
+      "git_blob": "2b3b4a4e20d773af53cd226d924ed7e8e920a7f4",
+      "mode": "100644",
+      "bytes": 281753,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E1/spec.json",
+      "git_blob": "0b8d0e7417cc29140fee9304b99f8443972798a6",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E2/EXPLANATION.md",
+      "git_blob": "a661aa5b7596db513843c7161837a832a5deb7fb",
+      "mode": "100644",
+      "bytes": 1802,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E2/length.json",
+      "git_blob": "f7bdec9c20061b4218742b6a16afb5aba55dc908",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E2/spec.json",
+      "git_blob": "de3fdbc16b4af59ac16183ce52dbe3bf0b120c62",
+      "mode": "100644",
+      "bytes": 194,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "c5591c9cb60dc974bc9889c6501137fd6637e4f9",
+      "mode": "100644",
+      "bytes": 1911,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-code/length.json",
+      "git_blob": "45ba7bb9f95571570740e85a5501012fbb5bdc08",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-code/spec.json",
+      "git_blob": "ae8320d674b89d9864dff157be6f0f1e6ae22448",
+      "mode": "100644",
+      "bytes": 2421,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "bd1b60b0ec4bf82ff7b0e4c99ce030c3ee9bde5a",
+      "mode": "100644",
+      "bytes": 1528,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-math/length.json",
+      "git_blob": "2901f150652da2ddaa35319ec53c9027a320a384",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3-fmt-math/spec.json",
+      "git_blob": "4dd07e74d575184e5ae14cf1a0a708ba05df92fc",
+      "mode": "100644",
+      "bytes": 2421,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3/EXPLANATION.md",
+      "git_blob": "7f88bf783fecc4436900754d43dac6e61ca5d77d",
+      "mode": "100644",
+      "bytes": 3580,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3/length.json",
+      "git_blob": "04f0c86cac2cf3e3a8cd06389c61741e0ea6feab",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E3/spec.json",
+      "git_blob": "1b96d3f5d440857fce2cfa013cfbb7c7fe9d1e9d",
+      "mode": "100644",
+      "bytes": 2401,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E4/EXPLANATION.md",
+      "git_blob": "7e9eba50d52cdb0e9f887ef7c9671728a1635501",
+      "mode": "100644",
+      "bytes": 4493,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E4/length.json",
+      "git_blob": "2884930cb54f839539991a246b0198958225ccc3",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E4/neurons.csv",
+      "git_blob": "267e15b78205a8eabc41a105477562f08ccbe623",
+      "mode": "100644",
+      "bytes": 45382,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/E4/spec.json",
+      "git_blob": "e8c756a1541af6fc8288de518ebb858098463c18",
+      "mode": "100644",
+      "bytes": 279686,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-alg/EXPLANATION.md",
+      "git_blob": "167b5b507acafac001e8d9fdce57519f6a03e19d",
+      "mode": "100644",
+      "bytes": 2185,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-alg/length.json",
+      "git_blob": "b0d36090ada4da632dfb0d545709913eb0836174",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-alg/spec.json",
+      "git_blob": "99b45d465455462d0a9b2e0888df53d15b7bbf19",
+      "mode": "100644",
+      "bytes": 746,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-freq/EXPLANATION.md",
+      "git_blob": "5bd15f0e6513a36a51f58944249aec9d668efede",
+      "mode": "100644",
+      "bytes": 3580,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-freq/length.json",
+      "git_blob": "04f0c86cac2cf3e3a8cd06389c61741e0ea6feab",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-freq/spec.json",
+      "git_blob": "1aa28a3ad708a10a056a33869c9b392eede80194",
+      "mode": "100644",
+      "bytes": 2405,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-role/EXPLANATION.md",
+      "git_blob": "7fc4d54ca3de493d7edac3f35cf56058275a0c3a",
+      "mode": "100644",
+      "bytes": 3630,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-role/length.json",
+      "git_blob": "eff101d8ef085db8fb577db31d8ffd106309d07e",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-role/spec.json",
+      "git_blob": "f665185dc42042c52269a0befc7714c9b590c436",
+      "mode": "100644",
+      "bytes": 2405,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-scramble/EXPLANATION.md",
+      "git_blob": "7e9eba50d52cdb0e9f887ef7c9671728a1635501",
+      "mode": "100644",
+      "bytes": 4493,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-scramble/length.json",
+      "git_blob": "3d509fcb4190aa85374496de61cf9a86fe06c767",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-scramble/neurons.csv",
+      "git_blob": "2b68d6e172e48d4d08b2f2b640edb1807f661582",
+      "mode": "100644",
+      "bytes": 46033,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/W-scramble/spec.json",
+      "git_blob": "ce6d68162e3837008ff11899f7618caee8070bf8",
+      "mode": "100644",
+      "bytes": 279483,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T1/analysis.json",
+      "git_blob": "8c76c525c765598f715d2f7342e5a00487011b5d",
+      "mode": "100644",
+      "bytes": 279703,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E1/spec.json",
+      "git_blob": "cd5afa3a5b5a3cebc5a6cfc62271784d36bbd539",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E2/EXPLANATION.md",
+      "git_blob": "3de19042bb5a3d15fa12f484acc496f9c3c9937e",
+      "mode": "100644",
+      "bytes": 1814,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E2/length.json",
+      "git_blob": "da3cc635805e6c9a1bcca8c9d75e7aafa3d9135c",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E2/spec.json",
+      "git_blob": "dcf720efbc3047eede8c60011e0b3aa93440a24c",
+      "mode": "100644",
+      "bytes": 241,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "d91f27236fb747a028ab19a20f3203b492b0a0dd",
+      "mode": "100644",
+      "bytes": 2352,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-code/length.json",
+      "git_blob": "e8e2313786fbe80976d1692a56c31cae93ebdbf7",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-code/spec.json",
+      "git_blob": "a530c37724aac4c503e55565474f7b4860ea6165",
+      "mode": "100644",
+      "bytes": 3477,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "ebbe6e6c4917edb47c2823e34074fd90f120b552",
+      "mode": "100644",
+      "bytes": 1760,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-math/length.json",
+      "git_blob": "804b13e817d02cb1dc789fdd4253d0f2fbfc30ab",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3-fmt-math/spec.json",
+      "git_blob": "48298561937e2a398d592a844286b00ad5254ce1",
+      "mode": "100644",
+      "bytes": 3477,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3/EXPLANATION.md",
+      "git_blob": "70da9171c1912860c2a8f85104ca667769614d2c",
+      "mode": "100644",
+      "bytes": 3870,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3/length.json",
+      "git_blob": "31f8ebe525b5a836f2eb6fb3ad29e3f50696f5ad",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E3/spec.json",
+      "git_blob": "a0dec0c9b2f9e1d06c264ed087d373c7102e8d4e",
+      "mode": "100644",
+      "bytes": 3457,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E4/EXPLANATION.md",
+      "git_blob": "3a9cbea54845c07c8bf580880526c6e7b6f1daa9",
+      "mode": "100644",
+      "bytes": 4926,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E4/length.json",
+      "git_blob": "8d9b4959b1171f6f6dd6ba48089e2fb39a71ed5d",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E4/neurons.csv",
+      "git_blob": "e9a1578f849ae54df0ddcab90216a812f9597e54",
+      "mode": "100644",
+      "bytes": 46956,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/E4/spec.json",
+      "git_blob": "cc108cea74784333a18824326ddef62e9218cdb2",
+      "mode": "100644",
+      "bytes": 282821,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-alg/EXPLANATION.md",
+      "git_blob": "ae6cff8d923cb9a6cdd5e23898e38d7d8380b8bd",
+      "mode": "100644",
+      "bytes": 2303,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-alg/length.json",
+      "git_blob": "e270d56702c0f6e9099891980efc29b65743e6f7",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-alg/spec.json",
+      "git_blob": "9f806056220156b38498fb08e483b50b7a91c2c8",
+      "mode": "100644",
+      "bytes": 1007,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-freq/EXPLANATION.md",
+      "git_blob": "ebe1a70860c911f093b9037dce3eb07c4ed7328c",
+      "mode": "100644",
+      "bytes": 3852,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-freq/length.json",
+      "git_blob": "dded0bd341461bbe1d5c850cecfd35686a1754e8",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-freq/spec.json",
+      "git_blob": "ab24d4bc8f5fade0349e43fd6214cc1c26462a4a",
+      "mode": "100644",
+      "bytes": 3440,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-role/EXPLANATION.md",
+      "git_blob": "0baed12de3c7d68b5ca9c967c34d3afd13fcd548",
+      "mode": "100644",
+      "bytes": 3932,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-role/length.json",
+      "git_blob": "f1225776abfe168addb301ae7e19fee90fa3b38c",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-role/spec.json",
+      "git_blob": "bb76f67b7ea6ce166fabb7c31dcc764b96f9d5f6",
+      "mode": "100644",
+      "bytes": 3461,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-scramble/EXPLANATION.md",
+      "git_blob": "3a9cbea54845c07c8bf580880526c6e7b6f1daa9",
+      "mode": "100644",
+      "bytes": 4926,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-scramble/length.json",
+      "git_blob": "e62095ec78c5171f71717fedefdd0ad6febe1e07",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-scramble/neurons.csv",
+      "git_blob": "22a82120ad023e8a6a37a7ddee95d53f9927ec63",
+      "mode": "100644",
+      "bytes": 47433,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/W-scramble/spec.json",
+      "git_blob": "792dcc410d1a25726b5468e38ac2b95d42e5f021",
+      "mode": "100644",
+      "bytes": 282525,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/T2/analysis.json",
+      "git_blob": "972f6cf9a9aaf0b2da14bd05b00b369426e6b9ff",
+      "mode": "100644",
+      "bytes": 282854,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E0/EXPLANATION.md",
+      "git_blob": "5f16784e380d6299a25cf9bcf0ed818466b11d10",
+      "mode": "100644",
+      "bytes": 279,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E0/length.json",
+      "git_blob": "2ff92d79441b762d29807cb49ad3502b702a8f55",
+      "mode": "100644",
+      "bytes": 55,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E0/spec.json",
+      "git_blob": "708dbb0bd946b151ed00bdb09fd34dc7dec63c9f",
+      "mode": "100644",
+      "bytes": 42,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E1/EXPLANATION.md",
+      "git_blob": "a816a40c4033b6ae69ab360bb2aa4676e52dbe17",
+      "mode": "100644",
+      "bytes": 1573,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E1/length.json",
+      "git_blob": "d94092faaf8cf1a982cbac47bc71e41d8aa70508",
+      "mode": "100644",
+      "bytes": 56,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E1/spec.json",
+      "git_blob": "666bf3e08c4796dded2f531ec4f9a2fb6c61830a",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E2/EXPLANATION.md",
+      "git_blob": "646f67b1ac4c8cdc29d408f5720b342178ffacd7",
+      "mode": "100644",
+      "bytes": 1806,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E2/length.json",
+      "git_blob": "a81d42748e506a7c88ecb26e59a1a2479d582823",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E2/spec.json",
+      "git_blob": "d215257672aad10e5e4e2971f19110e66582762b",
+      "mode": "100644",
+      "bytes": 210,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-code/EXPLANATION.md",
+      "git_blob": "323a15e291e128b5a378141e93a9af2e381a3ee0",
+      "mode": "100644",
+      "bytes": 1947,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-code/length.json",
+      "git_blob": "f75e30a4568de1e0557744451012aad74bc7f133",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-code/spec.json",
+      "git_blob": "f5a0e5b8ea753e5031e8f03af03ddceed640e3c8",
+      "mode": "100644",
+      "bytes": 2774,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-math/EXPLANATION.md",
+      "git_blob": "1c194b265fccec1fcc6d79de4f402d27d5a4683e",
+      "mode": "100644",
+      "bytes": 1604,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-math/length.json",
+      "git_blob": "1dfb120e9e15ca156d0d2c97b6b7679220c67a3e",
+      "mode": "100644",
+      "bytes": 57,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3-fmt-math/spec.json",
+      "git_blob": "754274b6e6d7e3ef5059a5136bea3519703a8916",
+      "mode": "100644",
+      "bytes": 2774,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3/EXPLANATION.md",
+      "git_blob": "c491f9fb89bf4fb9854e3b30d38db170ed142318",
+      "mode": "100644",
+      "bytes": 3669,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3/length.json",
+      "git_blob": "9038ea7e2aa1ddc0bd85ab8923ab5dac42018c50",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E3/spec.json",
+      "git_blob": "afaeeb171278edec8a1ae8d4891eb67aa7239b1c",
+      "mode": "100644",
+      "bytes": 2754,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E4/EXPLANATION.md",
+      "git_blob": "0fb3379a7bcd36ce497e2647b2d3ac9c340312e6",
+      "mode": "100644",
+      "bytes": 4625,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E4/length.json",
+      "git_blob": "2ea419d2d147dbf52abe3e44cf8c841a75a0c459",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E4/neurons.csv",
+      "git_blob": "fb6b5c8d05c40615ae5a90b4d9300f23d2f9aa1c",
+      "mode": "100644",
+      "bytes": 46294,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/E4/spec.json",
+      "git_blob": "5a32bb82fba98175cc53bc30f660ab0fffd876ea",
+      "mode": "100644",
+      "bytes": 281058,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-alg/EXPLANATION.md",
+      "git_blob": "f50f00b411e5cf476222a375d2628d114a3abbeb",
+      "mode": "100644",
+      "bytes": 2220,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-alg/length.json",
+      "git_blob": "a6d3acb87423c71dc575368c069b997f69975c73",
+      "mode": "100644",
+      "bytes": 58,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-alg/spec.json",
+      "git_blob": "0d20f33e4c6342c351a3fe6e368f2b0df1da39b3",
+      "mode": "100644",
+      "bytes": 836,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-freq/EXPLANATION.md",
+      "git_blob": "18240e266a6e48e97348dd7f2759b224d3b67a5f",
+      "mode": "100644",
+      "bytes": 3662,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-freq/length.json",
+      "git_blob": "f683a777a6cef992990d544caa3a42cb3351933f",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-freq/spec.json",
+      "git_blob": "445e6262443b92ac5c6d675d33ab80d058f32549",
+      "mode": "100644",
+      "bytes": 2750,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-role/EXPLANATION.md",
+      "git_blob": "ae6f7b47fb894c9d3be45fb0743727e6ddb593ad",
+      "mode": "100644",
+      "bytes": 3723,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-role/length.json",
+      "git_blob": "e9ecdc69261132165b7d593cf874dfee52b0d8dc",
+      "mode": "100644",
+      "bytes": 59,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-role/spec.json",
+      "git_blob": "278476e138afeabc440ae3221c9de5d4d0f6cce2",
+      "mode": "100644",
+      "bytes": 2758,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-scramble/EXPLANATION.md",
+      "git_blob": "0fb3379a7bcd36ce497e2647b2d3ac9c340312e6",
+      "mode": "100644",
+      "bytes": 4625,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-scramble/length.json",
+      "git_blob": "dbd78445ee39ab1de1001c1848440a5e894ace56",
+      "mode": "100644",
+      "bytes": 62,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-scramble/neurons.csv",
+      "git_blob": "57d2bcbaf98221df6be302342fde488218425801",
+      "mode": "100644",
+      "bytes": 46658,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/W-scramble/spec.json",
+      "git_blob": "6b713aee638c9042dfcd0e748b97bc726b4ddee4",
+      "mode": "100644",
+      "bytes": 280786,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/explanations/dev/analysis.json",
+      "git_blob": "9ec09a7b88739f7e626695a5da98a9d4769996e7",
+      "mode": "100644",
+      "bytes": 281075,
+      "coverage": "explanation consistency checks and numerical replay"
+    },
+    {
+      "path": "results/frequencies_round1.json",
+      "git_blob": "367e07fd627dfe1b0b4fc1e8bca076080342384f",
+      "mode": "100644",
+      "bytes": 22408,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/frequencies_round2.json",
+      "git_blob": "98aabbab8a31dd8332270619a297fbe0cfc9f343",
+      "mode": "100644",
+      "bytes": 61771,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/hypotheses_round1.json",
+      "git_blob": "9315cf5b794ba8249ff839cb0a70e2a1959f377b",
+      "mode": "100644",
+      "bytes": 147183,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/hypotheses_round2.json",
+      "git_blob": "f61b2fecf356412c95401f2dd37dcfb587cae7e1",
+      "mode": "100644",
+      "bytes": 283394,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/isolation/check_20261121T025544.json",
+      "git_blob": "ece471f25621cfaa0732d3ae1b6bc96c8c2333ad",
+      "mode": "100644",
+      "bytes": 338,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/manifests/round1_ablations.jsonl",
+      "git_blob": "2ddb7fd4e4ee0ef4c9e4eb8218cc5f45dfc515e9",
+      "mode": "100644",
+      "bytes": 1958,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round1_controls.jsonl",
+      "git_blob": "3e0ea59685e01054924d5085fb494bda02e29494",
+      "mode": "100644",
+      "bytes": 674,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round1_hyper.jsonl",
+      "git_blob": "c55999506326fbd27ffb1629dfbf9ed6a4332781",
+      "mode": "100644",
+      "bytes": 692,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round1_main.jsonl",
+      "git_blob": "87e7ff5faf80f803cde5c450dbeda1236663bb30",
+      "mode": "100644",
+      "bytes": 508,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round1_seed.jsonl",
+      "git_blob": "4814f416332335a1ed143d92f590b9ba23813a47",
+      "mode": "100644",
+      "bytes": 2087,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round2_ablations.jsonl",
+      "git_blob": "fbf57278bc6d8b76fd34cef425a5e903a96748ca",
+      "mode": "100644",
+      "bytes": 972,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round2_controls.jsonl",
+      "git_blob": "a3d558607b13f28952c1c5ec54be84ee1c7748ab",
+      "mode": "100644",
+      "bytes": 1348,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round2_hyper.jsonl",
+      "git_blob": "fb2df89327bd1584239f062b153a1a1d4a332c16",
+      "mode": "100644",
+      "bytes": 1384,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round2_main.jsonl",
+      "git_blob": "b11975566a5f6f9df3db7fc9a8320473612e541a",
+      "mode": "100644",
+      "bytes": 1016,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/manifests/round2_seed.jsonl",
+      "git_blob": "f15fde685e943a68e1fb6f5f252fc8fec87dd37b",
+      "mode": "100644",
+      "bytes": 4174,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/report_round1.json",
+      "git_blob": "3597021a0200372e3bdb5f746fc885076edbc5d3",
+      "mode": "100644",
+      "bytes": 1058,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/report_round2.json",
+      "git_blob": "cb145d0aba5c355f69894087f4fdfeed4d305428",
+      "mode": "100644",
+      "bytes": 5186,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/runs/ablations__T0__E2__qwen354b-mini__t0.6__s0.json",
+      "git_blob": "1eef60c9589dc4ff5e676ca018f448737225ba1a",
+      "mode": "100644",
+      "bytes": 1618,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E2__qwen359b-mini__t0.6__s0.json",
+      "git_blob": "3e9f0318f139e1ea21f895aceff3348340a9bc6e",
+      "mode": "100644",
+      "bytes": 1653,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "39c7929286049e131115307657306abae1580e30",
+      "mode": "100644",
+      "bytes": 2043,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "aa762d67fe9a8cc00374a44200b9bd57fc2a11c1",
+      "mode": "100644",
+      "bytes": 2007,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-code__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "0ac570fd8587cebaec260a494c280638d5eaa1b5",
+      "mode": "100644",
+      "bytes": 2013,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "03beb098db2384dcd456edc87e6c115ce364782a",
+      "mode": "100644",
+      "bytes": 2005,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "048b4089e1f9216b1d7c2feb2b2e2e6635309303",
+      "mode": "100644",
+      "bytes": 2008,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-fmt-math__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "42eba623c8ebe7900f90c4829f328dc5ad04e081",
+      "mode": "100644",
+      "bytes": 1984,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "fc9bea52d0852ae72c3db34f016e5446d2ecf6f4",
+      "mode": "100644",
+      "bytes": 1991,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "44dd19884e28debbf1fde56a5f2a30c7cb265d0f",
+      "mode": "100644",
+      "bytes": 1991,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "0f5cb4fd8d485a207491db996203404cff16731a",
+      "mode": "100644",
+      "bytes": 2017,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E3__qwen354b-mini__t0.6__s0.json",
+      "git_blob": "8159704bbbab6100d3a9d811523b68c7fe85f7a6",
+      "mode": "100644",
+      "bytes": 1686,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__E4__qwen354b-mini__t0.6__s0.json",
+      "git_blob": "9d2f6a5ecbd5e5ddbd3ad875d6f6819db9437791",
+      "mode": "100644",
+      "bytes": 1693,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/ablations__T0__W-freq__qwen354b-mini__t0.6__s0.json",
+      "git_blob": "6a48b202ccbd17e26a502031226ccf0333784e8d",
+      "mode": "100644",
+      "bytes": 1768,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "c5a99da2ae30591bbdcee47d448a728223f9282b",
+      "mode": "100644",
+      "bytes": 1915,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "f7df413630c93228f105aa27aa441a8ca72df1ba",
+      "mode": "100644",
+      "bytes": 1975,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__E0__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "9f333756caaf02e2bc5e0a951749d1c0b453305a",
+      "mode": "100644",
+      "bytes": 1966,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "10cd1b91a2743f3f15cdaaafdbcf4cc2d780acff",
+      "mode": "100644",
+      "bytes": 1971,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "1e68ea24de0f5d9a4a0d167301987c86ddbd2064",
+      "mode": "100644",
+      "bytes": 1970,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-alg__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "5d9ace10b1087ffa2ecb98e27095cee7100537ea",
+      "mode": "100644",
+      "bytes": 1968,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "1bd0483350b6b12e77309744697a63f3061e427c",
+      "mode": "100644",
+      "bytes": 1933,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "c718d06cd35046f6a1cc431b26d5b0776f40292d",
+      "mode": "100644",
+      "bytes": 1922,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-freq__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "d1f8c3e1657bfd19a7424b4394db6b14a5db0462",
+      "mode": "100644",
+      "bytes": 2022,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "c3622f55b55ac8cbd1cbda5b494db575f41a9222",
+      "mode": "100644",
+      "bytes": 2008,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "e0fd4701206ff81b000d397504bea5e7073eedf1",
+      "mode": "100644",
+      "bytes": 1990,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-role__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "fbdd3e67daba222ff08ee965be0b29ce3877e063",
+      "mode": "100644",
+      "bytes": 2013,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "2182ef8ffa29c8f31fac48f9a2beb795be4d0f01",
+      "mode": "100644",
+      "bytes": 2020,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "1eb061566072b24a4b41d3496a23de160cd98c76",
+      "mode": "100644",
+      "bytes": 1992,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/controls__T0__W-scramble__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "6015b7123e7b84747b5a0b5a122a3de9c5a86d02",
+      "mode": "100644",
+      "bytes": 2011,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E0__claudehaiku55-claudecode__tdef__s12.json",
+      "git_blob": "408de1ebdfcd02b0692bf6ad3fa845a31c76c8a1",
+      "mode": "100644",
+      "bytes": 2081,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E1__claudehaiku55-claudecode__tdef__s12.json",
+      "git_blob": "c61acbae083858fd55c13609afcf172b58e377d0",
+      "mode": "100644",
+      "bytes": 1912,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E2__claudehaiku55-claudecode__tdef__s12.json",
+      "git_blob": "4fb70394ad247bc8806ae163eae83d00e1ff4934",
+      "mode": "100644",
+      "bytes": 1982,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__claudehaiku55-claudecode__tdef__s12.json",
+      "git_blob": "8275ed7cc219e3a705b8754c8338051f9979e0b1",
+      "mode": "100644",
+      "bytes": 1960,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b-mini__t0.6__s6.json",
+      "git_blob": "930321295acf0bd8d8b901c086a999ad23d66694",
+      "mode": "100644",
+      "bytes": 1604,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b-mini__t0.6__s7.json",
+      "git_blob": "cd015f39a6ef07f4eb14be285dae4db3d5afe1c0",
+      "mode": "100644",
+      "bytes": 1895,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b__t0.6__s2.json",
+      "git_blob": "13613c861499296877dc6770435ac91b5850a445",
+      "mode": "100644",
+      "bytes": 1553,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b__t0.6__s3.json",
+      "git_blob": "18ec79d8d21a3862a9a91676d98e8992ef398ea2",
+      "mode": "100644",
+      "bytes": 1871,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b__t0.6__s4.json",
+      "git_blob": "66f818bb3ef5c57553fd4a8cce7908c707fe2162",
+      "mode": "100644",
+      "bytes": 1777,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E3__qwen3635ba3b__t0.6__s5.json",
+      "git_blob": "434f439312f54ed8ca15d0d3353d97dc9a4964f5",
+      "mode": "100644",
+      "bytes": 1577,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E4__claudehaiku55-claudecode__tdef__s11.json",
+      "git_blob": "c419026432adc2f1cf55ca7dacfb914f7406a325",
+      "mode": "100644",
+      "bytes": 1949,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E4__qwen354b-mini__t0.6__s10.json",
+      "git_blob": "f780ef1a46c303fb11c57d77dbe8b592b58af003",
+      "mode": "100644",
+      "bytes": 1605,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E4__qwen359b-mini__t0.6__s9.json",
+      "git_blob": "3f6a0dfcdb22aa31887eb4bbc63fc18528ef921c",
+      "mode": "100644",
+      "bytes": 1894,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__E4__qwen3635ba3b-mini__t0.6__s8.json",
+      "git_blob": "46f04671f0838263290645cb7a8399b6c5cde664",
+      "mode": "100644",
+      "bytes": 1892,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/dev__dev__W-freq__claudehaiku55-claudecode__tdef__s12.json",
+      "git_blob": "90a7ddd40e56d33210b265c53fcc2e758cc71d26",
+      "mode": "100644",
+      "bytes": 1946,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "46a89c17d48cacd41a61a7acba123075b80fcb8c",
+      "mode": "100644",
+      "bytes": 2007,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "e6fea6453edc002b2a673f97bec3ecbf9af87400",
+      "mode": "100644",
+      "bytes": 1984,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-high__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "97f9018f9c636e7f29dfff74965639d64258437b",
+      "mode": "100644",
+      "bytes": 1981,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "2d0879b045f962ac8429b39f4e43b09fba472060",
+      "mode": "100644",
+      "bytes": 2001,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "387af2b53601fa8388aaa69d59a8cc200af5bedb",
+      "mode": "100644",
+      "bytes": 2006,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__E3-effort-low__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "5eb7a37db4a9d87e2fc61901dfe645236829cc4e",
+      "mode": "100644",
+      "bytes": 2009,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "7654ded302347c49f22010b0fa46166c65b2c143",
+      "mode": "100644",
+      "bytes": 2015,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "759a05e2107f048766b601ee7fde61b489fc9bd3",
+      "mode": "100644",
+      "bytes": 2009,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-high__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "b869c7583415d7bcf1612308a3b651c3a71e4de7",
+      "mode": "100644",
+      "bytes": 2005,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "0e37595bc960958af31cbfb34bd92cad38b11bb6",
+      "mode": "100644",
+      "bytes": 2025,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "3314ce696ef5bc9f8685b0edacc81cb5ca081e6d",
+      "mode": "100644",
+      "bytes": 1942,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/hyper__T0__W-freq-effort-low__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "17fee943e16ec4f228a2a64203e40d643ee589c6",
+      "mode": "100644",
+      "bytes": 2000,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E1__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "fad19ebd2184e2c9de1e9772d48181cd72614fed",
+      "mode": "100644",
+      "bytes": 1943,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E1__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "234e64eac1389deff6b47d162350bbdedc20bf0d",
+      "mode": "100644",
+      "bytes": 1938,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E1__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "41356122d1ae029453c9c8605c0a03de3a938f5b",
+      "mode": "100644",
+      "bytes": 1940,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E2__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "9a5f235c0f79d0e75e60c346b8d92575dac53f27",
+      "mode": "100644",
+      "bytes": 1955,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E2__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "8ab448abe5c48027f436100b13bad13230b5c731",
+      "mode": "100644",
+      "bytes": 1958,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E2__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "d3872f115f6736fa63739f14340d73f5a0a15cab",
+      "mode": "100644",
+      "bytes": 1953,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E3__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "744582227774b62cafeb0bd6fc5d59d3df45702e",
+      "mode": "100644",
+      "bytes": 1988,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E3__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "1d5a1d9d46aa71afe810041d802795c550d007b2",
+      "mode": "100644",
+      "bytes": 1986,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E3__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "532e3c7c68c7a31fa502d8780010b489d119c1f7",
+      "mode": "100644",
+      "bytes": 1957,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E4__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "a79cafeb5ff7fab32094837c707a80b6100d7271",
+      "mode": "100644",
+      "bytes": 1985,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E4__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "4461a29faa2bb6a12cd7ac5059fb8f43d0f331d6",
+      "mode": "100644",
+      "bytes": 1986,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/main__T0__E4__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "98530e0e904070f61a1bacaecf01bc78585b61c8",
+      "mode": "100644",
+      "bytes": 1959,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "2b7d7a886c458b587eaecd06ba09946c8f8ccfd4",
+      "mode": "100644",
+      "bytes": 1989,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "5a2273bf807426bf98f24b22e83a516b58a26e77",
+      "mode": "100644",
+      "bytes": 1989,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E3__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "7a4b6fe81a4d2663c7fbaf2199057db05f8e8a8b",
+      "mode": "100644",
+      "bytes": 2015,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "5a2f142b06e9f9b2f7e5ed90ea3d32026c36dbb4",
+      "mode": "100644",
+      "bytes": 1973,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "a35944093eb86c0036ba69c9524043fd54dc9607",
+      "mode": "100644",
+      "bytes": 2000,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__E4__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "b7d84959d71a3041001ff983eaaf963c1f6b43a3",
+      "mode": "100644",
+      "bytes": 1973,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "e9d67501eed19b0aa2f940b0ad2a966053edd072",
+      "mode": "100644",
+      "bytes": 2044,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "8a9ae10ae0b42e53a39fc47dcf54a93062d3454a",
+      "mode": "100644",
+      "bytes": 1983,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-new__W-freq__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "ce4d738370c3d7e687d1e03a99cb08e973e25cc4",
+      "mode": "100644",
+      "bytes": 2016,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "f6ab186df16ccc452978f480193087ea419bc874",
+      "mode": "100644",
+      "bytes": 2004,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "6afb2ab8943fdf522acb6c9c0a681e2ae4e9c0c0",
+      "mode": "100644",
+      "bytes": 1982,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E-paper__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "3b6c81f264ee9bb4961a31f531a3e6c776eb2f12",
+      "mode": "100644",
+      "bytes": 1986,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "fde33f4233bcdfb440cb96351003afcf98a8cf51",
+      "mode": "100644",
+      "bytes": 2011,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "a898f7197e1fec779435a9c7f1f192adcbc9b7a6",
+      "mode": "100644",
+      "bytes": 1960,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E1__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "d30084a15fb02284cf65b3e73f77a09135c576ab",
+      "mode": "100644",
+      "bytes": 1969,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "5014110b9aefaa0ce1a21c63c2082bc02c10da65",
+      "mode": "100644",
+      "bytes": 1996,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "5bd5713b26ea4e0e53d8c167bd04c7181a3cfa59",
+      "mode": "100644",
+      "bytes": 2002,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E3__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "cd4aa4683154cbb10226e7f0b03629a7d1e1dcfe",
+      "mode": "100644",
+      "bytes": 1994,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "6a5b1824e40076554a3608987d1c07198292b334",
+      "mode": "100644",
+      "bytes": 2022,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "6409dd37b68afff12c97495fde7617411cce2ada",
+      "mode": "100644",
+      "bytes": 1999,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__E4__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "aecb33f92c16c5561cfca555f531fd0bf34f94f9",
+      "mode": "100644",
+      "bytes": 1998,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "3743f7eab5f7d8f3d448b40743660d2592356ce2",
+      "mode": "100644",
+      "bytes": 1929,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "a0ae96f3cd70c43c6335d399ad754bd47c8aba44",
+      "mode": "100644",
+      "bytes": 1960,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T-paper__W-freq__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "c45414f460e2e56a0fe05b2ad5ebb4e35807417c",
+      "mode": "100644",
+      "bytes": 1995,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "6a1d355d07d69b0b6db4f6ce792df39aac73d7ae",
+      "mode": "100644",
+      "bytes": 1981,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "db6a1409df73453811e5c86c59362fe615aeaf7e",
+      "mode": "100644",
+      "bytes": 1987,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E2__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "d615be40bc2ec62152ebf8df7efcb8433092fc2d",
+      "mode": "100644",
+      "bytes": 1947,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "4a7de9b7c2260064a50a2afe77806b23132e4a4d",
+      "mode": "100644",
+      "bytes": 1981,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "4fd5bbc10542e231126afd0deb59cb93cbffaa3b",
+      "mode": "100644",
+      "bytes": 1986,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E3__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "2262cc72d2d10fe324e4e81282a83f97ebb9fcec",
+      "mode": "100644",
+      "bytes": 1983,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "eb5b620c7dc02c412710bc58f267955e0a6ff2a2",
+      "mode": "100644",
+      "bytes": 1985,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "b9bb28759f0b024788a061721128a0e620bb31db",
+      "mode": "100644",
+      "bytes": 1989,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__E4__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "31426e6c484c3b28fe63677cff95879022e67387",
+      "mode": "100644",
+      "bytes": 1985,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "6650e5be472f9469c6c4f3caf88b19026e6ad093",
+      "mode": "100644",
+      "bytes": 1969,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "df4f5674c85f9eb08d13184476f2f4e89d8a34b6",
+      "mode": "100644",
+      "bytes": 1974,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T1__W-freq__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "e2818338a7584e10b10d0d2750c8145f62479422",
+      "mode": "100644",
+      "bytes": 1978,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "7ca27e0be2dc2a0add496d7698fce279a02d22aa",
+      "mode": "100644",
+      "bytes": 1956,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "6c86beb195b1feabd68d6d9221941c7ea0f5791f",
+      "mode": "100644",
+      "bytes": 1953,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E2__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "afc387885a11b4e200ea27cde8c8017c7e0e4185",
+      "mode": "100644",
+      "bytes": 1953,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "ae5d019a6d35fe372df80a07dac695080eb9d00c",
+      "mode": "100644",
+      "bytes": 1961,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "fab6bed2846aa778d0d569fd0b61c5b88ec93c3a",
+      "mode": "100644",
+      "bytes": 1961,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E3__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "8a74c84eb6d3dcb03b70992a370bb864607204d5",
+      "mode": "100644",
+      "bytes": 1961,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "2446b38260f5a53afb78b71850e8ed32db1883c5",
+      "mode": "100644",
+      "bytes": 1986,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "c3bb60a29bb3464a0a32b6b2c24e0046a0c4c7a9",
+      "mode": "100644",
+      "bytes": 1993,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__E4__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "5ad0351c3839f20348a7e76305eed36521633c1a",
+      "mode": "100644",
+      "bytes": 1984,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "4147d0f4cf20b5aab7c7edafc065519cf9816919",
+      "mode": "100644",
+      "bytes": 1982,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s1.json",
+      "git_blob": "81a8a31049bb4b882f1588f636b1544b7206a9dc",
+      "mode": "100644",
+      "bytes": 1952,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs/seed__T2__W-freq__claudehaiku55-claudecode__tdef__s2.json",
+      "git_blob": "47f9445c7e84cc5c802d28ba50e003358d5f3a84",
+      "mode": "100644",
+      "bytes": 1977,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs_infra_failed/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s0.json",
+      "git_blob": "0c9f4368a17f56bd64a85b810728f05aecb6cca9",
+      "mode": "100644",
+      "bytes": 1729,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/runs_infra_failed/ablations__T0__E3-noselftest__claudehaiku55-claudecode__tdef__s0.proxy.log",
+      "git_blob": "78b62dd874c2e006c7d3d858138a5dfcdd0b3a4e",
+      "mode": "100644",
+      "bytes": 1031,
+      "coverage": "run and manifest reconciliation"
+    },
+    {
+      "path": "results/saved_report_inputs.json",
+      "git_blob": "3bd6d9cc145df564286c039da65858fbc8519d98",
+      "mode": "100644",
+      "bytes": 61606,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/scientific-audit/claim_index.jsonl",
+      "git_blob": "ccf7bc9902d9de50db9d3bcea5f4166dd3d12f1d",
+      "mode": "100644",
+      "bytes": 1169795,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/scientific-audit/file_inventory.json",
+      "git_blob": "d6f6ac22baf50e20500f29f3d099fb6023356697",
+      "mode": "100644",
+      "bytes": 69963,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/scientific-audit/reconstruction.json",
+      "git_blob": "16a10f8ec87b37cbf1e063bee1ce92681d4e1c8d",
+      "mode": "100644",
+      "bytes": 56528,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/scientific-audit/sources.json",
+      "git_blob": "47b72d300fc75e863f773ea104c7ef6e4bac86ff",
+      "mode": "100644",
+      "bytes": 45966,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "results/sensitivity/explainer_T0.json",
+      "git_blob": "77733462562d21a2bc53313fa46357b48694b300",
+      "mode": "100644",
+      "bytes": 3974,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/sensitivity/grader_T0_round1.json",
+      "git_blob": "d612f3696387973d5f589b3a3489d9911793b73d",
+      "mode": "100644",
+      "bytes": 24662,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/sensitivity/grader_T0_round2.json",
+      "git_blob": "373701039a147b541762ff0bcb61353a185be8d5",
+      "mode": "100644",
+      "bytes": 64093,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/stage0/llm_tuning.json",
+      "git_blob": "b012deeb2693c913c12c6b991b011403e9eab167",
+      "mode": "100644",
+      "bytes": 4723,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/targets_selection.json",
+      "git_blob": "6829f66edec885e8ae9fba3ad149b6147244715a",
+      "mode": "100644",
+      "bytes": 1118,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "results/training/reproduction_check.json",
+      "git_blob": "646e832b2f5557c1e080c2ef1dfa7b5d8ac8c20e",
+      "mode": "100644",
+      "bytes": 991,
+      "coverage": "inventory only, no separate verification of all claims"
+    },
+    {
+      "path": "sandbox_template/ARCHITECTURE.md",
+      "git_blob": "b6f67187b0d8344a5284644e9973defc44382456",
+      "mode": "100644",
+      "bytes": 1972,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "sandbox_template/TASK.md",
+      "git_blob": "7cd08c67c78c6a8737b998b49ae8556730bfe669",
+      "mode": "100644",
+      "bytes": 2684,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "sandbox_template/build_weights.py",
+      "git_blob": "23881ead0eb8e3aa5b8bb15655bc12a102a618da",
+      "mode": "100644",
+      "bytes": 1231,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "sandbox_template/forward.py",
+      "git_blob": "c32e101b2a7ca2778b7cc467c88ddcd47d0b3f3c",
+      "mode": "100644",
+      "bytes": 2456,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "sandbox_template/selftest.py",
+      "git_blob": "edbdfb00f6aeed5f1c7984eba9aa00bcce546793",
+      "mode": "100644",
+      "bytes": 2352,
+      "coverage": "task and example provenance, archived text retained"
+    },
+    {
+      "path": "scripts/audit3/independent_hs.py",
+      "git_blob": "74735fbd3155dbff45b82fbf8cad5ad06e30def0",
+      "mode": "100644",
+      "bytes": 2772,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit3/independent_hypotheses.py",
+      "git_blob": "a563a351c2710267cdcf136fbd5009ff9f734195",
+      "mode": "100644",
+      "bytes": 7976,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit4/h8_positive_control.py",
+      "git_blob": "78931002b40c6c69b9737e768cb3c407dacc958b",
+      "mode": "100644",
+      "bytes": 6717,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit4/hypotheses.py",
+      "git_blob": "1587e459daf5f83581d0b745de3ac755e350afae",
+      "mode": "100644",
+      "bytes": 17585,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit4/regrade.py",
+      "git_blob": "72ca3f6f0e1267b4d7ba56e519a64301a232c5b3",
+      "mode": "100644",
+      "bytes": 15650,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit5/checks.py",
+      "git_blob": "46d94781d4ae2758501818f735ba1d3299754270",
+      "mode": "100644",
+      "bytes": 12686,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit5/hypotheses_check.py",
+      "git_blob": "7bb06244d3ecf4dbe286d2dc2102592e96f6133a",
+      "mode": "100644",
+      "bytes": 26572,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit5/regrade_independent.py",
+      "git_blob": "205d79e644dd37dd79d160680f9e1c198c1dbffd",
+      "mode": "100644",
+      "bytes": 13835,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit6/regrade_numpy.py",
+      "git_blob": "cec31ed2c89553800446d68485a8cd626bf78353",
+      "mode": "100644",
+      "bytes": 7671,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit6/sweep_labels.py",
+      "git_blob": "9f8b87f011b6d36faa8e7ace935203359cc8eb89",
+      "mode": "100644",
+      "bytes": 6343,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit6/verdicts.py",
+      "git_blob": "14a31a06741d34eb0c4049e1dd9c8e7b1959feaa",
+      "mode": "100644",
+      "bytes": 10177,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit7/build_script_searches.py",
+      "git_blob": "897211b0a4bd237b8c9ec82c0945597d5c6ebf16",
+      "mode": "100644",
+      "bytes": 9603,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit7/clock_pizza_check.py",
+      "git_blob": "e439f2692aef9f7b4e1c3053414e6aaef201b576",
+      "mode": "100644",
+      "bytes": 4134,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit7/regrade.py",
+      "git_blob": "281eb6eec1a1c32a3b431e08874a92201187c719",
+      "mode": "100644",
+      "bytes": 6327,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit7/verdicts.py",
+      "git_blob": "3115b06e38b5c00fd342017b608f311779793bdc",
+      "mode": "100644",
+      "bytes": 16794,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit8/verify.py",
+      "git_blob": "eb269abc286bab54bbe8fc76fa37f6c77176a1e3",
+      "mode": "100644",
+      "bytes": 14403,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit9/verify.py",
+      "git_blob": "8990e3965f8fe012994d80962f4f9878eed4a88b",
+      "mode": "100644",
+      "bytes": 9264,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/audit_sources.py",
+      "git_blob": "bb0cd42b8dbc01702ab8798bef645b834c3dcb8a",
+      "mode": "100644",
+      "bytes": 6372,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "scripts/check_secrets.py",
+      "git_blob": "7762f1cc6801d903cb5c3044a5d8ab90d38ca965",
+      "mode": "100644",
+      "bytes": 2584,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/isolation_check.sh",
+      "git_blob": "14806af70213bff277aee720b77fa64d36971df4",
+      "mode": "100644",
+      "bytes": 2003,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/make_seccomp.py",
+      "git_blob": "5244a398b121cc84c5035b916417f415575abc6d",
+      "mode": "100644",
+      "bytes": 1917,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/run_one.sh",
+      "git_blob": "9d300923d9113e884f091a56d92276e5f6c7afea",
+      "mode": "100644",
+      "bytes": 6981,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/setup_wsl.sh",
+      "git_blob": "2b8b7da2d9bead98c30185071b0a01b8d2703a15",
+      "mode": "100644",
+      "bytes": 1328,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/tune_llm_server.py",
+      "git_blob": "629e7d4d75702aa9eac0efa7a5068139df827182",
+      "mode": "100644",
+      "bytes": 3554,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/verify_audit_retention.py",
+      "git_blob": "04bead2a38a19fd19569c9156448624215d4ddae",
+      "mode": "100644",
+      "bytes": 7342,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "scripts/verify_saved_report.py",
+      "git_blob": "a3adadc14ceada790cc8d3f9648e15f15e1378c7",
+      "mode": "100644",
+      "bytes": 2914,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/__init__.py",
+      "git_blob": "30f16b07c202833683a23550166cfb4bf276f7e2",
+      "mode": "100644",
+      "bytes": 49,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/__init__.py",
+      "git_blob": "a8942da47cc49631b7897539a5839ef1e984ab43",
+      "mode": "100644",
+      "bytes": 107,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/agent_behaviour.py",
+      "git_blob": "0d063872019b8d9922587b62a2c3d9071a8a3592",
+      "mode": "100644",
+      "bytes": 6441,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/agent_examples.py",
+      "git_blob": "e700f328c25a1eaa299a57a9e9cfac9c3f768a3d",
+      "mode": "100644",
+      "bytes": 25755,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/audit_reporting.py",
+      "git_blob": "4db293efda280f62b381a62ff18ff2c55c8168e7",
+      "mode": "100644",
+      "bytes": 11703,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "src/vmi/analysis/audit_statistics.py",
+      "git_blob": "3ef7d973122aeca8e5265768ca3edd7e8fe935e9",
+      "mode": "100644",
+      "bytes": 5881,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/claim_ledger.py",
+      "git_blob": "0016c091eee0206650ed1cd48407c16cc21e403e",
+      "mode": "100644",
+      "bytes": 10758,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "src/vmi/analysis/clock_pizza.py",
+      "git_blob": "c8eb1850d0f6aa62c79c5b6d45bcd94741b2b578",
+      "mode": "100644",
+      "bytes": 9409,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/diagnose.py",
+      "git_blob": "cdfb4c5d0694fcf5b9583ffc8c49d8c5d751c2e3",
+      "mode": "100644",
+      "bytes": 7674,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/environment.py",
+      "git_blob": "26d761d5c427eb9942db9330ed32722c0ecc4507",
+      "mode": "100644",
+      "bytes": 3176,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/examples.py",
+      "git_blob": "25fa66b245523e87383c2f80355c20e15a90b14c",
+      "mode": "100644",
+      "bytes": 9867,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/figures.py",
+      "git_blob": "d62af4432986bc2813e3eeb7581de7378de20df9",
+      "mode": "100644",
+      "bytes": 59612,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/frequencies.py",
+      "git_blob": "4292dde6feabcb38d37120cb73017be448a4b935",
+      "mode": "100644",
+      "bytes": 7202,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/glossary.py",
+      "git_blob": "65660bf79c7735d982d2be7b20b594c17351c11d",
+      "mode": "100644",
+      "bytes": 5159,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/hypotheses.py",
+      "git_blob": "7d97b38198a6df168ca9b258ef6e8b6dd5b1917e",
+      "mode": "100644",
+      "bytes": 18473,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/logit_fit.py",
+      "git_blob": "21c56bfad2a6d615194fed0a29b369ba903ad92d",
+      "mode": "100644",
+      "bytes": 14552,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/predictions.py",
+      "git_blob": "51b26775af094df37bfe828d6a3807d1333d68a4",
+      "mode": "100644",
+      "bytes": 32876,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/report.py",
+      "git_blob": "563584128bd70f2b66e03756d653f09e37ba0422",
+      "mode": "100644",
+      "bytes": 9335,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/scientific_audit.py",
+      "git_blob": "f9447374ee4818ddcca8306fc507d2d842562826",
+      "mode": "100644",
+      "bytes": 12949,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "src/vmi/analysis/site.py",
+      "git_blob": "2b3f473fbe02fd1789ae718b72aab607e015868a",
+      "mode": "100644",
+      "bytes": 5000,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/stats.py",
+      "git_blob": "d9cce28ad21c95160e2a97259cc4bc03d47cdc06",
+      "mode": "100644",
+      "bytes": 13391,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/analysis/tables.py",
+      "git_blob": "c8da4a78a93c1fc50f6908d3406611e6d5d719f0",
+      "mode": "100644",
+      "bytes": 83483,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/config.py",
+      "git_blob": "ddd2ad77ff0f2d29194e5be66a0ea4a4d31fb28c",
+      "mode": "100644",
+      "bytes": 5405,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/explainer/__init__.py",
+      "git_blob": "ba1d61e8c0de002b0fc49636793a4eea94136616",
+      "mode": "100644",
+      "bytes": 119,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/explainer/analysis.py",
+      "git_blob": "2a48db4be25980161b69c309a48d717e7efadf31",
+      "mode": "100644",
+      "bytes": 6784,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/explainer/ladder.py",
+      "git_blob": "8660fa1a932b48c36ab9993eb518f0c02752546b",
+      "mode": "100644",
+      "bytes": 6189,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/explainer/paper.py",
+      "git_blob": "3c25ba7fc3e3b588002af7cb7aaa9019309610b4",
+      "mode": "100644",
+      "bytes": 4289,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/explainer/render.py",
+      "git_blob": "ed4b142c1f197f14e3b715c495adb104c424d489",
+      "mode": "100644",
+      "bytes": 16467,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/grader/__init__.py",
+      "git_blob": "c3641b1e0e6daf6df59c63160abe7730e041a5d5",
+      "mode": "100644",
+      "bytes": 106,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/grader/activations.py",
+      "git_blob": "30c7149d28e555e1f1c50c876b3023a09cf7fed7",
+      "mode": "100644",
+      "bytes": 2597,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/grader/metrics.py",
+      "git_blob": "9112cb89c8bb78c4b044b4691eaf0305d5199a59",
+      "mode": "100644",
+      "bytes": 13041,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/grader/score.py",
+      "git_blob": "bc48cdff144ddc5efc3328bd3f512db3232ce6a1",
+      "mode": "100644",
+      "bytes": 4852,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/manifests.py",
+      "git_blob": "17d8b40cb2cef9d891cc5fdbb709b27ca93e62c7",
+      "mode": "100644",
+      "bytes": 3783,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/nonagent.py",
+      "git_blob": "e70937faad470aca2b25c5605210aca45ed1ae82",
+      "mode": "100644",
+      "bytes": 12861,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/pipeline.py",
+      "git_blob": "f92bef5f2260a2411e3cd0db6491f55338689b58",
+      "mode": "100644",
+      "bytes": 22116,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/publish.py",
+      "git_blob": "18dc99028e5905ef68024ddac8de09569a5e787a",
+      "mode": "100644",
+      "bytes": 11620,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/py.typed",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "bytes": 0,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/reference/__init__.py",
+      "git_blob": "75cb400beb074abed1edcbf46f6fdf3a551bb049",
+      "mode": "100644",
+      "bytes": 114,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/reference/compile.py",
+      "git_blob": "b67599e405a49f8f35356f5635482bdedb669545",
+      "mode": "100644",
+      "bytes": 11572,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/sensitivity.py",
+      "git_blob": "cf97fb2691da7daafb505ee3c57657d2b33b1135",
+      "mode": "100644",
+      "bytes": 13530,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/__init__.py",
+      "git_blob": "c08c1abef50fadaf5f3226f04dbba3ba0015100e",
+      "mode": "100644",
+      "bytes": 109,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/anthropic_proxy.py",
+      "git_blob": "d8716af696476557db00921a6a8727ce2b147198",
+      "mode": "100644",
+      "bytes": 11840,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/audit.py",
+      "git_blob": "610e9399ae3a25efe98387da046cbcf84f4a1f8d",
+      "mode": "100644",
+      "bytes": 2594,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/harness.py",
+      "git_blob": "4a4e8605595896bf381717c0e2a98224617d6435",
+      "mode": "100644",
+      "bytes": 10680,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/llm_server.py",
+      "git_blob": "52288676cbba37d6324b394fb5dee3a98ad6dd36",
+      "mode": "100644",
+      "bytes": 3818,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/relay.py",
+      "git_blob": "39a29c1b5f0a2a95668a799dd64023b38ed56275",
+      "mode": "100644",
+      "bytes": 2882,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/runner.py",
+      "git_blob": "01054f5eb05f19107f759b808d4e3ecca23826c3",
+      "mode": "100644",
+      "bytes": 10164,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/simulator/sandbox.py",
+      "git_blob": "f9a38767e87d80e96bf4ba047a242e791eed87b7",
+      "mode": "100644",
+      "bytes": 10512,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/targets.py",
+      "git_blob": "b9e1f75e55bc805a8defe8bb76bdfcd74662891b",
+      "mode": "100644",
+      "bytes": 5813,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/training.py",
+      "git_blob": "7f068785255a8db22d89fc99967ad6eb66b95f06",
+      "mode": "100644",
+      "bytes": 7048,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "src/vmi/weights.py",
+      "git_blob": "6429063aa4eee89778308f47baf8fb274d852313",
+      "mode": "100644",
+      "bytes": 4491,
+      "coverage": "implementation inventory, targeted review and tests, no line-by-line certification"
+    },
+    {
+      "path": "tests/test_agent_io.py",
+      "git_blob": "26085cefd31f0085fa73b5a2af34e32bef130530",
+      "mode": "100644",
+      "bytes": 5213,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_anthropic_proxy.py",
+      "git_blob": "cf6349339eddaf737b4157809de32538c2c110dd",
+      "mode": "100644",
+      "bytes": 4137,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_audit5_regrade.py",
+      "git_blob": "e5fe7b6c43a842e60fe0df1d4f83142f3462dc0d",
+      "mode": "100644",
+      "bytes": 2046,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_audit6.py",
+      "git_blob": "e56733697142d9caaaa291df0790343b3f249a6d",
+      "mode": "100644",
+      "bytes": 2658,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_audit7.py",
+      "git_blob": "f1a07fba6bfed339ef42f606ea12c7a1d0a35950",
+      "mode": "100644",
+      "bytes": 3393,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_audit8.py",
+      "git_blob": "e12ab333aaf35601832a302e78083ca633c34888",
+      "mode": "100644",
+      "bytes": 3027,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_audit9.py",
+      "git_blob": "e17e17c7f606bd9449b7f0b267cd7cbf6d2df756",
+      "mode": "100644",
+      "bytes": 1733,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_clock_pizza.py",
+      "git_blob": "0833f7d38e23ce67cacffa3e7f2a6db74d722063",
+      "mode": "100644",
+      "bytes": 1630,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_explainer.py",
+      "git_blob": "82ac00e15182652e8efb58b34ce69ea620de6edc",
+      "mode": "100644",
+      "bytes": 4629,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_figures.py",
+      "git_blob": "ac2dac5e5cdaabe392c46d51cc88dba05a4dcc67",
+      "mode": "100644",
+      "bytes": 6723,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_grader.py",
+      "git_blob": "e1c733eef406e6477f7bcc4c5ae371f7ab81e169",
+      "mode": "100644",
+      "bytes": 8672,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_harness.py",
+      "git_blob": "93b001286ef127f049ff8d25a8f4b78527da979b",
+      "mode": "100644",
+      "bytes": 4107,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_logit_fit.py",
+      "git_blob": "46807d87910e2e3dd1e353086eefb4f188e05a37",
+      "mode": "100644",
+      "bytes": 2782,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_manifests.py",
+      "git_blob": "67adebee9de49ebe763bd0dc38031f2cee25154c",
+      "mode": "100644",
+      "bytes": 1344,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_publish.py",
+      "git_blob": "3b0da8d92adb343b5eaa955c07c3f37b99ba2dd0",
+      "mode": "100644",
+      "bytes": 1460,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_report.py",
+      "git_blob": "bac76b4d96c6ab378eee5aafd15525bd27d819c0",
+      "mode": "100644",
+      "bytes": 21892,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_sandbox_template.py",
+      "git_blob": "2982b83bd0f344ae9e202303c49501186d610d76",
+      "mode": "100644",
+      "bytes": 3576,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_saved_science.py",
+      "git_blob": "790792befee22d2e8d9367a1420e393d85f68ba7",
+      "mode": "100644",
+      "bytes": 7446,
+      "coverage": "prior review excluded from evidence"
+    },
+    {
+      "path": "tests/test_secrets.py",
+      "git_blob": "857cbb0f3994ebcc28dea7f9d7b4ffeac3c768ea",
+      "mode": "100644",
+      "bytes": 734,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "tests/test_targets_selection.py",
+      "git_blob": "537dea7a67c40941704b612ae74c26d5013fbac0",
+      "mode": "100644",
+      "bytes": 1804,
+      "coverage": "regression suite, independent evidence provided separately"
+    },
+    {
+      "path": "uv.lock",
+      "git_blob": "cc1d7e3a2fdbc5a980fd00e1167a7bdf5c48a36d",
+      "mode": "100644",
+      "bytes": 121068,
+      "coverage": "inventory only, no separate verification of all claims"
+    }
+  ]
+}

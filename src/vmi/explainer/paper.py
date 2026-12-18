@@ -20,7 +20,7 @@ TABLE1 = [(14, "cos", 44.1, 0.932), (14, "sin", 44.1, 0.935), (35, "cos", 42.2, 
 NEURONS_SINGLE_FREQ = 433  # §4.3: neurons with > 85 % variance explained by one frequency
 CLUSTER_14 = 44  # §4.3: neurons in the k = 14 cluster
 LOGIT_FVE = 0.95  # §4.2
-WL_RESID = 0.0055  # §4.2: residual Frobenius norm < 0.55 % of W_L
+WL_RESID = 0.0055  # §4.2 transcription. Close to squared relative norm, see reports/reviews/integrity-2026-12-18.md.
 TEST_LOSS = 2.41e-7  # §4.4 (loss of the original model)
 
 
