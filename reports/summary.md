@@ -17,7 +17,7 @@ The first 100 updates matched all archived weights and curves for 22/22 publishe
 <!-- BEGIN paired -->
 **Matched comparison.** [Protocol](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md) · [Collection incident](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md) · [Progress](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/runs.md)
 
-As of 2026-12-18 03:25 UTC, 120 of 240 assignments have a grade. 120 remain. Total recorded charges rounded up per request are USD 1.258165. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 2.91 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
+As of 2026-12-18 03:58 UTC, 180 of 240 assignments have a grade. 60 remain. Total recorded charges rounded up per request are USD 1.878497. Outstanding reservations are USD 4.50 against the USD 10 ceiling. Closed sessions account for 4.24 agent-hours. These are list-price estimates. Provider credits and discounts are outside the ledger.
 
 The deterministic references for both descriptions answer every sum correctly. All fall on the Pizza-like side of the distance-irrelevance diagnostic q. This check limits any claim about mechanism discrimination. [Derivations and limitations](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/algorithm-sources-2026-12-18.md)
 
