@@ -1,15 +1,19 @@
-"""Independent antisymmetry and soundness-ceiling audit across paired builds, targets, and compiler controls.
+"""Independent antisymmetry, prompt-symmetry, and compiler-identity audit across paired builds, targets, and controls.
 
 Local explanation: computes the exact (a, b) <-> (b, a) antisymmetric variance fraction f_antisym at resid_mid,
 mlp_post, and resid_post, plus positional symmetry breaking ||W_pos[0] - W_pos[1]||_2 and attention position
 asymmetry, for the three trained target networks (T0, T1, T2), all 237 valid December paired agent builds, and all
 six paired deterministic compiler controls. Compares measured soundness R^2(M -> M_hat) against the mathematical
 upper bound 1 - f_antisym(M_hat) that holds when the target M is permutation-symmetric in (a, b). Also verifies
-forward-pass equivalence between sandbox_template/forward.py and GrokTransformer on the targets.
-Global context: standalone reproducible evidence script for reports/reviews/independent-audit-2026-12-22.md; writes
-results/paired/antisymmetry_audit.json so every reported number is script-generated from archived weights and scores.
+forward-pass equivalence between sandbox_template/forward.py and GrokTransformer on the targets, checks bitwise
+pre-readout weight identity (W_E..b_in) and readout norm blow-up (||W_out||_F, ||W_U||_F) between paired Clock and
+Pizza compiler controls, and records live-neuron bias statistics for the historical T0 E3 compiler build.
+Global context: standalone reproducible evidence script for reports/reviews/independent-audit-2026-12-22.md and
+reports/reviews/deep-independent-audit-2026-12-22.md; writes results/paired/antisymmetry_audit.json so every reported
+number is script-generated from archived weights and scores.
 Sources: orthogonality of symmetric and antisymmetric functions on Z_p x Z_p; Nanda et al. (2023) architecture
-(https://arxiv.org/abs/2301.05217); sandbox_template/forward.py.
+(https://arxiv.org/abs/2301.05217); Zhong et al. (2023) Clock/Pizza diagnostics (https://arxiv.org/abs/2306.17844);
+sandbox_template/forward.py; src/vmi/reference/compile.py.
 """
 
 from __future__ import annotations
@@ -33,6 +37,7 @@ TOKENS = np.stack([A, B, np.full(P * P, P)], axis=1)
 SWAP_IDX = B * P + A  # index of (b, a) for each ordered pair (a, b)
 SITES = ("resid_mid", "mlp_post", "resid_post")
 TARGET_NAMES = ("T0", "T1", "T2")
+PRE_READOUT_KEYS = ("W_E", "W_pos", "W_Q", "W_K", "W_V", "W_O", "W_in", "b_in")
 
 
 def _antisym_fraction_torch(x: torch.Tensor, swap_idx: torch.Tensor) -> float:
@@ -100,11 +105,12 @@ def run_audit() -> dict:
     sys.path.insert(0, str(REPO / "sandbox_template"))
     import forward as sandbox_forward  # noqa: PLC0415
 
-    # 1. Trained targets: exact antisymmetry & forward.py vs GrokTransformer equivalence
+    # 1. Trained targets: exact antisymmetry, effective pre-activation harmonics, & forward.py vs GrokTransformer equivalence
     target_rows: dict[str, dict] = {}
     key_freqs: dict[str, list[int]] = {}
     for t in TARGET_NAMES:
-        key_freqs[t] = json.loads((REPO / "results" / "explanations" / t / "analysis.json").read_text(encoding="utf-8"))["key_freqs"]
+        an = json.loads((REPO / "results" / "explanations" / t / "analysis.json").read_text(encoding="utf-8"))
+        key_freqs[t] = an["key_freqs"]
         m = targets.load_model(settings, t).double().to(dev)
         acts_torch = collect(m, dev)
         arr = weights.from_model(m)
@@ -118,21 +124,41 @@ def run_audit() -> dict:
         }
         sites_t = {"resid_mid": acts_torch.resid_mid, "mlp_post": acts_torch.mlp_post, "resid_post": acts_torch.resid_post}
         pat_asym = float((acts_torch.pattern[:, :, 0] - acts_torch.pattern[:, :, 1]).abs().mean().item())
+        wpos_d01 = float(np.linalg.norm(arr["W_pos"][0] - arr["W_pos"][1]))
+        wpos_mean_norm = float(0.5 * (np.linalg.norm(arr["W_pos"][0]) + np.linalg.norm(arr["W_pos"][1])))
+        key_set = set(key_freqs[t])
+        live_neurons = [n for n in an["neurons"] if n.get("freq") in key_set and n.get("pre_fit_fve", 0.0) >= 0.85]
+        # Distance of diff_phase from 0/180 deg (purely even cosine cos(w(a-b)) has 0 deg deviation from {0, 180})
+        diff_even_err = [min(n["diff_phase"] % 180.0, 180.0 - (n["diff_phase"] % 180.0)) for n in live_neurons]
         target_rows[t] = {
             "key_freqs": key_freqs[t],
-            "wpos_01_l2": float(np.linalg.norm(arr["W_pos"][0] - arr["W_pos"][1])),
+            "wpos_01_l2": wpos_d01,
+            "wpos_01_rel": wpos_d01 / wpos_mean_norm if wpos_mean_norm > 0 else 0.0,
             "pat_pos_asym": pat_asym,
             "antisym": {s: _antisym_fraction_torch(sites_t[s], swap_t) for s in SITES},
+            "raw_b_in_abs_median": float(np.median(np.abs(arr["b_in"]))),
+            "raw_b_in_abs_max": float(np.max(np.abs(arr["b_in"]))),
+            "live_key_neurons": {
+                "n": len(live_neurons),
+                "median_abs_effective_bias": float(np.median([abs(n["bias"]) for n in live_neurons])) if live_neurons else 0.0,
+                "median_sum_amp": float(np.median([n["sum_amp"] for n in live_neurons])) if live_neurons else 0.0,
+                "median_diff_amp": float(np.median([n["diff_amp"] for n in live_neurons])) if live_neurons else 0.0,
+                "median_diff_phase_err_from_even_deg": float(np.median(diff_even_err)) if diff_even_err else 0.0,
+            },
             "forward_py_max_abs_diff": max_diffs,
         }
 
-    # 2. Paired deterministic compiler controls
+    # 2. Paired deterministic compiler controls & Clock-vs-Pizza weight identity check
     compiler_rows: dict[str, dict] = {}
+    compiler_weights: dict[str, dict[str, np.ndarray]] = {}
+    compiler_scores: dict[str, dict] = {}
     for t in TARGET_NAMES:
         for arm in ("clock", "pizza"):
             key = f"{t}-{arm}"
             w = _load_npz(settings.runs_dir / "paired" / "compiler" / f"{key}.npz")
             score = json.loads((REPO / "results" / "paired" / "compiler" / f"{key}.json").read_text(encoding="utf-8"))
+            compiler_weights[key] = w
+            compiler_scores[key] = score
             acts_t, pat_asym = _forward_sites_and_attn_torch(w, dev)
             antisym = {s: _antisym_fraction_torch(acts_t[s], swap_t) for s in SITES}
             compiler_rows[key] = {
@@ -144,9 +170,56 @@ def run_audit() -> dict:
                 "wpos_01_l2": float(np.linalg.norm(w["W_pos"][0] - w["W_pos"][1])),
                 "pat_pos_asym": pat_asym,
                 "antisym": antisym,
+                "wout_fro": float(np.linalg.norm(w["W_out"])),
+                "wu_fro": float(np.linalg.norm(w["W_U"])),
                 "soundness": {s: score["sites"][s]["soundness"] for s in SITES},
                 "completeness": {s: score["sites"][s]["completeness"] for s in SITES},
             }
+
+    compiler_pair_identity: dict[str, dict] = {}
+    for t in TARGET_NAMES:
+        wc, wp = compiler_weights[f"{t}-clock"], compiler_weights[f"{t}-pizza"]
+        sc, sp = compiler_scores[f"{t}-clock"], compiler_scores[f"{t}-pizza"]
+        pre_diffs = {k: float(np.max(np.abs(wc[k] - wp[k]))) for k in PRE_READOUT_KEYS}
+        wout_c, wout_p = float(np.linalg.norm(wc["W_out"])), float(np.linalg.norm(wp["W_out"]))
+        wu_c, wu_p = float(np.linalg.norm(wc["W_U"])), float(np.linalg.norm(wp["W_U"]))
+        compiler_pair_identity[t] = {
+            "pre_readout_max_abs_diff": max(pre_diffs.values()),
+            "per_tensor_pre_readout_diff": pre_diffs,
+            "wout_fro_clock": wout_c,
+            "wout_fro_pizza": wout_p,
+            "wout_fro_ratio": wout_c / wout_p if wout_p > 0 else 0.0,
+            "wu_fro_clock": wu_c,
+            "wu_fro_pizza": wu_p,
+            "wu_fro_ratio": wu_c / wu_p if wu_p > 0 else 0.0,
+            "resid_mid_hs_clock": sc["sites"]["resid_mid"]["harmonic"],
+            "resid_mid_hs_pizza": sp["sites"]["resid_mid"]["harmonic"],
+            "resid_mid_hs_diff": sc["sites"]["resid_mid"]["harmonic"] - sp["sites"]["resid_mid"]["harmonic"],
+            "mlp_post_hs_clock": sc["sites"]["mlp_post"]["harmonic"],
+            "mlp_post_hs_pizza": sp["sites"]["mlp_post"]["harmonic"],
+            "mlp_post_hs_diff": sc["sites"]["mlp_post"]["harmonic"] - sp["sites"]["mlp_post"]["harmonic"],
+            "resid_post_hs_clock": sc["sites"]["resid_post"]["harmonic"],
+            "resid_post_hs_pizza": sp["sites"]["resid_post"]["harmonic"],
+            "resid_post_hs_diff": sc["sites"]["resid_post"]["harmonic"] - sp["sites"]["resid_post"]["harmonic"],
+            "q_clock": sc["diagnostics"]["distance_irrelevance"],
+            "q_pizza": sp["diagnostics"]["distance_irrelevance"],
+        }
+
+    # Historical T0 E3 deterministic compiler b_in check (why E3 compiler also lands on Pizza side q = 0.18)
+    historical_e3_b_in: dict = {}
+    e3_path = settings.runs_dir / "_compiler" / "T0" / "E3.npz"
+    if e3_path.is_file():
+        w_e3 = _load_npz(e3_path)
+        b_in = w_e3["b_in"]
+        live = b_in > -0.1
+        killed = np.isclose(b_in, -0.5)
+        historical_e3_b_in = {
+            "n_live_neurons": int(live.sum()),
+            "n_killed_neurons": int(killed.sum()),
+            "live_b_in_mean": float(b_in[live].mean()),
+            "live_b_in_std": float(b_in[live].std()),
+            "live_b_in_max_abs": float(np.max(np.abs(b_in[live]))),
+        }
 
     # 3. All 237 valid paired agent builds
     session_rows: list[dict] = []
@@ -269,6 +342,8 @@ def run_audit() -> dict:
         "summary": summary,
         "targets": target_rows,
         "compiler": compiler_rows,
+        "compiler_pair_identity": compiler_pair_identity,
+        "historical_e3_compiler_t0_b_in": historical_e3_b_in,
         "groups": by_group,
         "notable_clock_sessions": [r for r in clock_rows if not r["pos_broken"] or r["antisym"]["resid_mid"] < 0.35],
         "sessions": session_rows,
@@ -287,6 +362,15 @@ def main() -> None:
               f"max_fwd_diff={max(d['forward_py_max_abs_diff'].values()):.2e}")
     print("\n=== SUMMARY ===")
     print(json.dumps(out["summary"], indent=2))
+    print("\n=== COMPILER CLOCK VS PIZZA PRE-READOUT IDENTITY ===")
+    for t, c in out["compiler_pair_identity"].items():
+        print(f"  {t}: max|Δ(W_E..b_in)|={c['pre_readout_max_abs_diff']:.2e} "
+              f"||W_out||_F clock={c['wout_fro_clock']:.2f} pizza={c['wout_fro_pizza']:.2f} ({c['wout_fro_ratio']:.2f}x) "
+              f"||W_U||_F clock={c['wu_fro_clock']:.2f} pizza={c['wu_fro_pizza']:.2f} "
+              f"resid_post_hs={c['resid_post_hs_clock']:.4f} vs {c['resid_post_hs_pizza']:.4f}")
+    if out["historical_e3_compiler_t0_b_in"]:
+        print("\n=== HISTORICAL T0 E3 COMPILER b_in ===")
+        print(" ", out["historical_e3_compiler_t0_b_in"])
     print("\n=== BY GROUP ===")
     for k, g in out["groups"].items():
         print(f"  {k:8s}: n={g['n']:2d} broken={g['pos_broken']:2d} HS={g['mean_hs']:.4f} "

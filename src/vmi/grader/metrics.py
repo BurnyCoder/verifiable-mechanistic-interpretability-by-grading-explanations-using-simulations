@@ -154,7 +154,7 @@ def procrustes_distance(X: torch.Tensor, Y: torch.Tensor) -> float:
     if nx == 0 or ny == 0:
         return 2.0
     nuc = torch.linalg.svdvals((Xc / nx).T @ (Yc / ny)).sum()  # nuclear norm
-    return float(2 - 2 * nuc)
+    return float(max(0.0, 2.0 - 2.0 * float(nuc)))  # clamp tiny negative float roundoff at identity
 
 
 def _corr_matrix(A: torch.Tensor, B: torch.Tensor) -> torch.Tensor:
@@ -192,7 +192,7 @@ def matched_attention_distance(pat_m: torch.Tensor, pat_r: torch.Tensor) -> floa
 
 
 def stitching_kl(target_model, resid_r: torch.Tensor, resid_m: torch.Tensor, logits_m: torch.Tensor,
-                 k: int = N_FOLDS, seed: int = FOLD_SEED) -> float:
+                 k: int = N_FOLDS, seed: int = FOLD_SEED, ridge_rel: float = RIDGE_REL) -> float:
     """Causal test: map M̂'s resid_mid linearly into M's (fit on training folds), run M's MLP + unembedding, KL to M on held-out rows."""
     mlp = target_model.blocks[0].mlp
     W_in, b_in = mlp.W_in.double(), mlp.b_in.double()
@@ -203,10 +203,10 @@ def stitching_kl(target_model, resid_r: torch.Tensor, resid_m: torch.Tensor, log
         test = torch.as_tensor(test_idx, device=resid_r.device)
         mask = torch.ones(resid_r.shape[0], dtype=torch.bool, device=resid_r.device)
         mask[test] = False
-        # Affine stitching map by the same ridge solve as cv_r2 (centred, λ = RIDGE_REL·tr(G)/d).
+        # Affine stitching map by the same ridge solve as cv_r2 (centred, λ = ridge_rel·tr(G)/d).
         Xtr, Ytr = resid_r[mask].double(), resid_m[mask].double()
         mx, my = Xtr.mean(0), Ytr.mean(0)
-        A = ridge_map(Xtr - mx, Ytr - my)
+        A = ridge_map(Xtr - mx, Ytr - my, ridge_rel)
         r = (resid_r[test].double() - mx) @ A + my  # stitched residual in M's basis
         post = torch.relu(r @ W_in.T + b_in)
         out[test] = (r + post @ W_out.T + b_out) @ W_U

@@ -1,6 +1,6 @@
 # Verifiable mechanistic interpretability by grading explanations using simulations
 
-**December 2026 study update.** [Independent scientific audit (2026-12-22)](reports/reviews/independent-audit-2026-12-22.md) · [December 18 review](reports/reviews/independent-review-2026-12-18.md) · [Separate preregistered comparison](reports/paired/preregistration.md) · [Run matrix](reports/runs.md) · [Methods](reports/standardized-methods-review.md) · [Rebuild the publication](docs/usage.md)
+**December 2026 study update.** [Deep independent audit (2026-12-22)](reports/reviews/deep-independent-audit-2026-12-22.md) · [Antisymmetry audit (2026-12-22)](reports/reviews/independent-audit-2026-12-22.md) · [December 18 review](reports/reviews/independent-review-2026-12-18.md) · [Separate preregistered comparison](reports/paired/preregistration.md) · [Run matrix](reports/runs.md) · [Methods](reports/standardized-methods-review.md) · [Rebuild the publication](docs/usage.md)
 
 A neural network can add two numbers correctly using different internal calculations. We gave an AI agent a written explanation of one network and asked it to build another. It could check every correct sum and read the architecture. A sandbox kept the original weights and open web out of reach. We compared the networks' answer probabilities and how well each network's internal states predicted the other's.
 
@@ -66,7 +66,7 @@ On each target, in 39 of 39 pairs with two successful builds, Pizza had higher h
 
 The shared amplitudes came from a Clock fit on the full grid. Allowing each equation to refit every amplitude separately left Clock closer to each target in sample. [Amplitude sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/refit-2026-12-18.md) · [Independent numerical checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/paired-numerics-2026-12-18.md)
 
-An independent antisymmetry audit (2026-12-22) explains this soundness drop quantitatively. All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ 2.0e-05 at every site, despite content-driven attention asymmetry), so linear soundness obeys the upper bound R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all 711 site scores). Following the prompt's channel-separation cue, 118 of 120 Clock builds broke positional symmetry (W_pos[0] ≠ W_pos[1], vs. 0 of 117 valid Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post (Pearson r = 0.9896 with mlp_post soundness). In the 2 symmetric Clock builds (pair155, pair189), mlp_post soundness rose to 0.969 and HS reached 0.889 (remaining resid_mid loss came from explicit 2ω_k embedding harmonics). [Independent audit (2026-12-22)](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-audit-2026-12-22.md) · [Antisymmetry measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/antisymmetry_audit.json)
+An independent antisymmetry and prompt-construct audit (2026-12-22) explains this soundness drop quantitatively. All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ 2.0e-05 at every site, realizing Clock symmetrically via even content-driven attention products and nonzero effective MLP biases), so linear soundness obeys R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all 711 site scores). Because no permutation-symmetric 1-layer attention head can emit odd operand differences v(a) − v(b), the matched Clock prompt's cue to put "sums and differences into separate channels" mathematically required breaking positional symmetry: 118 of 120 Clock builds set W_pos[0] ≠ W_pos[1] (vs. 0 of 117 valid Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post (Pearson r = 0.9896 with mlp_post soundness). In the 2 symmetric Clock builds (pair155, pair189), mlp_post soundness rose to 0.969 and HS reached 0.889 (remaining resid_mid loss came from explicit 2ω_k embedding harmonics). Separately, the paired deterministic compiler controls share bitwise-identical pre-readout weights (W_E through b_in; max |Δ| = 0.0e+00, uniform attention and zero-bias Pizza MLP features) across Clock and Pizza arms on every target; forcing ridge regression to match Clock logits inflates ‖W_out‖_F by 48.7×–397.3× while leaving q < 0.4. [Deep independent audit (2026-12-22)](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/deep-independent-audit-2026-12-22.md) · [Antisymmetry audit](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-audit-2026-12-22.md) · [Measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/antisymmetry_audit.json)
 
 ![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. Diamonds show the first cycle.](reports/figures/paired-differences.png)
 <!-- END paired -->
@@ -123,8 +123,7 @@ On our main addition
 network, the internal score rose as the algorithm descriptions became more detailed. Some rebuilds
 given the wrong frequencies (the repeating patterns used to represent numbers) got every sum right. Their internal
 scores were far lower than those of rebuilds given the correct frequencies.
-The *Clock* and *Pizza* explanations described different ways to use the same frequencies. Their rebuilds’ internal
-scores overlapped. [Agent instructions](sandbox_template/TASK.md) · [Measured comparisons](#highlights-what-works-and-what-doesnt) · [Clock and Pizza algorithms](https://arxiv.org/html/2306.17844).
+The *Clock* and *Pizza* explanations described different ways to use the same frequencies. In the historical round their rebuilds’ internal scores overlapped; in the December 2026 matched-prompt replication, Clock matched answer probabilities more closely on every target while Pizza scored higher on internal similarity—because the matched Clock prompt's cue to separate sums and differences into channels mathematically required breaking the target's symmetry between the two input numbers, capping linear predictability from the symmetric target. [Agent instructions](sandbox_template/TASK.md) · [Measured comparisons](#highlights-what-works-and-what-doesnt) · [Clock and Pizza algorithms](https://arxiv.org/html/2306.17844) · [Deep audit (2026-12-22)](reports/reviews/deep-independent-audit-2026-12-22.md).
 
 *Why it matters:* AI agents can now produce explanations far faster than people can check them, so the checking has to
 be automatic too, and an automatic check is only useful if it rewards true explanations and catches wrong ones. This
@@ -1162,13 +1161,13 @@ scores had been seen.
 - Deviations 1–4, during round 1, aligned the analysis code with the amended protocol (deviation 1 also added the
   post-hoc "cannot tell at this N" rule), reordered stages, re-ran an infrastructure failure and repaired a secondary
   metric.
-- Fourteen came after round-level results or because of them:
+- Fifteen came after round-level results or because of them:
   - the local runs were stopped because of their results (deviation 5);
   - round 3 was postponed (deviation 6, scheduling only);
   - two analysis-code errors were corrected when the N = 3 verdicts were first read (deviation 7; neither made a
     verdict "supported");
-  - deviations 8–18 record eleven independent audits (audits 1–9, the 2026-11-26 results-only scientific audit, and the
-    2026-12-06 independent fact-check audit).
+  - deviations 8–19 record twelve independent audits (audits 1–9, the 2026-11-26 results-only scientific audit, the
+    2026-12-06 independent fact-check audit, and the 2026-12-22 independent adversarial and deep audits).
 - From deviation 8 on, each deviation records an independent audit made after every round-2 number had been seen
   ([reports/reviews/](reports/reviews/)). The audits re-derived the verdicts and re-graded the stored scores with
   independent code. For example, in audit 5 <!-- v:a5-hyp -->88 of 88<!-- /v --> stored statistics, verdicts and published
@@ -1464,7 +1463,7 @@ docs/               usage and architecture; the GitHub Pages explorer (index.htm
       expose the mechanism, to test whether HS adds anything beyond a logit-level output comparison ([J](reports/next-steps.md#j-found-by-audit-9))
 - [x] Embed the one-image summary and the per-network animation in the paper (after the abstract and in §4.2; the animation plays in
       PDF viewers that run the animate package's JavaScript, others show its first frame) and the GitHub Pages explorer
-- [ ] Add the one-image summary and the animation to the Hugging Face model card
+- [x] Add the one-image summary and the animation to the Hugging Face model card
 
 ## License
 

@@ -2578,19 +2578,22 @@
   },
   {
    "target": "T0",
-   "kind": "logit-matched student (post hoc)",
+   "kind": "logit-matched student, unconverged (not interpreted)",
+   "converged": false,
    "hs": 0.7834326139795414,
    "kl_out": 0.23232882736704985
   },
   {
    "target": "T0",
-   "kind": "logit-matched student (post hoc)",
+   "kind": "logit-matched student, unconverged (not interpreted)",
+   "converged": false,
    "hs": 0.7777883851926243,
    "kl_out": 0.01311265225650989
   },
   {
    "target": "T0",
-   "kind": "logit-matched student (post hoc)",
+   "kind": "logit-matched student, converged (1/3, post hoc)",
+   "converged": true,
    "hs": 0.8491362356017517,
    "kl_out": 0.0009257959526799015
   }

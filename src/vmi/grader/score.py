@@ -55,7 +55,8 @@ def grade_acts(acts_m: Acts, acts_r: Acts, target: GrokTransformer, replacement:
             "procrustes": {s: mt.procrustes_distance(acts_m.site(s), acts_r.site(s)) for s in SITES},
             "matched_neuron_corr": mt.matched_neuron_corr(acts_m.mlp_post, acts_r.mlp_post),
             "matched_attention_distance": mt.matched_attention_distance(acts_m.pattern, acts_r.pattern),
-            "stitching_kl": mt.stitching_kl(target, acts_r.resid_mid, acts_m.resid_mid, acts_m.logits, k=k, seed=fold_seed),
+            "stitching_kl": mt.stitching_kl(target, acts_r.resid_mid, acts_m.resid_mid, acts_m.logits,
+                                            k=k, seed=fold_seed, ridge_rel=ridge_rel),
             "embedding_spectrum_cosine": mt.embedding_spectrum_cosine(
                 target.embed.W_E.detach().double(), replacement.embed.W_E.detach().double(), F.to(acts_m.logits.device)),
         })

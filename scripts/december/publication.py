@@ -146,20 +146,34 @@ def main():
             s = aa["summary"]
             sym = s["clock_regimes"]["symmetric_2k_harmonic"]
             max_tgt = max(v for t in aa["targets"].values() for v in t["antisym"].values())
+            cpi = aa.get("compiler_pair_identity", {})
+            max_pre = max((c["pre_readout_max_abs_diff"] for c in cpi.values()), default=0.0)
+            ratios = [c["wout_fro_ratio"] for c in cpi.values()]
+            comp_clause = (
+                f" Separately, the paired deterministic compiler controls share bitwise-identical pre-readout weights "
+                f"(W_E through b_in; max |Δ| = {max_pre:.1e}, uniform attention and zero-bias Pizza MLP features) across "
+                f"Clock and Pizza arms on every target; forcing ridge regression to match Clock logits inflates ‖W_out‖_F "
+                f"by {min(ratios):.1f}×–{max(ratios):.1f}× while leaving q < 0.4."
+                if ratios else ""
+            )
             aa_note = (
-                f"\n\nAn independent antisymmetry audit (2026-12-22) explains this soundness drop quantitatively. "
-                f"All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ {max_tgt:.1e} "
-                f"at every site, despite content-driven attention asymmetry), so linear soundness obeys the upper bound "
-                f"R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all {s['n_valid_sessions'] * 3} site scores). "
-                f"Following the prompt's channel-separation cue, {s['clock_pos_broken']} of {s['n_clock']} Clock builds "
-                f"broke positional symmetry (W_pos[0] ≠ W_pos[1], vs. {s['pizza_pos_broken']} of {s['n_pizza']} valid "
-                f"Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post "
-                f"(Pearson r = {s['clock_corr_1_minus_antisym_vs_soundness']['mlp_post']:.4f} with mlp_post soundness). "
-                f"In the {sym['n']} symmetric Clock builds ({', '.join(sym['run_ids'])}), mlp_post soundness rose to "
+                f"\n\nAn independent antisymmetry and prompt-construct audit (2026-12-22) explains this soundness drop "
+                f"quantitatively. All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance "
+                f"≤ {max_tgt:.1e} at every site, realizing Clock symmetrically via even content-driven attention products "
+                f"and nonzero effective MLP biases), so linear soundness obeys R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) "
+                f"(satisfied on all {s['n_valid_sessions'] * 3} site scores). Because no permutation-symmetric 1-layer "
+                f"attention head can emit odd operand differences v(a) − v(b), the matched Clock prompt's cue to put "
+                f"\"sums and differences into separate channels\" mathematically required breaking positional symmetry: "
+                f"{s['clock_pos_broken']} of {s['n_clock']} Clock builds set W_pos[0] ≠ W_pos[1] (vs. "
+                f"{s['pizza_pos_broken']} of {s['n_pizza']} valid Pizza builds), injecting ~50% antisymmetry at "
+                f"resid_mid and ~48.5% at mlp_post (Pearson r = "
+                f"{s['clock_corr_1_minus_antisym_vs_soundness']['mlp_post']:.4f} with mlp_post soundness). In the "
+                f"{sym['n']} symmetric Clock builds ({', '.join(sym['run_ids'])}), mlp_post soundness rose to "
                 f"{sym['mean_soundness_mlp']:.3f} and HS reached {sym['mean_hs']:.3f} (remaining resid_mid loss came "
-                f"from explicit 2ω_k embedding harmonics). "
-                f"[Independent audit (2026-12-22)]({BASE}/reports/reviews/independent-audit-2026-12-22.md) · "
-                f"[Antisymmetry measurements]({BASE}/results/paired/antisymmetry_audit.json)"
+                f"from explicit 2ω_k embedding harmonics).{comp_clause} "
+                f"[Deep independent audit (2026-12-22)]({BASE}/reports/reviews/deep-independent-audit-2026-12-22.md) · "
+                f"[Antisymmetry audit]({BASE}/reports/reviews/independent-audit-2026-12-22.md) · "
+                f"[Measurements]({BASE}/results/paired/antisymmetry_audit.json)"
             )
         figure(chart)
         view["results"] = chart

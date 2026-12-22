@@ -161,7 +161,7 @@ def grader_sensitivity(settings: Settings, max_round: int, target: str = "T0") -
         arrays = weights.zeros() if u.get("failed") else weights.load_npz(Path(u["npz"]))
         rep = weights.to_model(arrays).to(dev, torch.float64).eval()
         acts_r = collect(rep, dev)
-        rows.append({**{k: str(v) if k == "npz" else v for k, v in u.items() if k != "failed"},
+        rows.append({**{k: str(v) if k == "npz" else v for k, v in u.items()},
                      "hs": {name: hs_variant(acts_m, acts_r, **kw) for name, kw in VARIANTS.items()}})
     # No-agent comparison networks (H4's retrains and the random-initialisation floor) under every variant
     from grokviz.model import GrokTransformer
@@ -190,7 +190,8 @@ def grader_sensitivity(settings: Settings, max_round: int, target: str = "T0") -
     for t in WRONG:
         acts_t = collect(targets.load_model(settings, t).to(dev, torch.float64).eval(), dev)
         for r in e34:
-            acts_r = collect(weights.to_model(weights.load_npz(Path(r["npz"]))).to(dev, torch.float64).eval(), dev)
+            arrays_r = weights.zeros() if r.get("failed") else weights.load_npz(Path(r["npz"]))
+            acts_r = collect(weights.to_model(arrays_r).to(dev, torch.float64).eval(), dev)
             for name in wrong:
                 wrong[name][r["id"]].append(hs_variant(acts_t, acts_r, **VARIANTS[name]))
     h7 = {name: {rid: r_hs - max(wrong[name][rid]) for rid, r_hs in ((r["id"], r["hs"][name]) for r in e34)} for name in wrong}
