@@ -53,7 +53,9 @@ flowchart TB
 | `publish.py` | redacted, scanned export of artefacts and upload to the Hugging Face Hub (`vmi publish`) |
 | `manifests.py` | the agent conditions (amendment 2: 44 in round 1; 32 Claude Haiku conditions in rounds 2–3 after deviation 5) and per-round manifests |
 | `analysis/` | statistical tests, hypothesis verdicts labelled with N, tables, figures, post-hoc frequency/memorisation analysis (`frequencies.py`), agent process counts from transcripts incl. own label checks (`agent_behaviour.py`), Zhong et al. Clock/Pizza diagnostics (`clock_pizza.py`), the post-hoc logit-level comparison (`logit_fit.py`, `vmi logitfit`), interventions on agents' build scripts (`diagnose.py`, `vmi diagnose`), predicted-vs-measured and highlight rows (`predictions.py`), the site data (`site.py`, `docs/data.json`, and copies of the summary card and animation in `docs/figures/`), agent transcript excerpts (`agent_examples.py`, `examples.py`), the glossary of terms (`glossary.py`), the recorded software environment (`environment.py`), and `report.py` (one command refills every marked block, including the paper's text; `vmi paper` builds the PDF) |
+| `paired/` | December 2026 prospective matched Clock-vs-Pizza experiment (`design.py` prompt/manifest builder, `run.py` isolated queue and reservation-backed proxy runner, `decision.py` blinded adjudication and conduct sensitivities, `analysis.py` paired permutation and bootstrap evaluation) |
 | `pipeline.py` | CLI wrapper (`uv run vmi ...`) |
+| `scripts/december/` & `scripts/paired_antisymmetry_audit.py` | single-command offline publication rebuild (`scripts.december.publication`), independent verification/replay scripts, release integrity check (`scripts.december.check_release`), and exact `(a, b)` antisymmetry audit (`scripts/paired_antisymmetry_audit.py`) |
 
 ## Why these design choices
 

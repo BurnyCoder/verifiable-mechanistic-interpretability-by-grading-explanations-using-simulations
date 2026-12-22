@@ -3,7 +3,7 @@ title: "Grading mechanistic explanations by weights-blind simulation: a preregis
 author:
   - Libor “Burny” Burian (Hypercurious Lab, `burian.lib@gmail.com`)
   - Victor Levoso
-date: 2026-12-18
+date: 2026-12-22
 header-includes:
   - \usepackage{animate}
   - \usepackage{etoolbox}
@@ -74,7 +74,7 @@ disturbs and then restores its function (accuracy dips and recovers), and output
 compiler's level; on the seed-sensitivity targets it exceeds it in <!-- v:h5-seed -->four of eleven target–explanation pairs on three targets<!-- /v --> (largest
 <!-- v:h5-max -->+0.179 (T2 E3)<!-- /v -->; margins under 0.01: <!-- v:h5-small -->T1 E2 +0.007, T-new E4 +0.001<!-- /v -->), so the compiler is not a ceiling.
 
-![The study in one image, drawn from results/ by `figures.fig_summary_card`. Left: the method as a flow. Middle: HS of every Claude Haiku 5.5 run per explanation on T0 (dots), their means (bars), and the means of the networks built without an agent (dashed lines). Right: what works and what does not, the titles of the README's highlights table.](../figures/summary_card.png)
+![The study in one image, drawn from results/ by `figures.fig_summary_card`. Left: the method as a flow. Middle: HS of every Claude Haiku 5.5 run per explanation on T0 (dots), their means (bars), and the interpretable no-agent reference lines (dashed lines, showing the single converged logit-matched student). Right: what works and what does not, including the December 2026 matched-comparison reversal.](../figures/summary_card.png)
 
 ## 1 Introduction
 
@@ -325,7 +325,8 @@ default build of the Clock algorithm text (Pizza-like by Zhong et al.'s diagnost
 | Random initialisation | untrained reference | 5 | 0.009 ± 0.001 | 4.766 ± 0.006 | 0.236 ± 0.006 |
 | Independent retrains | same recipe, other seeds | 9 | 1.000 ± 0.000 | 6.90e-06 ± 3.96e-06 | 0.119 ± 0.097 |
 | Distilled students | M's output probabilities (KL at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
-| Logit-matched students (post hoc; 1 of 3 met the training criterion) | M's centred logits (squared error), no explanation | 3 | 0.970 ± 0.049 | 0.082 ± 0.130 | 0.803 ± 0.040 |
+| Logit-matched student, converged (post hoc; 1 of 3 met FVU < 0.05) | M's centred logits (squared error), no explanation | 1 | 0.999843 | 9.26e-04 | 0.849 |
+| Logit-matched students, unconverged (post hoc; 2 of 3 missed FVU < 0.05; not interpreted) | M's centred logits (squared error), no explanation | 2 | 0.955 ± 0.059 | 0.123 ± 0.155 | 0.781 ± 0.004 |
 | Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
 | Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1 − 3.89e-08 |
 <!-- END baselines-T0 -->
@@ -362,8 +363,9 @@ carry some mechanism information beyond the logits (one network; post hoc).
 | W-scramble (agent) | 3 | 0.936 ± 0.018 | 0.09 ± 0.01 | 0.07–0.10 | 0.07 |
 | Independent retrains | 9 | 0.119 ± 0.097 | 2.29 ± 1.34 | 1.00 | – |
 | Students matched to M's output probabilities (KL, temperature 1) | 3 | 0.233 ± 0.058 | 1.21 ± 0.24 | 0.87–1.00 | – |
-| Students matched to M's centred logits (post hoc) | 3 | 0.803 ± 0.040 | 0.08 ± 0.07 | 0.02–0.16 | – |
 | Random initialisation | 5 | 0.236 ± 0.006 | 1.00 ± 0.00 | 1.00 | – |
+| Students matched to M's centred logits, converged (post hoc; FVU < 0.05) | 1 | 0.849 | 0.02 | 0.02 | – |
+| Students matched to M's centred logits, unconverged (post hoc; FVU ≥ 0.05; not interpreted) | 2 | 0.781 ± 0.004 | 0.11 ± 0.08 | 0.05–0.16 | – |
 <!-- END logit-fvu-T0 -->
 
 Keeping only T0's key-frequency components in its embedding and unembedding leaves HS close to its self-comparison in the baseline table. On this target the other components contribute little to the variance that HS weights.
@@ -741,6 +743,8 @@ The registered distance-irrelevance check passed on every target. In a separate 
 On each target, in 39 of 39 pairs with two successful builds, Pizza had higher hidden-state similarity while Clock had lower output KL, lower calibrated KL and lower centred-logit error. A post hoc breakdown shows why the direction of prediction matters. Clock states predicted target states better on average. Target states predicted Pizza states better on average. [Directional scores and construction choices](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/direction-2026-12-18.md)
 
 The shared amplitudes came from a Clock fit on the full grid. Allowing each equation to refit every amplitude separately left Clock closer to each target in sample. [Amplitude sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/refit-2026-12-18.md) · [Independent numerical checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/paired-numerics-2026-12-18.md)
+
+An independent antisymmetry audit (2026-12-22) explains this soundness drop quantitatively. All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ 2.0e-05 at every site, despite content-driven attention asymmetry), so linear soundness obeys the upper bound R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all 711 site scores). Following the prompt's channel-separation cue, 118 of 120 Clock builds broke positional symmetry (W_pos[0] ≠ W_pos[1], vs. 0 of 117 valid Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post (Pearson r = 0.9896 with mlp_post soundness). In the 2 symmetric Clock builds (pair155, pair189), mlp_post soundness rose to 0.969 and HS reached 0.889 (remaining resid_mid loss came from explicit 2ω_k embedding harmonics). [Independent audit (2026-12-22)](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-audit-2026-12-22.md) · [Antisymmetry measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/antisymmetry_audit.json)
 
 ![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. Diamonds show the first cycle.](../figures/paired-differences.png)
 <!-- END paired -->
@@ -1152,4 +1156,4 @@ agent runs are recorded in [results/environment.json](https://github.com/BurnyCo
 
 ## AI statement
 
-A human supplied the research specification. The original project records attribute the initial codebase and paper draft to Claude Code (Anthropic). Codex wrote the earlier independent audit code and revised the codebase and paper for the November 2026 edition. Antigravity performed the December 2026 independent audit and revised the codebase, visuals, UI, documentation, and paper according to the human specification. Codex implemented the matched-prompt study, independent reconstruction and corresponding codebase and manuscript revisions following the human specification. Human cleanup and rewriting are in progress.
+A human supplied the research specification. The original project records attribute the initial codebase and paper draft to Claude Code (Anthropic). Codex wrote earlier independent audit code, implemented the matched-prompt study and independent reconstruction, and revised the codebase and paper for the November and December 18, 2026 editions. Antigravity wrote the December 6 and December 22, 2026 independent adversarial audits and revised the codebase, visuals, UI, documentation, and paper according to the exact human specification. Human cleanup and rewriting are in progress.

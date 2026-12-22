@@ -56,13 +56,15 @@ On each target, in 39 of 39 pairs with two successful builds, Pizza had higher h
 
 The shared amplitudes came from a Clock fit on the full grid. Allowing each equation to refit every amplitude separately left Clock closer to each target in sample. [Amplitude sensitivity](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/refit-2026-12-18.md) · [Independent numerical checks](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/paired-numerics-2026-12-18.md)
 
+An independent antisymmetry audit (2026-12-22) explains this soundness drop quantitatively. All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ 2.0e-05 at every site, despite content-driven attention asymmetry), so linear soundness obeys the upper bound R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all 711 site scores). Following the prompt's channel-separation cue, 118 of 120 Clock builds broke positional symmetry (W_pos[0] ≠ W_pos[1], vs. 0 of 117 valid Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post (Pearson r = 0.9896 with mlp_post soundness). In the 2 symmetric Clock builds (pair155, pair189), mlp_post soundness rose to 0.969 and HS reached 0.889 (remaining resid_mid loss came from explicit 2ω_k embedding harmonics). [Independent audit (2026-12-22)](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-audit-2026-12-22.md) · [Antisymmetry measurements](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/results/paired/antisymmetry_audit.json)
+
 ![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. Diamonds show the first cycle.](figures/paired-differences.png)
 <!-- END paired -->
 
-*Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en) — results from November 2026, text revised 2026-12-01.
+*Libor "Burny" Burian, [Victor Levoso](https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en) — historical rounds November 2026, matched paired comparison December 2026, text revised 2026-12-22.
 Developed in a mechanistic interpretability hackathon on automatically evaluating mechanistic interpretability
 explanations, co-organized by the authors in the [mechinterp.com](https://mechinterp.com/) community. Every result
-number below is generated from `results/` by `vmi analyse`.*
+number below is generated from `results/` by `vmi analyse` and `scripts.december.publication`.*
 
 ## Question
 
@@ -170,5 +172,5 @@ runs, all at chance (user decision; preregistration deviation 5), so H5's capabi
 ran the 32 Claude Haiku conditions; round 3 (N = 10) is postponed to a later day. Open: a second metric for
 sub-frequency structure; ideas for a next iteration (not scheduled) are in [next-steps.md](next-steps.md). Details:
 [paper](paper.pdf), [round-1 report](experiments/01-round1/experiment.md), [round-2 report](experiments/02-round2/experiment.md),
-[reviews](reviews/round2-review.md), [independent audit](reviews/independent-audit-2026-11-22.md), [second audit](reviews/audit-2-2026-11-22.md), [third audit](reviews/audit-3-2026-11-22.md), [fourth audit](reviews/audit-4-2026-11-22.md), [fifth audit](reviews/audit-5-2026-11-22.md), [sixth audit](reviews/audit-6-2026-11-22.md), [seventh audit](reviews/audit-7-2026-11-22.md), [eighth audit](reviews/audit-8-2026-11-23.md), [ninth audit](reviews/audit-9-2026-11-23.md), [November 26 scientific audit](reviews/scientific-audit-2026-11-26.md), [December 6 audit](reviews/audit-10-2026-12-06.md),
+[reviews](reviews/round2-review.md), [independent audit](reviews/independent-audit-2026-11-22.md), [second audit](reviews/audit-2-2026-11-22.md), [third audit](reviews/audit-3-2026-11-22.md), [fourth audit](reviews/audit-4-2026-11-22.md), [fifth audit](reviews/audit-5-2026-11-22.md), [sixth audit](reviews/audit-6-2026-11-22.md), [seventh audit](reviews/audit-7-2026-11-22.md), [eighth audit](reviews/audit-8-2026-11-23.md), [ninth audit](reviews/audit-9-2026-11-23.md), [November 26 scientific audit](reviews/scientific-audit-2026-11-26.md), [December 6 audit](reviews/audit-10-2026-12-06.md), [December 18 review](reviews/independent-review-2026-12-18.md), [December 22 independent audit](reviews/independent-audit-2026-12-22.md),
 [results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
