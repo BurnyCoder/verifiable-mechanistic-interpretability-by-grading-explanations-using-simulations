@@ -55,19 +55,37 @@ def _save(fig, name: str, tight: bool = True) -> Path:
 
 
 def _references(target: str) -> dict[str, list[dict]]:
-    """No-agent reference points for horizontal lines: random init, retrains, distilled students."""
+    """Interpretable no-agent reference points for horizontal lines (random init, retrains, students).
+
+    Deviation 16(a) specifies that logit-matched students missing FVU < 0.05 are not interpreted, so only converged
+    logit-matched students enter the reference line and summary table; unconverged runs stay visible as hollow markers
+    in `_kl_hs_scatter`.
+    """
     b = _json(RES / "baselines" / f"{target}.json") or {}
+    sl = b.get("students_logit", [])
+    sl_conv = [r for r in sl if r.get("converged")]
+    label_sl = (f"logit-matched student, converged ({len(sl_conv)}/{len(sl)}, post hoc)"
+                if sl_conv and len(sl_conv) < len(sl) else "logit-matched students (post hoc)")
     return {k: v for k, v in (("random init", _json(RES / "controls" / f"random_init_{target}.json") or []),
                               ("retrains", b.get("retrains", [])), ("KL-distilled students", b.get("students", [])),
-                              ("logit-matched students (post hoc)", b.get("students_logit", []))) if v}
+                              (label_sl, sl_conv)) if v}
+
+
+def _unconverged_logit_students(target: str) -> list[dict]:
+    """Post-hoc logit-matched students that missed FVU < 0.05 (drawn separately as hollow markers, never averaged)."""
+    b = _json(RES / "baselines" / f"{target}.json") or {}
+    return [r for r in b.get("students_logit", []) if not r.get("converged")]
 
 
 def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float = 7, k: float = 1.0) -> None:
-    """Dashed green line at the mean of each no-agent reference (random init, retrains, students), labelled at x_label.
+    """Dashed green line at the mean of each interpretable no-agent reference, labelled at x_label.
 
     Lines closer than 12 px (× k, the poster's scale) share one label, so labels never overprint or float between lines
     (set the y scale first)."""
-    refs = sorted(((float(np.mean([r[key] for r in rs])), f"{name} (n={len(rs)})") for name, rs in _references(target).items()))
+    def _lbl(name: str, n: int) -> str:
+        return name if "(" in name and "/" in name else f"{name} (n={n})"
+
+    refs = sorted(((float(np.mean([r[key] for r in rs])), _lbl(name, len(rs))) for name, rs in _references(target).items()))
     groups: list[list[tuple[float, str]]] = []
     for m, label in refs:
         ax.axhline(m, color=REF, linewidth=k, linestyle=(0, (4, 3)), zorder=1)
@@ -83,7 +101,7 @@ def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float 
         top_m = max(m for m, _ in g)
         bot_m = min(m for m, _ in g)
         lbl = " ≈ ".join(lbl for _, lbl in g)
-        below = (key == "hs" and (top_m > 0.7 or top_m < 0.15))
+        below = (key == "hs" and (top_m > 0.7 or top_m < 0.15)) or (key == "kl_out" and 1e-4 < top_m < 1e-1)
         mid_hs = (key == "hs" and 0.15 <= top_m <= 0.4)
         left_kl = (key == "kl_out" and top_m > 1.0)
         x_pos = -0.35 if left_kl else (x_label - 1.85 if mid_hs else x_label)
@@ -98,7 +116,7 @@ def _reference_lines(ax, target: str, key: str, x_label: float, fontsize: float 
 
 def fig_ladder(max_round: int, target: str = "T0") -> Path | None:
     """HS and output KL per explanation: every main-simulator run (dots) and the reference compiler (diamonds)."""
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)  # preregistration §4: primary plots retain failed runs as zero models
     levels = [lv for lv in LADDER if _select(runs, target=target, level=lv) or (RES / "compiler" / target / f"{lv}.json").exists()]
     if not levels:
         return None
@@ -144,12 +162,21 @@ def _kl_hs_scatter(ax, runs: list[dict], target: str, k: float = 1.0) -> list:
                        color=col, alpha=0.85, edgecolor=INK, linewidth=0.4 * k, zorder=3)
             handles.append(plt.Line2D([], [], marker=shape[lv], color=col, markeredgecolor=INK, markeredgewidth=0.4 * k,
                                       linestyle="", label=f"{lv} ({'true' if lv in IS_TRUE else 'control'}, n={len(rs)})"))
-    ref_marker = {"random init": "*", "retrains": "p", "KL-distilled students": "d", "logit-matched students (post hoc)": "8"}
+    ref_marker = {"random init": "*", "retrains": "p", "KL-distilled students": "d"}
     for name, rs in _references(target).items():
-        ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=46 * k * k, marker=ref_marker[name],
+        mk = ref_marker.get(name, "8")
+        ax.scatter([max(r["kl_out"], 1e-9) for r in rs], [r["hs"] for r in rs], s=46 * k * k, marker=mk,
                    color=REF, alpha=0.85, edgecolor=INK, linewidth=0.4 * k, zorder=2)
-        handles.append(plt.Line2D([], [], marker=ref_marker[name], color=REF, markeredgecolor=INK, markeredgewidth=0.4 * k,
-                                  linestyle="", label=f"{name} (no agent, n={len(rs)})"))
+        tag = name if "(" in name and "/" in name else f"{name} (no agent, n={len(rs)})"
+        handles.append(plt.Line2D([], [], marker=mk, color=REF, markeredgecolor=INK, markeredgewidth=0.4 * k,
+                                  linestyle="", label=tag))
+    unconv = _unconverged_logit_students(target)
+    if unconv:  # show unconverged students transparently as hollow markers rather than pooling them with converged
+        ax.scatter([max(r["kl_out"], 1e-9) for r in unconv], [r["hs"] for r in unconv], s=46 * k * k, marker="8",
+                   facecolor="none", edgecolor=REF, linewidth=1.3 * k, zorder=2)
+        handles.append(plt.Line2D([], [], marker="8", markerfacecolor="none", markeredgecolor=REF,
+                                  markeredgewidth=1.3 * k, linestyle="",
+                                  label=f"logit-matched, unconverged (not interpreted, n={len(unconv)})"))
     ax.set_xscale("log")
     ax.set_ylim(-0.02, 1.02)
     ax.set_xlabel("← Closer output probabilities   ·   KL(M ‖ M̂), nats (log scale, floor 1e-9)")
@@ -162,7 +189,7 @@ def fig_kl_vs_hs(max_round: int, target: str = "T0") -> Path | None:
 
     Audit 9: one marker shape per explanation, named in a legend outside the axes; the earlier per-condition text labels
     sat under the points in the crowded high-HS band and were hidden or clipped."""
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)  # preregistration §4: retain failed runs as zero models
     fig, ax = plt.subplots(figsize=(8.2, 4.4))
     handles = _kl_hs_scatter(ax, runs, target)
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7,
@@ -234,7 +261,7 @@ def fig_trajectory(target: str = "T0") -> Path | None:
 
 def fig_length(max_round: int, target: str = "T0") -> Path | None:
     """HS against explanation length (characters, log): compiler per level and main-simulator runs."""
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
     any_point = False
     placed = []  # label positions already used, so neighbouring labels do not overlap
@@ -275,7 +302,7 @@ def fig_length(max_round: int, target: str = "T0") -> Path | None:
 
 def fig_simulators(max_round: int, target: str = "T0") -> Path | None:
     """Capability ablation (H5/H6): HS per explanation for each simulator, with the reference compiler."""
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)
     levels = ["E2", "E3", "E4", "W-freq"]
     models = [m for m in LOCAL_MODELS + [MAIN_MODEL] if any(_select(runs, target=target, level=lv, model=m) for lv in levels)]
     if len(models) < 2:
@@ -476,7 +503,7 @@ def fig_architecture() -> Path:
     arrow((47, 36), (51, 36))
     arrow((63, 36), (65, 36))
     arrow((78, 36), (82.5, 36), "M̂")
-    arrow((56.5, 18.5), (56.5, 30.5), "unix socket", dx=3.8, dy=-3)
+    arrow((56.5, 18.5), (56.5, 30.5), "unix socket", dx=3.8, dy=-0.8)
     arrow((23, 30.5), (40, 9.5))
     arrow((47, 5), (49.5, 5))
     arrow((79.5, 5), (91, 30.5), color=REF)
@@ -667,7 +694,7 @@ def summary_card_content(max_round: int, target: str = "T0") -> dict:
     """Everything the summary card states, read from results/: HS of every main-simulator run per explanation, the
     E1 → E2 jump, runs per condition, and the ✅/❌ titles of the README highlights table (`predictions.highlight_rows`)."""
     from vmi.analysis import predictions  # imported here: predictions pulls in more of the analysis package
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)  # preregistration §4: retain failed runs as zero models
     levels = []
     for lv in LADDER:
         vals = [r["hs"] for r in _select(runs, target=target, level=lv)]
@@ -693,12 +720,12 @@ def fig_summary_card(max_round: int, target: str = "T0") -> Path:
              "Grade the rebuild's outputs (KL) and its insides (HS).", fontsize=11.5, color=INK2, va="center")
     _flow(fig.add_axes([0.015, 0.1, 0.30, 0.74]), c["model"])  # left: the method, top to bottom
     _hs_dots(fig.add_axes([0.375, 0.21, 0.29, 0.6]), c, target)  # middle: HS of every run per explanation
-    y = 0.84  # right: the README's highlights, what works first
+    y = 0.855  # right: the README's highlights, what works first
     for ok, head in ((True, "What works"), (False, "What doesn't")):
-        y = _write(fig, 0.695, y, head, 12, fontweight="bold")
-        y = _checklist(fig, 0.695, y, [h for h in c["highlights"] if h["ok"] == ok], 9, 48, indent=0.0177) - 0.018
-    fig.text(0.02, 0.045, f"Simulator {c['model']} in Claude Code · N = {c['n_per_condition']} runs per condition "
-             f"(round {c['round']}) · {target} = main target network · every number read from results/", fontsize=8,
+        y = _write(fig, 0.695, y, head, 11.5, fontweight="bold", gap=0.35)
+        y = _checklist(fig, 0.695, y, [h for h in c["highlights"] if h["ok"] == ok], 8.5, 50, indent=0.0177) - 0.012
+    fig.text(0.02, 0.045, f"Simulator {c['model']} in Claude Code · Round {c['round']} (N = {c['n_per_condition']}/cond) "
+             f"+ Dec 2026 matched study (240 sessions) · {target} = main target · read from results/", fontsize=8,
              color=INK2)
     fig.text(0.02, 0.018, GITHUB.removeprefix("https://"), fontsize=8, color=INK2)
     return _save(fig, "summary_card", tight=False)
@@ -748,7 +775,7 @@ def _score_table(ax, rows: list[dict], k: float) -> None:
     ax.set_xlim(0, 1)
     ax.set_ylim(len(lines), 0)  # one unit per line, first line at the top
     ax.axis("off")
-    cols = (0.0, 0.535, 0.59, 0.72, 0.85)  # left edges: name, N, accuracy, output KL, HS
+    cols = (0.0, 0.57, 0.615, 0.745, 0.855)  # left edges: name, N, accuracy, output KL, HS
     for i, (kind, x) in enumerate(lines):
         y = i + 0.5
         if kind == "head":
@@ -759,12 +786,13 @@ def _score_table(ax, rows: list[dict], k: float) -> None:
             ax.text(0, y + 0.1, x, fontsize=7.5 * k, fontweight="bold", color=INK2, va="center")
         else:
             col = colour[x["group"]]
-            ax.text(0.015, y, x["name"], fontsize=8 * k, color=col, va="center")
+            name_fs = (7.4 if len(x["name"]) > 42 else 8.0) * k
+            ax.text(0.015, y, x["name"], fontsize=name_fs, color=col, va="center")
             accuracy = "<1.000" if .9995 <= x["accuracy"] < 1 else f"{x['accuracy']:.3f}"
             for cx, t in zip(cols[1:], (str(x["n"]), accuracy, _f(x["kl_out"]), f"{x['hs']:.2f}")):
                 ax.text(cx, y, t, fontsize=8 * k, va="center")
-            ax.barh(y, 0.09, left=0.91, height=0.5, color=GRID)  # the 0–1 range
-            ax.barh(y, 0.09 * x["hs"], left=0.91, height=0.5, color=col)
+            ax.barh(y, 0.085, left=0.915, height=0.5, color=GRID)  # the 0–1 range
+            ax.barh(y, 0.085 * x["hs"], left=0.915, height=0.5, color=col)
 
 
 def fig_poster(max_round: int, target: str = "T0") -> Path:
@@ -825,13 +853,19 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
         # main finding, one sentence with its numbers
         e1, e2 = card["jump"]
         wf, e3, wa = rows["W-freq"], rows["E3"], rows["W-alg"]
+        ps = _json(RES / "paired" / "summary.json")
+        paired_line = ""
+        if ps and ps.get("closure") == "complete":
+            pt = ps["targets"]
+            paired_line = (f" In the Dec 2026 length-matched study (240 paired sessions), Pizza beat Clock on HS "
+                           f"(T0 {pt['T0']['delta']:+.3f}, T1 {pt['T1']['delta']:+.3f}, T2 {pt['T2']['delta']:+.3f}) "
+                           f"while Clock gave lower output KL.")
         fig.patches.append(FancyBboxPatch((2 / W, 1 - 18.4 / H), 136 / W, 4.4 / H, boxstyle="round,pad=0.004",
                                           transform=fig.transFigure, facecolor=SURFACE, edgecolor=TRUE, linewidth=1.5 * k))
         _write(fig, 3 / W, 1 - 14.5 / H,
-               f"E2 added frequencies and target loss. Mean hidden-state similarity (HS) rose from {e1:.2f} to "
-               f"{e2:.2f}. Wrong-frequency builds reached accuracy {wf['accuracy']:.6f} and output KL "
-               f"{wf['kl_out']:.3f} with low HS ({wf['hs']:.2f}). The shorter Pizza prompt mixed two formulas. "
-               f"Its HS comparison with E3 was inconclusive ({wa['hs']:.2f} vs {e3['hs']:.2f}).", 12 * k, 178, lead=1.25)
+               f"E2 added frequencies and target loss: mean HS rose {e1:.2f} → {e2:.2f}. Wrong-frequency builds reached "
+               f"accuracy {wf['accuracy']:.6f} and KL {wf['kl_out']:.3f} with low HS ({wf['hs']:.2f})." + paired_line,
+               11.2 * k, 185, lead=1.22)
 
         top, col_w, xs = 20.2, 32.9, (2, 36.4, 70.8, 105.2)  # columns: left edges in cm, width 32.9 cm, gaps 1.5 cm
         # column 1: question, method, scores
@@ -858,9 +892,9 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
         _hs_dots(ax, card, target, k=2.4, title=False)
         ax.set_ylabel("HS ↑ (0–1)")
         ax.get_legend().set_bbox_to_anchor((0.5, -0.33))  # below the rotated tick labels at this scale
-        y = head(xs[1], 44, "5  Low output KL can coexist with low HS")
+        y = head(xs[1], 44, "5  Low output KL vs. low HS")
         ax = fig.add_axes(at(xs[1] + 3, cm(y) + 0.6, col_w - 3, 10.5))
-        handles = _kl_hs_scatter(ax, [r for r in load_runs(max_round) if not r.get("failed")], target, k=2.4)
+        handles = _kl_hs_scatter(ax, load_runs(max_round), target, k=2.4)
         ax.set_xlabel("output KL(M ‖ M̂), nats, log  (← closer outputs)")
         ax.set_ylabel("HS ↑")
         # column 3: the eval-score table, then the KL-vs-HS legend under it
@@ -878,19 +912,23 @@ def fig_poster(max_round: int, target: str = "T0") -> Path:
 
         # column 4: findings, limitations, takeaway
         y = head(xs[3], top, "8  What works")
-        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if h["ok"]], 8 * k, 61, 1.3 / W, evidence=True)
-        y = head(xs[3], cm(y) + 0.2, "9  What doesn't")
-        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if not h["ok"]], 8 * k, 61, 1.3 / W,
+        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if h["ok"]], 7.3 * k, 66, 1.3 / W, evidence=True)
+        y = head(xs[3], cm(y) + 0.15, "9  What doesn't")
+        y = _checklist(fig, xs[3] / W, y, [h for h in c["highlights"] if not h["ok"]], 7.3 * k, 66, 1.3 / W,
                        evidence=True)
-        y = head(xs[3], cm(y) + 0.2, "10  Limitations")
-        for t in (f"N = {card['n_per_condition']} runs per condition; the preregistered N = 10 round is postponed.",
+        y = head(xs[3], cm(y) + 0.15, "10  Limitations")
+        aa = _json(RES / "paired" / "antisymmetry_audit.json")
+        pos_note = (f"Agents tune constants against task accuracy; in Dec Clock, "
+                    f"{aa['summary']['clock_pos_broken']}/{aa['summary']['n_clock']} builds used positional routing."
+                    if aa else "Agents tune constants against task accuracy, so a score reflects explanation plus repairs.")
+        for t in (f"Historical N = {card['n_per_condition']}/cond (round 3 postponed); Dec matched study N = 40 pairs/target.",
                   "One task: one-layer modular-addition transformers.",
-                  "Agents tune constants against task accuracy, so a score reflects the explanation plus the agent's "
-                  "repairs.", "HS covaries with frequency overlap. The KL trend failed."):
-            y = body(xs[3], y, "•  " + t, width=70, size=8 * k, gap=0.2)
-        y = head(xs[3], cm(y) + 0.2, "Takeaway")
+                  pos_note,
+                  "HS covaries with frequency overlap and symmetry. The historical KL trend failed."):
+            y = body(xs[3], y, "•  " + t, width=74, size=7.4 * k, gap=0.18)
+        y = head(xs[3], cm(y) + 0.15, "Takeaway")
         body(xs[3], y, "Grade the particular claim an explanation makes: a frequency claim, a claim about single neurons "
-             "and a claim about a causal computation need different evidence.", width=60, size=8.5 * k,
+             "and a claim about a causal computation need different evidence.", width=64, size=8.0 * k,
              fontweight="bold")
 
         fig.text(2 / W, 1 - 88.8 / H, f"{GITHUB.removeprefix('https://')}  ·  explorer: {site}  ·  "

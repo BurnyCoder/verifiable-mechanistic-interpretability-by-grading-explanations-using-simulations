@@ -130,17 +130,17 @@ def hs_variant(acts_m, acts_r, *, ridge_rel=mt.RIDGE_REL, k=mt.N_FOLDS, seed=mt.
 
 
 def _units(settings: Settings, max_round: int, target: str) -> list[dict]:
-    """Replacements to re-score: main-simulator agent runs of the main/controls stages and the compiler builds."""
+    """Replacements to re-score: main-simulator agent runs (preregistration §4: failed runs kept as zero models) and compiler builds."""
     from vmi.analysis.hypotheses import _select, load_runs
     units = []
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)
     for lv in LEVELS:
         for r in _select(runs, target=target, level=lv):
-            units.append({"kind": "agent", "level": lv, "id": r["run_id"],
+            units.append({"kind": "agent", "level": lv, "id": r["run_id"], "failed": bool(r.get("failed")),
                           "npz": settings.runs_dir / r["run_id"] / "work_out" / "weights.npz"})
         c = settings.runs_dir / "_compiler" / target / f"{lv}.npz"
         if c.exists():
-            units.append({"kind": "compiler", "level": lv, "id": f"compiler/{target}/{lv}", "npz": c})
+            units.append({"kind": "compiler", "level": lv, "id": f"compiler/{target}/{lv}", "failed": False, "npz": c})
     return units
 
 
@@ -158,9 +158,10 @@ def grader_sensitivity(settings: Settings, max_round: int, target: str = "T0") -
     acts_m = collect(targets.load_model(settings, target).to(dev, torch.float64).eval(), dev)
     rows = []
     for u in _units(settings, max_round, target):
-        rep = weights.to_model(weights.load_npz(Path(u["npz"]))).to(dev, torch.float64).eval()
+        arrays = weights.zeros() if u.get("failed") else weights.load_npz(Path(u["npz"]))
+        rep = weights.to_model(arrays).to(dev, torch.float64).eval()
         acts_r = collect(rep, dev)
-        rows.append({**{k: str(v) if k == "npz" else v for k, v in u.items()},
+        rows.append({**{k: str(v) if k == "npz" else v for k, v in u.items() if k != "failed"},
                      "hs": {name: hs_variant(acts_m, acts_r, **kw) for name, kw in VARIANTS.items()}})
     # No-agent comparison networks (H4's retrains and the random-initialisation floor) under every variant
     from grokviz.model import GrokTransformer

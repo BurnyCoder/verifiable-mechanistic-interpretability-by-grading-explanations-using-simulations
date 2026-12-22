@@ -297,12 +297,15 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         true_kl = [r["kl_out"] for lv in ("E2", "E3", "E4") for r in _select(runs, target=target, level=lv, stage="main")
                    if not r.get("failed")]
         ls = bd.get("students_logit") if max_round >= 2 else None
+        ls_conv = [x for x in ls if x.get("converged")] if ls else []
+        ls_note = (f"; converged logit-matched student (post hoc, {len(ls_conv)} of {len(ls)} met FVU < 0.05): HS {{}}"
+                   if ls_conv else "; networks trained to copy its centred logits (post hoc): HS {}" if ls else "")
+        ls_val = [np.mean([x["hs"] for x in ls_conv])] if ls_conv else ([np.mean([x["hs"] for x in ls])] if ls else [])
         add(True, "Probability-distilled students achieved small output KL with low HS",
             ("networks trained to copy the target's output probabilities: KL {} (true explanations E2–E4: mean {}), HS {}; "
-             "random networks: HS {}; networks trained on the task from other seeds: HS {}"
-             + ("; networks trained to copy its centred logits (post hoc): HS {}" if ls else ""),
+             "random networks: HS {}; networks trained on the task from other seeds: HS {}" + ls_note,
              [np.mean([x["kl_out"] for x in st]), np.mean(true_kl) if true_kl else None, np.mean([x["hs"] for x in st]),
-              np.mean([x["hs"] for x in rnd]), np.mean([x["hs"] for x in rt])] + ([np.mean([x["hs"] for x in ls])] if ls else [])),
+              np.mean([x["hs"] for x in rnd]), np.mean([x["hs"] for x in rt])] + ls_val),
             "Mean HS for these students was close to the random-initialisation mean. HS measures cross-validated "
             "linear predictability. Random networks had positive scores."
             + (f" Matching the logits (pre-specified reading): {lv9['a9-ls-reading']}." if ls and "a9-ls-reading" in lv9 else ""))
@@ -323,12 +326,32 @@ def highlight_rows(max_round: int, target: str = "T0") -> list[dict]:
         "Prompts and templates were frozen before this network was trained, so they cannot have been tuned to it. "
         "Descriptive: with three runs per condition its preregistered replication tests cannot reach significance.")
     # Audit 5: "cannot tell" read as a demonstrated inability; at N = 3 the data show only that HS did not separate them.
-    add(False, "The Clock and Pizza comparison was inconclusive",
+    add(False, "Historical Clock vs. mixed Pizza prompt was inconclusive",
         ("Mixed prompt (W-alg): HS {}; true explanation (E3): HS {}", [m("W-alg"), m("E3")]),
-        "The Pizza prompt was shorter. The small comparison cannot establish equivalent scores. "
-        "Post hoc, Zhong et al.'s output diagnostic finds T0 "
-        "Clock-like but most true-explanation rebuilds Pizza-like too, and the rebuilds that are on the Clock side "
-        "score no higher HS than the Pizza-side ones (paper §5).")
+        "The historical Pizza prompt was shorter and mixed two formulas. The small N = 3 comparison cannot establish "
+        "equivalent scores. Post hoc, Zhong et al.'s output diagnostic finds T0 Clock-like but most true-explanation "
+        "rebuilds Pizza-like too, and the rebuilds on the Clock side score no higher HS than Pizza-side ones (paper §5).")
+    ps = RES / "paired" / "summary.json"
+    if max_round >= 2 and ps.exists():
+        pd = json.loads(ps.read_text(encoding="utf-8"))
+        if pd.get("closure") == "complete":
+            pt = pd["targets"]
+            aa_path = RES / "paired" / "antisymmetry_audit.json"
+            aa_note = ""
+            if aa_path.exists():
+                aa = json.loads(aa_path.read_text(encoding="utf-8"))["summary"]
+                sym = aa["clock_regimes"]["symmetric_2k_harmonic"]
+                aa_note = (f" Independent audit (2026-12-22): {aa['clock_pos_broken']}/{aa['n_clock']} Clock builds "
+                           f"used positional routing (injecting ~50% antisymmetry that caps soundness ≤ 1 − f_antisym), "
+                           f"vs. {aa['pizza_pos_broken']}/{aa['n_pizza']} Pizza builds; the {sym['n']} symmetric Clock "
+                           f"builds reached HS {sym['mean_hs']:.3f}.")
+            add(False, "Matched Clock vs. Pizza comparison reversed on HS (Dec 2026)",
+                ("240 paired sessions (T0/T1/T2): Clock − Pizza HS {} / {} / {} (Pizza higher on all 39 valid pairs per target), "
+                 "while Clock gave lower output KL ({} vs {} on T0)",
+                 [pt["T0"]["delta"], pt["T1"]["delta"], pt["T2"]["delta"],
+                  pt["T0"]["arms"]["clock"]["metrics"]["kl_out"]["mean"],
+                  pt["T0"]["arms"]["pizza"]["metrics"]["kl_out"]["mean"]]),
+                "With length-matched prompts, HS favored Pizza while output KL favored Clock on every target." + aa_note)
     gap = c["E4"]["hs"] - c["W-scramble"]["hs"] if c.get("E4") and c.get("W-scramble") else None
     add(False, "The HS comparison with a redrawn neuron table was inconclusive",
         ("redrawn table (W-scramble): HS {}; true table (E4): HS {}; matched-neuron correlation {} vs {}",

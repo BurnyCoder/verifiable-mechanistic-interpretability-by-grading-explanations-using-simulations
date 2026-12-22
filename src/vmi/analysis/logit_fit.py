@@ -163,12 +163,23 @@ def table(baselines: dict | None = None) -> str:
     ri = RES / "controls" / f"random_init_{TARGET}.json"
     hs_of["random_init"] = [x["hs"] for x in json.loads(ri.read_text())] if ri.exists() else []
     names = {"retrain": "Independent retrains", "student_kl": "Students matched to M's output probabilities (KL, temperature 1)",
-             "student_logit": "Students matched to M's centred logits (post hoc)", "random_init": "Random initialisation"}
+             "random_init": "Random initialisation"}
     for k, name in names.items():
         rs = g.get(k, [])
         if rs:
             rows.append(f"| {name} | {len(rs)} | {ms(hs_of[k]) if hs_of[k] else '–'} | {ms([r['centred_logit_fvu'] for r in rs], 2)} | "
                         f"{_rng([r['calibrated_logit_fvu'] for r in rs])} | – |")
+    # Separate converged (FVU < 0.05) vs unconverged logit-matched students per pre-specified deviation 16(a).
+    sl_rows = g.get("student_logit", [])
+    sl_base = {f"student_logit_{TARGET}_s{x['seed']}": x for x in b.get("students_logit", [])}
+    if sl_rows:
+        for flag, label in ((True, "Students matched to M's centred logits, converged (post hoc; FVU < 0.05)"),
+                            (False, "Students matched to M's centred logits, unconverged (post hoc; FVU ≥ 0.05; not interpreted)")):
+            sub = [r for r in sl_rows if bool(sl_base.get(r["name"], {}).get("converged", r["centred_logit_fvu"] < 0.05)) == flag]
+            if sub:
+                sub_hs = [sl_base[r["name"]]["hs"] for r in sub if r["name"] in sl_base]
+                rows.append(f"| {label} | {len(sub)} | {ms(sub_hs) if sub_hs else '–'} | {ms([r['centred_logit_fvu'] for r in sub], 2)} | "
+                            f"{_rng([r['calibrated_logit_fvu'] for r in sub])} | – |")
     return "\n".join(rows)
 
 

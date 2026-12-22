@@ -66,6 +66,12 @@ def _scan(folder: Path) -> list[str]:
 def _card(n_runs: int, n_dev: int = 0) -> str:
     replication = RES / "paired/abstract.md"
     summary = replication.read_text(encoding="utf-8").strip() if replication.exists() else ""
+    saved_path = RES / "saved_report_inputs.json"
+    example_outputs = ""
+    if saved_path.is_file():
+        ex_tbl = json.loads(saved_path.read_text(encoding="utf-8")).get("example_table", "").strip()
+        if ex_tbl:
+            example_outputs = f"\n## Example model outputs (target T0)\n\n{ex_tbl}\n"
     return f"""---
 license: mit
 tags:
@@ -88,6 +94,7 @@ reads an explanation of a one-layer modular-addition transformer ([Nanda et al. 
 and writes the weights of a replacement network. The replacement is graded against the target by output KL and by
 cross-validated hidden-state similarity. Code, preregistration, paper and all graded results: [GitHub]({GITHUB}) ·
 [paper (PDF)]({GITHUB}/blob/main/reports/paper.pdf) · [NeurIPS poster (PDF)]({GITHUB}/blob/main/reports/figures/poster.pdf) ·
+[one-image summary]({GITHUB}/blob/main/reports/figures/summary_card.png) · [animated conditions GIF]({GITHUB}/blob/main/reports/figures/conditions_T0.gif) ·
 [interactive results explorer](https://burnycoder.github.io/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/).
 Target models: [{TARGET_RUNS_REPO}](https://huggingface.co/{TARGET_RUNS_REPO}).
 
@@ -99,12 +106,12 @@ The original wrong-algorithm explanation mixed two formulas and was shorter than
 
 The December [independent review]({GITHUB}/blob/main/reports/reviews/independent-review-2026-12-18.md) separates reliable checkpoint scores from limited causal evidence. Historical E2 combines frequencies and cross-entropy, and the task self-test supplied feedback on the full domain. Historical Haiku agents often tried multiple candidate settings. The no-explanation group outscored the algorithm-only group on T0. [Transcript checks]({GITHUB}/blob/main/reports/reviews/integrity-2026-12-18.md) · [Compiler input precision]({GITHUB}/blob/main/reports/reviews/compiler-precision-2026-12-18.md).
 
-The [directional analysis]({GITHUB}/blob/main/reports/reviews/direction-2026-12-18.md) separates how well the generated states predict the target from how well the target predicts the generated states. Those directions favor different prompts. The [equation comparison]({GITHUB}/blob/main/reports/reviews/refit-2026-12-18.md) is in sample. The study does not identify a unique causal circuit. [Independent paired regrade]({GITHUB}/blob/main/reports/reviews/paired-numerics-2026-12-18.md) · [Registered decisions and accounting]({GITHUB}/blob/main/results/paired/summary.json).
+The [directional analysis]({GITHUB}/blob/main/reports/reviews/direction-2026-12-18.md) separates how well the generated states predict the target from how well the target predicts the generated states. Those directions favor different prompts. An [independent adversarial audit (2026-12-22)]({GITHUB}/blob/main/reports/reviews/independent-audit-2026-12-22.md) quantifies the closed-form antisymmetry soundness ceiling (`R²_sound ≤ 1 − f_antisym`) across all 237 valid paired builds and the three permutation-symmetric targets ([antisymmetry measurements]({GITHUB}/blob/main/results/paired/antisymmetry_audit.json)). The [equation comparison]({GITHUB}/blob/main/reports/reviews/refit-2026-12-18.md) is in sample. The study does not identify a unique causal circuit. [Independent paired regrade]({GITHUB}/blob/main/reports/reviews/paired-numerics-2026-12-18.md) · [Registered decisions and accounting]({GITHUB}/blob/main/results/paired/summary.json).
 
 ## Historical findings
 
 The main target's hidden-state trend passed the registered criterion. The decreasing output-KL trend failed. On the published checkpoint, wrong-frequency KL falls below the observed true-explanation range and E2 is absent. Only the upper-bound reading passes on the measured levels. Every observed E3 build had lower scale-adjusted logit error than every wrong-algorithm build in a post-hoc comparison. The compiler received some explanation coefficients at higher precision than the agent text. The grader estimates bidirectional linear predictability on held-out ordered inputs. A [grouped-fold replay]({GITHUB}/blob/main/reports/reviews/numerics-2026-12-18.md) held out both input orders during alignment. The task itself remained available during reconstruction. Archived example panels and per-input table cells have recorded provenance. [Hypothesis verdicts and measurement limits]({GITHUB}/blob/main/reports/reviews/scientific-audit-2026-11-26.md) · [Machine-readable reconstruction]({GITHUB}/blob/main/results/scientific-audit/reconstruction.json).
-
+{example_outputs}
 ## Contents
 
 | Folder | What |

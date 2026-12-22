@@ -139,6 +139,28 @@ def main():
                     "to refit every amplitude separately left Clock closer to each target in sample. "
                     f"[Amplitude sensitivity]({BASE}/reports/reviews/refit-2026-12-18.md) · "
                     f"[Independent numerical checks]({BASE}/reports/reviews/paired-numerics-2026-12-18.md)")
+        aa_note = ""
+        aa_path = ROOT / "antisymmetry_audit.json"
+        if aa_path.is_file():
+            aa = read(aa_path)
+            s = aa["summary"]
+            sym = s["clock_regimes"]["symmetric_2k_harmonic"]
+            max_tgt = max(v for t in aa["targets"].values() for v in t["antisym"].values())
+            aa_note = (
+                f"\n\nAn independent antisymmetry audit (2026-12-22) explains this soundness drop quantitatively. "
+                f"All three trained targets are permutation-symmetric in (a, b) (antisymmetric variance ≤ {max_tgt:.1e} "
+                f"at every site, despite content-driven attention asymmetry), so linear soundness obeys the upper bound "
+                f"R²_sound(M → M̂) ≤ 1 − f_antisym(M̂) (satisfied on all {s['n_valid_sessions'] * 3} site scores). "
+                f"Following the prompt's channel-separation cue, {s['clock_pos_broken']} of {s['n_clock']} Clock builds "
+                f"broke positional symmetry (W_pos[0] ≠ W_pos[1], vs. {s['pizza_pos_broken']} of {s['n_pizza']} valid "
+                f"Pizza builds), injecting ~50% antisymmetry at resid_mid and ~48.5% at mlp_post "
+                f"(Pearson r = {s['clock_corr_1_minus_antisym_vs_soundness']['mlp_post']:.4f} with mlp_post soundness). "
+                f"In the {sym['n']} symmetric Clock builds ({', '.join(sym['run_ids'])}), mlp_post soundness rose to "
+                f"{sym['mean_soundness_mlp']:.3f} and HS reached {sym['mean_hs']:.3f} (remaining resid_mid loss came "
+                f"from explicit 2ω_k embedding harmonics). "
+                f"[Independent audit (2026-12-22)]({BASE}/reports/reviews/independent-audit-2026-12-22.md) · "
+                f"[Antisymmetry measurements]({BASE}/results/paired/antisymmetry_audit.json)"
+            )
         figure(chart)
         view["results"] = chart
     elif (ROOT/"summary.json").exists():
@@ -153,7 +175,8 @@ def main():
             relative = Path("reports/figures/paired-differences.png").relative_to(path.parent,walk_up=True)
             plot = ("![Clock minus Pizza HS by cycle and mean with 95% paired bootstrap intervals. "
                     f"Diamonds show the first cycle.]({relative.as_posix()})")
-            body += "\n\n"+results+"\n\n"+plot
+            extra = aa_note if path != REVIEW else ""
+            body += "\n\n"+results+extra+"\n\n"+plot
             if path.name=="experiment.md":
                 body += "\n\n"+metrics
         inject(path, "paired", body)
