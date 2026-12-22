@@ -173,3 +173,12 @@ def test_soundness_depends_on_the_replacement_basis_and_whitened_soundness_does_
     assert abs(mt.cv_r2(Y, X) - mt.cv_r2(Y @ B, X)) < 1e-4  # completeness is (up to the 1e-6 relative ridge)
     assert abs(cv_r2_whitened(X, Y) - cv_r2_whitened(X, Y @ B)) < 1e-9
     assert abs(cv_r2_whitened(X, Y) - 0.5) < 0.05
+
+
+def test_stitching_kl_forwards_fold_seed(base):
+    """Independent audit (2026-12-22): `grade_acts` must forward `fold_seed` to `stitching_kl`."""
+    other = _random_model(7)
+    r0 = grade_models(base, other, fold_seed=0)
+    r1 = grade_models(base, other, fold_seed=1)
+    assert np.isfinite(r0["stitching_kl"]) and np.isfinite(r1["stitching_kl"])
+    assert r0["stitching_kl"] != r1["stitching_kl"]

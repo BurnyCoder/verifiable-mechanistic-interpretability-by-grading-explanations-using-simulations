@@ -144,7 +144,8 @@ E3's characters on every target, `results/explanations/*/W-alg/length.json`), un
 | Random initialisation | untrained reference | 5 | 0.009 ± 0.001 | 4.766 ± 0.006 | 0.236 ± 0.006 |
 | Independent retrains | same recipe, other seeds | 9 | 1.000 ± 0.000 | 6.90e-06 ± 3.96e-06 | 0.119 ± 0.097 |
 | Distilled students | M's output probabilities (KL at temperature 1), no explanation | 3 | 1.000 ± 0.000 | 2.38e-06 ± 8.25e-07 | 0.233 ± 0.058 |
-| Logit-matched students (post hoc; 1 of 3 met the training criterion) | M's centred logits (squared error), no explanation | 3 | 0.970 ± 0.049 | 0.082 ± 0.130 | 0.803 ± 0.040 |
+| Logit-matched student, converged (post hoc; 1 of 3 met FVU < 0.05) | M's centred logits (squared error), no explanation | 1 | 0.999843 | 9.26e-04 | 0.849 |
+| Logit-matched students, unconverged (post hoc; 2 of 3 missed FVU < 0.05; not interpreted) | M's centred logits (squared error), no explanation | 2 | 0.955 ± 0.059 | 0.123 ± 0.155 | 0.781 ± 0.004 |
 | Fourier-restricted M | M's weights, key frequencies only in W_E/W_U | 1 | 1.000 | 0.002 | 0.992 |
 | Weights dump | all 226,816 weights | 1 | 1.000 | 0.000 | 1 − 3.89e-08 |
 <!-- END baselines-T0 -->

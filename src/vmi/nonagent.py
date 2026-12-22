@@ -45,11 +45,13 @@ def random_init(settings: Settings, target: str = "T0", seeds=range(5)) -> list[
 
 
 def _agent_runs(levels=("E3", "E4"), target="T0", max_round=99, stages=("main",)) -> list[dict]:
+    """Archived main-simulator agent runs with valid weights (H7/H8 replay saved weights.npz files)."""
+    from vmi.analysis.hypotheses import MAIN_MODEL
     out = []
     for p in sorted((RES / "runs").glob("*.json")):
         r = json.loads(p.read_text(encoding="utf-8"))
         if r["target"] == target and r["level"] in levels and r.get("variant", "") == "" and r["stage"] in stages \
-                and int(r.get("round", 0)) <= max_round and not r.get("failed"):
+                and r.get("model") == MAIN_MODEL and int(r.get("round", 0)) <= max_round and not r.get("failed"):
             out.append(r)
     return out
 

@@ -171,7 +171,9 @@ def matched_neuron_corr(post_m: torch.Tensor, post_r: torch.Tensor) -> float:
     """Mean correlation over the target's live neurons after the one-to-one matching that maximises total correlation.
 
     Permutation- and positive-scale-invariant. Target neurons that never vary (dead on every input) carry no mechanism
-    and are excluded; a live target neuron matched to a dead replacement neuron counts as correlation 0.
+    and are excluded; a live target neuron matched to a dead replacement neuron counts as correlation 0. Note: because
+    matching iterates over live target neurons only, spurious extra live neurons in the replacement are unpenalized
+    whenever the target has dead neurons.
     """
     live = (post_m - post_m.mean(0)).norm(dim=0) > 0  # target neurons with any variance
     if not bool(live.any()):
@@ -189,14 +191,15 @@ def matched_attention_distance(pat_m: torch.Tensor, pat_r: torch.Tensor) -> floa
     return float(D[rows, cols].mean())
 
 
-def stitching_kl(target_model, resid_r: torch.Tensor, resid_m: torch.Tensor, logits_m: torch.Tensor, k: int = N_FOLDS) -> float:
+def stitching_kl(target_model, resid_r: torch.Tensor, resid_m: torch.Tensor, logits_m: torch.Tensor,
+                 k: int = N_FOLDS, seed: int = FOLD_SEED) -> float:
     """Causal test: map M̂'s resid_mid linearly into M's (fit on training folds), run M's MLP + unembedding, KL to M on held-out rows."""
     mlp = target_model.blocks[0].mlp
     W_in, b_in = mlp.W_in.double(), mlp.b_in.double()
     W_out, b_out = mlp.W_out.double(), mlp.b_out.double()
     W_U = target_model.unembed.W_U.double()[:, : logits_m.shape[1]]
     out = torch.empty_like(logits_m)
-    for test_idx in folds(resid_r.shape[0], k):
+    for test_idx in folds(resid_r.shape[0], k, seed):
         test = torch.as_tensor(test_idx, device=resid_r.device)
         mask = torch.ones(resid_r.shape[0], dtype=torch.bool, device=resid_r.device)
         mask[test] = False

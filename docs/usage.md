@@ -9,6 +9,7 @@ The locked Python environment and saved grades suffice for the statistical analy
 ```powershell
 uv run --frozen python -m scripts.december.statistics_replay
 uv run --frozen python -m scripts.december.check_release
+uv run --frozen python scripts/paired_antisymmetry_audit.py
 ```
 
 Run `uv sync --frozen` and then `uv run --frozen python -m scripts.december.publication` at the repository root with Pandoc, XeLaTeX, the animate package, Cambria, Cambria Math and Consolas installed. On Windows set `$env:PYTHONUTF8='1'`. This regenerates both rounds, the checked example and animation panels, summary, poster, explorer data, experiment blocks and paper from archived inputs. It does not launch agents or require an API key. Image byte hashes can depend on the font and rendering stack. The [build timestamp](https://pandoc.org/MANUAL.html#reproducible-builds) comes from the edition date. This MiKTeX setup also generates changing PDF identifiers and font subset names, so compare extracted text and rendered pages. Page rasterization excludes the interactive annotations. Use the linked GIFs to view the animations if the PDF reader cannot play them. The original paper and inputs remain available at [the audit baseline](https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/tree/9400965).

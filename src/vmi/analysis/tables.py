@@ -146,10 +146,16 @@ def baselines_table(target: str = "T0", max_round: int = 2) -> str:
         # Audit 9: the §7 students minimise KL at temperature 1, so they copy M's output probabilities, not its logits
         entries += [("Independent retrains", "same recipe, other seeds", d["retrains"]),
                     ("Distilled students", "M's output probabilities (KL at temperature 1), no explanation", d["students"])]
-        if max_round >= 2 and d.get("students_logit"):  # collected after round 2
-            n_ok = sum(bool(x.get("converged")) for x in d["students_logit"])
-            entries.append((f"Logit-matched students (post hoc; {n_ok} of {len(d['students_logit'])} met the training criterion)",
-                            "M's centred logits (squared error), no explanation", d["students_logit"]))
+        if max_round >= 2 and d.get("students_logit"):  # collected after round 2; separate converged vs unconverged (deviation 16(a))
+            conv = [x for x in d["students_logit"] if x.get("converged")]
+            unconv = [x for x in d["students_logit"] if not x.get("converged")]
+            n_tot = len(d["students_logit"])
+            if conv:
+                entries.append((f"Logit-matched student, converged (post hoc; {len(conv)} of {n_tot} met FVU < 0.05)",
+                                "M's centred logits (squared error), no explanation", conv))
+            if unconv:
+                entries.append((f"Logit-matched students, unconverged (post hoc; {len(unconv)} of {n_tot} missed FVU < 0.05; not interpreted)",
+                                "M's centred logits (squared error), no explanation", unconv))
         entries += [
                     ("Fourier-restricted M", "M's weights, key frequencies only in W_E/W_U", [d["fourier_restricted"]]),
                     ("Weights dump", f"all {d['weights_dump_length']['numbers']:,} weights", [d["weights_dump"]])]
@@ -186,7 +192,7 @@ def controls_table(target: str = "T0", max_round: int | None = None) -> str:
 def key_results(max_round: int, target: str = "T0") -> str:
     """Headline sentences for the abstract, README and summary, with every number read from results/."""
     from vmi.analysis.hypotheses import _select, load_runs
-    runs = [r for r in load_runs(max_round) if not r.get("failed")]
+    runs = load_runs(max_round)  # preregistration §4: primary summaries retain failed runs as zero models
     m = lambda lv, k="hs": (lambda rs: float(np.mean([r[k] for r in rs])) if rs else None)(_select(runs, target=target, level=lv))  # noqa: E731
     n = min((len(_select(runs, target=target, level=lv)) for lv in ("E1", "E2", "E3", "E4")), default=0)
     out = [f"*Round {max_round}, N = {n} run(s) per condition"

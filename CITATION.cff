@@ -5,7 +5,9 @@ abstract: >-
   An explanation of a trained modular-addition transformer is graded by having a weights-blind LLM agent (Claude
   Haiku 5.5 in Claude Code, sandboxed with no network except its model endpoint) rebuild the network's weights from
   the explanation alone, then comparing the replacement with the original
-  by output KL divergence and symmetry-aware hidden-state similarity. Developed in a mechanistic interpretability
+  by output KL divergence and symmetry-aware hidden-state similarity. Includes both the historical Round 1–2 study
+  (N = 101 reported runs) and the December 2026 prospective length-matched Clock-vs-Pizza paired comparison (N = 240
+  sessions across T0, T1, and T2). Developed in a mechanistic interpretability
   hackathon on automatically evaluating mechanistic interpretability explanations, co-organized by the authors in
   their mechanistic interpretability community (https://mechinterp.com/).
 authors:
@@ -16,7 +18,7 @@ authors:
     given-names: Victor
 repository-code: "https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations"
 license: MIT
-date-released: "2026-12-06"
+date-released: "2026-12-22"
 preferred-citation:
   type: article
   title: "Grading mechanistic explanations by weights-blind simulation: a preregistered test on the modular-addition transformer"

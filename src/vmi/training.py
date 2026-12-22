@@ -84,7 +84,8 @@ def train_from(init: dict[str, np.ndarray], *, mode: str, steps: int, snapshots:
     for p_ in model.parameters():
         p_.requires_grad_(True)
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, betas=(0.9, 0.98), weight_decay=1.0)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(s / 10, 1))  # 10-step linear warm-up
+    # 10-step linear warm-up (frozen parity with grokviz: step 0 uses lr=0, making the first optimizer step a no-op).
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(s / 10, 1))
     tokens = all_pairs(P).to(device)
     if mode == "labels":
         split = paper_split(P, FRAC_TRAIN, split_seed)

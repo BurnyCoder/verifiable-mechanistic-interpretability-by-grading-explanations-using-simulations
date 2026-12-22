@@ -22,7 +22,7 @@ def test_summary_card_content_matches_results():
     c = figures.summary_card_content(2)
     rows = predictions.highlight_rows(2)
     assert [(h["ok"], h["title"]) for h in c["highlights"]] == [(r["ok"], r["title"]) for r in rows]
-    runs = [r for r in load_runs(2) if not r.get("failed")]
+    runs = load_runs(2)
     for lv in c["levels"]:
         vals = [r["hs"] for r in _select(runs, target="T0", level=lv["level"])]
         assert lv["hs"] == vals and lv["mean"] == pytest.approx(np.mean(vals))
@@ -124,3 +124,73 @@ def test_fig_simulators_labels_partial_models_accurately(tmp_path, monkeypatch):
     assert "qwen3.5-9b (N = 1, E2 only)" in seen
     assert "qwen3.5-9b (N = 1 per condition)" not in seen
     assert "qwen3.5-4b (N = 1 per condition)" in seen
+
+
+def test_logit_matched_reference_excludes_unconverged_students():
+    """Deviation 16(a) & audit 2026-12-22: only converged logit-matched students (FVU < 0.05) enter `_references`."""
+    refs = figures._references("T0")
+    sl_keys = [k for k in refs if "logit-matched" in k]
+    assert len(sl_keys) == 1
+    assert all(r.get("converged") for r in refs[sl_keys[0]])
+    unconv = figures._unconverged_logit_students("T0")
+    assert len(unconv) == 2 and all(not r.get("converged") for r in unconv)
+
+
+def test_poster_section5_heading_does_not_overlap_column3(tmp_path, monkeypatch):
+    """Audit 2026-12-22: Section 5 heading in column 2 must not overflow into column 3's score table."""
+    import matplotlib.pyplot as plt
+
+    captured: list[tuple[str, float]] = []
+    orig_save = plt.Figure.savefig
+
+    def inspect_and_save(self, *args, **kwargs):
+        if str(args[0]).endswith("poster.png"):
+            self.canvas.draw()
+            ren = self.canvas.get_renderer()
+            w_px = self.get_window_extent(renderer=ren).width
+            for t in self.texts:
+                if t.get_text().startswith("5  "):
+                    bb = t.get_window_extent(renderer=ren)
+                    captured.append((t.get_text(), bb.x1 / w_px))
+        return orig_save(self, *args, **kwargs)
+
+    archived = figures.OUT / "outputs_T0.png"
+    monkeypatch.setattr(figures, "OUT", tmp_path)
+    (tmp_path / archived.name).write_bytes(archived.read_bytes())
+    monkeypatch.setattr(plt.Figure, "savefig", inspect_and_save)
+    figures.fig_poster(2)
+    assert captured, "Section 5 heading not found"
+    col3_left = 70.8 / figures.POSTER_CM[0]
+    assert captured[0][1] < col3_left - 0.01, f"Section 5 heading overflows into column 3: {captured[0]}"
+
+
+def test_poster_score_table_labels_clear_n_column(tmp_path, monkeypatch):
+    """Audit 2026-12-22: condition names in Section 6 must not collide with the N column."""
+    import matplotlib.pyplot as plt
+
+    overlaps: list[tuple[str, float, float]] = []
+    orig_save = plt.Figure.savefig
+
+    def inspect_and_save(self, *args, **kwargs):
+        if str(args[0]).endswith("poster.png"):
+            self.canvas.draw()
+            ren = self.canvas.get_renderer()
+            for ax in self.axes:
+                texts = ax.texts
+                if any(t.get_text() == "condition" for t in texts):
+                    n_head = next(t for t in texts if t.get_text() == "N")
+                    n_x0 = n_head.get_window_extent(renderer=ren).x0
+                    for t in texts:
+                        x_data = t.get_position()[0]
+                        if abs(x_data - 0.015) < 1e-6:
+                            bb = t.get_window_extent(renderer=ren)
+                            if bb.x1 >= n_x0 - 2.0:
+                                overlaps.append((t.get_text(), bb.x1, n_x0))
+        return orig_save(self, *args, **kwargs)
+
+    archived = figures.OUT / "outputs_T0.png"
+    monkeypatch.setattr(figures, "OUT", tmp_path)
+    (tmp_path / archived.name).write_bytes(archived.read_bytes())
+    monkeypatch.setattr(plt.Figure, "savefig", inspect_and_save)
+    figures.fig_poster(2)
+    assert not overlaps, f"Section 6 condition labels overlap N column: {overlaps}"
