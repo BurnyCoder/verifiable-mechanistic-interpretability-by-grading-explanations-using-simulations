@@ -463,3 +463,24 @@ deviation 9).
   cause in the data before moving on.
 - **Pre-specify post-hoc tests too.** The logit-matched students' design, training criterion and reading were
   committed and pushed before training, so their result could not shape their interpretation.
+
+
+## Independent adversarial & deep audits (2026-12-22, deviation 19)
+
+- **Check whether a prompt's suggested mechanism is algebraically compatible with the target's symmetries.** In a
+  1-layer causal transformer with $W_{\text{pos}}[0] = W_{\text{pos}}[1]$, every attention head output at `=` is
+  strictly even under $(a, b) \leftrightarrow (b, a)$, so linear operand differences $v(a) - v(b)$ are impossible
+  without breaking positional symmetry. Instructing matched Clock agents to put *"sums and differences into separate
+  channels"* forced 118/120 Clock builds to break $W_{\text{pos}}[0] = W_{\text{pos}}[1]$ (vs. 0/117 Pizza builds),
+  injecting ~50% antisymmetric variance and capping linear soundness from the permutation-symmetric targets
+  ($f_{\text{antisym}} \le 2.0\times 10^{-5}$) at $R^2_{\text{sound}} \le 1 - f_{\text{antisym}}$ (`r = 0.9896` at
+  `mlp_post`). Lesson: before attributing a simulation score drop to an algorithm's falsity, verify whether the prompt's
+  implementation hint breaks an exact symmetry of the target ([deep audit](../reviews/deep-independent-audit-2026-12-22.md)).
+- **Verify reference-compiler controls tensor by tensor.** Because `vmi.paired.design.spec` omitted `"heads"`, paired
+  Clock and Pizza compiler controls shared bitwise-identical `W_E..b_in` (uniform attention + zero-bias Pizza MLP
+  neurons), forcing `48.8×–397.3×` larger `‖W_out‖_F` in the Clock readout while still leaving `q < 0.4`. Lesson: inspect
+  control weight tensors directly before interpreting control diagnostics as properties of the abstract algorithm.
+- **Keep interactive UI plots in lockstep with static-figure convergence rules.** Static figures separated the single
+  converged post-hoc logit-matched student (`FVU < 0.05`, `HS = 0.849`) from the two unconverged students, while
+  `site.py` and `docs/index.html` still pooled all three into one mean reference line (`HS = 0.804`). Lesson: propagate
+  every exclusion or convergence flag into the web-explorer JSON builder and test it automatically.
