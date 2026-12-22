@@ -60,10 +60,17 @@ def build(max_round: int, destination=None) -> dict:
         if b.exists():
             d = json.loads(b.read_text())
             refs += [{"target": t, "kind": "independent retrain", "hs": x["hs"], "kl_out": x["kl_out"]} for x in d["retrains"]]
-            # audit 9: the §7 students copy output probabilities (KL at temperature 1); the post-hoc ones copy centred logits
+            # audit 9 + 2026-12-22 deep audit: keep converged post-hoc logit-matched students (FVU < 0.05) separate from
+            # unconverged ones (deviation 16(a): unconverged students are not interpreted and excluded from mean lines).
             refs += [{"target": t, "kind": "probability-distilled student", "hs": x["hs"], "kl_out": x["kl_out"]} for x in d["students"]]
-            refs += [{"target": t, "kind": "logit-matched student (post hoc)", "hs": x["hs"], "kl_out": x["kl_out"]}
-                     for x in d.get("students_logit", []) if max_round >= 2]
+            if max_round >= 2:
+                sl = d.get("students_logit", [])
+                n_conv = sum(bool(x.get("converged")) for x in sl)
+                for x in sl:
+                    conv = bool(x.get("converged"))
+                    kind = (f"logit-matched student, converged ({n_conv}/{len(sl)}, post hoc)" if conv
+                            else "logit-matched student, unconverged (not interpreted)")
+                    refs.append({"target": t, "kind": kind, "converged": conv, "hs": x["hs"], "kl_out": x["kl_out"]})
     hyp = RES / f"hypotheses_round{max_round}.json"
     H = json.loads(hyp.read_text())["hypotheses"] if hyp.exists() else {}
     from vmi.analysis.predictions import _verdict, prediction_rows  # same rows and verdict text as the docs' table

@@ -61,7 +61,7 @@ select { max-width:100%; }
 <div class="viz-root">
 <h1>Grading mechanistic explanations by weights-blind simulation</h1>
 <p class="card">December 2026 · <a href="#paired">Matched Clock and Pizza replication</a>. Pizza produced higher hidden-state similarity. Clock produced closer answer probabilities. Compare the two metrics for each cycle below.</p>
-<p><a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md">Independent scientific audit · 26 November 2026</a></p>
+<p><a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/deep-independent-audit-2026-12-22.md">Deep independent audit · 22 December 2026</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-audit-2026-12-22.md">Antisymmetry audit · 22 December 2026</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/scientific-audit-2026-11-26.md">Independent scientific audit · 26 November 2026</a></p>
 <div class="muted">Libor "Burny" Burian, <a href="https://scholar.google.com/citations?user=BBGcEigAAAAJ&hl=en">Victor Levoso</a>.
 Developed in a mechanistic interpretability hackathon on automatically evaluating mechanistic interpretability explanations,
 co-organized by the authors in their community and its Discord server, <a href="https://mechinterp.com/">mechinterp.com</a>.</div>
@@ -96,11 +96,11 @@ and measured how well each network’s hidden states linearly predicted the othe
   </div>
   <p id="paired-status" class="muted" aria-live="polite">Loading the last saved progress report…</p>
   <details><summary>Inspect all six deterministic reference builds</summary>
-    <p>These controls all answer every sum correctly. The distance-irrelevance statistic q is below 0.4 for both prompts on every target. The proposed computation alone does not determine the implementation. Bars span zero to one. KL is in nats.</p>
+    <p>These controls all answer every sum correctly. The distance-irrelevance statistic q is below 0.4 for both prompts on every target because the deterministic compiler builds bitwise-identical uniform-attention and zero-bias Pizza MLP weights (<code>W_E</code> through <code>b_in</code>) for both arms, differing only in the ridge-fitted readout (<code>W_out</code>, <code>b_out</code>, <code>W_U</code>). Bars span zero to one. KL is in nats.</p>
     <span class="swipe">Scroll the table sideways to compare every metric.</span>
     <div class="tablewrap"><table id="comparators"></table></div>
   </details>
-  <p><a href="paired.json">Source data</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md">Protocol</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md">Interruption in the first block</a></p>
+  <p><a href="paired.json">Source data</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/preregistration.md">Protocol</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/paired/incident.md">Interruption in the first block</a> · <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/deep-independent-audit-2026-12-22.md">Symmetry &amp; compiler audit</a></p>
 </section>
 <h2>Independent review of the historical rounds</h2>
 <a href="https://github.com/BurnyCoder/verifiable-mechanistic-interpretability-by-grading-explanations-using-simulations/blob/main/reports/reviews/independent-review-2026-12-18.md">Read the December review and hypothesis decisions</a>
@@ -142,7 +142,8 @@ Drawn from results/ by <code>figures.fig_summary_card</code>.</p>
 <div class="legend">
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--true)"/></svg>true explanation</span>
   <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--ctrl)"/></svg>control explanation</span>
-  <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="var(--ref)"/></svg>no-agent reference model (retrain, distilled student, logit-matched student, random init)</span>
+  <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="var(--ref)"/></svg>no-agent reference model (retrain, distilled student, converged logit-matched student, random init)</span>
+  <span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" fill="none" stroke="var(--ref)" stroke-width="2"/></svg>unconverged logit-matched student (not interpreted, FVU ≥ 0.05)</span>
 </div>
 
 <h2>Every network on T0, one frame each</h2>
@@ -232,7 +233,7 @@ fetch("data.json").then(r => r.json()).then(D => {
     const runs = selected().filter(r => r[key] != null), comp = D.compiler.filter(c => c.target === t && c[key] != null);
     const levels = ORDER.filter(lv => runs.some(r => r.level === lv) || comp.some(c => c.level === lv));
     const vals = runs.map(r => r[key]).concat(comp.map(c => c[key])).filter(v => !log || v > 0);
-    const refs = t === "T0" ? D.references.filter(x => x[key] != null && (!log || x[key] > 0)) : [];
+    const refs = t === "T0" ? D.references.filter(x => x.converged !== false && x[key] != null && (!log || x[key] > 0)) : [];
     const pos = vals.concat(refs.map(x => x[key])).filter(v => v > 0);
     if (log && !pos.length) return;
     let lo = log ? Math.min(...pos) : 0, hi = log ? Math.max(...pos) : 1.02;
@@ -295,7 +296,8 @@ fetch("data.json").then(r => r.json()).then(D => {
       el("text", {x: L - 8, y: y(v) + 4, "text-anchor": "end"}, svg).textContent = v; });
     el("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, svg).textContent = "← Closer output probabilities · output KL (nats, log scale)";
     el("text", {x: 14, y: (T + H - B) / 2, transform: `rotate(-90 14 ${(T + H - B) / 2})`, "text-anchor": "middle"}, svg).textContent = "HS · higher = more predictable hidden states";
-    refs.forEach(r => { el("rect", {x: x(r.kl_out) - 4.5, y: y(r.hs) - 4.5, width: 9, height: 9, fill: "var(--ref)", stroke: "var(--surface-1)", "stroke-width": 1.5}, svg);
+    refs.forEach(r => { const unconv = r.converged === false;
+      el("rect", {x: x(r.kl_out) - 4.5, y: y(r.hs) - 4.5, width: 9, height: 9, fill: unconv ? "none" : "var(--ref)", stroke: unconv ? "var(--ref)" : "var(--surface-1)", "stroke-width": unconv ? 2 : 1.5}, svg);
       const hit = el("circle", {cx: x(r.kl_out), cy: y(r.hs), r: 10, fill: "transparent"}, svg);
       hit.addEventListener("mousemove", e => showTip(e, `<b>${r.kind}</b> (no agent)<br>HS ${fmt(r.hs)} · KL ${fmt(r.kl_out)}`)); hit.addEventListener("mouseleave", hideTip); });
     runs.forEach(r => { const col = TRUE_LEVELS.has(r.level) ? "var(--true)" : "var(--ctrl)";
@@ -328,6 +330,6 @@ fetch("data.json").then(r => r.json()).then(D => {
   addEventListener("resize", draw);
 });
 </script>
-<script src="paired.js?v=20261218-results"></script>
+<script src="paired.js?v=20261222"></script>
 </body>
 </html>

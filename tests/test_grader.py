@@ -182,3 +182,21 @@ def test_stitching_kl_forwards_fold_seed(base):
     r1 = grade_models(base, other, fold_seed=1)
     assert np.isfinite(r0["stitching_kl"]) and np.isfinite(r1["stitching_kl"])
     assert r0["stitching_kl"] != r1["stitching_kl"]
+
+
+def test_stitching_kl_forwards_ridge_rel(base):
+    """Deep independent audit (2026-12-22): `grade_acts` must forward `ridge_rel` to `stitching_kl`."""
+    other = _random_model(7)
+    r_small = grade_models(base, other, ridge_rel=1e-6)
+    r_large = grade_models(base, other, ridge_rel=1e-1)
+    assert np.isfinite(r_small["stitching_kl"]) and np.isfinite(r_large["stitching_kl"])
+    assert r_small["stitching_kl"] != r_large["stitching_kl"]
+
+
+def test_procrustes_distance_clamped_nonnegative():
+    """Deep independent audit (2026-12-22): identical matrices must not return tiny negative float roundoff."""
+    rng = np.random.default_rng(42)
+    for seed in range(5):
+        x = torch.tensor(rng.normal(size=(256, 32)), dtype=torch.float64)
+        d = mt.procrustes_distance(x, x)
+        assert d >= 0.0 and d < 1e-12, f"seed {seed}: unexpected identity distance {d}"
